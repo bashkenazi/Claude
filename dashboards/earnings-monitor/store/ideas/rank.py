@@ -45,7 +45,7 @@ for r in rows:
     r['combo'] = .5 * r['p_sig'] + .25 * (r['p_fresh'] if r['p_fresh'] is not None else .5) + .25 * (r['p_pred'] if r['p_pred'] is not None else .5)
 rows.sort(key=lambda r: -r['combo'])
 L = json.load(open(LEDGER)); cut = (date.fromisoformat(TODAY) - timedelta(weeks=8)).isoformat()
-recent = {x for run in L['runs'] if run['date'] >= cut for x in run['longs'] + run['shorts']}
+recent = {x for run in L['runs'] if run['date'] >= cut for x in run.get('longs', []) + run.get('shorts', [])}
 import os
 NOLONG = set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(LEDGER)), 'exclude_long.json')))['names'])
 def pick(seq, k, extra=3, side='long'):
