@@ -77,6 +77,32 @@
     "5801-JP"
    ],
    "notion": "https://app.notion.com/p/421a883333de819caca9f23d0638abe0"
+  },
+  {
+   "date": "2026-11-30",
+   "longs": [
+    "SMCI-US",
+    "NTAP-US",
+    "MU-US"
+   ],
+   "shorts": [
+    "ADI-US",
+    "LRCX-US",
+    "CIEN-US",
+    "2337-TW",
+    "TSEM-US"
+   ],
+   "runners_up_long": [
+    "5706-JP",
+    "ENTG-US",
+    "BE-US"
+   ],
+   "runners_up_short": [
+    "MTSI-US",
+    "IFX-DE",
+    "AMKR-US"
+   ],
+   "notion": "https://app.notion.com/p/428c595f4910815aa600d22cea96820f"
   }
  ]
 }
