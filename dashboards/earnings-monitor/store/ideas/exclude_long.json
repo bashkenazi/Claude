@@ -1,6 +1,6 @@
 {
- "rule": "Names with a history of accounting, governance or disclosure red flags are never longs (Bobby, 2026-11-30). They can still be shorts.",
+ "rule": "Judgment, not a hard rule (Bobby, 2026-11-30): numerous accounting and governance red flags make a name most likely not an interesting long; a single accounting question (e.g. NVDA) is not disqualifying. Names listed here are ones Bobby has said he stays away from on the long side; rank.py skips them as longs. They can still be shorts.",
  "names": {
-  "SMCI-US": "Super Micro: repeated accounting and governance red flags"
+  "SMCI-US": "Super Micro: numerous accounting and governance red flags; Bobby stays away"
  }
 }
