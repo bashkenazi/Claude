@@ -46,14 +46,16 @@ for r in rows:
 rows.sort(key=lambda r: -r['combo'])
 L = json.load(open(LEDGER)); cut = (date.fromisoformat(TODAY) - timedelta(weeks=8)).isoformat()
 recent = {x for run in L['runs'] if run['date'] >= cut for x in run['longs'] + run['shorts']}
-def pick(seq, k, extra=3):
+import os
+NOLONG = set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(LEDGER)), 'exclude_long.json')))['names'])
+def pick(seq, k, extra=3, side='long'):
     out, subs = [], set()
     for r in seq:
-        if r['n_prints'] < 6 or r['fs'] in recent or r['sub'] in subs: continue
+        if r['n_prints'] < 6 or r['fs'] in recent or r['sub'] in subs or (side == 'long' and r['fs'] in NOLONG): continue
         out.append(r); subs.add(r['sub'])
         if len(out) == k + extra: break
     return out[:k], out[k:]
-longs, ru_l = pick(rows, 3); shorts, ru_s = pick(rows[::-1], 5)
+longs, ru_l = pick(rows, 3); shorts, ru_s = pick(rows[::-1], 5, side='short')
 json.dump(rows, open(f'ranking_{TODAY}.json', 'w'), indent=1)
 json.dump({'longs': longs, 'shorts': shorts, 'ru_l': ru_l, 'ru_s': ru_s}, open('picks.json', 'w'), indent=1)
 f = lambda x, d=1: '—' if x is None else f'{x:+.{d}f}'

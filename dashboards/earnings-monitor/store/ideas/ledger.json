@@ -81,8 +81,8 @@
   {
    "date": "2026-11-30",
    "longs": [
-    "SMCI-US",
     "NTAP-US",
+    "2382-TW",
     "MU-US"
    ],
    "shorts": [
@@ -102,7 +102,10 @@
     "IFX-DE",
     "AMKR-US"
    ],
-   "notion": "https://app.notion.com/p/428c595f4910815aa600d22cea96820f"
+   "notion": "https://app.notion.com/p/428c595f4910815aa600d22cea96820f",
+   "excluded_long": {
+    "SMCI-US": "red-flag history (Bobby feedback 2026-11-30)"
+   }
   }
  ]
 }
