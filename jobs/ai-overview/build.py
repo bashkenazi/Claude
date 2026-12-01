@@ -5,8 +5,13 @@ Text marked AUTHORED is the synthesis a morning routine would write; everything 
 import json, os, re, math, collections
 H = os.path.dirname(os.path.abspath(__file__))
 def J(n): return json.load(open(os.path.join(H, 'data/pagedb/ai', n + '.json')))
-NOW = '2026-12-01T12:00'
-SINCE = '2026-11-30T10:00'
+import datetime as _dt
+NOW = os.environ.get('ASOF') or '2026-12-01T12:00'          # run time, UTC, 'YYYY-MM-DDTHH:MM'
+_n = _dt.datetime.fromisoformat(NOW)
+SINCE = os.environ.get('SINCE') or (_n - _dt.timedelta(hours=26)).isoformat()[:16]   # the "last 24 hours" window (covers the prior morning sweep)
+D7 = (_n - _dt.timedelta(days=7)).isoformat()[:16]; D30 = (_n - _dt.timedelta(days=30)).isoformat()[:16]
+AU = os.path.join(H, 'out/authored.json')
+AUD = json.load(open(AU)) if os.path.exists(AU) else {}
 
 # ---------------- datapoints: sub-group + impact score ----------------
 dp = json.load(open(os.path.join(H, 'data/dp30.json')))
@@ -46,6 +51,7 @@ def src(r):
 OVR = {70387: 'demand', 70371: 'demand', 70383: 'build', 70381: 'build', 70327: 'build', 70397: 'build', 70357: 'build',
        70368: 'build', 70341: 'build', 70339: 'build', 70336: 'build', 70369: 'finance', 70318: 'finance', 70380: 'pricing',
        70382: 'pricing', 70320: 'pricing', 70399: 'policy', 70317: 'policy', 70379: 'policy', 70378: 'policy'}
+OVR = {int(k): v for k, v in AUD['area_override'].items()} if 'area_override' in AUD else OVR
 rows = []
 for r in dp:
     a = OVR.get(r['id'], r['a'])
@@ -63,7 +69,7 @@ BY = {r[0]: r for r in rows}
 
 def bal(area, days):
     """impact-weighted balance in [-1,1] and counts over the window"""
-    lo = {1: SINCE, 7: '2026-11-24T12:00', 30: '2026-11-01T00:00'}[days]
+    lo = {1: SINCE, 7: D7, 30: D30}[days]
     xs = [r for r in rows if r[3] == area and r[1] >= lo]
     p = sum(r[6] for r in xs if r[5] == 'pos'); n = sum(r[6] for r in xs if r[5] == 'neg')
     return dict(b=round((p - n) / (p + n), 2) if p + n else 0, n=len(xs), pos=sum(1 for r in xs if r[5] == 'pos'), neg=sum(1 for r in xs if r[5] == 'neg'))
@@ -123,15 +129,16 @@ for p in trk['projects']:
                     s=p['status'], dir=DIR.get(p['status'], int(p['dir']) if p['dir'] not in (None, 'None') else 0), y=p['year'],
                     ev=p['event'], src=p['src'], us='non-US' not in p['state']))
 # last 24h, from Supabase (tagged by hand: these are site-level events with a size)
-led += [dict(d='2026-11-30', n='Anthropic Western Downs Digital Park (Queensland)', st='AU (non-US)', mw=1440, s='paused', dir=-1, y='2028+',
+_LED24 = [dict(d='2026-11-30', n='Anthropic Western Downs Digital Park (Queensland)', st='AU (non-US)', mw=1440, s='paused', dir=-1, y='2028+',
              ev='State froze the planning decision for 60 business days to assess grid, water and community impacts', src='Reuters via SCMP (SB #70383)', us=False),
         dict(d='2026-11-30', n='Nebius Israel (with Crusoe, Highrise AI, SDS AI)', st='IL (non-US)', mw=200, s='contracted', dir=1, y='2027+',
              ev='>200 MW contracted; includes the 134 MW Mega Aor lease already filed', src='NVIDIA newsroom PR (SB #70381)', us=False),
         dict(d='2026-11-29', n='xAI/SpaceX Colossus 2 (Memphis)', st='TN', mw=1000, s='energized', dir=1, y='2026',
              ev='Connected to TVA at 500 kV; ~1 GW is the company’s figure, TVA gave no MW', src='Musk on X; TVA on X (SB #70327)', us=True)]
+led += AUD.get('ledger_add', _LED24 if not AUD else [])
 for r in cap['rows']:   # DC capacity sites that changed in the last 30 days with a size and a decisive status
     DUP = ('Effingham', 'Cannoli', 'Pine Island', 'Botetourt', 'Prince William', 'Eco TIP')   # already in the tracker or handled below
-    if (r[10] or '') >= '2026-11-01' and r[6] and r[8] in ('approved', 'delayed', 'shut') and not any(k in r[1] for k in DUP):
+    if (r[10] or '') >= D30[:10] and r[6] and r[8] in ('approved', 'delayed', 'shut') and not any(k in r[1] for k in DUP):
         led.append(dict(d=r[10], n=r[1], st=r[4], mw=float(r[6]), s=r[8], dir=DIR[r[8]], y='', ev=r[9] or '',
                         src='; '.join(s[0] for s in (r[13] or [])[:2]) or 'DC capacity view', us=True))
 eco = [r for r in cap['rows'] if r[0] and 'eco' in r[0].lower() and r[4] == 'NC']
@@ -173,7 +180,7 @@ supply = [
   dict(g='Semicap', imp='pos', t='Japan SPE exports +62% y/y in October; Mizuho sees 2027 WFE up >30%. The offset: SemiAnalysis says Chinese toolmakers outsell AMAT, Lam and TEL combined in China in 2027, with Naura and AMEC passing Lam in China etch in 2028.', src='Japan MoF trade data (SB #70315); Mizuho (SB #70330); SemiAnalysis (SB #70360)'),
   dict(g='Components & power', imp='pos', t='MLCC shortage spreading to CPU power and optical-grade parts through 1H27; Japanese and Korean suppliers add almost no 2027 capacity and are raising prices, some to ODMs for the first time. Murata sees data-center MLCC revenue +135–140% this fiscal year.', src='TrendForce (SB #70324); Murata IR Day (SB #70321)')]
 for s in supply:
-    xs = [r for r in rows if r[3] == 'supply' and r[4] == s['g'] and r[1] >= '2026-11-24T12:00']
+    xs = [r for r in rows if r[3] == 'supply' and r[4] == s['g'] and r[1] >= D7]
     p = sum(r[6] for r in xs if r[5] == 'pos'); n = sum(r[6] for r in xs if r[5] == 'neg')
     s.update(n7=len(xs), b7=round((p - n) / (p + n), 2) if p + n else 0)
 
@@ -278,15 +285,46 @@ CALL = [[c[0], c[1], sdate(c[1])] for c in [['Demand and memory still point up, 
 for k, x in [('demand', demand['read'])]: pass
 missing = [(a['id'], s[1]) for a in A for s in a['summary'] if not s[2]] + [x[1] for x in build['power'] if not x[3]] + [x['g'] for x in supply if not x['d']]
 print('undated:', missing)
-cal = [x[:3] + [x[4] if len(x) > 4 else ''] for x in trk['policy'] if x[0] >= '2026-11-30']
+cal = [x[:3] + [x[4] if len(x) > 4 else ''] for x in trk['policy'] if x[0] >= SINCE[:10]] + AUD.get('calendar_add', [])
 data = dict(asof=NOW, since=SINCE, views=views, areas=A, top=top, calendar=cal,
             call=CALL, _old=[['Demand and memory still point up, but GPU rental pricing is showing its first cracks: multi-year rates on top Nvidia GPUs reportedly fell 30–40% in weeks.', 'The Information'],
                   ['Memory suppliers say 2027 is sold out and HBM prices rise ~150%.', 'Micron Japan; KB Securities'],
                   ['Nothing in the last 24 hours moves our capex numbers; the thing to watch is term pricing.', 'SRS view']],
             demand=demand, pricing=pricing, build=build, supply=supply,
             n24=sum(1 for r in rows if r[1] >= SINCE), n30=len(rows))
+# ---------------- authored overrides (written each morning by the AI tab routine) ----------------
+# out/authored.json may hold any of: call, top, areas{<id>: {status, metric, metric_l, line, src, summary, watch}},
+# demand_read, demand_table, supply{<segment>: {imp, t, src}}, power. Each source string should carry SB ids or a date.
+if AUD:
+    au = AUD
+    if 'call' in au: data['call'] = [[c[0], c[1], c[2] if len(c) > 2 else sdate(c[1])] for c in au['call']]
+    if 'top' in au:
+        data['top'] = [dict(t, d=t.get('d') or max((BY[i][1][:10] for i in t.get('ids', []) if i in BY), default=NOW[:10])) for t in au['top']]
+    for a in data['areas']:
+        o = au.get('areas', {}).get(a['id'], {})
+        for k in ('status', 'metric', 'metric_l', 'line', 'src', 'watch'): a[k] = o.get(k, a[k])
+        if 'summary' in o: a['summary'] = [[x[0], x[1], x[2] if len(x) > 2 else sdate(x[1], x[0])] for x in o['summary']]
+        a['src_d'] = sdate(a['src'])
+    if 'demand_read' in au: data['demand']['read'] = au['demand_read']
+    if 'demand_table' in au: data['demand']['table'] = au['demand_table']
+    for x in data['supply']:
+        o = au.get('supply', {}).get(x['g']);
+        if o: x.update(o); x['d'] = sdate(x['src'])
+    if 'power' in au: data['build']['power'] = [p[:3] + [sdate(p[1])] for p in au['power']]
 json.dump(data, open(os.path.join(H, 'out/data.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
-print('24h', data['n24'], '30d', data['n30'], 'ledger', len(led), 'data.json', os.path.getsize(os.path.join(H, 'out/data.json')), 'dp.json', os.path.getsize(os.path.join(H, 'out/dp.json')))
-for a in A: print(a['id'], a['b1'], a['b7'], a['b30'])
-print('ledger 30d US: +', sum(x['mw'] or 0 for x in led if x['dir'] > 0 and x['d'] >= '2026-11-01' and x['us']), ' -', sum(x['mw'] or 0 for x in led if x['dir'] < 0 and x['d'] >= '2026-11-01' and x['us']))
-for x in led[:30]: print(x['d'], x['dir'], x['mw'], x['s'], x['st'], x['n'][:40], '|', x['src'][:50])
+# page-database copies for the live Tech Daily AI tab: ai/overview, and ai_dp/<YYYY-MM-DD> (one doc per day, < 256 KiB)
+PD = os.path.join(H, 'out/pagedb'); os.makedirs(os.path.join(PD, 'ai_dp'), exist_ok=True)
+json.dump(dict(data, built_at=NOW), open(os.path.join(PD, 'ai_overview.json'), 'w'), ensure_ascii=False)
+byday = collections.defaultdict(list)
+for r in rows: byday[r[1][:10]].append(r)
+for d, rs in byday.items():   # split busy days into parts so each doc stays under ~240 KB
+    parts, cur, size = [], [], 0
+    for r in rs:
+        n = len(json.dumps(r, ensure_ascii=False).encode()) + 1
+        if cur and size + n > 240000: parts.append(cur); cur, size = [], 0
+        cur.append(r); size += n
+    parts.append(cur)
+    for i, ps in enumerate(parts):
+        doc = dict(day=d, part=i, cols='id t tk a g imp sc ev src src2 st conf ed'.split(), rows=ps)
+        open(os.path.join(PD, 'ai_dp', d + ('' if i == 0 else '_' + str(i)) + '.json'), 'w').write(json.dumps(doc, ensure_ascii=False, separators=(',', ':')))
+print('asof', NOW, 'since', SINCE, '| 24h', data['n24'], '| 30d', data['n30'], '| ledger', len(led), '| ai_dp docs', len(os.listdir(os.path.join(PD, 'ai_dp'))))
