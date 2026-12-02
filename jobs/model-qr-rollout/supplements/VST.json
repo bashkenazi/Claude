@@ -1,0 +1,42 @@
+{
+ "notes": "Model not rolled for 3Q26 (reported 6-Nov-26). Cogentrix closed 30-Oct. Q3 adj EBITDA $2.378B (Generation $2.280B, Retail ~$98M). 2026 adj EBITDA $7.1-7.5B, FCFbG $4.3-4.7B; 2027 initial adj EBITDA $7.7-8.5B, FCFbG $4.3-5.1B. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Reported 3Q26",
+   "v": {
+    "3Q26": "Adj EBITDA $2.378B (Generation $2.280B, Retail ~$98M); YTD ~$5.639B"
+   },
+   "src": "Vistra Q3 26 call, 6-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "3Q26": "2026: adj EBITDA $7.1-7.5B, FCFbG $4.3-4.7B (narrowed). 2027: adj EBITDA $7.7-8.5B, FCFbG $4.3-5.1B"
+   },
+   "src": "Vistra Q3 26 call, 6-Nov-26"
+  }
+ ],
+ "hide": [
+  "Assumed Renewal Rate",
+  "LTM S&M",
+  "LTM PF S&M",
+  "Total Billings/PF S&M",
+  "PF S&M/Total Billings"
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

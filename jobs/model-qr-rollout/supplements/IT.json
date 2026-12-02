@@ -1,0 +1,291 @@
+{
+ "notes": "Rolled to 3Q26 from the 3-Nov-26 release (model last 2Q26). Research segment now labelled Insights; Digital Markets divested Feb-26 (prior-year rev incl $55M). FY26 guide raised (ranges in IR supplement only, not filed). No quarterly guide. Opex sub-lines R&D and G&A are zero in the model and hidden. 126 bottom rows of the wide tab cut. ",
+ "roll": {
+  "last_reported": "3Q26",
+  "src": "Gartner Q3 2026 8-K, 3-Nov-26",
+  "actuals": [
+   {
+    "label": "Total\\ Revenue",
+    "v": {
+     "3Q26": "1,504.8"
+    }
+   },
+   {
+    "label": "Reported\\ EBIT",
+    "v": {
+     "3Q26": "281.1"
+    }
+   },
+   {
+    "label": "PF\\ Diluted\\ EPS",
+    "v": {
+     "3Q26": "$3.59"
+    }
+   },
+   {
+    "label": "CFO",
+    "v": {
+     "3Q26": "294.0"
+    }
+   },
+   {
+    "label": "FCF",
+    "v": {
+     "3Q26": "275.0"
+    }
+   }
+  ]
+ },
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "3Q26": "FY26: revenue, adj EBITDA, adj EPS and FCF guidance raised (ranges in IR supplement, not in release); no quarterly guide"
+   },
+   "src": "Gartner Q3 2026 8-K, 3-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Reported 3Q26 (mgmt)",
+   "v": {
+    "3Q26": "Insights $1,292.4M (+1.7%); Conferences $86.0M; Consulting $126.4M; adj EBITDA ~$364M; CV $5.3B (+2.5% FX-neutral; GTS $4.0B, GBS $1.3B)"
+   },
+   "src": "Gartner Q3 2026 8-K, 3-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus (VA)",
+   "v": {
+    "FY24": "6,244",
+    "FY25": "6,494",
+    "FY26": "6,436",
+    "FY27": "6,659",
+    "FY28": "6,981",
+    "FY29": "7,348",
+    "FY30": "7,776",
+    "1Q24": "1,477",
+    "2Q24": "1,585",
+    "3Q24": "1,477",
+    "4Q24": "1,691",
+    "1Q25": "1,537",
+    "2Q25": "1,680",
+    "3Q25": "1,522",
+    "4Q25": "1,749",
+    "1Q26": "1,516",
+    "2Q26": "1,647",
+    "3Q26": "1,486",
+    "4Q26": "1,744",
+    "1Q27": "1,539",
+    "2Q27": "1,736",
+    "3Q27": "1,558",
+    "4Q27": "1,826",
+    "1Q28": "1,612",
+    "2Q28": "1,821",
+    "3Q28": "1,635",
+    "4Q28": "1,914",
+    "1Q29": "1,680",
+    "2Q29": "1,901",
+    "3Q29": "1,704",
+    "4Q29": "2,004",
+    "1Q30": "1,771",
+    "2Q30": "1,997",
+    "3Q30": "1,792",
+    "4Q30": "2,116"
+   },
+   "src": "Visible Alpha consensus: Total revenue (Snowflake VA view, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus y/y (VA)",
+   "v": {
+    "FY25": "3.6%",
+    "FY26": "(0.9%)",
+    "FY27": "3.5%",
+    "FY28": "4.8%",
+    "FY29": "5.2%",
+    "FY30": "5.8%",
+    "1Q25": "4.3%",
+    "2Q25": "5.3%",
+    "3Q25": "2.5%",
+    "4Q25": "1.9%",
+    "1Q26": "(1.2%)",
+    "2Q26": "(2.3%)",
+    "3Q26": "(2.5%)",
+    "4Q26": "(0.5%)",
+    "1Q27": "1.9%",
+    "2Q27": "3.6%",
+    "3Q27": "3.5%",
+    "4Q27": "4.7%",
+    "1Q28": "4.8%",
+    "2Q28": "4.9%",
+    "3Q28": "4.9%",
+    "4Q28": "4.8%",
+    "1Q29": "4.2%",
+    "2Q29": "4.4%",
+    "3Q29": "4.3%",
+    "4Q29": "4.7%",
+    "1Q30": "5.4%",
+    "2Q30": "5.1%",
+    "3Q30": "5.1%",
+    "4Q30": "5.6%"
+   },
+   "src": "Visible Alpha consensus: Total revenue (Snowflake VA view, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Beat vs consensus (VA)",
+   "v": {
+    "FY24": "0.4%",
+    "FY25": "0.1%",
+    "1Q24": "(0.3%)",
+    "2Q24": "0.6%",
+    "3Q24": "0.5%",
+    "4Q24": "1.4%",
+    "1Q25": "(0.2%)",
+    "2Q25": "0.4%",
+    "3Q25": "0.2%",
+    "4Q25": "0.2%",
+    "1Q26": "(0.3%)",
+    "2Q26": "1.7%",
+    "3Q26": "1.2%"
+   },
+   "src": "Visible Alpha consensus: Total revenue (Snowflake VA view, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS (VA)",
+   "v": {
+    "FY24": "$11.90",
+    "FY25": "$12.78",
+    "FY26": "$15.06",
+    "FY27": "$16.59",
+    "FY28": "$18.63",
+    "FY29": "$21.20",
+    "FY30": "$24.72",
+    "1Q24": "$2.54",
+    "2Q24": "$3.03",
+    "3Q24": "$2.38",
+    "4Q24": "$3.25",
+    "1Q25": "$2.73",
+    "2Q25": "$3.32",
+    "3Q25": "$2.45",
+    "4Q25": "$3.50",
+    "1Q26": "$2.89",
+    "2Q26": "$3.73",
+    "3Q26": "$2.84",
+    "4Q26": "$3.80",
+    "1Q27": "$3.81",
+    "2Q27": "$4.83",
+    "3Q27": "$3.62",
+    "4Q27": "$4.33",
+    "1Q28": "$4.22",
+    "2Q28": "$5.34",
+    "3Q28": "$4.03",
+    "4Q28": "$4.83",
+    "1Q29": "$4.72",
+    "2Q29": "$5.92",
+    "3Q29": "$4.46",
+    "4Q29": "$5.55",
+    "1Q30": "$5.33",
+    "2Q30": "$6.60",
+    "3Q30": "$5.03",
+    "4Q30": "$6.48"
+   },
+   "src": "Visible Alpha consensus: EPS-Diluted - Operating (Snowflake VA view, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS y/y (VA)",
+   "v": {
+    "FY25": "(9.3%)",
+    "FY26": "14.3%",
+    "FY27": "10.2%",
+    "FY28": "12.3%",
+    "FY29": "13.8%",
+    "FY30": "16.6%",
+    "1Q25": "(6.9%)",
+    "2Q25": "3.0%",
+    "3Q25": "(2.1%)",
+    "4Q25": "(35.7%)",
+    "1Q26": "(2.9%)",
+    "2Q26": "5.7%",
+    "3Q26": "2.9%",
+    "4Q26": "(3.6%)",
+    "1Q27": "14.8%",
+    "2Q27": "10.5%",
+    "3Q27": "0.9%",
+    "4Q27": "14.1%",
+    "1Q28": "10.7%",
+    "2Q28": "10.6%",
+    "3Q28": "11.3%",
+    "4Q28": "11.5%",
+    "1Q29": "11.8%",
+    "2Q29": "10.8%",
+    "3Q29": "10.7%",
+    "4Q29": "14.9%",
+    "1Q30": "13.1%",
+    "2Q30": "11.5%",
+    "3Q30": "12.9%",
+    "4Q30": "16.6%"
+   },
+   "src": "Visible Alpha consensus: EPS-Diluted - Operating (Snowflake VA view, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Beat vs consensus EPS (VA)",
+   "v": {
+    "FY24": "18.4%",
+    "FY25": "3.2%",
+    "1Q24": "15.4%",
+    "2Q24": "6.4%",
+    "3Q24": "4.9%",
+    "4Q24": "67.8%",
+    "1Q25": "9.2%",
+    "2Q25": "6.4%",
+    "3Q25": "12.7%",
+    "4Q25": "12.5%",
+    "1Q26": "14.7%",
+    "2Q26": "17.1%",
+    "3Q26": "26.4%"
+   },
+   "src": "Visible Alpha consensus: EPS-Diluted - Operating (Snowflake VA view, pulled 2-Dec-26)",
+   "cons": true
+  }
+ ],
+ "hide": [
+  "PF R&D",
+  "PF G&A"
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

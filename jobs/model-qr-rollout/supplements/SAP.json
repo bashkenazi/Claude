@@ -1,0 +1,35 @@
+{
+ "notes": "EUR m. No recast; from 2027 IFRS 18 plus two new non-IFRS adjustments (FX effects, tax-related interest). FY26 cloud rev toward upper end of EUR25.8-26.2bn cc and cloud & software toward upper end of EUR36.3-36.8bn (raised); non-IFRS op profit EUR11.8-12.2bn; FCF ~EUR10bn. QR read has no op profit / EPS block (183 bottom rows cut). ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "3Q26": "FY26: cloud rev toward upper end of EUR25.8-26.2bn cc (raised); cloud & software toward upper end of EUR36.3-36.8bn (raised); non-IFRS op profit EUR11.8-12.2bn; FCF ~EUR10bn; tax ~29%; CCB growth to slightly decelerate"
+   },
+   "src": "SAP Q3 2026 quarterly statement, 21-Oct-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Reported 3Q26 (mgmt)",
+   "v": {
+    "3Q26": "Cloud EUR6,668m (+26%); Cloud ERP Suite EUR5,924m (+29%); CCB EUR24,144m (+28%); non-IFRS op profit EUR3,030m (29.5%); non-IFRS EPS EUR1.89; FCF EUR1,718m"
+   },
+   "src": "SAP Q3 2026 quarterly statement, 21-Oct-26"
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

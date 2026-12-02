@@ -1,0 +1,33 @@
+{
+ "notes": "No reporting change. Q3 rev +6% cc; Software +9% (~$7.6B), Consulting +2%, Infrastructure +5%. FY26 rev +4-5% cc, FCF growth >$1B; 2027 guide in January. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "3Q26": "FY26: rev +4-5% cc (4% base case); FCF up >$1B; 2027 guide in January"
+   },
+   "src": "IBM Q3 26 call, 21-Oct-26"
+  }
+ ],
+ "hide": [
+  "Systems \\(Old segment\\)",
+  "Transaction processing-old segment",
+  "Business Transformation-old segment",
+  "Technology Consulting-old segment",
+  "Application Operations-old segment"
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX)).*",
+   "level": 1
+  }
+ ]
+}

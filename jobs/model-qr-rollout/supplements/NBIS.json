@@ -1,0 +1,236 @@
+{
+ "notes": "Q3 2026: FY26 revenue guide cut to $3.0-3.2B (from $3.0-3.4B; third-party capacity slips into 2Q27), FY27 guide $12-13B (~4x); ARR to exceed $7B by Feb-27, after which ARR guidance is discontinued (focus on revenue and pre-tax profit). Q3 adj. EBITDA $465.8M (47.5%; AI cloud 53.2%), incl. ~$325M non-recurring asset-light revenue; capex $7.3B in Q3, FY26 ~$27B (from $20-25B), FY27 $40-45B; >$12B contract value signed since start of Q3; contracted power >4GW (target 5GW YE). Toloka is discontinued ops (deconsolidated 2Q25); TripleTen/Avride are no longer broken out.",
+ "hide": [
+  "Total Billings/PF S&M",
+  "PF S&M/Total Billings",
+  "Toloka",
+  "TripleTen",
+  "Avride",
+  "Assumed Renewal Rate",
+  "LTM S&M",
+  "LTM PF S&M",
+  "PF G&A",
+  "GAAP EBIT/PF EBIT",
+  "CFO/PF Net Income"
+ ],
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "FY26 revenue guide (as of quarter)",
+   "v": {
+    "1Q26": "3,000-3,400 (reiterated)",
+    "2Q26": "3,000-3,400 (reiterated)",
+    "3Q26": "3,000-3,200 (cut from 3,000-3,400)"
+   },
+   "src": "Earnings calls Q1 (2026-05-13), Q2 (2026-08-12), Q3 (2026-11-12)"
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "FY27 revenue guide",
+   "v": {
+    "FY27": "12,000-13,000 (~4x)"
+   },
+   "src": "Q3 2026 call 2026-11-12"
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Non-recurring asset-light revenue in quarter",
+   "v": {
+    "3Q26": "~325"
+   },
+   "src": "Q3 2026 call 2026-11-12"
+  },
+  {
+   "section": "Billings, RPO & ARR",
+   "after": "Nebius, Core AI infrastructure business ARR",
+   "kind": "gd",
+   "label": "ARR guide",
+   "v": {
+    "1Q26": "7,000-9,000 YE26 (reiterated)",
+    "2Q26": "7,000-9,000 YE26 (reiterated)",
+    "3Q26": ">7,000 by Feb-27; ARR guidance then discontinued"
+   },
+   "src": "Earnings calls Q1, Q2, Q3 2026"
+  },
+  {
+   "section": "Billings, RPO & ARR",
+   "kind": "main",
+   "label": "Contracted backlog / commitments",
+   "v": {
+    "2Q26": "40,000 contracted backlog",
+    "3Q26": ">12,000 contract value signed since start of Q3; >40,000 investment-grade commitments"
+   },
+   "src": "Q2 2026 call 2026-08-12; Q3 2026 call 2026-11-12"
+  },
+  {
+   "section": "Billings, RPO & ARR",
+   "kind": "main",
+   "label": "Deferred revenue (current + non-current)",
+   "v": {
+    "4Q25": "275.5 + 1,302.0",
+    "1Q26": "685.6 + 4,092.5",
+    "2Q26": "979.4 + 4,995.8",
+    "3Q26": "1,445.5 + 7,963.7"
+   },
+   "src": "6-K balance sheets Q1, Q2, Q3 2026"
+  },
+  {
+   "section": "Customers",
+   "kind": "main",
+   "label": "Meta contract (5-yr)",
+   "v": {
+    "1Q26": "27,000 (12,000 dedicated from early 2027 + 15,000 flexible capacity)"
+   },
+   "src": "Q1 2026 call 2026-05-13"
+  },
+  {
+   "section": "Customers",
+   "kind": "main",
+   "label": "New large deals",
+   "v": {
+    "2Q26": "4 deals averaging >1,000 each (Reflection, Cohere, US neolab, US quant)",
+    "3Q26": "high majority of >12,000 from AI natives; first multi-year deals with Databricks, Datadog, Snowflake"
+   },
+   "src": "Q2 and Q3 2026 calls"
+  },
+  {
+   "section": "KPIs",
+   "after": "Nebius, Core AI infrastructure business",
+   "kind": "main",
+   "label": "Nebius AI adj. EBITDA margin",
+   "v": {
+    "1Q26": "45%",
+    "2Q26": "50%",
+    "3Q26": "53.2%"
+   },
+   "src": "Earnings calls Q1, Q2, Q3 2026"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "Contracted power (GW)",
+   "v": {
+    "1Q26": ">3.5 (target >=4 YE26)",
+    "2Q26": "target raised to 5 YE26; 0.8-1.0 connected in 2026",
+    "3Q26": ">4 (target 5 YE26)"
+   },
+   "src": "Earnings calls Q1, Q2, Q3 2026"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "New-deal pricing ($m per MW)",
+   "v": {
+    "2Q26": "20-25",
+    "3Q26": ">25"
+   },
+   "src": "Q2 and Q3 2026 calls"
+  },
+  {
+   "section": "Operating income",
+   "kind": "main",
+   "label": "Adj. EBITDA",
+   "v": {
+    "1Q25": "(53.7)",
+    "2Q25": "(21.0)",
+    "3Q25": "(5.2)",
+    "1Q26": "129.5",
+    "2Q26": "236.2",
+    "3Q26": "465.8"
+   },
+   "src": "6-K earnings releases Q1, Q2, Q3 2026 (prior-year comparatives)"
+  },
+  {
+   "section": "Operating income",
+   "after": "Adj\\. EBITDA \\(filed\\)",
+   "kind": "sub",
+   "label": "Adj. EBITDA margin",
+   "calc": {
+    "op": "share",
+    "of": "Adj\\. EBITDA \\(filed\\)",
+    "den": "Total Revenue"
+   }
+  },
+  {
+   "section": "Operating income",
+   "after": "Adj\\. EBITDA \\(filed\\)",
+   "kind": "gd",
+   "label": "Adj. EBITDA margin guide",
+   "v": {
+    "FY26": "~40% (unchanged at 3Q26)"
+   },
+   "src": "Earnings calls Q1-Q3 2026"
+  },
+  {
+   "section": "Cash flow",
+   "kind": "main",
+   "label": "Capex (PP&E + intangibles)",
+   "v": {
+    "1Q25": "543.9",
+    "2Q25": "510.6",
+    "3Q25": "955.5",
+    "1Q26": "2,472.9",
+    "2Q26": "5,657.4",
+    "3Q26": "7,300.4"
+   },
+   "src": "6-K cash flow statements Q1, Q2, Q3 2026"
+  },
+  {
+   "section": "Cash flow",
+   "after": "Capex \\(PP&E \\+ intangibles\\) \\(filed\\)",
+   "kind": "gd",
+   "label": "Capex guide",
+   "v": {
+    "1Q26": "FY26 20,000-25,000 (from 16,000-20,000)",
+    "2Q26": "FY26 20,000-25,000",
+    "3Q26": "FY26 ~27,000",
+    "FY27": "40,000-45,000 (75-85% funded by prepayments and ABF)"
+   },
+   "src": "Earnings calls Q1, Q2, Q3 2026"
+  },
+  {
+   "section": "Cash flow",
+   "after": "Capex \\(PP&E \\+ intangibles\\) \\(filed\\)",
+   "kind": "gd",
+   "label": "Customer prepayments",
+   "v": {
+    "2Q26": ">9,000 in 2026",
+    "3Q26": ">100% of capex on new contracts",
+    "FY27": "17,000-20,000"
+   },
+   "src": "Q2 and Q3 2026 calls"
+  }
+ ],
+ "hide_sub": [
+  {
+   "parent": "Total Revenue",
+   "label": "Low"
+  },
+  {
+   "parent": "Total Revenue",
+   "label": "High"
+  },
+  {
+   "parent": "Total Revenue",
+   "label": "A - Total Revenue"
+  },
+  {
+   "parent": "Total Revenue",
+   "label": "Beat %"
+  },
+  {
+   "parent": "Total Revenue",
+   "label": "Implied rest-of-year revenue.*"
+  },
+  {
+   "parent": "PF EBIT.*",
+   "label": "SRS vs VA margin \\(calc\\)"
+  }
+ ]
+}

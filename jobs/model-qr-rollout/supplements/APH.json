@@ -1,0 +1,317 @@
+{
+ "notes": "Model ties to 3Q26 (sales $10.23B +65% y/y, +37% organic, vs $9.35B guide mid; OPM 29.7%; adj. EPS $0.80). 2-for-1 stock split effective 3-Sep-26: the model's EPS actuals are split-adjusted, but its 3Q26 quarterly EPS guide ($1.40-1.42) and the 'Pre split' annual EPS guide are not, so the EPS beat line is hidden and a split-adjusted guide row is filed. The QR tab has no segment lines (rows cut at the bottom, 151 rows): 3Q26 segment sales and margins filed. CommScope acquisition inflates reported growth. 4Q26 guide $10.3-10.5B / $0.81-0.83; FY26 $36.9-37.1B / $2.82-2.84. VA revenue and EPS added.",
+ "hide": [
+  "Pre split",
+  "PF R&D",
+  "PF G&A"
+ ],
+ "hide_sub": [
+  {
+   "section": "EPS",
+   "label": "Beat %"
+  },
+  {
+   "section": "Commentary",
+   "label": ".*Annual Guidance"
+  }
+ ],
+ "rows": [
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Communications Solutions",
+   "v": {
+    "3Q26": "6,600"
+   },
+   "src": "Amphenol Q3 2026 earnings call (28-Oct-26), Quartr ($bn, rounded)"
+  },
+  {
+   "section": "Segments",
+   "kind": "sub",
+   "label": "y/y growth (reported / organic)",
+   "v": {
+    "3Q26": "+99% / +51%"
+   },
+   "src": "Amphenol Q3 2026 earnings call (28-Oct-26), Quartr ($bn, rounded)",
+   "after": "Communications Solutions \\(filed\\)"
+  },
+  {
+   "section": "Segments",
+   "kind": "sub",
+   "label": "segment op. margin",
+   "v": {
+    "3Q26": "33.1%"
+   },
+   "src": "Amphenol Q3 2026 earnings call (28-Oct-26), Quartr ($bn, rounded)",
+   "after": "Communications Solutions \\(filed\\)"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Harsh Environment Solutions",
+   "v": {
+    "3Q26": "2,000"
+   },
+   "src": "Amphenol Q3 2026 earnings call (28-Oct-26), Quartr ($bn, rounded)"
+  },
+  {
+   "section": "Segments",
+   "kind": "sub",
+   "label": "y/y growth (reported / organic)",
+   "v": {
+    "3Q26": "+35% / +29%"
+   },
+   "src": "Amphenol Q3 2026 earnings call (28-Oct-26), Quartr ($bn, rounded)",
+   "after": "Harsh Environment Solutions \\(filed\\)"
+  },
+  {
+   "section": "Segments",
+   "kind": "sub",
+   "label": "segment op. margin",
+   "v": {
+    "3Q26": "30.1%"
+   },
+   "src": "Amphenol Q3 2026 earnings call (28-Oct-26), Quartr ($bn, rounded)",
+   "after": "Harsh Environment Solutions \\(filed\\)"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Interconnect and Sensor Systems",
+   "v": {
+    "3Q26": "1,600"
+   },
+   "src": "Amphenol Q3 2026 earnings call (28-Oct-26), Quartr ($bn, rounded)"
+  },
+  {
+   "section": "Segments",
+   "kind": "sub",
+   "label": "y/y growth (reported / organic)",
+   "v": {
+    "3Q26": "+17% / +11%"
+   },
+   "src": "Amphenol Q3 2026 earnings call (28-Oct-26), Quartr ($bn, rounded)",
+   "after": "Interconnect and Sensor Systems \\(filed\\)"
+  },
+  {
+   "section": "Segments",
+   "kind": "sub",
+   "label": "segment op. margin",
+   "v": {
+    "3Q26": "20.0%"
+   },
+   "src": "Amphenol Q3 2026 earnings call (28-Oct-26), Quartr ($bn, rounded)",
+   "after": "Interconnect and Sensor Systems \\(filed\\)"
+  },
+  {
+   "section": "EPS",
+   "kind": "gd",
+   "label": "Gd: low / high (split-adjusted)",
+   "v": {
+    "3Q26": "$0.70-0.71 (pre-split $1.40-1.42)",
+    "4Q26": "$0.81-0.83"
+   },
+   "src": "Model guide rows halved for the 2-for-1 split (3-Sep-26); 4Q26 from Amphenol Q3 2026 earnings call (28-Oct-26), Quartr ($bn, rounded)",
+   "after": "PF Diluted EPS"
+  },
+  {
+   "section": "Commentary",
+   "kind": "note",
+   "label": "Guidance \u00b7 Q3 call",
+   "v": {
+    "3Q26": "4Q26 sales $10.3-10.5B, adj. EPS $0.81-0.83; FY26 sales $36.9-37.1B, EPS $2.82-2.84; CommScope ~$5.1B sales / $0.18 EPS in 2026; IT datacom 48% of Q3 sales, +MSD q/q in Q4; 2-for-1 split 3-Sep-26; $4B buyback from 2027"
+   },
+   "src": "Amphenol Q3 2026 earnings call (28-Oct-26), Quartr ($bn, rounded)"
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus (VA)",
+   "v": {
+    "1Q24": "3,116",
+    "2Q24": "3,392",
+    "3Q24": "3,809",
+    "4Q24": "4,083",
+    "1Q25": "4,288",
+    "2Q25": "5,050",
+    "3Q25": "5,585",
+    "4Q25": "6,234",
+    "1Q26": "7,121",
+    "2Q26": "8,292",
+    "3Q26": "9,527",
+    "4Q26": "10,529",
+    "1Q27": "10,374",
+    "2Q27": "11,098",
+    "3Q27": "11,989",
+    "4Q27": "12,271",
+    "1Q28": "12,208",
+    "2Q28": "12,894",
+    "3Q28": "13,485",
+    "4Q28": "13,657",
+    "FY24": "14,985",
+    "FY25": "22,890",
+    "FY26": "37,142",
+    "FY27": "45,923",
+    "FY28": "50,885"
+   },
+   "src": "Visible Alpha consensus: Net sales (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus y/y (VA)",
+   "v": {
+    "1Q25": "31.7%",
+    "2Q25": "39.9%",
+    "3Q25": "38.3%",
+    "4Q25": "44.4%",
+    "1Q26": "48.0%",
+    "2Q26": "46.7%",
+    "3Q26": "53.8%",
+    "4Q26": "63.5%",
+    "1Q27": "36.1%",
+    "2Q27": "26.7%",
+    "3Q27": "17.2%",
+    "4Q27": "16.5%",
+    "1Q28": "17.7%",
+    "2Q28": "16.2%",
+    "3Q28": "12.5%",
+    "4Q28": "11.3%",
+    "FY25": "50.4%",
+    "FY26": "60.8%",
+    "FY27": "23.6%",
+    "FY28": "10.8%"
+   },
+   "src": "Visible Alpha consensus: Net sales (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Beat vs consensus (VA)",
+   "v": {
+    "1Q24": "4.5%",
+    "2Q24": "6.4%",
+    "3Q24": "6.0%",
+    "4Q24": "5.8%",
+    "1Q25": "12.2%",
+    "2Q25": "11.9%",
+    "3Q25": "10.9%",
+    "4Q25": "3.3%",
+    "1Q26": "7.0%",
+    "2Q26": "5.6%",
+    "3Q26": "7.4%",
+    "FY24": "1.6%",
+    "FY25": "0.9%"
+   },
+   "src": "Visible Alpha consensus: Net sales (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS (VA)",
+   "v": {
+    "1Q24": "$0.18",
+    "2Q24": "$0.20",
+    "3Q24": "$0.23",
+    "4Q24": "$0.25",
+    "1Q25": "$0.26",
+    "2Q25": "$0.33",
+    "3Q25": "$0.40",
+    "4Q25": "$0.47",
+    "1Q26": "$0.47",
+    "2Q26": "$0.59",
+    "3Q26": "$0.73",
+    "4Q26": "$0.83",
+    "1Q27": "$0.79",
+    "2Q27": "$0.88",
+    "3Q27": "$0.96",
+    "4Q27": "$0.99",
+    "1Q28": "$0.94",
+    "2Q28": "$1.02",
+    "3Q28": "$1.08",
+    "4Q28": "$1.10",
+    "FY24": "$0.92",
+    "FY25": "$1.66",
+    "FY26": "$2.83",
+    "FY27": "$3.64",
+    "FY28": "$4.02"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS y/y (VA)",
+   "v": {
+    "1Q25": "31.1%",
+    "2Q25": "51.8%",
+    "3Q25": "60.9%",
+    "4Q25": "71.7%",
+    "1Q26": "50.6%",
+    "2Q26": "46.1%",
+    "3Q26": "58.5%",
+    "4Q26": "70.2%",
+    "1Q27": "49.4%",
+    "2Q27": "31.0%",
+    "3Q27": "20.6%",
+    "4Q27": "19.8%",
+    "1Q28": "18.6%",
+    "2Q28": "15.7%",
+    "3Q28": "11.9%",
+    "4Q28": "10.9%",
+    "FY25": "75.2%",
+    "FY26": "69.7%",
+    "FY27": "28.5%",
+    "FY28": "10.2%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Beat vs consensus EPS (VA)",
+   "v": {
+    "1Q24": "8.6%",
+    "2Q24": "7.8%",
+    "3Q24": "10.5%",
+    "4Q24": "8.5%",
+    "1Q25": "20.2%",
+    "2Q25": "21.3%",
+    "3Q25": "15.2%",
+    "4Q25": "3.4%",
+    "1Q26": "11.7%",
+    "2Q26": "14.1%",
+    "3Q26": "8.9%",
+    "FY24": "2.6%",
+    "FY25": "0.9%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  }
+ ],
+ "headers": [
+  {
+   "section": "Segments",
+   "before": "Communications Solutions \\(filed\\)",
+   "label": "Revenue by segment (3Q26 from call)"
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(Communications Solutions|Harsh Environment Solutions|Interconnect and Sensor Systems).*",
+   "level": 1
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "notes": "No recast; AI SKU ARR >$750M. Q4 FY27 guide subscription ~$2.6B (+10%), op margin 31.7%; FY27 raised to subscription $9.958B, op margin 31.5%; FY28 framework subscription ~+11%, op margin >=33%. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "3Q27": "4Q27: subscription rev ~$2.6B (+10%); cRPO +10-11%; PS $155M; non-GAAP op margin 31.7%"
+   },
+   "src": "Workday Q3 FY27 prepared remarks, 24-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "3Q27": "FY27 (raised): subscription $9.958B (+13%); PS $694M; op margin 31.5%; OCF $3.45B; FCF $3.18B. FY28: subscription ~+11%, op margin >=33%"
+   },
+   "src": "Workday Q3 FY27 prepared remarks, 24-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Reported 3Q27 (mgmt)",
+   "v": {
+    "3Q27": "Subscription $2,532M (+13%); cRPO $9,216M (+12.3%); op margin 31.4%; FCF $691M"
+   },
+   "src": "Workday Q3 FY27 prepared remarks, 24-Nov-26"
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

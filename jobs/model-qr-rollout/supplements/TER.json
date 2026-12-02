@@ -1,0 +1,33 @@
+{
+ "notes": "No recast (MultiLane JV now in Product Test). Q3 rev >$1.3B (+70%), Semi Test >$1B, GM 59.1%, OM 31.6%, EPS $2.29. Q4 guide rev $1.25-1.35B, GM 57.5-58.5%, OM 28-30%, EPS $1.95-2.25. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "3Q26": "4Q26: rev $1.25-1.35B; GM 57.5-58.5%; opex 28.5-29.5% of sales; OM 28-30%; EPS $1.95-2.25"
+   },
+   "src": "Teradyne Q3 26 call, 28-Oct-26"
+  }
+ ],
+ "hide": [
+  "Assumed Renewal Rate",
+  "LTM S&M",
+  "LTM PF S&M",
+  "Total Billings/PF S&M",
+  "PF S&M/Total Billings"
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

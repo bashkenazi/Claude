@@ -1,0 +1,180 @@
+{
+ "notes": "Pre-revenue. Model (v1, saved 20-Aug-26) not rolled for Q3 2026 (8-K 12-Nov-26): 3Q26 rolled from filings. The model sheet mislabels the 2Q26 column header as '2025 Q2' (corrected in the read so the window lines up; analyst should fix the model). Q3: G&A $142.2M GAAP (PF $54.9M ex SBC $65.8M and stock-settled advisory $21.5M), net loss $141.6M ($0.22), op. cash burn $54.5M, capex $133.4M, cash $286.3M + $29.2M restricted, debt $958.4M. TensorWave lease terminated; 600 MW hyperscaler agreement with $200M prepayment, lease not definitive. Model VA lines date from Aug-26.",
+ "hide": [
+  "Assumed Renewal Rate",
+  "LTM S&M",
+  "LTM PF S&M",
+  "LTM Incremental Gross Profit",
+  "PF S&M",
+  "PF R&D"
+ ],
+ "hide_main": [
+  {
+   "label": "PF EBIT",
+   "nth": 2
+  },
+  {
+   "label": "PF EBITDA",
+   "nth": 2
+  }
+ ],
+ "roll": {
+  "last_reported": "3Q26",
+  "src": "Fermi Q3 2026 8-K and prepared remarks (12-Nov-26)",
+  "actuals": [
+   {
+    "section": "Revenue & guidance",
+    "label": "Total Revenue",
+    "v": {
+     "3Q26": "0.0"
+    }
+   },
+   {
+    "section": "Operating expenses",
+    "label": "PF G&A",
+    "v": {
+     "3Q26": "54.9"
+    }
+   },
+   {
+    "section": "Operating expenses",
+    "label": "PF Total OPEX",
+    "v": {
+     "3Q26": "54.9"
+    }
+   },
+   {
+    "section": "Operating income",
+    "label": "PF Net Operating Income",
+    "v": {
+     "3Q26": "0.0"
+    }
+   },
+   {
+    "section": "Operating income",
+    "label": "PF EBIT",
+    "v": {
+     "3Q26": "(54.9)"
+    }
+   },
+   {
+    "section": "Operating income",
+    "label": "PF EBITDA",
+    "v": {
+     "3Q26": "(54.9)"
+    }
+   },
+   {
+    "section": "Cash flow",
+    "label": "CFO",
+    "v": {
+     "3Q26": "(54.5)"
+    }
+   },
+   {
+    "section": "Cash flow",
+    "label": "Capex",
+    "v": {
+     "3Q26": "(133.4)"
+    }
+   },
+   {
+    "section": "Cash flow",
+    "label": "FCF",
+    "v": {
+     "3Q26": "(187.9)"
+    }
+   },
+   {
+    "section": "Cash flow",
+    "label": "Total Debt",
+    "v": {
+     "3Q26": "958.4"
+    }
+   },
+   {
+    "section": "Cash flow",
+    "label": "Cash & Equivalents",
+    "v": {
+     "3Q26": "286.3"
+    }
+   },
+   {
+    "section": "Cash flow",
+    "label": "Restricted Cash",
+    "v": {
+     "3Q26": "29.2"
+    }
+   }
+  ]
+ },
+ "rows": [
+  {
+   "section": "Operating expenses",
+   "kind": "main",
+   "label": "G&A (GAAP, reported)",
+   "v": {
+    "3Q26": "142.2"
+   },
+   "src": "Fermi Q3 2026 8-K and prepared remarks (12-Nov-26): incl. $65.8M non-cash SBC and $21.5M financial advisory fees settled in stock",
+   "after": "PF Total OPEX"
+  },
+  {
+   "section": "EPS",
+   "kind": "main",
+   "label": "Net loss / GAAP EPS (reported)",
+   "v": {
+    "3Q26": "(141.6) / ($0.22)"
+   },
+   "src": "Fermi Q3 2026 8-K and prepared remarks (12-Nov-26)"
+  },
+  {
+   "section": "Customers",
+   "kind": "main",
+   "label": "Hyperscaler agreement (mgmt)",
+   "v": {
+    "3Q26": "600 MW from 2027; $200M prepayment; $15M early works; lease not yet definitive"
+   },
+   "src": "Fermi Q3 2026 8-K and prepared remarks (12-Nov-26): undisclosed investment-grade hyperscaler; $90M steel/materials purchase being finalized"
+  },
+  {
+   "section": "Customers",
+   "kind": "main",
+   "label": "TensorWave lease",
+   "v": {
+    "3Q26": "Terminated (and AMD credit support)"
+   },
+   "src": "Fermi Q3 2026 8-K and prepared remarks (12-Nov-26)"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "Power milestones (mgmt)",
+   "v": {
+    "3Q26": ">2 GW generation secured; 6 GW air permits; first power late 2Q/early 3Q27"
+   },
+   "src": "Fermi Q3 2026 8-K and prepared remarks (12-Nov-26); pipeline could fill 2.2 GW; target 4-5 IG hyperscalers"
+  },
+  {
+   "section": "Cash flow",
+   "kind": "main",
+   "label": "Equipment commitments",
+   "v": {
+    "3Q26": "126 (112 facility-funded)"
+   },
+   "src": "Fermi Q3 2026 8-K and prepared remarks (12-Nov-26)"
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(Base Revenues|Reimbursements: .*)",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "PF G&A|G&A \\(GAAP.*",
+   "level": 1
+  }
+ ]
+}

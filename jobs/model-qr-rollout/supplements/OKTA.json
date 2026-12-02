@@ -1,0 +1,98 @@
+{
+ "notes": "Rolled to 3Q27 from the 1-Dec-26 release (model last 2Q27). No reporting change (fixed 21% non-GAAP tax rate). Q4 FY27 guide rev $837-841M, op inc $206-210M, EPS $0.97-0.99; FY27 rev $3.241-3.245B, EPS $3.98-4.00. Non-GAAP opex lines and customer KPIs not in the release. VA not yet updated for 3Q27. ",
+ "roll": {
+  "last_reported": "3Q27",
+  "src": "Okta Q3 FY27 8-K, 1-Dec-26",
+  "actuals": [
+   {
+    "label": "Total\\ Revenue\\ \\(LT:\\ 2026\\ \\-\\ 4bn\\)",
+    "v": {
+     "3Q27": "834"
+    }
+   },
+   {
+    "label": "Subscription\\ Rev",
+    "v": {
+     "3Q27": "819.0"
+    }
+   },
+   {
+    "label": "PF\\ Operating\\ Profit",
+    "v": {
+     "3Q27": "223.0"
+    }
+   },
+   {
+    "label": "PF\\ Diluted\\ EPS",
+    "v": {
+     "3Q27": "$1.04"
+    }
+   },
+   {
+    "label": "Net\\ Cash\\ flow\\ from\\ Operations",
+    "v": {
+     "3Q27": "230.0"
+    }
+   },
+   {
+    "label": "FCF",
+    "v": {
+     "3Q27": "225.0"
+    }
+   },
+   {
+    "label": "Current\\ RPO",
+    "v": {
+     "3Q27": "2,671"
+    }
+   },
+   {
+    "label": "Total\\ RPO",
+    "v": {
+     "3Q27": "5,019"
+    }
+   }
+  ]
+ },
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "3Q27": "4Q27: rev $837-841M (+10-11%); cRPO $2.818-2.828B; non-GAAP op inc $206-210M; EPS $0.97-0.99; FCF $238-248M"
+   },
+   "src": "Okta Q3 FY27 8-K, 1-Dec-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "3Q27": "FY27: rev $3.241-3.245B (+11%); non-GAAP op inc $846-850M; EPS $3.98-4.00; FCF $960-970M"
+   },
+   "src": "Okta Q3 FY27 8-K, 1-Dec-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Reported 3Q27 (mgmt)",
+   "v": {
+    "3Q27": "Non-GAAP GM 82%; op margin 27%; RPO +17%; cRPO +15%"
+   },
+   "src": "Okta Q3 FY27 8-K, 1-Dec-26"
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

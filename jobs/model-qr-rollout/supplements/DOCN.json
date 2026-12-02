@@ -1,0 +1,42 @@
+{
+ "notes": "No reporting change. Q4 guide rev $348-351M, EPS $0.30-0.32; FY26 rev $1.208-1.211B, EPS $1.60-1.62; FY27 rev growth >=60%. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "3Q26": "4Q26: rev $348-351M (+44-45%); adj EBITDA 42-43%; EPS $0.30-0.32"
+   },
+   "src": "DigitalOcean Q3 26 call, 3-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "3Q26": "FY26: rev $1.208-1.211B; EBITDA 41-42%; FCF 20-22%; EPS $1.60-1.62. FY27: rev growth >=60%"
+   },
+   "src": "DigitalOcean Q3 26 call, 3-Nov-26"
+  }
+ ],
+ "hide": [
+  "Assumed Renewal Rate",
+  "LTM S&M",
+  "LTM PF S&M",
+  "Total Billings/PF S&M",
+  "PF S&M/Total Billings"
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX)).*",
+   "level": 1
+  }
+ ]
+}

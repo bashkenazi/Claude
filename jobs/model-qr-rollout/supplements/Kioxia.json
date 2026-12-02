@@ -1,0 +1,214 @@
+{
+ "notes": "JPY bn, fiscal year ending March (2Q27 = Sep-26 quarter). Model carries Q2 FY26 actuals; its QR tab has no forward estimates (3Q27E onward blank), so VA consensus and the Q3 guide are the forward view. Q2 FY26: revenue 2,480.0 (+40% q/q; SSD & Storage 1,616.0, Smart Devices 788.9), non-GAAP OP 1,988.3 (80.2%), EPS 833.94 post 3-for-1 split. Q3 guide: revenue 2,500, OP ~2,000, EPS 854.24. CY27 capacity sold out. 'Total R&D' moved from Segments to Operating expenses.",
+ "hide": [
+  "Total R&D"
+ ],
+ "rows": [
+  {
+   "section": "Operating expenses",
+   "kind": "main",
+   "label": "Total R&D",
+   "v": {
+    "3Q25": "32.9",
+    "4Q25": "34.3",
+    "1Q26": "34.5",
+    "2Q26": "35.7",
+    "3Q26": "34.3",
+    "4Q26": "36.6",
+    "1Q27": "39.4",
+    "2Q27": "57.7",
+    "FY25": "132.8",
+    "FY26": "141.1"
+   },
+   "src": "SRS model QR tab (moved from Segments)"
+  },
+  {
+   "section": "Operating expenses",
+   "kind": "sub",
+   "label": "R&D % of sales",
+   "v": {
+    "3Q25": "7.3%",
+    "4Q25": "9.9%",
+    "1Q26": "10.1%",
+    "2Q26": "8.0%",
+    "3Q26": "6.3%",
+    "4Q26": "3.6%",
+    "1Q27": "2.2%",
+    "2Q27": "2.3%",
+    "FY25": "7.8%",
+    "FY26": "6.0%"
+   },
+   "src": "SRS model QR tab (moved)",
+   "after": "Total R&D \\(filed\\)"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "SSD & Storage mix: data center & enterprise / PC & others",
+   "v": {
+    "2Q27": "mid-60% / mid-30%"
+   },
+   "src": "Kioxia Q2 FY2026 results deck and call (30-Oct-26), JPY bn: record DC/enterprise SSD shipments on AI server demand"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "Bit shipments q/q (reported)",
+   "v": {
+    "2Q27": "low-teens % up",
+    "3Q27": "~flat (guide; shipments shift into Q4)"
+   },
+   "src": "Kioxia Q2 FY2026 results deck and call (30-Oct-26), JPY bn"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "ASP q/q (reported)",
+   "v": {
+    "2Q27": "mid-20% up (low-30% like-for-like)",
+    "3Q27": "USD ASP +3-4% (guide)"
+   },
+   "src": "Kioxia Q2 FY2026 results deck and call (30-Oct-26), JPY bn; ~50% of Q3 pricing still under negotiation"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "Bit growth outlook (mgmt)",
+   "v": {
+    "FY27": "Kioxia FY high-teens y/y; market CY26 high-teens, CY27 low-20s"
+   },
+   "src": "Kioxia Q2 FY2026 results deck and call (30-Oct-26), JPY bn"
+  },
+  {
+   "section": "Customers",
+   "kind": "main",
+   "label": "LTAs (mgmt)",
+   "v": {
+    "2Q27": "Multi-year LTAs >50% of GB volume; CY27 sold out; CY28 a little above 50%"
+   },
+   "src": "Kioxia Q2 FY2026 results deck and call (30-Oct-26), JPY bn"
+  },
+  {
+   "section": "EPS",
+   "kind": "main",
+   "label": "Non-GAAP net income (reported)",
+   "v": {
+    "1Q27": "887.0",
+    "2Q27": "1,348.6",
+    "3Q27": "1,365.0 (guide)"
+   },
+   "src": "Kioxia Q2 FY2026 results deck and call (30-Oct-26), JPY bn"
+  },
+  {
+   "section": "EPS",
+   "kind": "gd",
+   "label": "Non-GAAP EPS (reported, post-split)",
+   "v": {
+    "1Q27": "540.60",
+    "2Q27": "833.94",
+    "3Q27": "854.24 (guide)"
+   },
+   "src": "Kioxia Q2 FY2026 results deck and call (30-Oct-26), JPY bn: 3-for-1 split effective Oct-26",
+   "after": "PF Diluted EPS"
+  },
+  {
+   "section": "Cash flow",
+   "kind": "main",
+   "label": "Net capex",
+   "v": {
+    "1Q27": "39.1",
+    "2Q27": "75.2"
+   },
+   "src": "Kioxia Q2 FY2026 results deck and call (30-Oct-26), JPY bn: Q2 gross 84.6 less 9.3 grants; FY run-rate ~470-480bn, this year a little over 500bn; K3 operations FY2029"
+  },
+  {
+   "section": "Cash flow",
+   "kind": "main",
+   "label": "Net cash",
+   "v": {
+    "2Q27": "812.7"
+   },
+   "src": "Kioxia Q2 FY2026 results deck and call (30-Oct-26), JPY bn; 800bn buyback completed Aug-26; interim DPS JPY 90 pre-split"
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus (VA)",
+   "v": {
+    "1Q26": "326",
+    "2Q26": "461",
+    "3Q26": "555",
+    "4Q26": "920",
+    "1Q27": "1,827",
+    "2Q27": "2,441",
+    "3Q27": "2,542",
+    "4Q27": "3,042",
+    "1Q28": "3,088",
+    "2Q28": "3,225",
+    "FY25": "1,686",
+    "FY26": "2,258",
+    "FY27": "9,832",
+    "FY28": "12,903",
+    "FY29": "14,130"
+   },
+   "src": "Visible Alpha consensus: Revenue (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus y/y (VA)",
+   "v": {
+    "1Q27": "432.9%",
+    "2Q27": "444.6%",
+    "3Q27": "367.6%",
+    "4Q27": "203.4%",
+    "1Q28": "74.7%",
+    "2Q28": "30.0%",
+    "FY26": "32.3%",
+    "FY27": "320.6%",
+    "FY28": "31.2%",
+    "FY29": "9.5%"
+   },
+   "src": "Visible Alpha consensus: Revenue (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Beat vs consensus (VA)",
+   "v": {
+    "1Q26": "5.3%",
+    "2Q26": "(2.8%)",
+    "3Q26": "(2.1%)",
+    "4Q26": "9.0%",
+    "1Q27": "(3.3%)",
+    "2Q27": "1.6%",
+    "FY25": "1.2%",
+    "FY26": "3.5%"
+   },
+   "src": "Visible Alpha consensus: Revenue (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(SSD & Storage|Smart Devices|Other)",
+   "level": 1
+  },
+  {
+   "section": "Segments",
+   "label": "(Apple Group|Sandisk Group|Dell Group)",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "PF SG&A|Total R&D.*",
+   "level": 1
+  }
+ ]
+}

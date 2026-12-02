@@ -1,0 +1,125 @@
+{
+ "notes": "No reporting change. Q3 GM 85.7%, OM 80%, EPS NT$25.4; ASP +>60% q/q, bits down MSD. No numeric guide: Q4 ASP may improve gradually; bits flat until new-fab output 2H27; 2026 capex NT$69.7B. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Outlook (mgmt)",
+   "v": {
+    "3Q26": "4Q26: ASP may improve gradually; bits flat for several quarters until new fab 2H27; 2026 bits +high teens; 2027 tight; capex 2026 NT$69.7B; LTA coverage 50-70%; AI/server >20% of rev"
+   },
+   "src": "Nanya Q3 26 call, 12-Oct-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus (VA)",
+   "v": {
+    "FY24": "36,465",
+    "FY25": "64,182",
+    "FY26": "406,077",
+    "FY27": "647,569",
+    "FY28": "676,672",
+    "FY29": "562,753",
+    "1Q24": "10,223",
+    "2Q24": "11,416",
+    "3Q24": "12,066",
+    "4Q24": "8,908",
+    "1Q25": "6,541",
+    "2Q25": "9,851",
+    "3Q25": "16,526",
+    "4Q25": "27,753",
+    "1Q26": "47,084",
+    "2Q26": "77,465",
+    "3Q26": "126,511",
+    "4Q26": "140,792",
+    "1Q27": "150,790",
+    "2Q27": "158,109",
+    "3Q27": "167,256",
+    "4Q27": "171,413",
+    "1Q28": "168,108",
+    "2Q28": "173,949",
+    "3Q28": "170,833",
+    "4Q28": "163,783",
+    "1Q29": "121,701",
+    "2Q29": "107,043",
+    "3Q29": "95,848",
+    "4Q29": "91,109"
+   },
+   "src": "Visible Alpha consensus: Operating revenue (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus y/y (VA)",
+   "v": {
+    "FY25": "88.0%",
+    "FY26": "509.8%",
+    "FY27": "59.5%",
+    "FY28": "4.5%",
+    "FY29": "(16.8%)",
+    "1Q25": "(31.2%)",
+    "2Q25": "(0.7%)",
+    "3Q25": "103.2%",
+    "4Q25": "322.1%",
+    "1Q26": "555.0%",
+    "2Q26": "635.9%",
+    "3Q26": "573.7%",
+    "4Q26": "367.8%",
+    "1Q27": "207.2%",
+    "2Q27": "91.5%",
+    "3Q27": "25.1%",
+    "4Q27": "21.7%",
+    "1Q28": "11.5%",
+    "2Q28": "10.0%",
+    "3Q28": "2.1%",
+    "4Q28": "(4.5%)",
+    "1Q29": "(27.6%)",
+    "2Q29": "(38.5%)",
+    "3Q29": "(43.9%)",
+    "4Q29": "(44.4%)"
+   },
+   "src": "Visible Alpha consensus: Operating revenue (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Beat vs consensus (VA)",
+   "v": {
+    "FY24": "(6.4%)",
+    "FY25": "3.7%",
+    "1Q24": "(7.0%)",
+    "2Q24": "(13.1%)",
+    "3Q24": "(32.6%)",
+    "4Q24": "(26.2%)",
+    "1Q25": "9.9%",
+    "2Q25": "6.8%",
+    "3Q25": "13.6%",
+    "4Q25": "8.4%",
+    "1Q26": "4.3%",
+    "2Q26": "6.6%",
+    "3Q26": "5.6%"
+   },
+   "src": "Visible Alpha consensus: Operating revenue (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  }
+ ],
+ "hide": [],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX)).*",
+   "level": 1
+  }
+ ]
+}

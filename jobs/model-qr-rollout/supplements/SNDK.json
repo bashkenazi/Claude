@@ -1,0 +1,252 @@
+{
+ "notes": "No recast (data center / edge / consumer). 8-for-1 split effective 20-Nov-26: model EPS is pre-split, VA EPS lines scaled x8 to match. The connector cut 126 of 197 rows, so segments are not in this read. Q1 FY27 rev $11.0B (DC $4.8B, edge $5.8B, consumer $397M), GM 85.1%, OM 80.4%, EPS $49.51, adj FCF $5.7B. Q2 guide rev $12.2-12.6B, GM 84.5-85.5%, EPS $55-57 pre-split ($6.88-7.13 split-adj). ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "1Q27": "2Q27: rev $12.2-12.6B; GM 84.5-85.5%; EPS $55-57 pre-split ($6.88-7.13 split-adjusted)"
+   },
+   "src": "Sandisk Q1 FY27 call, 29-Oct-26"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Data center",
+   "v": {
+    "1Q27": "4,800"
+   },
+   "src": "Sandisk Q1 FY27 call (29-Oct-26)"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Edge",
+   "v": {
+    "1Q27": "5,800"
+   },
+   "src": "Sandisk Q1 FY27 call (29-Oct-26)"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Consumer",
+   "v": {
+    "1Q27": "397"
+   },
+   "src": "Sandisk Q1 FY27 call (29-Oct-26)"
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus (VA)",
+   "v": {
+    "FY25": "7,273",
+    "FY26": "19,996",
+    "FY27": "49,668",
+    "FY28": "60,823",
+    "FY29": "60,738",
+    "FY30": "41,395",
+    "2Q25": "1,876",
+    "3Q25": "1,600",
+    "4Q25": "1,819",
+    "1Q26": "2,166",
+    "2Q26": "2,689",
+    "3Q26": "4,781",
+    "4Q26": "8,713",
+    "1Q27": "10,737",
+    "2Q27": "12,500",
+    "3Q27": "12,469",
+    "4Q27": "13,668",
+    "1Q28": "14,806",
+    "2Q28": "15,667",
+    "3Q28": "14,896",
+    "4Q28": "15,513",
+    "1Q29": "15,726",
+    "2Q29": "15,704",
+    "3Q29": "13,882",
+    "4Q29": "14,084",
+    "1Q30": "10,981",
+    "2Q30": "10,663",
+    "3Q30": "9,780",
+    "4Q30": "9,970"
+   },
+   "src": "Visible Alpha consensus: Revenue (SRS MCP, Snowflake VA view, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus y/y (VA)",
+   "v": {
+    "FY25": "9.2%",
+    "FY26": "171.9%",
+    "FY27": "145.3%",
+    "FY28": "22.5%",
+    "FY29": "(0.1%)",
+    "FY30": "(31.8%)",
+    "2Q25": "12.6%",
+    "3Q25": "(6.1%)",
+    "4Q25": "3.3%",
+    "1Q26": "15.0%",
+    "2Q26": "43.3%",
+    "3Q26": "182.1%",
+    "4Q26": "358.4%",
+    "1Q27": "365.2%",
+    "2Q27": "313.2%",
+    "3Q27": "109.6%",
+    "4Q27": "52.5%",
+    "1Q28": "34.2%",
+    "2Q28": "25.3%",
+    "3Q28": "19.5%",
+    "4Q28": "13.5%",
+    "1Q29": "6.2%",
+    "2Q29": "0.2%",
+    "3Q29": "(6.8%)",
+    "4Q29": "(9.2%)",
+    "1Q30": "(30.2%)",
+    "2Q30": "(32.1%)",
+    "3Q30": "(29.6%)",
+    "4Q30": "(29.2%)"
+   },
+   "src": "Visible Alpha consensus: Revenue (SRS MCP, Snowflake VA view, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Beat vs consensus (VA)",
+   "v": {
+    "FY25": "1.1%",
+    "FY26": "1.3%",
+    "2Q25": "0.0%",
+    "3Q25": "5.9%",
+    "4Q25": "4.5%",
+    "1Q26": "6.6%",
+    "2Q26": "12.5%",
+    "3Q26": "24.5%",
+    "4Q26": "2.9%",
+    "1Q27": "2.7%"
+   },
+   "src": "Visible Alpha consensus: Revenue (SRS MCP, Snowflake VA view, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS (VA)",
+   "v": {
+    "FY25": "$1.23",
+    "FY26": "$66.67",
+    "FY27": "$227.40",
+    "FY28": "$283.85",
+    "FY29": "$281.91",
+    "FY30": "$144.90",
+    "2Q25": "$1.18",
+    "3Q25": "($0.36)",
+    "4Q25": "$0.07",
+    "1Q26": "$0.90",
+    "2Q26": "$3.59",
+    "3Q26": "$15.11",
+    "4Q26": "$35.45",
+    "1Q27": "$46.73",
+    "2Q27": "$57.05",
+    "3Q27": "$57.27",
+    "4Q27": "$63.83",
+    "1Q28": "$68.68",
+    "2Q28": "$73.49",
+    "3Q28": "$69.44",
+    "4Q28": "$72.93",
+    "1Q29": "$72.07",
+    "2Q29": "$70.48",
+    "3Q29": "$59.24",
+    "4Q29": "$57.82",
+    "1Q30": "$41.29",
+    "2Q30": "$38.72",
+    "3Q30": "$32.85",
+    "4Q30": "$32.04"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, Snowflake VA view, pulled 2-Dec-26); x8 to pre-split basis",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS y/y (VA)",
+   "v": {
+    "FY26": "2127.7%",
+    "FY27": "224.5%",
+    "FY28": "24.8%",
+    "FY29": "(0.7%)",
+    "FY30": "(48.6%)",
+    "3Q25": "(162.9%)",
+    "4Q25": "(94.3%)",
+    "1Q26": "(49.3%)",
+    "2Q26": "192.1%",
+    "1Q27": "3730.0%",
+    "2Q27": "820.4%",
+    "3Q27": "144.6%",
+    "4Q27": "62.6%",
+    "1Q28": "38.7%",
+    "2Q28": "28.8%",
+    "3Q28": "21.3%",
+    "4Q28": "14.3%",
+    "1Q29": "4.9%",
+    "2Q29": "(4.1%)",
+    "3Q29": "(14.7%)",
+    "4Q29": "(20.7%)",
+    "1Q30": "(42.7%)",
+    "2Q30": "(45.1%)",
+    "3Q30": "(44.5%)",
+    "4Q30": "(44.6%)"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, Snowflake VA view, pulled 2-Dec-26); x8 to pre-split basis",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Beat vs consensus EPS (VA)",
+   "v": {
+    "FY25": "143.7%",
+    "FY26": "5.1%",
+    "2Q25": "4.6%",
+    "3Q25": "15.7%",
+    "4Q25": "312.5%",
+    "1Q26": "35.6%",
+    "2Q26": "72.4%",
+    "3Q26": "54.9%",
+    "4Q26": "10.7%",
+    "1Q27": "6.0%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, Snowflake VA view, pulled 2-Dec-26); x8 to pre-split basis",
+   "cons": true
+  }
+ ],
+ "hide": [
+  "Assumed Renewal Rate",
+  "LTM S&M",
+  "LTM PF S&M",
+  "Total Billings/PF S&M",
+  "PF S&M/Total Billings"
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

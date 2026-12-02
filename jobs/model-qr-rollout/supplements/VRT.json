@@ -1,0 +1,150 @@
+{
+ "notes": "Orders no longer disclosed (Q3 orders >100% organic). Q3 sales ~$4.3B (+61%), adj OM 25.2%, adj EPS $2.21, adj FCF $652M. Q4 guide sales ~$4.4B, OM 25.8%, EPS $2.25. FY26 raised: sales $14.65B, OM 24%, EPS $7.15, FCF $2.7B. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "3Q26": "4Q26: sales ~$4.4B (+53%); adj OM 25.8%; adj EPS $2.25"
+   },
+   "src": "Vertiv Q3 26 call, 28-Oct-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "3Q26": "FY26 (raised): sales $14.65B; adj OM 24%; adj EPS $7.15; adj FCF $2.7B"
+   },
+   "src": "Vertiv Q3 26 call, 28-Oct-26"
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS (VA)",
+   "v": {
+    "FY24": "$2.70",
+    "FY25": "$4.11",
+    "FY26": "$7.19",
+    "FY27": "$9.89",
+    "FY28": "$12.50",
+    "FY29": "$14.48",
+    "FY30": "$16.04",
+    "1Q24": "$0.35",
+    "2Q24": "$0.57",
+    "3Q24": "$0.69",
+    "4Q24": "$0.82",
+    "1Q25": "$0.62",
+    "2Q25": "$0.84",
+    "3Q25": "$0.99",
+    "4Q25": "$1.29",
+    "1Q26": "$1.01",
+    "2Q26": "$1.44",
+    "3Q26": "$1.82",
+    "4Q26": "$2.28",
+    "1Q27": "$1.82",
+    "2Q27": "$2.31",
+    "3Q27": "$2.80",
+    "4Q27": "$3.01",
+    "1Q28": "$2.36",
+    "2Q28": "$2.97",
+    "3Q28": "$3.54",
+    "4Q28": "$3.80",
+    "1Q29": "$2.80",
+    "2Q29": "$3.40",
+    "3Q29": "$4.10",
+    "4Q29": "$4.40",
+    "1Q30": "$3.16",
+    "2Q30": "$3.78",
+    "3Q30": "$4.53",
+    "4Q30": "$4.91"
+   },
+   "src": "Visible Alpha consensus: EPS-Diluted - Operating (SRS MCP, Snowflake VA view, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS y/y (VA)",
+   "v": {
+    "FY25": "44.1%",
+    "FY26": "71.3%",
+    "FY27": "37.4%",
+    "FY28": "26.5%",
+    "FY29": "15.8%",
+    "FY30": "10.8%",
+    "1Q25": "43.2%",
+    "2Q25": "25.0%",
+    "3Q25": "30.1%",
+    "4Q25": "30.5%",
+    "1Q26": "57.8%",
+    "2Q26": "51.3%",
+    "3Q26": "47.0%",
+    "4Q26": "67.7%",
+    "1Q27": "55.5%",
+    "2Q27": "51.8%",
+    "3Q27": "26.6%",
+    "4Q27": "31.9%",
+    "1Q28": "29.7%",
+    "2Q28": "28.7%",
+    "3Q28": "26.4%",
+    "4Q28": "26.2%",
+    "1Q29": "18.5%",
+    "2Q29": "14.3%",
+    "3Q29": "16.0%",
+    "4Q29": "15.8%",
+    "1Q30": "13.0%",
+    "2Q30": "11.3%",
+    "3Q30": "10.5%",
+    "4Q30": "11.6%"
+   },
+   "src": "Visible Alpha consensus: EPS-Diluted - Operating (SRS MCP, Snowflake VA view, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Beat vs consensus EPS (VA)",
+   "v": {
+    "FY24": "5.7%",
+    "FY25": "2.2%",
+    "1Q24": "21.9%",
+    "2Q24": "17.6%",
+    "3Q24": "10.4%",
+    "4Q24": "20.7%",
+    "1Q25": "3.9%",
+    "2Q25": "13.4%",
+    "3Q25": "25.4%",
+    "4Q25": "5.3%",
+    "1Q26": "15.8%",
+    "2Q26": "5.8%",
+    "3Q26": "21.3%"
+   },
+   "src": "Visible Alpha consensus: EPS-Diluted - Operating (SRS MCP, Snowflake VA view, pulled 2-Dec-26)",
+   "cons": true
+  }
+ ],
+ "hide": [
+  "Assumed Renewal Rate",
+  "LTM S&M",
+  "LTM PF S&M",
+  "Total Billings/PF S&M",
+  "PF S&M/Total Billings"
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

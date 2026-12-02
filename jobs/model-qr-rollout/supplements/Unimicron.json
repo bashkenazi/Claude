@@ -1,0 +1,197 @@
+{
+ "notes": "NT$ mn. Model carries 3Q26 actuals (revenue 52,650 +55% y/y, GM 28.8%, OP 10,528 / 20.0%, EPS 6.32 diluted). QR tab carries only IC substrate besides revenue; technology and application mix filed from the decks (AI Data Center 68% of 3Q26 revenue, substrate 62%). No company guidance. NT$43.2bn cash capital increase in 3Q26.",
+ "hide": [],
+ "rows": [
+  {
+   "section": "Segments",
+   "kind": "sub",
+   "label": "Substrate % of revenue",
+   "v": {
+    "3Q25": "57%",
+    "2Q26": "61%",
+    "3Q26": "62%"
+   },
+   "src": "Unimicron 2Q26 and 3Q26 earnings presentations (28-Jul, 29-Oct-26): 3Q26 +26% q/q, +69% y/y",
+   "after": "IC substrate"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "ABF % of revenue",
+   "v": {
+    "2Q25": "46%",
+    "1Q26": "49%",
+    "2Q26": "52%"
+   },
+   "src": "Unimicron 2Q26 and 3Q26 earnings presentations (28-Jul, 29-Oct-26): 2Q26 +22% q/q, +51% y/y (ABF/BT split not given for 3Q26)"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "BT % of revenue",
+   "v": {
+    "2Q25": "12%",
+    "1Q26": "10%",
+    "2Q26": "9%"
+   },
+   "src": "Unimicron 2Q26 and 3Q26 earnings presentations (28-Jul, 29-Oct-26)"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "HDI % of revenue",
+   "v": {
+    "2Q25": "27%",
+    "3Q25": "27%",
+    "1Q26": "27%",
+    "2Q26": "27%",
+    "3Q26": "27%"
+   },
+   "src": "Unimicron 2Q26 and 3Q26 earnings presentations (28-Jul, 29-Oct-26): 3Q26 +22% q/q, +52% y/y"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "PCB % of revenue",
+   "v": {
+    "2Q25": "11%",
+    "3Q25": "13%",
+    "1Q26": "11%",
+    "2Q26": "9%",
+    "3Q26": "9%"
+   },
+   "src": "Unimicron 2Q26 and 3Q26 earnings presentations (28-Jul, 29-Oct-26)"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "FPC % of revenue",
+   "v": {
+    "2Q25": "3%",
+    "3Q25": "2%",
+    "1Q26": "2%",
+    "2Q26": "2%",
+    "3Q26": "1%"
+   },
+   "src": "Unimicron 2Q26 and 3Q26 earnings presentations (28-Jul, 29-Oct-26)"
+  },
+  {
+   "section": "Customers",
+   "kind": "main",
+   "label": "AI Data Center % of revenue",
+   "v": {
+    "2Q25": "47%",
+    "3Q25": "49%",
+    "1Q26": "59%",
+    "2Q26": "61%",
+    "3Q26": "68%"
+   },
+   "src": "Unimicron 2Q26 and 3Q26 earnings presentations (28-Jul, 29-Oct-26): 3Q26 +35% q/q, +115% y/y"
+  },
+  {
+   "section": "Customers",
+   "kind": "main",
+   "label": "IoT % of revenue",
+   "v": {
+    "2Q25": "32%",
+    "3Q25": "31%",
+    "1Q26": "25%",
+    "2Q26": "24%",
+    "3Q26": "18%"
+   },
+   "src": "Unimicron 2Q26 and 3Q26 earnings presentations (28-Jul, 29-Oct-26)"
+  },
+  {
+   "section": "Customers",
+   "kind": "main",
+   "label": "Communication % of revenue",
+   "v": {
+    "2Q25": "7%",
+    "3Q25": "7%",
+    "1Q26": "6%",
+    "2Q26": "5%",
+    "3Q26": "5%"
+   },
+   "src": "Unimicron 2Q26 and 3Q26 earnings presentations (28-Jul, 29-Oct-26)"
+  },
+  {
+   "section": "Customers",
+   "kind": "main",
+   "label": "Automotive % of revenue",
+   "v": {
+    "2Q25": "6%",
+    "3Q25": "6%",
+    "1Q26": "4%",
+    "2Q26": "3%",
+    "3Q26": "4%"
+   },
+   "src": "Unimicron 2Q26 and 3Q26 earnings presentations (28-Jul, 29-Oct-26)"
+  },
+  {
+   "section": "Cash flow",
+   "kind": "main",
+   "label": "Capex (fixed assets and investment property)",
+   "v": {
+    "2Q25": "6,621",
+    "3Q25": "6,599",
+    "1Q26": "5,475",
+    "2Q26": "6,210",
+    "3Q26": "10,098"
+   },
+   "src": "Unimicron 2Q26 and 3Q26 earnings presentations (28-Jul, 29-Oct-26)"
+  },
+  {
+   "section": "Cash flow",
+   "kind": "main",
+   "label": "Cash",
+   "v": {
+    "1Q26": "60,179",
+    "2Q26": "93,096",
+    "3Q26": "159,694"
+   },
+   "src": "Unimicron 2Q26 and 3Q26 earnings presentations (28-Jul, 29-Oct-26): 3Q26 cash capital increase NT$43,246mn"
+  },
+  {
+   "section": "EPS",
+   "kind": "main",
+   "label": "Net income attributable to parent (reported)",
+   "v": {
+    "2Q25": "30",
+    "3Q25": "2,194",
+    "1Q26": "5,043",
+    "2Q26": "13,115",
+    "3Q26": "10,052"
+   },
+   "src": "Unimicron 2Q26 and 3Q26 earnings presentations (28-Jul, 29-Oct-26): 2Q26 incl. NT$8,925mn non-operating income"
+  }
+ ],
+ "headers": [
+  {
+   "section": "Segments",
+   "before": "IC substrate",
+   "label": "Revenue by technology"
+  },
+  {
+   "section": "Customers",
+   "before": "AI Data Center % of revenue \\(filed\\)",
+   "label": "Revenue by application"
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "IC substrate|(ABF|BT|HDI|PCB|FPC) % of revenue.*",
+   "level": 1
+  },
+  {
+   "section": "Customers",
+   "label": ".*% of revenue \\(filed\\)",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "PF (S&M|R&D|G&A)",
+   "level": 1
+  }
+ ]
+}

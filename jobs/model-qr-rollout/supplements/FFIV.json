@@ -1,0 +1,36 @@
+{
+ "notes": "No reporting change (bonus plan moved quarterly to annual in FY26). Q1 FY27 guide rev $875-895M, GM 81.5-82.5%, EPS $4.25-4.37; FY27 rev +8-9%, OM 33-35%, EPS $18.00-18.30. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "4Q26": "1Q27: rev $875-895M; GM 81.5-82.5%; opex $420-432M; EPS $4.25-4.37"
+   },
+   "src": "F5 Q4 FY26 call, 27-Oct-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "4Q26": "FY27: rev +8-9%; GM 80.5-82.5%; OM 33-35%; EPS $18.00-18.30"
+   },
+   "src": "F5 Q4 FY26 call, 27-Oct-26"
+  }
+ ],
+ "hide": [],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX)).*",
+   "level": 1
+  }
+ ]
+}

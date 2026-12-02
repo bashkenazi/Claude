@@ -1,0 +1,44 @@
+{
+ "notes": "Non-GAAP recast to exclude unrealized FX and acquisition holdback. Agreed 27-Oct-26 to buy hyperexponential (~$1.7B cash + up to $0.4B earn-out; close FQ2, >650 bps inorganic ARR growth in FY27; FY27 outlook update on Q1 call). Q1 FY27 guide rev $372-378M, op inc $64-70M; FY27 rev $1,707-1,727M, op inc $403-423M, ARR $1,450-1,460M. Q1 FY27 print due early Dec. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "4Q26": "1Q27: ARR $1,253-1,259M; rev $372-378M; non-GAAP op inc $64-70M"
+   },
+   "src": "Guidewire Q4 FY26 8-K, 3-Sep-26; hx acquisition call, 27-Oct-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "4Q26": "FY27: ARR $1,450-1,460M; sub & support $1,240-1,246M; rev $1,707-1,727M; op inc $403-423M; OCF $445-465M (pre-hx deal)"
+   },
+   "src": "Guidewire Q4 FY26 8-K, 3-Sep-26; hx acquisition call, 27-Oct-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Reported 4Q26 (mgmt)",
+   "v": {
+    "4Q26": "ARR $1,242M (+19% cc); fully ramped ARR $1,578M (+22%); FCF $276.7M"
+   },
+   "src": "Guidewire Q4 FY26 8-K, 3-Sep-26; hx acquisition call, 27-Oct-26"
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

@@ -1,0 +1,127 @@
+{
+ "notes": "No segment recast; Q1 FY27 guide includes Data Center. Model revenue is non-GAAP (4Q26 $10,442M excludes a $120M legal-settlement payment; GAAP $10,322M, which VA uses). Q1 FY27 guide rev $10.4-11.2B, QCT $9.0-9.6B, QTL $1.3-1.5B, EPS $2.15-2.35. VA has no EPS consensus series for QCOM in the SRS view. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "4Q26": "1Q27: rev $10.4-11.2B; QCT $9.0-9.6B; QTL $1.3-1.5B; non-GAAP EPS $2.15-2.35 (incl. Data Center)"
+   },
+   "src": "Qualcomm Q4 FY26 8-K, 4-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus (VA)",
+   "v": {
+    "FY24": "38,614",
+    "FY25": "43,785",
+    "FY26": "42,934",
+    "FY27": "45,569",
+    "FY28": "53,088",
+    "FY29": "63,385",
+    "1Q24": "9,510",
+    "2Q24": "9,347",
+    "3Q24": "9,212",
+    "4Q24": "9,897",
+    "1Q25": "10,935",
+    "2Q25": "10,647",
+    "3Q25": "10,357",
+    "4Q25": "10,772",
+    "1Q26": "12,246",
+    "2Q26": "10,582",
+    "3Q26": "9,697",
+    "4Q26": "10,134",
+    "1Q27": "10,832",
+    "2Q27": "11,064",
+    "3Q27": "11,469",
+    "4Q27": "12,204",
+    "1Q28": "12,649",
+    "2Q28": "12,947",
+    "3Q28": "13,362",
+    "4Q28": "14,136",
+    "1Q29": "14,818",
+    "2Q29": "15,318",
+    "3Q29": "16,098",
+    "4Q29": "17,132"
+   },
+   "src": "Visible Alpha consensus: Total revenue (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus y/y (VA)",
+   "v": {
+    "FY25": "12.4%",
+    "FY26": "(3.0%)",
+    "FY27": "5.7%",
+    "FY28": "16.5%",
+    "FY29": "19.4%",
+    "1Q25": "10.1%",
+    "2Q25": "13.4%",
+    "3Q25": "10.3%",
+    "4Q25": "5.2%",
+    "1Q26": "4.9%",
+    "2Q26": "(3.6%)",
+    "3Q26": "(6.4%)",
+    "4Q26": "(10.1%)",
+    "1Q27": "(11.6%)",
+    "2Q27": "4.4%",
+    "3Q27": "15.3%",
+    "4Q27": "18.2%",
+    "1Q28": "16.8%",
+    "2Q28": "17.0%",
+    "3Q28": "16.5%",
+    "4Q28": "15.8%",
+    "1Q29": "17.1%",
+    "2Q29": "18.3%",
+    "3Q29": "20.5%",
+    "4Q29": "21.2%"
+   },
+   "src": "Visible Alpha consensus: Total revenue (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Beat vs consensus (VA)",
+   "v": {
+    "FY24": "0.9%",
+    "FY25": "1.1%",
+    "FY26": "0.4%",
+    "1Q24": "4.5%",
+    "2Q24": "0.5%",
+    "3Q24": "2.0%",
+    "4Q24": "3.5%",
+    "1Q25": "6.7%",
+    "2Q25": "3.1%",
+    "3Q25": "0.1%",
+    "4Q25": "4.6%",
+    "1Q26": "0.0%",
+    "2Q26": "0.2%",
+    "3Q26": "2.6%",
+    "4Q26": "1.9%"
+   },
+   "src": "Visible Alpha consensus: Total revenue (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  }
+ ],
+ "hide": [],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX)).*",
+   "level": 1
+  }
+ ]
+}

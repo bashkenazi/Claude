@@ -1,0 +1,29 @@
+{
+ "notes": "No segment change. Q3 2026 rev RMB27,769M (+171.8%), NP attrib RMB8,587M (+173.7%); 9M rev RMB69,547M, NP RMB22,238M. No guidance. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Reported 3Q26",
+   "v": {
+    "3Q26": "Rev RMB27,769M (+171.8%); NP attrib RMB8,587M; NP ex-NRI RMB9,018M; 9M rev RMB69,547M, NP RMB22,238M"
+   },
+   "src": "Zhongji Innolight Q3 2026 report, 29-Oct-26"
+  }
+ ],
+ "hide": [
+  "30%"
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX)).*",
+   "level": 1
+  }
+ ]
+}

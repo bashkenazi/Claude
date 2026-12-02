@@ -1,0 +1,108 @@
+{
+ "notes": "Model ties to reported 3Q26 revenue ($210.8M, +55% y/y). The company now leads with non-GAAP 'core' figures: core revenue $231M (vs $215M guide mid), cloud & other $145M (+272% y/y, GM 46.9%), hardware $86M (GM 31%), core GM 41%, core OPM -14.3%; filed as a core-basis split. RPO $26.1B (majority OpenAI; 750 MW take-or-pay, <5% cancellable exposure this year); ~700 MW secured by end-2027. Q4 guide core revenue $310-330M, GM 47-49%, OPM -1% to +1%; FY26 raised to $940-960M; 2027 revenue to triple. Model estimates are stale: 4Q26E $279M vs the $310-330M guide and VA $316M. Model VA rows kept.",
+ "hide": [],
+ "hide_sub": [
+  {
+   "section": "Commentary",
+   "label": ".*Annual Guidance"
+  },
+  {
+   "label": "SRS vs VA margin \\(calc\\)"
+  }
+ ],
+ "rows": [
+  {
+   "section": "Segments",
+   "label": "Core revenue (non-GAAP)",
+   "v": {
+    "3Q26": "231"
+   },
+   "kind": "main",
+   "src": "Cerebras Q3 2026 earnings call (Nov-26), Quartr"
+  },
+  {
+   "section": "Segments",
+   "label": "Cloud and other services (core)",
+   "v": {
+    "3Q26": "145"
+   },
+   "kind": "main",
+   "src": "Cerebras Q3 2026 earnings call (Nov-26), Quartr"
+  },
+  {
+   "section": "Segments",
+   "label": "y/y growth / GM (reported)",
+   "v": {
+    "3Q26": "+272% y/y; GM 46.9%"
+   },
+   "kind": "sub",
+   "src": "Cerebras Q3 2026 earnings call (Nov-26), Quartr",
+   "after": "Cloud and other services \\(core\\) \\(filed\\)"
+  },
+  {
+   "section": "Segments",
+   "label": "Hardware (core)",
+   "v": {
+    "3Q26": "86"
+   },
+   "kind": "main",
+   "src": "Cerebras Q3 2026 earnings call (Nov-26), Quartr"
+  },
+  {
+   "section": "Segments",
+   "label": "q/q growth / GM (reported)",
+   "v": {
+    "3Q26": "+5% q/q; GM 31%"
+   },
+   "kind": "sub",
+   "src": "Cerebras Q3 2026 earnings call (Nov-26), Quartr",
+   "after": "Hardware \\(core\\) \\(filed\\)"
+  },
+  {
+   "section": "Billings, RPO & ARR",
+   "label": "RPO",
+   "v": {
+    "3Q26": "26,100"
+   },
+   "kind": "main",
+   "src": "Cerebras Q3 2026 earnings call (Nov-26), Quartr"
+  },
+  {
+   "section": "KPIs",
+   "label": "Data-center capacity secured by end-2027 (gross MW)",
+   "v": {
+    "3Q26": "~700"
+   },
+   "kind": "main",
+   "src": "Cerebras Q3 2026 earnings call (Nov-26), Quartr"
+  },
+  {
+   "section": "Commentary",
+   "label": "Guidance \u00b7 Q3 call",
+   "v": {
+    "3Q26": "4Q26 core rev $310-330M (~+40% q/q), GM 47-49%, OPM -1% to +1%; FY26 core rev $940-960M, GM 42-44%, OPM -10% to -8%; 2027 revenue to triple, GM >50% near term; MSFT revenue from 1H27, Oracle cloud summer 2027"
+   },
+   "kind": "note",
+   "src": "Cerebras Q3 2026 earnings call (Nov-26), Quartr"
+  }
+ ],
+ "headers": [
+  {
+   "section": "Segments",
+   "before": "Core revenue \\(non-GAAP\\) \\(filed\\)",
+   "label": "Revenue by type (core basis)"
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(Cloud and other services|Hardware) \\(core\\).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "PF (S&M|R&D|G&A)",
+   "level": 1
+  }
+ ]
+}

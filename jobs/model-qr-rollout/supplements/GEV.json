@@ -1,0 +1,38 @@
+{
+ "notes": "No reporting change (Prolec in Electrification). Model header typo (3Q25 labelled 2024 Q3) fixed in the read. Q3 orders $29.3B (+96%), backlog $197B, FCF $5.4B. FY26 raised: rev $46.5-47.5B, adj EBITDA margin 13.5-14.5%, FCF $16-17B. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "3Q26": "FY26 (raised): rev $46.5-47.5B; adj EBITDA margin 13.5-14.5%; FCF $16-17B. Power org +19-21%, margin 19-21%; Electrification rev $14.5-15B, margin high end of 18-20%; Wind down MSD, EBITDA loss $400-500M"
+   },
+   "src": "GE Vernova Q3 26 call, 28-Oct-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Orders / backlog (mgmt)",
+   "v": {
+    "3Q26": "Orders $29.3B (+96%); backlog $197B; adj EBITDA $1.9B; FCF $5.4B"
+   },
+   "src": "GE Vernova Q3 26 call, 28-Oct-26"
+  }
+ ],
+ "hide": [
+  "6%"
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX)).*",
+   "level": 1
+  }
+ ]
+}

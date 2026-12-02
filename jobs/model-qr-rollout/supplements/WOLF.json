@@ -1,0 +1,23 @@
+{
+ "notes": "STALE MODEL: last saved May-2024 (labelled Cree Inc), last reported 3Q FY24, before the Chapter 11 restructuring; history and estimates are on the old equity. Latest: Q1 FY27 rev $155M (Power ~$117M, Materials ~$38M), adj GM -12.8%, adj EBITDA -$55M; Q2 guide rev $155-175M, opex $65-69M. VA lines not added (old share base). Needs a new model. ",
+ "rows": [],
+ "hide": [
+  "Assumed Renewal Rate",
+  "LTM S&M",
+  "LTM PF S&M",
+  "Total Billings/PF S&M",
+  "PF S&M/Total Billings"
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

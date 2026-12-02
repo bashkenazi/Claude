@@ -1,0 +1,140 @@
+{
+ "notes": "Minor revenue-presentation changes (simplified; MaintainX acquisition) per the Q3 FY27 slides. FY27 billings midpoint raised to $8.625B, revenue ~$8.368B, non-GAAP OM 39.2-39.3%, FCF $2.725-2.75B. Wide tab: 253 rows cut, so opex below G&A, EBIT, EPS and cash flow are not in the read. Revenue label shortened in the read (fix_lbl.py). ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "3Q27": "FY27: billings ~$8.625B (mid, raised); rev ~$8.368B (mid, raised); non-GAAP OM 39.2-39.3% (GAAP ~27%); FCF $2.725-2.75B; buyback $1.5B"
+   },
+   "src": "Autodesk Q3 FY27 call, 24-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "3Q27": "4Q27 revenue growth similar to 4Q FY26 (detail in slides); FY28 margin to improve modestly; FY29 41% OM on track"
+   },
+   "src": "Autodesk Q3 FY27 call, 24-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Reported 3Q27 (mgmt)",
+   "v": {
+    "3Q27": "Rev +17% (+14% cc); billings +12%; non-GAAP OM 39% (GAAP 26%); FCF $505M"
+   },
+   "src": "Autodesk Q3 FY27 call, 24-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue \\(LT: 10-15%\\)",
+   "kind": "gd",
+   "label": "Consensus (VA)",
+   "v": {
+    "1Q24": "1,265",
+    "2Q24": "1,320",
+    "3Q24": "1,387",
+    "4Q24": "1,432",
+    "1Q25": "1,400",
+    "2Q25": "1,482",
+    "3Q25": "1,564",
+    "4Q25": "1,632",
+    "1Q26": "1,606",
+    "2Q26": "1,723",
+    "3Q26": "1,810",
+    "4Q26": "1,917",
+    "1Q27": "1,892",
+    "2Q27": "2,013",
+    "3Q27": "2,134",
+    "4Q27": "2,229",
+    "1Q28": "2,156",
+    "2Q28": "2,263",
+    "3Q28": "2,367",
+    "4Q28": "2,446",
+    "FY24": "5,460",
+    "FY25": "6,124",
+    "FY26": "7,166",
+    "FY27": "8,369",
+    "FY28": "9,235",
+    "FY29": "10,147"
+   },
+   "src": "Visible Alpha consensus: Total revenue (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue \\(LT: 10-15%\\)",
+   "kind": "gd",
+   "label": "Consensus y/y (VA)",
+   "v": {
+    "1Q25": "10.4%",
+    "2Q25": "10.2%",
+    "3Q25": "10.6%",
+    "4Q25": "11.1%",
+    "1Q26": "13.4%",
+    "2Q26": "14.5%",
+    "3Q26": "15.3%",
+    "4Q26": "17.0%",
+    "1Q27": "15.9%",
+    "2Q27": "14.2%",
+    "3Q27": "15.2%",
+    "4Q27": "13.9%",
+    "1Q28": "11.5%",
+    "2Q28": "10.6%",
+    "3Q28": "9.6%",
+    "4Q28": "9.7%",
+    "FY25": "11.4%",
+    "FY26": "16.9%",
+    "FY27": "16.1%",
+    "FY28": "10.4%",
+    "FY29": "9.9%"
+   },
+   "src": "Visible Alpha consensus: Total revenue (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue \\(LT: 10-15%\\)",
+   "kind": "gd",
+   "label": "Beat vs consensus (VA)",
+   "v": {
+    "1Q24": "0.3%",
+    "2Q24": "1.9%",
+    "3Q24": "1.9%",
+    "4Q24": "2.6%",
+    "1Q25": "1.2%",
+    "2Q25": "1.5%",
+    "3Q25": "0.4%",
+    "4Q25": "0.4%",
+    "1Q26": "1.7%",
+    "2Q26": "2.3%",
+    "3Q26": "2.4%",
+    "4Q26": "2.1%",
+    "1Q27": "2.2%",
+    "2Q27": "1.7%",
+    "3Q27": "1.2%",
+    "FY24": "0.7%",
+    "FY25": "0.1%",
+    "FY26": "0.6%"
+   },
+   "src": "Visible Alpha consensus: Total revenue (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  }
+ ],
+ "hide": [],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

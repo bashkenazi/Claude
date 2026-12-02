@@ -1,0 +1,140 @@
+{
+ "notes": "No reporting change. Q1 FY27 (Jul-Sep 26) sales Y40,369M, GM 59.5%, OP Y15,769M. FY27 (Jun-27) forecast unrevised: sales Y290,000M, OP Y125,000M, NP Y90,000M; orders outlook raised to Y400-500bn (from 300-400bn). Model VA revenue row is in the wrong units, hidden; fresh VA lines added. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "1Q27": "FY27 (Jun-27): sales Y290,000M; OP Y125,000M; NP Y90,000M (unrevised); orders Y400-500bn (raised from 300-400bn)"
+   },
+   "src": "Lasertec Q1 FY27 slides, 30-Oct-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus (VA)",
+   "v": {
+    "FY24": "206,154",
+    "FY25": "241,265",
+    "FY26": "230,484",
+    "FY27": "304,076",
+    "FY28": "427,703",
+    "FY29": "530,330",
+    "1Q24": "45,476",
+    "2Q24": "50,209",
+    "3Q24": "46,214",
+    "4Q24": "50,024",
+    "1Q25": "52,374",
+    "2Q25": "65,572",
+    "3Q25": "58,952",
+    "4Q25": "71,843",
+    "1Q26": "46,093",
+    "2Q26": "63,200",
+    "3Q26": "43,801",
+    "4Q26": "61,022",
+    "1Q27": "58,057",
+    "2Q27": "80,690",
+    "3Q27": "68,685",
+    "4Q27": "110,640",
+    "1Q28": "83,409",
+    "2Q28": "119,531",
+    "3Q28": "98,900",
+    "4Q28": "129,290",
+    "1Q29": "107,385",
+    "2Q29": "153,163",
+    "3Q29": "122,651",
+    "4Q29": "160,472"
+   },
+   "src": "Visible Alpha consensus: Net sales (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus y/y (VA)",
+   "v": {
+    "FY25": "13.0%",
+    "FY26": "(8.3%)",
+    "FY27": "31.9%",
+    "FY28": "40.7%",
+    "FY29": "24.0%",
+    "1Q25": "10.7%",
+    "2Q25": "37.5%",
+    "3Q25": "(5.2%)",
+    "4Q25": "27.6%",
+    "1Q26": "25.5%",
+    "2Q26": "(31.5%)",
+    "3Q26": "9.9%",
+    "4Q26": "(26.2%)",
+    "1Q27": "7.2%",
+    "2Q27": "8.9%",
+    "3Q27": "66.4%",
+    "4Q27": "81.5%",
+    "1Q28": "106.6%",
+    "2Q28": "48.1%",
+    "3Q28": "44.0%",
+    "4Q28": "16.9%",
+    "1Q29": "28.7%",
+    "2Q29": "28.1%",
+    "3Q29": "24.0%",
+    "4Q29": "24.1%"
+   },
+   "src": "Visible Alpha consensus: Net sales (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Beat vs consensus (VA)",
+   "v": {
+    "FY24": "3.6%",
+    "FY25": "4.2%",
+    "FY26": "0.0%",
+    "1Q24": "4.0%",
+    "2Q24": "(5.0%)",
+    "3Q24": "34.6%",
+    "4Q24": "12.6%",
+    "1Q25": "(29.9%)",
+    "2Q25": "40.7%",
+    "3Q25": "(32.4%)",
+    "4Q25": "15.0%",
+    "1Q26": "17.5%",
+    "2Q26": "17.2%",
+    "3Q26": "(5.8%)",
+    "4Q26": "(0.1%)",
+    "1Q27": "(30.5%)"
+   },
+   "src": "Visible Alpha consensus: Net sales (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  }
+ ],
+ "hide": [],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX)).*",
+   "level": 1
+  }
+ ],
+ "hide_sub": [
+  {
+   "parent": "Total Revenue",
+   "section": "Revenue & guidance",
+   "label": "VA"
+  },
+  {
+   "parent": "Total Revenue",
+   "section": "Revenue & guidance",
+   "label": "SRS vs VA \\(calc\\)"
+  }
+ ]
+}

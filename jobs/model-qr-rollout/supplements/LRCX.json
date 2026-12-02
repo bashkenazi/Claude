@@ -1,0 +1,467 @@
+{
+ "notes": "No reporting change (one segment; 10-Q market split Foundry 46% / Memory 46% / Logic-IDM 8% in Sep-26 qtr, slides show NVM 26% / DRAM 20%). Old shipments-basis rows (constant Memory/DRAM/NAND, 'Revenue by shipments', Book/Bill) hidden and the live DRAM/NAND/Memory rows re-added; misplaced consensus rows moved. New: Dec-26 qtr guide $8.6B +/- $0.4B; CY26 WFE mid-$150B, CY27 prelim >$200B; CY26 systems growth well over 40%, CSBG >30% (CY27 >15%); China 35% of Sep qtr, significantly lower in Dec; deferred revenue $2.66B.",
+ "hide": [
+  "Revenue by shipments",
+  "Book / Bill",
+  "Memory",
+  "DRAM",
+  "NAND",
+  "Quarterly China Impact",
+  "CY26 China Impact",
+  "Southeast Asia",
+  "L\\$",
+  "H\\$",
+  "Net adds",
+  "CSBG – Installed-Base Units"
+ ],
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "VA Consensus (total revenue)",
+   "v": {
+    "2Q25": "4,376",
+    "3Q25": "4,720",
+    "4Q25": "5,171",
+    "1Q26": "5,324",
+    "2Q26": "5,345",
+    "3Q26": "5,841",
+    "4Q26": "6,722",
+    "1Q27": "8,158",
+    "2Q27": "8,517",
+    "3Q27": "8,785",
+    "4Q27": "9,237",
+    "1Q28": "9,711",
+    "FY25": "18,436",
+    "FY26": "23,233",
+    "FY27": "34,698",
+    "FY28": "41,260",
+    "FY29": "47,241"
+   },
+   "src": "SRS model LRCX v75 'Consensus' row that sat under 'CY26 China Impact' in Segments (moved)",
+   "after": "Total Revenue \\(AD20.*"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Consensus y/y",
+   "v": {
+    "3Q26": "23.8%",
+    "4Q26": "30.0%",
+    "1Q27": "53.2%",
+    "2Q27": "59.4%",
+    "3Q27": "50.4%",
+    "4Q27": "37.4%",
+    "1Q28": "19.0%",
+    "FY26": "26.0%",
+    "FY27": "49.3%",
+    "FY28": "18.9%",
+    "FY29": "14.5%"
+   },
+   "src": "SRS model LRCX v75 (moved)",
+   "after": "Total Revenue \\(AD20.*"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "CY26 systems revenue growth guide",
+   "v": {
+    "1Q27": "well over 40%"
+   },
+   "src": "LRCX Sep-26 qtr call / slides 2026-10-21",
+   "after": "Total Revenue \\(AD20.*"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "DRAM",
+   "v": {
+    "2Q25": "683",
+    "3Q25": "698",
+    "4Q25": "481",
+    "1Q26": "568",
+    "2Q26": "772",
+    "3Q26": "1,007",
+    "4Q26": "977",
+    "1Q27": "1,147",
+    "2Q27": "1,261",
+    "3Q27": "1,387",
+    "4Q27": "1,526",
+    "1Q28": "1,755",
+    "FY25": "2,436",
+    "FY26": "3,325",
+    "FY27": "5,321",
+    "FY28": "7,345",
+    "FY29": "8,283"
+   },
+   "src": "SRS model LRCX v75 systems-revenue 'DRAM' row re-added: same label also used by a stale shipments row (old basis, constant) that is hidden; 1Q27 mix per 10-Q/slides",
+   "after": "Book / Bill"
+  },
+  {
+   "section": "Segments",
+   "after": "DRAM \\(filed\\)",
+   "kind": "sub",
+   "label": "DRAM y/y",
+   "calc": {
+    "op": "yy",
+    "of": "DRAM \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "DRAM \\(filed\\)",
+   "kind": "sub",
+   "label": "DRAM q/q",
+   "calc": {
+    "op": "qq",
+    "of": "DRAM \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "DRAM \\(filed\\)",
+   "kind": "sub",
+   "label": "DRAM % of systems",
+   "calc": {
+    "op": "share",
+    "of": "DRAM \\(filed\\)",
+    "den": "Shipment Revenue"
+   }
+  },
+  {
+   "section": "Segments",
+   "kind": "gd",
+   "label": "DRAM consensus",
+   "v": {
+    "2Q25": "683",
+    "3Q25": "698",
+    "4Q25": "481",
+    "1Q26": "594",
+    "2Q26": "772",
+    "3Q26": "998",
+    "4Q26": "977",
+    "1Q27": "1,223",
+    "2Q27": "1,302",
+    "3Q27": "1,441",
+    "4Q27": "1,600",
+    "1Q28": "1693",
+    "FY25": "2,439",
+    "FY26": "3,359",
+    "FY27": "5,565",
+    "FY28": "7,384",
+    "FY29": "8,021"
+   },
+   "src": "SRS model LRCX v75 (re-added with its row)",
+   "after": "DRAM \\(filed\\)"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "NAND",
+   "v": {
+    "2Q25": "630",
+    "3Q25": "607",
+    "4Q25": "928",
+    "1Q26": "639",
+    "2Q26": "369",
+    "3Q26": "448",
+    "4Q26": "977",
+    "1Q27": "1,491",
+    "2Q27": "1,938",
+    "3Q27": "1,647",
+    "4Q27": "1,647",
+    "1Q28": "1,647",
+    "FY25": "2,429",
+    "FY26": "2,433",
+    "FY27": "6,722",
+    "FY28": "6,965",
+    "FY29": "9,435"
+   },
+   "src": "SRS model LRCX v75 systems-revenue 'NAND' row re-added: same label also used by a stale shipments row (old basis, constant) that is hidden; 1Q27 mix per 10-Q/slides",
+   "after": "DRAM \\(filed\\)"
+  },
+  {
+   "section": "Segments",
+   "after": "NAND \\(filed\\)",
+   "kind": "sub",
+   "label": "NAND y/y",
+   "calc": {
+    "op": "yy",
+    "of": "NAND \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "NAND \\(filed\\)",
+   "kind": "sub",
+   "label": "NAND q/q",
+   "calc": {
+    "op": "qq",
+    "of": "NAND \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "NAND \\(filed\\)",
+   "kind": "sub",
+   "label": "NAND % of systems",
+   "calc": {
+    "op": "share",
+    "of": "NAND \\(filed\\)",
+    "den": "Shipment Revenue"
+   }
+  },
+  {
+   "section": "Segments",
+   "kind": "gd",
+   "label": "NAND consensus",
+   "v": {
+    "2Q25": "630",
+    "3Q25": "621",
+    "4Q25": "928",
+    "1Q26": "624",
+    "2Q26": "369",
+    "3Q26": "468",
+    "4Q26": "977",
+    "1Q27": "1,336",
+    "2Q27": "1,385",
+    "3Q27": "1,293",
+    "4Q27": "1,326",
+    "1Q28": "1,398",
+    "FY25": "2,439",
+    "FY26": "2,416",
+    "FY27": "5,341",
+    "FY28": "6,010",
+    "FY29": "6,861"
+   },
+   "src": "SRS model LRCX v75 (re-added with its row)",
+   "after": "NAND \\(filed\\)"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Memory",
+   "v": {
+    "2Q25": "1,313",
+    "3Q25": "1,305",
+    "4Q25": "1,409",
+    "1Q26": "1,206",
+    "2Q26": "1,142",
+    "3Q26": "1,455",
+    "4Q26": "1,955",
+    "1Q27": "2,637",
+    "2Q27": "3,199",
+    "3Q27": "3,034",
+    "4Q27": "3,173",
+    "1Q28": "3,402",
+    "FY25": "4,865",
+    "FY26": "5,758",
+    "FY27": "12,044",
+    "FY28": "14,309",
+    "FY29": "17,718"
+   },
+   "src": "SRS model LRCX v75 systems-revenue 'Memory' row re-added: same label also used by a stale shipments row (old basis, constant) that is hidden; 1Q27 mix per 10-Q/slides",
+   "after": "NAND \\(filed\\)"
+  },
+  {
+   "section": "Segments",
+   "after": "Memory \\(filed\\)",
+   "kind": "sub",
+   "label": "Memory y/y",
+   "calc": {
+    "op": "yy",
+    "of": "Memory \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "Memory \\(filed\\)",
+   "kind": "sub",
+   "label": "Memory q/q",
+   "calc": {
+    "op": "qq",
+    "of": "Memory \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "Memory \\(filed\\)",
+   "kind": "sub",
+   "label": "Memory % of systems",
+   "calc": {
+    "op": "share",
+    "of": "Memory \\(filed\\)",
+    "den": "Shipment Revenue"
+   }
+  },
+  {
+   "section": "Segments",
+   "kind": "gd",
+   "label": "Memory consensus",
+   "v": {
+    "2Q25": "1,313",
+    "3Q25": "1,318",
+    "4Q25": "1,409",
+    "1Q26": "1,217",
+    "2Q26": "1,142",
+    "3Q26": "1,465",
+    "4Q26": "1,955",
+    "1Q27": "2,526",
+    "2Q27": "2,665",
+    "3Q27": "2,722",
+    "4Q27": "2,896",
+    "1Q28": "3062",
+    "FY25": "4,878",
+    "FY26": "5,773",
+    "FY27": "10,810",
+    "FY28": "13,222",
+    "FY29": "14,882"
+   },
+   "src": "SRS model LRCX v75 (re-added with its row)",
+   "after": "Memory \\(filed\\)"
+  },
+  {
+   "section": "Segments",
+   "kind": "gd",
+   "label": "CSBG growth guide (mgmt)",
+   "v": {
+    "1Q27": "CY26 >30%; CY27 >15%"
+   },
+   "src": "LRCX Sep-26 qtr call / slides 2026-10-21",
+   "after": "Shipment Revenue"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Southeast Asia",
+   "v": {
+    "2Q25": "306.3",
+    "3Q25": "188.8",
+    "4Q25": "103.4",
+    "1Q26": "266.2",
+    "2Q26": "427.6",
+    "3Q26": "233.7",
+    "4Q26": "336.1",
+    "1Q27": "493.2",
+    "FY25": "848.6",
+    "FY26": "1,263.6"
+   },
+   "src": "SRS model LRCX v75 geography row re-added (label shared with a blank row holding FCF-margin consensus); 1Q27 $531.7M per 10-Q",
+   "after": "China"
+  },
+  {
+   "section": "Segments",
+   "after": "Southeast Asia \\(filed\\)",
+   "kind": "sub",
+   "label": "Southeast Asia % of total",
+   "calc": {
+    "op": "share",
+    "of": "Southeast Asia \\(filed\\)",
+    "den": "Total Revenue \\(AD20.*"
+   }
+  },
+  {
+   "section": "Segments",
+   "kind": "gd",
+   "label": "China % outlook (mgmt)",
+   "v": {
+    "2Q27": "significantly lower %"
+   },
+   "src": "LRCX Sep-26 qtr call (Sep qtr 35%, Jun qtr 26%)",
+   "after": "China"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "Headcount net adds",
+   "v": {
+    "2Q25": "600",
+    "3Q25": "300",
+    "4Q25": "400",
+    "1Q26": "400",
+    "2Q26": "300",
+    "3Q26": "900",
+    "4Q26": "1800",
+    "1Q27": "1900",
+    "FY25": "1800",
+    "FY26": "3400"
+   },
+   "src": "SRS model LRCX v75 'Net adds' (headcount change; moved from Segments; ties to Headcount row, 1Q27 ~24,300 per slides)",
+   "after": "Headcount"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "WFE outlook ($bn, mgmt)",
+   "v": {
+    "1Q27": "CY26 mid-150s; CY27 prelim >200"
+   },
+   "src": "LRCX Sep-26 qtr call / slides 2026-10-21"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "Aether dry resist cumulative revenue target",
+   "v": {
+    "1Q27": "~2,500 by end of decade"
+   },
+   "src": "LRCX Sep-26 qtr slides / call (~$1B above prior)"
+  },
+  {
+   "section": "Billings, RPO & ARR",
+   "kind": "main",
+   "label": "Deferred revenue",
+   "v": {
+    "4Q26": "2,434",
+    "1Q27": "2,661"
+   },
+   "src": "LRCX Sep-26 qtr slides; 10-Q (down payments decreased)"
+  },
+  {
+   "section": "Billings, RPO & ARR",
+   "kind": "main",
+   "label": "RPO recognized <1 year",
+   "v": {
+    "1Q27": "2,027"
+   },
+   "src": "LRCX Sep-26 qtr 10-Q ($2,026,932K of $2,661,231K)",
+   "after": "Deferred revenue \\(filed\\)"
+  },
+  {
+   "section": "Cash flow",
+   "kind": "gd",
+   "label": "VA Consensus FCF margin",
+   "v": {
+    "2Q25": "12.7%",
+    "3Q25": "21.6%",
+    "4Q25": "46.1%",
+    "1Q26": "30.1%",
+    "2Q26": "23.0%",
+    "3Q26": "14.0%",
+    "4Q26": "19.1%",
+    "1Q27": "21.7%",
+    "2Q27": "27.6%",
+    "3Q27": "29.0%",
+    "4Q27": "28.9%",
+    "1Q28": "31.4%",
+    "FY25": "29.5%",
+    "FY26": "21.3%",
+    "FY27": "26.6%",
+    "FY28": "30.4%",
+    "FY29": "32.5%"
+   },
+   "src": "SRS model LRCX v75 'Consensus' row that sat under a blank 'Southeast Asia' line (moved)",
+   "after": "FCF"
+  }
+ ],
+ "hide_sub": [
+  {
+   "label": "SRS vs VA.*"
+  },
+  {
+   "section": "EPS",
+   "parent": "PF Diluted EPS.*",
+   "label": "y/y growth"
+  }
+ ]
+}

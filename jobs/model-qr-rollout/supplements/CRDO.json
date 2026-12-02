@@ -1,0 +1,246 @@
+{
+ "notes": "No segment change (single segment); DustPhotonics (SiPho PICs, $1.3B, closed 28 May 2026) added first PIC revenue in Q1 FY27. Q1 FY27: four 10% end customers at 33% / 28% / 13% / 10%; Mainland China ship-to fell to $1.1M from $51.8M a year ago; Q2 FY27 guide $525-535M, non-GAAP opex $100-105M (model High/Low opex guide rows are swapped for 4Q26-2Q27); FY27 >85% y/y with optical >$600M; capacity deposits $88.4M plus $102.4M to come.",
+ "hide": [
+  "MSFT",
+  "AMZN",
+  "xAI",
+  "Microsoft",
+  "Amazon",
+  "ORCL \\(5th hyperscaler\\)",
+  "Customer A",
+  "Customer B",
+  "Customer C",
+  "Customer D"
+ ],
+ "rows": [
+  {
+   "section": "Customers",
+   "kind": "main",
+   "label": "10% end customers, % of revenue",
+   "v": {
+    "2Q25": "33% / 14% / 11%",
+    "3Q25": "86%",
+    "1Q26": "35% / 33% / 20%",
+    "2Q26": "42% / 24% / 16% / 11%",
+    "3Q26": "39% / 32% / 17%",
+    "1Q27": "33% / 28% / 13% / 10%",
+    "FY25": "63%",
+    "FY26": "33% / 32% / 19%"
+   },
+   "src": "CRDO 10-Qs Q2 FY26 (2025-12-01), Q3 FY26 (2026-03-02), Q1 FY27 (2026-09-01) and FY26 10-K (2026-06-01), MD&A end-customer basis"
+  },
+  {
+   "section": "Customers",
+   "after": "10% end customers, % of revenue \\(filed\\)",
+   "kind": "main",
+   "label": "# end customers >=10% of revenue",
+   "v": {
+    "2Q25": "3",
+    "3Q25": "1",
+    "1Q26": "3",
+    "2Q26": "4",
+    "3Q26": "3",
+    "1Q27": "4",
+    "FY25": "1",
+    "FY26": "3"
+   },
+   "src": "CRDO 10-Qs Q2 FY26, Q3 FY26, Q1 FY27 and FY26 10-K, end-customer basis"
+  },
+  {
+   "section": "Customers",
+   "after": "# end customers >=10% of revenue \\(filed\\)",
+   "kind": "main",
+   "label": "North America customers % of revenue",
+   "v": {
+    "1Q26": "37%",
+    "1Q27": "53%",
+    "FY25": "15%",
+    "FY26": "58%"
+   },
+   "src": "CRDO Q1 FY27 10-Q (2026-09-01) and FY26 10-K, revenue by customer location"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "Revenue ship-to United States",
+   "v": {
+    "2Q25": "21.856",
+    "3Q25": "7.626",
+    "1Q26": "82.828",
+    "2Q26": "103.701",
+    "3Q26": "267.400",
+    "1Q27": "255.442",
+    "FY25": "65.097",
+    "FY26": "768.051"
+   },
+   "src": "CRDO 10-Qs Q2 FY26, Q3 FY26, Q1 FY27 and FY26 10-K, revenue by ship-to ($000s shown in $M)"
+  },
+  {
+   "section": "KPIs",
+   "after": "Revenue ship-to United States \\(filed\\)",
+   "kind": "sub",
+   "label": "United States % of revenue",
+   "calc": {
+    "op": "share",
+    "of": "Revenue ship-to United States \\(filed\\)",
+    "den": "Total Revenue"
+   }
+  },
+  {
+   "section": "KPIs",
+   "after": "Revenue ship-to United States \\(filed\\)",
+   "kind": "main",
+   "label": "Revenue ship-to Hong Kong",
+   "v": {
+    "2Q25": "30.086",
+    "3Q25": "93.337",
+    "1Q26": "74.885",
+    "2Q26": "117.890",
+    "3Q26": "104.367",
+    "1Q27": "91.175",
+    "FY25": "243.727",
+    "FY26": "378.230"
+   },
+   "src": "CRDO 10-Qs Q2 FY26, Q3 FY26, Q1 FY27 and FY26 10-K, revenue by ship-to"
+  },
+  {
+   "section": "KPIs",
+   "after": "Revenue ship-to Hong Kong \\(filed\\)",
+   "kind": "main",
+   "label": "Revenue ship-to Mainland China",
+   "v": {
+    "2Q25": "13.524",
+    "3Q25": "25.263",
+    "1Q26": "51.781",
+    "2Q26": "23.633",
+    "3Q26": "3.708",
+    "1Q27": "1.095",
+    "FY25": "80.055",
+    "FY26": "80.924"
+   },
+   "src": "CRDO 10-Qs Q2 FY26, Q3 FY26, Q1 FY27 and FY26 10-K, revenue by ship-to"
+  },
+  {
+   "section": "KPIs",
+   "after": "Revenue ship-to Mainland China \\(filed\\)",
+   "kind": "sub",
+   "label": "Mainland China % of revenue",
+   "calc": {
+    "op": "share",
+    "of": "Revenue ship-to Mainland China \\(filed\\)",
+    "den": "Total Revenue"
+   }
+  },
+  {
+   "section": "KPIs",
+   "after": "Revenue ship-to Mainland China \\(filed\\)",
+   "kind": "main",
+   "label": "Optical revenue outlook (ZF Optics + SiPho PIC + optical DSP)",
+   "v": {
+    "FY27": ">600 (each >100)"
+   },
+   "src": "Q1 FY27 call 2026-09-01"
+  },
+  {
+   "section": "KPIs",
+   "after": "Optical revenue outlook \\(ZF Optics \\+ SiPho PIC \\+ optical DSP\\) \\(filed\\)",
+   "kind": "main",
+   "label": "Unconditional purchase commitments",
+   "v": {
+    "3Q26": "175.0",
+    "4Q26": "359.95",
+    "1Q27": "222.212"
+   },
+   "src": "CRDO Q3 FY26 10-Q, FY26 10-K, Q1 FY27 10-Q"
+  },
+  {
+   "section": "KPIs",
+   "after": "Unconditional purchase commitments \\(filed\\)",
+   "kind": "main",
+   "label": "Capacity reservation refundable deposits",
+   "v": {
+    "3Q26": "28.8",
+    "4Q26": "71.0",
+    "1Q27": "88.4 (+102.4 due in FY27)"
+   },
+   "src": "CRDO Q3 FY26 10-Q, FY26 10-K, Q1 FY27 10-Q (subsequent event)"
+  },
+  {
+   "section": "Operating expenses",
+   "after": "PF Total OPEX",
+   "kind": "gd",
+   "label": "Non-GAAP opex guide (company range)",
+   "v": {
+    "2Q26": "56-58",
+    "3Q26": "68-72",
+    "4Q26": "76-80",
+    "1Q27": "86-90",
+    "2Q27": "100-105"
+   },
+   "src": "CRDO earnings releases (8-K) Q1 FY26 2025-09-03, Q2 FY26 2025-12-01, Q3 FY26 2026-03-02, Q4 FY26 2026-06-01, Q1 FY27 2026-09-01"
+  },
+  {
+   "section": "Operating income",
+   "kind": "main",
+   "label": "Non-GAAP operating income",
+   "v": {
+    "2Q25": "8.256",
+    "3Q25": "42.384",
+    "4Q25": "62.523",
+    "1Q26": "96.197",
+    "2Q26": "124.120",
+    "3Q26": "201.782",
+    "4Q26": "216.722",
+    "1Q27": "230.6",
+    "FY25": "115.352",
+    "FY26": "638.822"
+   },
+   "src": "CRDO earnings releases (8-K) Q1 FY26 to Q4 FY26 non-GAAP reconciliations; Q1 FY27 call 2026-09-01"
+  },
+  {
+   "section": "Operating income",
+   "after": "Non-GAAP operating income \\(filed\\)",
+   "kind": "sub",
+   "label": "Non-GAAP operating margin",
+   "calc": {
+    "op": "share",
+    "of": "Non-GAAP operating income \\(filed\\)",
+    "den": "Total Revenue"
+   }
+  },
+  {
+   "section": "Operating income",
+   "after": "Non-GAAP operating income \\(filed\\)",
+   "kind": "sub",
+   "label": "Non-GAAP operating income y/y",
+   "calc": {
+    "op": "yy",
+    "of": "Non-GAAP operating income \\(filed\\)"
+   }
+  }
+ ],
+ "hide_sub": [
+  {
+   "parent": "Total Revenue",
+   "label": "A - Total Revenue",
+   "nth": 2
+  },
+  {
+   "parent": "PF Total OPEX",
+   "label": "High"
+  },
+  {
+   "parent": "PF Total OPEX",
+   "label": "Low"
+  },
+  {
+   "parent": "FCF/share",
+   "label": "# Custs.*"
+  },
+  {
+   "parent": "Total Revenue",
+   "label": "y/y growth",
+   "nth": 6
+  }
+ ]
+}

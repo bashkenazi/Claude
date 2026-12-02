@@ -1,0 +1,142 @@
+{
+ "notes": "Being acquired by Proofpoint (Thoma Bravo) at $49.75/share cash; vote 22-Dec-26, close 1H27. No guidance and no call. 133 bottom rows of the wide tab cut. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "3Q26": "No guidance (pending Proofpoint acquisition at $49.75/sh; vote 22-Dec-26; close 1H27)"
+   },
+   "src": "Varonis Q3 2026 8-K, 3-Nov-26; merger proxy 16-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Reported 3Q26 (mgmt)",
+   "v": {
+    "3Q26": "SaaS rev $185.1M; SaaS ARR $774.6M (+42%, +24% ex conversions); non-GAAP op inc $7.6M"
+   },
+   "src": "Varonis Q3 2026 8-K, 3-Nov-26; merger proxy 16-Nov-26"
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS (VA)",
+   "v": {
+    "FY24": "$0.27",
+    "FY25": "$0.13",
+    "FY26": "$0.24",
+    "FY27": "$0.45",
+    "FY28": "$0.70",
+    "FY29": "$1.02",
+    "FY30": "$1.32",
+    "1Q24": "($0.09)",
+    "2Q24": "($0.02)",
+    "3Q24": "$0.07",
+    "4Q24": "$0.14",
+    "1Q25": "($0.05)",
+    "2Q25": "$0.01",
+    "3Q25": "$0.06",
+    "4Q25": "$0.03",
+    "1Q26": "($0.06)",
+    "2Q26": "$0.01",
+    "3Q26": "$0.02",
+    "4Q26": "$0.05",
+    "1Q27": "$0.09",
+    "2Q27": "$0.11",
+    "3Q27": "$0.12",
+    "4Q27": "$0.13",
+    "1Q28": "$0.15",
+    "2Q28": "$0.17",
+    "3Q28": "$0.19",
+    "4Q28": "$0.19",
+    "1Q29": "$0.22",
+    "2Q29": "$0.24",
+    "3Q29": "$0.26",
+    "4Q29": "$0.31",
+    "1Q30": "$0.29",
+    "2Q30": "$0.32",
+    "3Q30": "$0.33",
+    "4Q30": "$0.38"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (Snowflake VA view, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS y/y (VA)",
+   "v": {
+    "FY25": "(58.8%)",
+    "FY26": "31.6%",
+    "FY27": "90.5%",
+    "FY28": "55.3%",
+    "FY29": "45.6%",
+    "FY30": "29.6%",
+    "2Q25": "(75.0%)",
+    "3Q25": "(41.9%)",
+    "4Q25": "(82.2%)",
+    "1Q26": "(1232.7%)",
+    "2Q26": "(74.7%)",
+    "3Q26": "(59.5%)",
+    "4Q26": "(38.0%)",
+    "1Q27": "50.2%",
+    "2Q27": "167.2%",
+    "3Q27": "34.0%",
+    "4Q27": "168.8%",
+    "1Q28": "71.4%",
+    "2Q28": "56.0%",
+    "3Q28": "53.8%",
+    "4Q28": "45.6%",
+    "1Q29": "40.6%",
+    "2Q29": "45.1%",
+    "3Q29": "37.7%",
+    "4Q29": "57.4%",
+    "1Q30": "34.7%",
+    "2Q30": "32.3%",
+    "3Q30": "29.7%",
+    "4Q30": "23.6%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (Snowflake VA view, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Beat vs consensus EPS (VA)",
+   "v": {
+    "FY24": "16.1%",
+    "FY25": "41.1%",
+    "1Q24": "65.6%",
+    "2Q24": "326.2%",
+    "3Q24": "34.4%",
+    "4Q24": "30.9%",
+    "1Q25": "110.8%",
+    "2Q25": "140.0%",
+    "3Q25": "3.3%",
+    "4Q25": "149.2%",
+    "1Q26": "208.1%",
+    "2Q26": "426.3%",
+    "3Q26": "270.4%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (Snowflake VA view, pulled 2-Dec-26)",
+   "cons": true
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

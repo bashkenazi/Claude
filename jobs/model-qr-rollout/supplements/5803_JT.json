@@ -1,0 +1,119 @@
+{
+ "notes": "Some products moved from Electronics to Automotive from FY26 (1H sales impact Y8.5bn). 2Q FY26 (Jul-Sep 26) sales Y465.4bn, OP Y130.2bn (Telecom Y317.1bn / Y119.7bn). FY forecast revised: sales Y1,768.0bn (was 1,755.0), OP Y429.0bn (was 432.0), NP Y326.0bn; DPS Y80. The QR tab carries no segment lines: segments filed for 2Q27. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "2Q27": "FY (Mar-27) revised: sales Y1,768.0bn (was 1,755.0); OP Y429.0bn (was 432.0); NP Y326.0bn unch; DPS Y80 (was 38)"
+   },
+   "src": "Fujikura 2Q FY26 slides, 10-Nov-26"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Telecom sales",
+   "v": {
+    "2Q27": "317,100"
+   },
+   "src": "Fujikura 2Q FY26 slides (10-Nov-26), Y bn converted to Y mn"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Electronics sales",
+   "v": {
+    "2Q27": "45,600"
+   },
+   "src": "Fujikura 2Q FY26 slides (10-Nov-26), Y bn converted to Y mn"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Automotive sales",
+   "v": {
+    "2Q27": "51,200"
+   },
+   "src": "Fujikura 2Q FY26 slides (10-Nov-26), Y bn converted to Y mn"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Power Systems sales",
+   "v": {
+    "2Q27": "47,500"
+   },
+   "src": "Fujikura 2Q FY26 slides (10-Nov-26), Y bn converted to Y mn"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Real Estate sales",
+   "v": {
+    "2Q27": "2,800"
+   },
+   "src": "Fujikura 2Q FY26 slides (10-Nov-26), Y bn converted to Y mn"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Telecom operating profit",
+   "v": {
+    "2Q27": "119,700"
+   },
+   "src": "Fujikura 2Q FY26 slides (10-Nov-26), Y bn converted to Y mn"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Electronics operating profit",
+   "v": {
+    "2Q27": "4,200"
+   },
+   "src": "Fujikura 2Q FY26 slides (10-Nov-26), Y bn converted to Y mn"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Automotive operating profit",
+   "v": {
+    "2Q27": "600"
+   },
+   "src": "Fujikura 2Q FY26 slides (10-Nov-26), Y bn converted to Y mn"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Power Systems operating profit",
+   "v": {
+    "2Q27": "5,300"
+   },
+   "src": "Fujikura 2Q FY26 slides (10-Nov-26), Y bn converted to Y mn"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Real Estate operating profit",
+   "v": {
+    "2Q27": "1,400"
+   },
+   "src": "Fujikura 2Q FY26 slides (10-Nov-26), Y bn converted to Y mn"
+  }
+ ],
+ "hide": [
+  "\\(5.5%\\)"
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX)).*",
+   "level": 1
+  }
+ ]
+}

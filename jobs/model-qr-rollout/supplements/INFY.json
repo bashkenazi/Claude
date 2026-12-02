@@ -1,0 +1,523 @@
+{
+ "notes": "No reporting change. QR tab has no revenue by business segment or geography: both filed from the IFRS segment note (4 quarters available). Q2 FY27: revenue $5,145M (+1.5% y/y, +1.2% q/q cc), op. margin 21.0%, EPS $0.20, FCF $928M; AI 10.5% of revenue; large deals $5.2B (62% net new). FY27 guide revised to 1-2% cc, margin 20-22%. Model estimates look stale vs the guide: 3Q27E $5,349M (+4.9% y/y) and FY27E $20,921M (+3.8%) vs VA $5,167M / guide-implied ~$20,458M.",
+ "hide": [
+  "Sales & Support"
+ ],
+ "rows": [
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Financial Services",
+   "v": {
+    "1Q26": "1,379",
+    "2Q26": "1,406",
+    "1Q27": "1,419",
+    "2Q27": "1,439"
+   },
+   "src": "Infosys IFRS interim reports Q1/Q2 FY27 (23-Jul, 23-Oct-26), segment note 2.15.1, US$ M, prior-year columns"
+  },
+  {
+   "section": "Segments",
+   "after": "Financial Services \\(filed\\)",
+   "kind": "sub",
+   "label": "Financial Services y/y",
+   "calc": {
+    "op": "yy",
+    "of": "Financial Services \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "Financial Services \\(filed\\)",
+   "kind": "sub",
+   "label": "Financial Services % of revenue",
+   "calc": {
+    "op": "share",
+    "of": "Financial Services \\(filed\\)",
+    "den": "Total Revenue.*"
+   }
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Manufacturing",
+   "v": {
+    "1Q26": "795",
+    "2Q26": "838",
+    "1Q27": "809",
+    "2Q27": "827"
+   },
+   "src": "Infosys IFRS interim reports Q1/Q2 FY27 (23-Jul, 23-Oct-26), segment note 2.15.1, US$ M, prior-year columns"
+  },
+  {
+   "section": "Segments",
+   "after": "Manufacturing \\(filed\\)",
+   "kind": "sub",
+   "label": "Manufacturing y/y",
+   "calc": {
+    "op": "yy",
+    "of": "Manufacturing \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "Manufacturing \\(filed\\)",
+   "kind": "sub",
+   "label": "Manufacturing % of revenue",
+   "calc": {
+    "op": "share",
+    "of": "Manufacturing \\(filed\\)",
+    "den": "Total Revenue.*"
+   }
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Energy, Utilities, Resources & Services",
+   "v": {
+    "1Q26": "671",
+    "2Q26": "678",
+    "1Q27": "680",
+    "2Q27": "729"
+   },
+   "src": "Infosys IFRS interim reports Q1/Q2 FY27 (23-Jul, 23-Oct-26), segment note 2.15.1, US$ M, prior-year columns"
+  },
+  {
+   "section": "Segments",
+   "after": "Energy, Utilities, Resources & Services \\(filed\\)",
+   "kind": "sub",
+   "label": "Energy, Utilities, Resources & Services y/y",
+   "calc": {
+    "op": "yy",
+    "of": "Energy, Utilities, Resources & Services \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "Energy, Utilities, Resources & Services \\(filed\\)",
+   "kind": "sub",
+   "label": "Energy, Utilities, Resources & Services % of revenue",
+   "calc": {
+    "op": "share",
+    "of": "Energy, Utilities, Resources & Services \\(filed\\)",
+    "den": "Total Revenue.*"
+   }
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Retail",
+   "v": {
+    "1Q26": "660",
+    "2Q26": "643",
+    "1Q27": "651",
+    "2Q27": "592"
+   },
+   "src": "Infosys IFRS interim reports Q1/Q2 FY27 (23-Jul, 23-Oct-26), segment note 2.15.1, US$ M, prior-year columns"
+  },
+  {
+   "section": "Segments",
+   "after": "Retail \\(filed\\)",
+   "kind": "sub",
+   "label": "Retail y/y",
+   "calc": {
+    "op": "yy",
+    "of": "Retail \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "Retail \\(filed\\)",
+   "kind": "sub",
+   "label": "Retail % of revenue",
+   "calc": {
+    "op": "share",
+    "of": "Retail \\(filed\\)",
+    "den": "Total Revenue.*"
+   }
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Communication",
+   "v": {
+    "1Q26": "596",
+    "2Q26": "616",
+    "1Q27": "610",
+    "2Q27": "642"
+   },
+   "src": "Infosys IFRS interim reports Q1/Q2 FY27 (23-Jul, 23-Oct-26), segment note 2.15.1, US$ M, prior-year columns"
+  },
+  {
+   "section": "Segments",
+   "after": "Communication \\(filed\\)",
+   "kind": "sub",
+   "label": "Communication y/y",
+   "calc": {
+    "op": "yy",
+    "of": "Communication \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "Communication \\(filed\\)",
+   "kind": "sub",
+   "label": "Communication % of revenue",
+   "calc": {
+    "op": "share",
+    "of": "Communication \\(filed\\)",
+    "den": "Total Revenue.*"
+   }
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Life Sciences",
+   "v": {
+    "1Q26": "321",
+    "2Q26": "327",
+    "1Q27": "405",
+    "2Q27": "433"
+   },
+   "src": "Infosys IFRS interim reports Q1/Q2 FY27 (23-Jul, 23-Oct-26), segment note 2.15.1, US$ M, prior-year columns"
+  },
+  {
+   "section": "Segments",
+   "after": "Life Sciences \\(filed\\)",
+   "kind": "sub",
+   "label": "Life Sciences y/y",
+   "calc": {
+    "op": "yy",
+    "of": "Life Sciences \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "Life Sciences \\(filed\\)",
+   "kind": "sub",
+   "label": "Life Sciences % of revenue",
+   "calc": {
+    "op": "share",
+    "of": "Life Sciences \\(filed\\)",
+    "den": "Total Revenue.*"
+   }
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Hi-Tech",
+   "v": {
+    "1Q26": "385",
+    "2Q26": "422",
+    "1Q27": "391",
+    "2Q27": "348"
+   },
+   "src": "Infosys IFRS interim reports Q1/Q2 FY27 (23-Jul, 23-Oct-26), segment note 2.15.1, US$ M, prior-year columns"
+  },
+  {
+   "section": "Segments",
+   "after": "Hi-Tech \\(filed\\)",
+   "kind": "sub",
+   "label": "Hi-Tech y/y",
+   "calc": {
+    "op": "yy",
+    "of": "Hi-Tech \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "Hi-Tech \\(filed\\)",
+   "kind": "sub",
+   "label": "Hi-Tech % of revenue",
+   "calc": {
+    "op": "share",
+    "of": "Hi-Tech \\(filed\\)",
+    "den": "Total Revenue.*"
+   }
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "All other segments",
+   "v": {
+    "1Q26": "134",
+    "2Q26": "146",
+    "1Q27": "117",
+    "2Q27": "135"
+   },
+   "src": "Infosys IFRS interim reports Q1/Q2 FY27 (23-Jul, 23-Oct-26), segment note 2.15.1, US$ M, prior-year columns"
+  },
+  {
+   "section": "Segments",
+   "after": "All other segments \\(filed\\)",
+   "kind": "sub",
+   "label": "All other segments y/y",
+   "calc": {
+    "op": "yy",
+    "of": "All other segments \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "All other segments \\(filed\\)",
+   "kind": "sub",
+   "label": "All other segments % of revenue",
+   "calc": {
+    "op": "share",
+    "of": "All other segments \\(filed\\)",
+    "den": "Total Revenue.*"
+   }
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "North America (geo)",
+   "v": {
+    "1Q26": "2,789",
+    "2Q26": "2,856",
+    "1Q27": "2,864",
+    "2Q27": "2,810"
+   },
+   "src": "Infosys IFRS interim reports Q1/Q2 FY27 (23-Jul, 23-Oct-26), segment note 2.15.1, US$ M, prior-year columns"
+  },
+  {
+   "section": "Segments",
+   "after": "North America \\(geo\\) \\(filed\\)",
+   "kind": "sub",
+   "label": "North America y/y",
+   "calc": {
+    "op": "yy",
+    "of": "North America \\(geo\\) \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "North America \\(geo\\) \\(filed\\)",
+   "kind": "sub",
+   "label": "North America % of revenue",
+   "calc": {
+    "op": "share",
+    "of": "North America \\(geo\\) \\(filed\\)",
+    "den": "Total Revenue.*"
+   }
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Europe (geo)",
+   "v": {
+    "1Q26": "1,559",
+    "2Q26": "1,611",
+    "1Q27": "1,634",
+    "2Q27": "1,674"
+   },
+   "src": "Infosys IFRS interim reports Q1/Q2 FY27 (23-Jul, 23-Oct-26), segment note 2.15.1, US$ M, prior-year columns"
+  },
+  {
+   "section": "Segments",
+   "after": "Europe \\(geo\\) \\(filed\\)",
+   "kind": "sub",
+   "label": "Europe y/y",
+   "calc": {
+    "op": "yy",
+    "of": "Europe \\(geo\\) \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "Europe \\(geo\\) \\(filed\\)",
+   "kind": "sub",
+   "label": "Europe % of revenue",
+   "calc": {
+    "op": "share",
+    "of": "Europe \\(geo\\) \\(filed\\)",
+    "den": "Total Revenue.*"
+   }
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "India (geo)",
+   "v": {
+    "1Q26": "142",
+    "2Q26": "158",
+    "1Q27": "125",
+    "2Q27": "142"
+   },
+   "src": "Infosys IFRS interim reports Q1/Q2 FY27 (23-Jul, 23-Oct-26), segment note 2.15.1, US$ M, prior-year columns"
+  },
+  {
+   "section": "Segments",
+   "after": "India \\(geo\\) \\(filed\\)",
+   "kind": "sub",
+   "label": "India y/y",
+   "calc": {
+    "op": "yy",
+    "of": "India \\(geo\\) \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "India \\(geo\\) \\(filed\\)",
+   "kind": "sub",
+   "label": "India % of revenue",
+   "calc": {
+    "op": "share",
+    "of": "India \\(geo\\) \\(filed\\)",
+    "den": "Total Revenue.*"
+   }
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Rest of the world (geo)",
+   "v": {
+    "1Q26": "451",
+    "2Q26": "451",
+    "1Q27": "459",
+    "2Q27": "519"
+   },
+   "src": "Infosys IFRS interim reports Q1/Q2 FY27 (23-Jul, 23-Oct-26), segment note 2.15.1, US$ M, prior-year columns"
+  },
+  {
+   "section": "Segments",
+   "after": "Rest of the world \\(geo\\) \\(filed\\)",
+   "kind": "sub",
+   "label": "Rest of the world y/y",
+   "calc": {
+    "op": "yy",
+    "of": "Rest of the world \\(geo\\) \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "Rest of the world \\(geo\\) \\(filed\\)",
+   "kind": "sub",
+   "label": "Rest of the world % of revenue",
+   "calc": {
+    "op": "share",
+    "of": "Rest of the world \\(geo\\) \\(filed\\)",
+    "den": "Total Revenue.*"
+   }
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "AI revenue % of revenue",
+   "v": {
+    "1Q27": "8.2%",
+    "2Q27": "10.5% (+29% q/q)"
+   },
+   "src": "Infosys Q2 FY27 release and call (23-Oct-26)"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "Large deal TCV ($bn) / % net new",
+   "v": {
+    "2Q27": "5.2 / 62% (19 deals)"
+   },
+   "src": "Infosys Q2 FY27 release and call (23-Oct-26): incl. >$2B 7-yr net new FS mega deal (>1pt to FY28 growth, transition from 2H Q4) and $1B FS renewal; H1 TCV $8.8B +28%"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY27 revenue guide cc (mgmt)",
+   "v": {
+    "2Q27": "1-2% (revised)"
+   },
+   "src": "Infosys Q2 FY27 release and call (23-Oct-26); op. margin guide 20-22% retained; ETR 29-30%",
+   "after": "Total Revenue.*"
+  },
+  {
+   "section": "Cash flow",
+   "kind": "main",
+   "label": "Cash & equivalents",
+   "v": {
+    "2Q27": "4,700 (debt-free)"
+   },
+   "src": "Infosys Q2 FY27 release and call (23-Oct-26)"
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue.*",
+   "kind": "gd",
+   "label": "Consensus (VA)",
+   "v": {
+    "1Q26": "4,838",
+    "2Q26": "5,053",
+    "3Q26": "5,089",
+    "4Q26": "5,064",
+    "1Q27": "5,126",
+    "2Q27": "5,166",
+    "3Q27": "5,166",
+    "4Q27": "5,086",
+    "1Q28": "5,158",
+    "2Q28": "5,253"
+   },
+   "src": "Visible Alpha consensus: Revenue ($) (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue.*",
+   "kind": "gd",
+   "label": "Consensus y/y (VA)",
+   "v": {
+    "1Q27": "3.8%",
+    "2Q27": "1.8%",
+    "3Q27": "1.3%",
+    "4Q27": "0.9%",
+    "1Q28": "1.5%",
+    "2Q28": "2.1%"
+   },
+   "src": "Visible Alpha consensus: Revenue ($) (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue.*",
+   "kind": "gd",
+   "label": "Beat vs consensus (VA)",
+   "v": {
+    "1Q26": "2.1%",
+    "2Q26": "0.5%",
+    "3Q26": "0.2%",
+    "4Q26": "(0.5%)",
+    "1Q27": "(0.9%)",
+    "2Q27": "(0.4%)"
+   },
+   "src": "Visible Alpha consensus: Revenue ($) (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  }
+ ],
+ "headers": [
+  {
+   "section": "Segments",
+   "before": "Financial Services \\(filed\\)",
+   "label": "Revenue by business segment"
+  },
+  {
+   "section": "Segments",
+   "before": "North America \\(geo\\) \\(filed\\)",
+   "label": "Revenue by geography"
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": ".*\\(filed\\)",
+   "level": 1
+  },
+  {
+   "section": "Segments",
+   "label": "(Onsite Revenue|Offshore Revenue)",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "PF (Sales & ops|G&A)",
+   "level": 1
+  }
+ ]
+}

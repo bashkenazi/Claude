@@ -1,0 +1,216 @@
+{
+ "notes": "Rolled to 3Q26 from the 28-Oct-26 slides (Component KRW1,883.0bn, Package KRW939.0bn, Optics KRW941.3bn; total KRW3,763.3bn, OP KRW691.0bn). Claude-template tab carries segment revenue only (no total, margins or EPS); total revenue filed from reported figures. No segment change. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "main",
+   "label": "Total revenue",
+   "v": {
+    "4Q24": "2,492",
+    "1Q25": "2,739",
+    "2Q25": "2,785",
+    "3Q25": "2,889",
+    "4Q25": "2,902",
+    "1Q26": "3,209",
+    "2Q26": "3,457",
+    "3Q26": "3,763",
+    "FY24": "10,294",
+    "FY25": "11,314"
+   },
+   "src": "Samsung Electro-Mechanics reported sales (KRW bn; Visible Alpha actuals, 3Q26 per 28-Oct-26 slides)"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "sub",
+   "label": "Total revenue y/y",
+   "calc": {
+    "op": "yy",
+    "of": "Total revenue \\(filed\\)"
+   },
+   "after": "Total revenue \\(filed\\)"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "sub",
+   "label": "Total revenue q/q",
+   "calc": {
+    "op": "qq",
+    "of": "Total revenue \\(filed\\)"
+   },
+   "after": "Total revenue \\(filed\\)"
+  },
+  {
+   "section": "Operating income",
+   "kind": "main",
+   "label": "Operating profit",
+   "v": {
+    "3Q26": "691.0"
+   },
+   "src": "SEMCO Q3 26 slides (28-Oct-26): OP KRW691.0bn (18.4%)"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Outlook (mgmt)",
+   "v": {
+    "3Q26": "Qualitative: AI-datacenter MLCC and package-substrate demand strong; capacity adds on schedule; slim camera module for a flagship phone"
+   },
+   "src": "SEMCO Q3 26 slides, 28-Oct-26",
+   "after": "Total revenue \\(filed\\)"
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total revenue \\(filed\\)",
+   "kind": "gd",
+   "label": "Consensus (VA)",
+   "v": {
+    "FY24": "10,190",
+    "FY25": "11,272",
+    "FY26": "14,512",
+    "FY27": "20,634",
+    "FY28": "28,817",
+    "FY29": "33,721",
+    "1Q24": "2,422",
+    "2Q24": "2,373",
+    "3Q24": "2,629",
+    "4Q24": "2,373",
+    "1Q25": "2,684",
+    "2Q25": "2,730",
+    "3Q25": "2,862",
+    "4Q25": "2,865",
+    "1Q26": "3,123",
+    "2Q26": "3,314",
+    "3Q26": "3,827",
+    "4Q26": "4,108",
+    "1Q27": "4,545",
+    "2Q27": "4,969",
+    "3Q27": "5,650",
+    "4Q27": "5,822",
+    "1Q28": "6,270",
+    "2Q28": "6,817",
+    "3Q28": "7,688",
+    "4Q28": "8,041",
+    "1Q29": "8,218",
+    "2Q29": "8,329",
+    "3Q29": "8,586",
+    "4Q29": "8,588"
+   },
+   "src": "Visible Alpha consensus: Total revenue (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total revenue \\(filed\\)",
+   "kind": "gd",
+   "label": "Consensus y/y (VA)",
+   "v": {
+    "FY25": "9.5%",
+    "FY26": "28.3%",
+    "FY27": "42.2%",
+    "FY28": "39.7%",
+    "FY29": "17.0%",
+    "1Q25": "2.7%",
+    "2Q25": "6.1%",
+    "3Q25": "9.4%",
+    "4Q25": "14.9%",
+    "1Q26": "14.0%",
+    "2Q26": "19.0%",
+    "3Q26": "32.5%",
+    "4Q26": "41.6%",
+    "1Q27": "41.6%",
+    "2Q27": "43.7%",
+    "3Q27": "50.1%",
+    "4Q27": "41.7%",
+    "1Q28": "38.0%",
+    "2Q28": "37.2%",
+    "3Q28": "36.1%",
+    "4Q28": "38.1%",
+    "1Q29": "31.1%",
+    "2Q29": "22.2%",
+    "3Q29": "11.7%",
+    "4Q29": "6.8%"
+   },
+   "src": "Visible Alpha consensus: Total revenue (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total revenue \\(filed\\)",
+   "kind": "gd",
+   "label": "Beat vs consensus (VA)",
+   "v": {
+    "FY24": "1.0%",
+    "FY25": "0.4%",
+    "1Q24": "7.9%",
+    "2Q24": "8.4%",
+    "3Q24": "(0.5%)",
+    "4Q24": "5.0%",
+    "1Q25": "2.0%",
+    "2Q25": "2.0%",
+    "3Q25": "1.0%",
+    "4Q25": "1.3%",
+    "1Q26": "2.8%",
+    "2Q26": "4.3%",
+    "3Q26": "(1.7%)"
+   },
+   "src": "Visible Alpha consensus: Total revenue (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  }
+ ],
+ "hide": [
+  "not disclosed"
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX)).*",
+   "level": 1
+  },
+  {
+   "section": "Revenue & guidance",
+   "label": "Total revenue - [^-]*",
+   "level": 1
+  },
+  {
+   "section": "Revenue & guidance",
+   "label": "Total revenue - .* - .*",
+   "level": 2
+  }
+ ],
+ "hide_main": [
+  {
+   "label": "Total revenue - Component solution",
+   "nth": 2
+  }
+ ],
+ "roll": {
+  "last_reported": "3Q26",
+  "src": "SEMCO Q3 26 slides (28-Oct-26)",
+  "actuals": [
+   {
+    "label": "Total revenue - Component solution",
+    "nth": 1,
+    "v": {
+     "3Q26": "1,883"
+    }
+   },
+   {
+    "label": "Total revenue - Module solution",
+    "v": {
+     "3Q26": "941"
+    }
+   },
+   {
+    "label": "Total revenue - Substrate solution",
+    "v": {
+     "3Q26": "939"
+    }
+   }
+  ]
+ }
+}

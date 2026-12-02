@@ -1,0 +1,33 @@
+{
+ "notes": "No recast; new KPI annualized AI revenue $3.1B (>10% of rev). Q2 FY27 rev $7,642M (+2.8% y/y cc, +0.5% q/q cc), OM 24%, TCV $9.6B, headcount 598,056. No guidance; MHP acquisition ~50bp margin hit in H2. VA lines not added (model already carries USD and INR consensus). ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Outlook (mgmt)",
+   "v": {
+    "2Q27": "No guidance. AI annualized rev $3.1B; MHP deal ~50bp H2 margin hit; LT margin 26-28%"
+   },
+   "src": "TCS Q2 FY27 call, 8-Oct-26"
+  }
+ ],
+ "hide": [
+  "Assumed Renewal Rate",
+  "LTM S&M",
+  "LTM PF S&M",
+  "Total Billings/PF S&M",
+  "PF S&M/Total Billings"
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

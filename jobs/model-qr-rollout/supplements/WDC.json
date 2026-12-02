@@ -1,0 +1,60 @@
+{
+ "notes": "No recast. The connector cut the segment rows. Q1 FY27 rev $4.4B (Cloud $3.9B), GM 58.1%, OM 49.1%, EPS $4.64, FCF $1.4B. Q2 guide rev $5.1B +/-$100M, GM 60-61%, EPS $5.80 +/-$0.20. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "1Q27": "2Q27: rev $5.1B +/-$100M; GM 60-61%; opex $400-410M; EPS $5.80 +/-$0.20"
+   },
+   "src": "Western Digital Q1 FY27 call, 22-Oct-26"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Cloud",
+   "v": {
+    "1Q27": "3,900"
+   },
+   "src": "Western Digital Q1 FY27 call (22-Oct-26)"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Client",
+   "v": {
+    "1Q27": "320"
+   },
+   "src": "Western Digital Q1 FY27 call (22-Oct-26)"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Consumer",
+   "v": {
+    "1Q27": "193"
+   },
+   "src": "Western Digital Q1 FY27 call (22-Oct-26)"
+  }
+ ],
+ "hide": [
+  "Assumed Renewal Rate",
+  "LTM S&M",
+  "LTM PF S&M",
+  "Total Billings/PF S&M",
+  "PF S&M/Total Billings"
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

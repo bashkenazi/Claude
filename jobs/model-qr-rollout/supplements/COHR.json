@@ -1,0 +1,235 @@
+{
+ "notes": "Segments are Datacenter & Communications and Industrial (since FY26, recast); effective 1 Jul 2026 some business units moved between them (not recast, $141M goodwill moved to D&C). Old Networking/Materials/Lasers rows, old end-market Industrial/Instrumentation/Electronics, the triple 'Industrial' label and misplaced GM-guide rows are hidden and re-added with clear labels. Q1 FY27: D&C $1,951.7M (+79% y/y), segment profit $508.7M; Industrial $418.6M, profit $121.7M; DC +85% y/y, Comms +84%; customer prepayments $333M (vs $63M); PhotonLink LTA ~$20B over 5 yrs (ramp early CY28); CY27 booked out. Q2 FY27 guide revenue $2.55-2.75B, GM 40-42% (model shows 38-40%), opex $430-450M (model 300-320), EPS $2.28-2.48; first $3B quarter by end FY27, $4B in FY28, FY27 growth >60%.",
+ "hide": [
+  "Networking",
+  "Materials",
+  "Lasers",
+  "Industrial",
+  "Instrumentation",
+  "Electronics",
+  "Datacenter & Communications",
+  "Korea\\+Japan",
+  "Microelectronics",
+  "OEM components & Instrumentation",
+  "Datacom – ex-800Gb",
+  "qq bps",
+  "St forward Q",
+  "Revenue"
+ ],
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Revenue targets (mgmt)",
+   "v": {
+    "4Q27": "first ~3,000 quarter by end FY27",
+    "FY27": "pro forma growth >60%",
+    "FY28": "first 4,000 quarter in FY28"
+   },
+   "src": "Coherent Q1 FY27 call 2026-11-04"
+  },
+  {
+   "section": "Segments",
+   "after": "Datacenter and Communications",
+   "kind": "main",
+   "label": "Industrial (segment revenue)",
+   "v": {
+    "2Q25": "530.1",
+    "3Q25": "529.2",
+    "4Q25": "511.1",
+    "1Q26": "491.4",
+    "2Q26": "477.7",
+    "3Q26": "444.0",
+    "4Q26": "430.5",
+    "1Q27": "418.6",
+    "FY25": "2,054.9",
+    "FY26": "1,843.6",
+    "2Q27": "423",
+    "3Q27": "427",
+    "4Q27": "431",
+    "1Q28": "436",
+    "FY27": "1,700",
+    "FY28": "1,769",
+    "FY29": "1,841"
+   },
+   "src": "Coherent 10-Q Q2/Q3 FY26, Q1 FY27; Q4 FY26 earnings release (Table 5); estimates 2Q27+ from the SRS model Industrial row"
+  },
+  {
+   "section": "Segments",
+   "after": "Industrial \\(segment revenue\\) \\(filed\\)",
+   "kind": "sub",
+   "label": "Industrial y/y",
+   "calc": {
+    "op": "yy",
+    "of": "Industrial \\(segment revenue\\) \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "Industrial \\(segment revenue\\) \\(filed\\)",
+   "kind": "sub",
+   "label": "Industrial q/q",
+   "calc": {
+    "op": "qq",
+    "of": "Industrial \\(segment revenue\\) \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "Industrial \\(segment revenue\\) \\(filed\\)",
+   "kind": "sub",
+   "label": "Industrial % of revenue",
+   "calc": {
+    "op": "share",
+    "of": "Industrial \\(segment revenue\\) \\(filed\\)",
+    "den": "Total Revenue"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "Industrial \\(segment revenue\\) \\(filed\\)",
+   "kind": "main",
+   "label": "D&C segment profit",
+   "v": {
+    "2Q25": "212.5",
+    "3Q25": "233.0",
+    "1Q26": "269.3",
+    "2Q26": "306.4",
+    "3Q26": "347.6",
+    "1Q27": "508.7"
+   },
+   "src": "Coherent 10-Q Q2/Q3 FY26, Q1 FY27 segment note"
+  },
+  {
+   "section": "Segments",
+   "after": "D&C segment profit \\(filed\\)",
+   "kind": "sub",
+   "label": "D&C segment margin",
+   "calc": {
+    "op": "share",
+    "of": "D&C segment profit \\(filed\\)",
+    "den": "Datacenter and Communications"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "D&C segment profit \\(filed\\)",
+   "kind": "main",
+   "label": "Industrial segment profit",
+   "v": {
+    "2Q25": "116.3",
+    "3Q25": "114.7",
+    "1Q26": "116.6",
+    "2Q26": "111.8",
+    "3Q26": "100.6",
+    "1Q27": "121.7"
+   },
+   "src": "Coherent 10-Q Q2/Q3 FY26, Q1 FY27 segment note"
+  },
+  {
+   "section": "Segments",
+   "after": "Industrial segment profit \\(filed\\)",
+   "kind": "sub",
+   "label": "Industrial segment margin",
+   "calc": {
+    "op": "share",
+    "of": "Industrial segment profit \\(filed\\)",
+    "den": "Industrial \\(segment revenue\\) \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "Datacenter",
+   "kind": "main",
+   "label": "Datacenter / Communications growth (mgmt)",
+   "v": {
+    "1Q27": "DC +17% q/q, +85% y/y; Comms +34% q/q, +84% y/y"
+   },
+   "src": "Coherent Q1 FY27 call and slides 2026-11-04"
+  },
+  {
+   "section": "Billings, RPO & ARR",
+   "kind": "main",
+   "label": "Customer prepayments (contract liabilities)",
+   "v": {
+    "4Q26": "48 current + 15 non-current",
+    "1Q27": "333 (172 current + 161 non-current)"
+   },
+   "src": "Coherent Q1 FY27 10-Q 2026-11-04"
+  },
+  {
+   "section": "Billings, RPO & ARR",
+   "kind": "main",
+   "label": "LTAs / order visibility (mgmt)",
+   "v": {
+    "1Q27": "PhotonLink LTA ~20,000 over 5 yrs, ramp early CY28 (on top of NVIDIA LTA, Mar-26); CY27 booked out, booking CY28"
+   },
+   "src": "Coherent Q1 FY27 call and slides 2026-11-04"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "CPO / PhotonLink revenue (mgmt)",
+   "v": {
+    "3Q27": ">100 in Mar-27 quarter; >250/quarter before end CY27"
+   },
+   "src": "Coherent Q1 FY27 call 2026-11-04"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "Capex",
+   "v": {
+    "1Q26": "104",
+    "4Q26": "556",
+    "1Q27": "776",
+    "2Q27": "up q/q (mgmt)"
+   },
+   "src": "Coherent Q1 FY27 call 2026-11-04"
+  },
+  {
+   "section": "Gross profit",
+   "after": "PF Gross Profit",
+   "kind": "gd",
+   "label": "Q-guide PF gross margin (mgmt)",
+   "v": {
+    "1Q27": "39.5%-41.5%",
+    "2Q27": "40.0%-42.0%"
+   },
+   "src": "Coherent Q4 FY26 release 2026-08-12; Q1 FY27 slides 2026-11-04"
+  },
+  {
+   "section": "Gross profit",
+   "after": "PF Gross Profit",
+   "kind": "gd",
+   "label": "GM target (mgmt)",
+   "v": {
+    "FY29": "first quarter >45% before end CY28 (prior LT >42%)"
+   },
+   "src": "Coherent Q1 FY27 call 2026-11-04"
+  },
+  {
+   "section": "Operating expenses",
+   "after": "Total PF Operating Expenses",
+   "kind": "gd",
+   "label": "Q-guide PF opex (mgmt; model 2Q27 300-320 stale)",
+   "v": {
+    "1Q27": "400-420",
+    "2Q27": "430-450"
+   },
+   "src": "Coherent Q4 FY26 release 2026-08-12; Q1 FY27 call 2026-11-04"
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Q-guide PF EPS (mgmt; model 2Q27 $1.10-1.30 stale)",
+   "v": {
+    "1Q27": "$1.85-$2.05",
+    "2Q27": "$2.28-$2.48"
+   },
+   "src": "Coherent Q4 FY26 release 2026-08-12; Q1 FY27 call 2026-11-04"
+  }
+ ]
+}

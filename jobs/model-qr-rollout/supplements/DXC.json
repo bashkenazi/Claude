@@ -1,0 +1,139 @@
+{
+ "notes": "No recast (CES, GIS, Insurance). FY27 lowered: organic rev -5% to -5.5%, adj EBIT margin 5.75-6.25%, EPS $2.25-2.50, FCF ~$600M; Q3 organic ~-6%, EPS ~$0.55. VA has no EPS series. 113 rows cut. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "2Q27": "3Q27: organic rev ~-6% (CES down MSD, GIS down HSD); adj EBIT margin ~6%; EPS ~$0.55"
+   },
+   "src": "DXC Q2 FY27 call, 29-Oct-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "2Q27": "FY27 (lowered): organic rev -5% to -5.5%; adj EBIT margin 5.75-6.25%; EPS $2.25-2.50; FCF ~$600M"
+   },
+   "src": "DXC Q2 FY27 call, 29-Oct-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Reported 2Q27 (mgmt)",
+   "v": {
+    "2Q27": "Rev $3.0B (-4%); adj EBIT margin 6.2%; EPS $0.67; CES -3.3%, GIS -10%, Insurance +23% (one-off); book-to-bill 0.8 (TTM 1.0)"
+   },
+   "src": "DXC Q2 FY27 call, 29-Oct-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus (VA)",
+   "v": {
+    "1Q24": "3,551",
+    "2Q24": "3,441",
+    "3Q24": "3,358",
+    "4Q24": "3,366",
+    "1Q25": "3,146",
+    "2Q25": "3,199",
+    "3Q25": "3,253",
+    "4Q25": "3,139",
+    "1Q26": "3,084",
+    "2Q26": "3,173",
+    "3Q26": "3,196",
+    "4Q26": "3,143",
+    "1Q27": "2,987",
+    "2Q27": "2,996",
+    "3Q27": "2,974",
+    "4Q27": "2,930",
+    "1Q28": "2,892",
+    "2Q28": "2,937",
+    "3Q28": "2,909",
+    "4Q28": "2,894",
+    "FY24": "13,647",
+    "FY25": "12,841",
+    "FY26": "12,657",
+    "FY27": "11,937",
+    "FY28": "11,632",
+    "FY29": "11,709"
+   },
+   "src": "Visible Alpha consensus: Revenues (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus y/y (VA)",
+   "v": {
+    "1Q25": "(8.7%)",
+    "2Q25": "(6.9%)",
+    "3Q25": "(4.3%)",
+    "4Q25": "(7.3%)",
+    "1Q26": "(4.7%)",
+    "2Q26": "(2.1%)",
+    "3Q26": "(0.9%)",
+    "4Q26": "(0.8%)",
+    "1Q27": "(5.5%)",
+    "2Q27": "(5.2%)",
+    "3Q27": "(6.9%)",
+    "4Q27": "(6.4%)",
+    "1Q28": "(3.6%)",
+    "2Q28": "(3.2%)",
+    "3Q28": "(2.2%)",
+    "4Q28": "(1.2%)",
+    "FY25": "(6.0%)",
+    "FY26": "(1.7%)",
+    "FY27": "(5.6%)",
+    "FY28": "(2.6%)",
+    "FY29": "0.7%"
+   },
+   "src": "Visible Alpha consensus: Revenues (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Beat vs consensus (VA)",
+   "v": {
+    "1Q24": "(3.0%)",
+    "2Q24": "(0.1%)",
+    "3Q24": "1.2%",
+    "4Q24": "0.6%",
+    "1Q25": "2.9%",
+    "2Q25": "1.3%",
+    "3Q25": "(0.9%)",
+    "4Q25": "0.9%",
+    "1Q26": "2.4%",
+    "2Q26": "(0.4%)",
+    "3Q26": "(0.1%)",
+    "4Q26": "(0.4%)",
+    "1Q27": "0.4%",
+    "2Q27": "1.3%",
+    "FY24": "0.1%",
+    "FY25": "0.2%",
+    "FY26": "(0.1%)"
+   },
+   "src": "Visible Alpha consensus: Revenues (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  }
+ ],
+ "hide": [],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

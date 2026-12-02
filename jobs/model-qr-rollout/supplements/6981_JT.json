@@ -1,0 +1,191 @@
+{
+ "notes": "Claude-template tab: only the product-revenue block is readable (516 rows cut; no total revenue, profit or EPS rows). Rolled to 2Q27 (Jul-Sep 26) for Capacitors and Inductors & EMI filters from the 30-Oct-26 deck; total revenue filed. FY (Mar-27) forecast raised to rev Y2,260bn, OP Y520bn, NP Y396bn; Capacitors Y1,276.2bn (+10.3% vs July plan). MLCC line is a VA estimate (not disclosed). Repeated guidance-block labels hidden. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "main",
+   "label": "Total revenue",
+   "v": {
+    "2Q25": "461.8",
+    "3Q25": "448.0",
+    "4Q25": "411.9",
+    "1Q26": "416.2",
+    "2Q26": "486.6",
+    "3Q26": "467.5",
+    "4Q26": "460.6",
+    "1Q27": "502.3",
+    "2Q27": "588.5",
+    "FY25": "1,743.4",
+    "FY26": "1,830.9"
+   },
+   "src": "Murata quarterly results (company reported, via Visible Alpha reported net sales); 2Q27 from 2Q FY26 deck 30-Oct-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total revenue \\(filed\\)",
+   "kind": "sub",
+   "label": "Total revenue y/y",
+   "calc": {
+    "op": "yy",
+    "of": "Total revenue \\(filed\\)"
+   },
+   "v": {},
+   "src": "calc"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Reported 2Q27",
+   "v": {
+    "2Q27": "Rev Y588.5bn; OP Y147.5bn (25.1%); NP Y104.8bn; Capacitors Y323.1bn; Inductors/EMI Y70.7bn; HF & comms modules Y112.3bn; Battery & power Y43.9bn; Functional devices Y33.2bn; Others Y5.3bn"
+   },
+   "src": "Murata 2Q FY26 results deck, 30-Oct-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "2Q27": "FY Mar-27 (Oct forecast): rev Y2,260.0bn; OP Y520.0bn; NP Y396.0bn; Capacitors Y1,276.2bn; Inductors/EMI Y274.3bn; HF/comms Y379.7bn; Battery & power Y184.2bn; Functional Y122.0bn; FX 155 Y/$ from 3Q"
+   },
+   "src": "Murata 2Q FY26 results deck, 30-Oct-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total revenue \\(filed\\)",
+   "kind": "gd",
+   "label": "Consensus (VA)",
+   "v": {
+    "1Q24": "366",
+    "2Q24": "439",
+    "3Q24": "431",
+    "4Q24": "375",
+    "1Q25": "406",
+    "2Q25": "463",
+    "3Q25": "457",
+    "4Q25": "401",
+    "1Q26": "409",
+    "2Q26": "440",
+    "3Q26": "448",
+    "4Q26": "435",
+    "1Q27": "468",
+    "2Q27": "555",
+    "3Q27": "581",
+    "4Q27": "585",
+    "1Q28": "546",
+    "2Q28": "623",
+    "3Q28": "624",
+    "4Q28": "695",
+    "FY24": "1,625",
+    "FY25": "1,731",
+    "FY26": "1,806",
+    "FY27": "2,253",
+    "FY28": "2,676",
+    "FY29": "3,087"
+   },
+   "src": "Visible Alpha consensus: Net sales (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total revenue \\(filed\\)",
+   "kind": "gd",
+   "label": "Consensus y/y (VA)",
+   "v": {
+    "1Q25": "10.3%",
+    "2Q25": "4.6%",
+    "3Q25": "4.1%",
+    "4Q25": "2.6%",
+    "1Q26": "(3.0%)",
+    "2Q26": "(4.6%)",
+    "3Q26": "(0.0%)",
+    "4Q26": "5.7%",
+    "1Q27": "12.5%",
+    "2Q27": "14.0%",
+    "3Q27": "24.2%",
+    "4Q27": "27.0%",
+    "1Q28": "8.6%",
+    "2Q28": "5.9%",
+    "3Q28": "7.5%",
+    "4Q28": "18.8%",
+    "FY25": "5.5%",
+    "FY26": "3.6%",
+    "FY27": "23.0%",
+    "FY28": "18.8%",
+    "FY29": "15.4%"
+   },
+   "src": "Visible Alpha consensus: Net sales (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total revenue \\(filed\\)",
+   "kind": "gd",
+   "label": "Beat vs consensus (VA)",
+   "v": {
+    "1Q24": "0.6%",
+    "2Q24": "0.7%",
+    "3Q24": "1.9%",
+    "4Q24": "4.2%",
+    "1Q25": "4.0%",
+    "2Q25": "(0.2%)",
+    "3Q25": "(2.1%)",
+    "4Q25": "2.8%",
+    "1Q26": "1.8%",
+    "2Q26": "10.5%",
+    "3Q26": "4.4%",
+    "4Q26": "5.8%",
+    "1Q27": "7.2%",
+    "2Q27": "6.1%",
+    "FY24": "1.0%",
+    "FY25": "0.7%",
+    "FY26": "1.4%"
+   },
+   "src": "Visible Alpha consensus: Net sales (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  }
+ ],
+ "hide": [
+  "not disclosed"
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ],
+ "roll": {
+  "last_reported": "2Q27",
+  "src": "Murata 2Q FY26 results deck (30-Oct-26)",
+  "actuals": [
+   {
+    "label": "Sales - Capacitors",
+    "v": {
+     "2Q27": "323"
+    }
+   },
+   {
+    "label": "Sales - Inductors and EMI filters",
+    "v": {
+     "2Q27": "71"
+    }
+   }
+  ]
+ },
+ "hide_main": [
+  {
+   "label": "Sales - Capacitors",
+   "nth": 2
+  },
+  {
+   "label": "Sales - Multilayer ceramic capacitors \\(MLCC\\)",
+   "nth": 2
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "notes": "No recast (Mindsprint 1 month). Model label for total revenue shortened in the read. IT services revenue (the guided line) sits in Segments. Q2 FY27 IT services rev $2.61B (+0.6% y/y cc), OM 16.5%, EPS INR 3.23. Q3 guide $2.571-2.625B (-1.5% to +0.5% cc q/q). VA lines not added (VA is INR; model is USD). ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "2Q27": "3Q27: IT services rev $2.571-2.625B (-1.5% to +0.5% cc q/q)"
+   },
+   "src": "Wipro Q2 FY27 call, 15-Oct-26"
+  }
+ ],
+ "hide": [
+  "Assumed Renewal Rate",
+  "LTM S&M",
+  "LTM PF S&M",
+  "Total Billings/PF S&M",
+  "PF S&M/Total Billings"
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

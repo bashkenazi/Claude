@@ -1,0 +1,171 @@
+{
+ "notes": "EUR mn (sheet title says $mm). Model ties to 3Q26 (revenue \u20ac1,159M +44% cc vs \u20ac1,100M guide mid; GM 52.0%; OPM 33.4%; EPS \u20ac6.42 vs VA-reported \u20ac6.27) and carries the 4Q26 guide (\u20ac1.23bn \u00b15% cc). No reporting-basis change. FY26 ~+35% cc (equipment >+40%), GM ~52%, SG&A ~8%; 2027 revenue >\u20ac5.7bn cc (2030 target three years early), SG&A <7%. Backlog disclosed only with Q4. Model EPS sat in Commentary and is moved to EPS. Empty placeholder rows (AD25 targets, regions, F/L and memory splits), the negative duplicate 'Net sales' row and a broken implied-guide calc are hidden. Model VA rows kept; VA EPS added.",
+ "hide": [
+  "AD25 Target",
+  "Net sales for the quarter",
+  "FX-effect for the quarter",
+  "United States",
+  "Europe",
+  "Asia",
+  "F/L/others EUR mn",
+  "F/L/Other %sales",
+  "Memory EUR mn",
+  "Memory %equip rev"
+ ],
+ "hide_sub": [
+  {
+   "label": "Implied rest-of-year revenue.*"
+  },
+  {
+   "section": "Commentary",
+   "label": "(AD25 Target \u00b7 .*|PF SG&A \u00b7 AD25 Target|PF R&D \u00b7 AD25 Target|Book-to-bill.*|F/L/Other %sales \u00b7 (Leading Edge|Power/Analog, Other|Outlook))"
+  },
+  {
+   "section": "Commentary",
+   "label": "Total Revenue.*",
+   "nth": 3
+  }
+ ],
+ "rows": [
+  {
+   "section": "EPS",
+   "kind": "main",
+   "label": "PF Diluted EPS",
+   "v": {
+    "4Q24": "\u20ac4.69",
+    "1Q25": "\u20ac3.91",
+    "2Q25": "\u20ac3.50",
+    "3Q25": "\u20ac4.20",
+    "4Q25": "\u20ac3.45",
+    "1Q26": "\u20ac5.01",
+    "2Q26": "\u20ac5.96",
+    "3Q26": "\u20ac6.42",
+    "4Q26": "\u20ac7.46",
+    "1Q27": "\u20ac7.77",
+    "2Q27": "\u20ac8.69",
+    "3Q27": "\u20ac9.82",
+    "FY24": "\u20ac14.35",
+    "FY25": "\u20ac15.06",
+    "FY26": "\u20ac24.85",
+    "FY27": "\u20ac37.09",
+    "FY28": "\u20ac48.03"
+   },
+   "src": "SRS model EPS row (moved from Commentary)"
+  },
+  {
+   "section": "Commentary",
+   "kind": "note",
+   "label": "Guidance \u00b7 Q3 call",
+   "v": {
+    "3Q26": "4Q26 rev \u20ac1.23bn \u00b15% cc; FY26 ~+35% cc (equipment >+40%), GM ~52%, SG&A ~8%, capex >\u20ac250m; 2027 rev >\u20ac5.7bn cc (WFE >+30%), SG&A <7%; new \u20ac300m buyback"
+   },
+   "src": "ASM International Q3 2026 earnings call (28-Oct-26), Quartr"
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS \\(filed\\)",
+   "kind": "gd",
+   "label": "Consensus EPS (VA)",
+   "v": {
+    "1Q24": "\u20ac2.57",
+    "2Q24": "\u20ac3.19",
+    "3Q24": "\u20ac3.43",
+    "4Q24": "\u20ac3.49",
+    "1Q25": "\u20ac3.91",
+    "2Q25": "\u20ac3.94",
+    "3Q25": "\u20ac3.52",
+    "4Q25": "\u20ac2.85",
+    "1Q26": "\u20ac4.10",
+    "2Q26": "\u20ac5.43",
+    "3Q26": "\u20ac6.08",
+    "4Q26": "\u20ac7.19",
+    "1Q27": "\u20ac7.59",
+    "2Q27": "\u20ac8.20",
+    "3Q27": "\u20ac9.11",
+    "4Q27": "\u20ac10.02",
+    "1Q28": "\u20ac9.46",
+    "2Q28": "\u20ac10.02",
+    "3Q28": "\u20ac10.94",
+    "4Q28": "\u20ac12.30",
+    "FY24": "\u20ac13.13",
+    "FY25": "\u20ac13.84",
+    "FY26": "\u20ac24.09",
+    "FY27": "\u20ac34.93",
+    "FY28": "\u20ac43.42"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS \\(filed\\)",
+   "kind": "gd",
+   "label": "Consensus EPS y/y (VA)",
+   "v": {
+    "1Q25": "11.6%",
+    "2Q25": "22.7%",
+    "3Q25": "36.0%",
+    "4Q25": "(37.8%)",
+    "2Q26": "32.5%",
+    "3Q26": "(22.3%)",
+    "4Q26": "112.6%",
+    "1Q27": "56.1%",
+    "2Q27": "41.3%",
+    "3Q27": "45.2%",
+    "4Q27": "39.4%",
+    "1Q28": "24.7%",
+    "2Q28": "22.2%",
+    "3Q28": "20.1%",
+    "4Q28": "22.8%",
+    "FY25": "(0.4%)",
+    "FY26": "63.8%",
+    "FY27": "45.0%",
+    "FY28": "24.3%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS \\(filed\\)",
+   "kind": "gd",
+   "label": "Beat vs consensus EPS (VA)",
+   "v": {
+    "1Q24": "36.4%",
+    "2Q24": "0.5%",
+    "3Q24": "(24.6%)",
+    "4Q24": "31.3%",
+    "1Q25": "(115.1%)",
+    "2Q25": "4.1%",
+    "3Q25": "122.0%",
+    "4Q25": "18.6%",
+    "1Q26": "18.5%",
+    "2Q26": "6.7%",
+    "3Q26": "3.2%",
+    "FY24": "5.8%",
+    "FY25": "6.3%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  }
+ ],
+ "headers": [
+  {
+   "section": "Segments",
+   "before": "Equipment sales",
+   "label": "Revenue by type"
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(Equipment sales|Spares & services sales|Non-China Equipment Sales|China equipment Sales)",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "PF (SG&A|R&D)",
+   "level": 1
+  }
+ ]
+}

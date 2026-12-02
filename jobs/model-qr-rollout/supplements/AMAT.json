@@ -1,0 +1,55 @@
+{
+ "notes": "October FYE. Model ties to Q4 FY26 (revenue $10.41B +53% y/y vs $10.25B guide; GM 50.6%; EPS $4.16) and carries the Q1 FY27 guide ($11.1B \u00b1$0.5B; Semi Systems ~$8.7B, AGS ~$2.0B, Other ~$400M, GM ~50.8%, opex ~$1.7B, EPS $4.35 \u00b1$0.20). No reporting-basis change for FY27; 'Other' (largest part display, >$500M in Q4) to be modelled at ~$400M/quarter, so the model's 1Q27E Display $276M plus Other $507M looks high vs that guide. CY26 Semi Systems >40%, CY27 WFE >30% with AMAT to outperform; AGS ~15% growth. Model consensus (VA) rows kept.",
+ "hide": [],
+ "hide_sub": [
+  {
+   "label": "SRS vs VA margin \\(calc\\)",
+   "parent": "PF EBITDA"
+  }
+ ],
+ "rows": [
+  {
+   "section": "Commentary",
+   "kind": "note",
+   "label": "Guidance \u00b7 Q4 FY26 call",
+   "v": {
+    "4Q26": "Q1 FY27 rev $11.1B \u00b1$0.5B (Semi ~$8.7B, AGS ~$2.0B, Other ~$0.4B), GM ~50.8%, opex ~$1.7B, EPS $4.35 \u00b1$0.20; CY26 Semi Systems >40%; CY27 WFE >30%, AMAT to outperform; China <25% in 2027"
+   },
+   "src": "Applied Materials Q4 FY26 earnings call (12-Nov-26), Quartr"
+  }
+ ],
+ "headers": [
+  {
+   "section": "Segments",
+   "before": "Semiconductor Systems.*",
+   "label": "Revenue by segment"
+  },
+  {
+   "section": "Segments",
+   "before": "Foundry/logic",
+   "label": "Semi Systems revenue by end market"
+  },
+  {
+   "section": "Segments",
+   "before": "China",
+   "label": "Revenue by region"
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(Foundry/logic|Foundry\\+Logic %system sales|DRAM|Flash)",
+   "level": 2
+  },
+  {
+   "section": "Segments",
+   "label": "(Semiconductor Systems.*|Applied Global Services.*|Display and Adjacent Market.*|Other \\(restatment in Q1'26\\)|China|Taiwan|Japan|Korea|Southeast Asia|United States|Europe)",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "PF (R&D|G&A|S&M)",
+   "level": 1
+  }
+ ]
+}

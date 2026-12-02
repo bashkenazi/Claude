@@ -1,0 +1,42 @@
+{
+ "notes": "No recast; Epiq and Swiss Tech Group closed (in guide), Ophir Optics pending. Q3 rev $1.2B (+60%; DCN 41%), GM 24.8%, OM 17.4%, EPS $1.46. Q4 guide $1.42-1.44B, EPS $1.77-1.83. FY26 $4.47-4.49B, EPS $4.97-5.03. Prelim FY27 $6.5-6.75B, EPS $8.10-8.90. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "3Q26": "4Q26: sales $1.42-1.44B; EPS $1.77-1.83 (DCN ~49%, A&D ~31%)"
+   },
+   "src": "TTM Q3 26 call, 22-Oct-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "3Q26": "FY26: sales $4.47-4.49B, EPS $4.97-5.03. FY27 prelim: sales $6.5-6.75B, EPS $8.10-8.90, GM and EBITDA margin +>200bp"
+   },
+   "src": "TTM Q3 26 call, 22-Oct-26"
+  }
+ ],
+ "hide": [
+  "Assumed Renewal Rate",
+  "LTM S&M",
+  "LTM PF S&M",
+  "Total Billings/PF S&M",
+  "PF S&M/Total Billings"
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

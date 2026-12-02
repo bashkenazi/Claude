@@ -1,0 +1,128 @@
+{
+ "notes": "NT$ mn. Model carries 3Q26 actuals (revenue 60,885 +142% y/y, GM 37.7%, OP 18,687 / 30.7%, EPS 40.44 diluted vs 40.47 basic). The company reports only growth rates by segment (Infrastructure, Mobile Device, Auto/Ind/Others); the model's segment dollars are SRS estimates (its 3Q26 Infrastructure +170% y/y vs reported +176%; Auto +60% vs Auto/Ind/Others +105%). No company guidance. Capacity plan 5.85M sheets/month (2026) to 8.70M (2027).",
+ "hide": [],
+ "rows": [
+  {
+   "section": "Segments",
+   "kind": "sub",
+   "label": "Infrastructure growth (reported)",
+   "v": {
+    "3Q26": "+32% q/q, +176% y/y"
+   },
+   "src": "Elite Material 3Q26 results presentation (28-Oct-26): market share gains in high-end materials",
+   "after": "Infrastructure"
+  },
+  {
+   "section": "Segments",
+   "kind": "sub",
+   "label": "Mobile Device growth (reported)",
+   "v": {
+    "3Q26": "+16% q/q, +51% y/y"
+   },
+   "src": "Elite Material 3Q26 results presentation (28-Oct-26)",
+   "after": "Handset"
+  },
+  {
+   "section": "Segments",
+   "kind": "sub",
+   "label": "Auto/Ind/Others growth (reported)",
+   "v": {
+    "3Q26": "+25% q/q, +105% y/y"
+   },
+   "src": "Elite Material 3Q26 results presentation (28-Oct-26)",
+   "after": "Auto"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "Laminate capacity (M sheets/month)",
+   "v": {
+    "FY26": "5.85",
+    "FY27": "8.70",
+    "FY28": "10.45"
+   },
+   "src": "Elite Material 3Q26 results presentation (28-Oct-26): 2029 11.95M, 2030 15.25M; 2027 adds Kunshan 1.20M, Zhongshan 1.20M, Guanyin 0.30M, Penang 0.15M"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "Market share (Prismark, 2025)",
+   "v": {
+    "FY25": "CCL 16.2% (#1); HSD 38.6%; HDI mSAP 70%"
+   },
+   "src": "Elite Material 3Q26 results presentation (28-Oct-26)"
+  },
+  {
+   "section": "EPS",
+   "kind": "main",
+   "label": "Net income (reported)",
+   "v": {
+    "3Q25": "3,964",
+    "2Q26": "9,872",
+    "3Q26": "14,499"
+   },
+   "src": "Elite Material 3Q26 results presentation (28-Oct-26)"
+  },
+  {
+   "section": "EPS",
+   "kind": "main",
+   "label": "ROE (reported)",
+   "v": {
+    "3Q25": "39.3%",
+    "2Q26": "74.3%",
+    "3Q26": "88.0%"
+   },
+   "src": "Elite Material 3Q26 results presentation (28-Oct-26)"
+  },
+  {
+   "section": "Cash flow",
+   "kind": "main",
+   "label": "Net debt (reported)",
+   "v": {
+    "3Q25": "3,305",
+    "2Q26": "5,297",
+    "3Q26": "14,605"
+   },
+   "src": "Elite Material 3Q26 results presentation (28-Oct-26): short + long-term debt less cash (3Q26 21,837 + 22,447 - 29,679)"
+  }
+ ],
+ "headers": [
+  {
+   "section": "Segments",
+   "before": "iPhone",
+   "label": "Revenue by application (SRS estimates)"
+  },
+  {
+   "section": "Segments",
+   "before": "Taiwan",
+   "label": "Revenue by geography"
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(iPhone|Non iPhone)",
+   "level": 2
+  },
+  {
+   "section": "Segments",
+   "label": "(Switch|General server|Others \\(e\\.g\\. LEO\\))",
+   "level": 2
+  },
+  {
+   "section": "Segments",
+   "label": "(Handset|Infrastructure|Auto|Others|Taiwan|China|Other countries)",
+   "level": 1
+  },
+  {
+   "section": "KPIs",
+   "label": "AI server",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "PF (S&M|R&D|G&A)",
+   "level": 1
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "notes": "No segment recast (new multi-year subscription licence disclosure). Q2 FY27 rev $3,724M (+2.3% q/q, +2.6% y/y cc), EBIT 18.2% (19% ex restructuring). FY27 guide: services 3-4%, company 2.5-4% cc (now incl. inorganic), EBIT 17.5-18.5%. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "2Q27": "FY27: services 3-4% cc; company 2.5-4% cc (incl. inorganic 62/87bp); EBIT 17.5-18.5% (unch)"
+   },
+   "src": "HCLTech Q2 FY27 call, 12-Oct-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Reported 2Q27 (mgmt)",
+   "v": {
+    "2Q27": "Rev $3,724M (+2.3% q/q, +2.6% y/y cc); Services $3,442M; HCLSoftware $294M (-11.2% y/y); EBIT $377M (18.2%)"
+   },
+   "src": "HCLTech Q2 FY27 call, 12-Oct-26"
+  }
+ ],
+ "hide": [],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX)).*",
+   "level": 1
+  }
+ ]
+}

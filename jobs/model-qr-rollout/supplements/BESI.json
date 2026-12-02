@@ -1,0 +1,53 @@
+{
+ "notes": "EUR mn. Model ties to 3Q26 (revenue \u20ac283.4M +113.6% y/y, +13.4% q/q; orders \u20ac342.6M; GM 65.2%; net income \u20ac107.2M; EPS \u20ac1.33). The tab flags every quarter through 4Q27 as actual, so periods after 3Q26 were re-flagged as estimates in the read (values unchanged). Revenue guide rows are q/q % (model labels low/high swapped). No reporting-basis change; hybrid bonding YTD orders >2x FY25, 23 customers, >215 cumulative systems; no \u20ac HB figure disclosed (model HB lines are BofA-model estimates). Q4 guide revenue flat \u00b15% q/q, GM 63-65%, opex +5-10% q/q (one-off consulting); strategic review concludes early Jan-27. Model VA rows kept.",
+ "hide": [
+  "PF G&A",
+  "yy",
+  "SBC",
+  "SBC %sales"
+ ],
+ "hide_sub": [
+  {
+   "section": "Commentary",
+   "label": "(Calendar Quarter/Year|Actual/Estimates|Reporting Date|Fiscal Quarter/Year)"
+  },
+  {
+   "label": "SRS vs VA margin \\(calc\\)"
+  }
+ ],
+ "rows": [
+  {
+   "section": "Commentary",
+   "kind": "note",
+   "label": "Guidance \u00b7 Q3 call",
+   "v": {
+    "3Q26": "4Q26 revenue flat \u00b15% q/q, GM 63-65%, opex +5-10% q/q; HB YTD orders >2x FY25, 23 customers, >215 systems; GPU HB orders 2027, volume 2028; strategic review ends early Jan-27"
+   },
+   "src": "Besi Q3 2026 earnings call (22-Oct-26), Quartr"
+  }
+ ],
+ "headers": [
+  {
+   "section": "Segments",
+   "before": "Die Attach",
+   "label": "Revenue by product (SRS estimates)"
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(Die Attach|Packaging|Plating|HB Revenue)",
+   "level": 1
+  },
+  {
+   "section": "Revenue & guidance",
+   "label": "Sales ex-HB",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(SG&A|PF R&D)",
+   "level": 1
+  }
+ ]
+}

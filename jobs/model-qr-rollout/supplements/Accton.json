@@ -1,0 +1,48 @@
+{
+ "notes": "NT$ mn (sheet title says $mm). Model ties to 3Q26 (revenue 120,744 +65.5% y/y, GM 17.6%, OPM 13.4%); model EPS 23.27 vs reported 23.39. No reporting-basis change (same five product lines); 9M26 mix Switch 48% / Network Application 50%. No numeric guidance; >US$1bn 2026-27 capacity commitments (68% overseas, Singapore and US plants open 2027), 1.6T shipping since early 2026. Model VA lines kept. Stray '35%' growth row and ratio rows hidden.",
+ "hide": [
+  "35%",
+  "GAAP EBIT/PF EBIT",
+  "CFO/PF Net Income"
+ ],
+ "hide_sub": [
+  {
+   "label": "SRS vs VA margin \\(calc\\)"
+  }
+ ],
+ "rows": [
+  {
+   "section": "Commentary",
+   "kind": "note",
+   "label": "Outlook \u00b7 Nov-26 investor conference",
+   "v": {
+    "3Q26": "No numeric guide; >US$1bn 2026-27 capacity investment (68% overseas; Singapore, US plants 2027); 800G high volume, 1.6T shipping since early 2026; 9M26 Switch 48% of rev (FY25 35%)"
+   },
+   "src": "Accton 2026 investor conference deck and transcript (27-Nov-26), Quartr"
+  }
+ ],
+ "headers": [
+  {
+   "section": "Segments",
+   "before": "Switch",
+   "label": "Revenue by product"
+  },
+  {
+   "section": "Segments",
+   "before": "Americas",
+   "label": "Revenue by region"
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(Switch|Networking Applications|Metro Access Switch|Wireless|Others|Americas|Europe|APAC|Taiwan|Other)",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "PF (S&M|R&D|G&A)",
+   "level": 1
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "notes": "No recast; cellular modules held for sale (close expected 4Q FY27, included in guide). Q3 FY27 rev $423M (+58% y/y), adj GM 59.3%, OM 33.0%, EPS $1.17; data center $145M. Q4 (14-week) guide rev $480M +/-$5M, GM 58.9%, EPS $1.33 +/-$0.03. FY27 data center ~$520M, FY28 >$1B. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "3Q27": "4Q27 (14 wks): rev $480M +/-$5M; adj GM 58.9% +/-50bp; opex $123M +/-$2M; EPS $1.33 +/-$0.03"
+   },
+   "src": "Semtech Q3 FY27 call, 23-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "3Q27": "FY27 data center ~$520M (>2.3x FY26); FY28 data center >$1B"
+   },
+   "src": "Semtech Q3 FY27 call, 23-Nov-26"
+  }
+ ],
+ "hide": [
+  "27%",
+  "Assumed Renewal Rate",
+  "LTM S&M",
+  "LTM PF S&M",
+  "Total Billings/PF S&M",
+  "PF S&M/Total Billings"
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

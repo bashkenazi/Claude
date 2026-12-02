@@ -1,0 +1,1192 @@
+{
+ "notes": "Model not rolled for Q4 FY26 (8-K 2-Nov-26): revenue and gross profit already carried the actuals, opex/EBIT/EPS/cash flow did not; 4Q26 rolled from the 8-K. QR tab carries no revenue by product or geography: categories and reportable segments filed from 8-Ks. Q4 FY26: revenue $114.5B +12% (iPhone $57.6B +17%, Services $31.6B +10%), GM 47.9% incl. ~1pt tariff refunds, EPS $2.10. Q1 FY27 guide: revenue +7-10% y/y, Services +8-9%, GM 45-46% (memory), opex $20.4-20.8B, tax ~17%.",
+ "hide": [],
+ "roll": {
+  "last_reported": "4Q26",
+  "src": "Apple Q4 FY26 8-K and FY26 10-K (2-Nov-26); 4Q26 CFO/FCF = FY26 less nine-month YTD",
+  "actuals": [
+   {
+    "section": "Revenue & guidance",
+    "label": "Total Revenue",
+    "v": {
+     "4Q26": "114,477"
+    }
+   },
+   {
+    "section": "Revenue & guidance",
+    "kind": "gd",
+    "label": "Low",
+    "v": {
+     "1Q27": "7.0%"
+    }
+   },
+   {
+    "section": "Revenue & guidance",
+    "kind": "gd",
+    "label": "High",
+    "v": {
+     "1Q27": "10.0%"
+    }
+   },
+   {
+    "section": "Gross profit",
+    "label": "PF Gross Profit",
+    "v": {
+     "4Q26": "54,820"
+    }
+   },
+   {
+    "section": "Gross profit",
+    "label": "Gross Profit - Quarterly",
+    "v": {
+     "4Q26": "54,377"
+    }
+   },
+   {
+    "section": "Operating expenses",
+    "label": "PF SG&A",
+    "v": {
+     "4Q26": "7,459",
+     "FY26": "29,774"
+    }
+   },
+   {
+    "section": "Operating expenses",
+    "label": "PF R&D",
+    "v": {
+     "4Q26": "11,730",
+     "FY26": "45,765"
+    }
+   },
+   {
+    "section": "Operating expenses",
+    "label": "PF G&A",
+    "v": {
+     "4Q26": "0.0"
+    }
+   },
+   {
+    "section": "Operating expenses",
+    "label": "PF Total OPEX",
+    "v": {
+     "4Q26": "19,189",
+     "FY26": "75,539"
+    }
+   },
+   {
+    "section": "Operating income",
+    "label": "PF EBIT",
+    "v": {
+     "4Q26": "35,631",
+     "FY26": "158,063"
+    }
+   },
+   {
+    "section": "EPS",
+    "label": "PF Diluted EPS",
+    "v": {
+     "4Q26": "$2.10",
+     "FY26": "$8.98"
+    }
+   },
+   {
+    "section": "Cash flow",
+    "label": "CFO",
+    "v": {
+     "4Q26": "28,101",
+     "FY26": "145,097"
+    }
+   },
+   {
+    "section": "Cash flow",
+    "label": "FCF",
+    "v": {
+     "4Q26": "25,859",
+     "FY26": "136,056"
+    }
+   },
+   {
+    "section": "Commentary",
+    "kind": "note",
+    "label": "Total Revenue \u00b7 Guidance",
+    "v": {
+     "1Q27": "7-10% y/y"
+    }
+   },
+   {
+    "section": "Commentary",
+    "kind": "note",
+    "label": "PF Gross Profit \u00b7 Guidance margin-Quarterly",
+    "v": {
+     "1Q27": "45-46%"
+    }
+   },
+   {
+    "label": "Q - Total Revenue",
+    "v": {
+     "4Q26": "112,713",
+     "1Q27": "155,975"
+    },
+    "kind": "gd",
+    "section": "Revenue & guidance"
+   },
+   {
+    "label": "Beat %",
+    "v": {
+     "4Q26": "1.6%"
+    },
+    "kind": "gd",
+    "section": "Revenue & guidance"
+   },
+   {
+    "label": "Beat%",
+    "v": {
+     "4Q26": "0.8%"
+    },
+    "kind": "gd",
+    "section": "Gross profit"
+   },
+   {
+    "label": "Beat \\$",
+    "v": {
+     "4Q26": "443"
+    },
+    "kind": "gd",
+    "section": "Gross profit"
+   },
+   {
+    "label": "Beat% margin",
+    "v": {
+     "4Q26": "0.4%"
+    },
+    "kind": "gd",
+    "section": "Gross profit"
+   },
+   {
+    "label": "y/y growth",
+    "v": {
+     "FY26": "7.9%",
+     "4Q26": "5.8%"
+    },
+    "kind": "sub",
+    "section": "Operating expenses",
+    "nth": 1
+   },
+   {
+    "label": "% of sales",
+    "v": {
+     "FY26": "6.2%",
+     "4Q26": "6.5%"
+    },
+    "kind": "sub",
+    "section": "Operating expenses",
+    "nth": 1
+   },
+   {
+    "label": "y/y growth",
+    "v": {
+     "FY26": "32.5%",
+     "4Q26": "32.3%"
+    },
+    "kind": "sub",
+    "section": "Operating expenses",
+    "nth": 2
+   },
+   {
+    "label": "% of sales",
+    "v": {
+     "FY26": "9.6%",
+     "4Q26": "10.2%"
+    },
+    "kind": "sub",
+    "section": "Operating expenses",
+    "nth": 2
+   },
+   {
+    "label": "y/y growth",
+    "v": {
+     "FY26": "21.5%",
+     "4Q26": "20.6%"
+    },
+    "kind": "sub",
+    "section": "Operating expenses",
+    "nth": 4
+   },
+   {
+    "label": "% margin",
+    "v": {
+     "FY26": "33.0%",
+     "4Q26": "31.1%"
+    },
+    "kind": "sub",
+    "section": "Operating income",
+    "nth": 1
+   },
+   {
+    "label": "y/y growth",
+    "v": {
+     "FY26": "20.4%",
+     "4Q26": "13.5%"
+    },
+    "kind": "sub",
+    "section": "EPS",
+    "nth": 1
+   },
+   {
+    "label": "% margin",
+    "v": {
+     "FY26": "30.3%",
+     "4Q26": "24.5%"
+    },
+    "kind": "sub",
+    "section": "Cash flow",
+    "nth": 1
+   },
+   {
+    "label": "% margin",
+    "v": {
+     "FY26": "28.4%",
+     "4Q26": "22.6%"
+    },
+    "kind": "sub",
+    "section": "Cash flow",
+    "nth": 2
+   }
+  ]
+ },
+ "rows": [
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "iPhone",
+   "v": {
+    "1Q25": "69,138",
+    "2Q25": "46,841",
+    "3Q25": "44,582",
+    "4Q25": "49,025",
+    "1Q26": "85,269",
+    "2Q26": "56,994",
+    "3Q26": "54,252",
+    "4Q26": "57,583",
+    "FY25": "209,586",
+    "FY26": "254,098"
+   },
+   "src": "Apple 8-Ks Q2/Q3/Q4 FY26 (30-Apr, 30-Jul, 2-Nov-26) and FY26 10-K; 1Q = six-month YTD less 2Q"
+  },
+  {
+   "section": "Segments",
+   "after": "iPhone \\(filed\\)",
+   "kind": "sub",
+   "label": "iPhone y/y",
+   "calc": {
+    "op": "yy",
+    "of": "iPhone \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "iPhone \\(filed\\)",
+   "kind": "sub",
+   "label": "iPhone q/q",
+   "calc": {
+    "op": "qq",
+    "of": "iPhone \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "iPhone \\(filed\\)",
+   "kind": "sub",
+   "label": "iPhone % of revenue",
+   "calc": {
+    "op": "share",
+    "of": "iPhone \\(filed\\)",
+    "den": "Total Revenue"
+   }
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Mac",
+   "v": {
+    "1Q25": "8,987",
+    "2Q25": "7,949",
+    "3Q25": "8,046",
+    "4Q25": "8,726",
+    "1Q26": "8,386",
+    "2Q26": "8,399",
+    "3Q26": "10,352",
+    "4Q26": "10,792",
+    "FY25": "33,708",
+    "FY26": "37,929"
+   },
+   "src": "Apple 8-Ks Q2/Q3/Q4 FY26 (30-Apr, 30-Jul, 2-Nov-26) and FY26 10-K; 1Q = six-month YTD less 2Q"
+  },
+  {
+   "section": "Segments",
+   "after": "Mac \\(filed\\)",
+   "kind": "sub",
+   "label": "Mac y/y",
+   "calc": {
+    "op": "yy",
+    "of": "Mac \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "Mac \\(filed\\)",
+   "kind": "sub",
+   "label": "Mac q/q",
+   "calc": {
+    "op": "qq",
+    "of": "Mac \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "Mac \\(filed\\)",
+   "kind": "sub",
+   "label": "Mac % of revenue",
+   "calc": {
+    "op": "share",
+    "of": "Mac \\(filed\\)",
+    "den": "Total Revenue"
+   }
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "iPad",
+   "v": {
+    "1Q25": "8,088",
+    "2Q25": "6,402",
+    "3Q25": "6,581",
+    "4Q25": "6,952",
+    "1Q26": "8,595",
+    "2Q26": "6,914",
+    "3Q26": "6,191",
+    "4Q26": "6,229",
+    "FY25": "28,023",
+    "FY26": "27,929"
+   },
+   "src": "Apple 8-Ks Q2/Q3/Q4 FY26 (30-Apr, 30-Jul, 2-Nov-26) and FY26 10-K; 1Q = six-month YTD less 2Q"
+  },
+  {
+   "section": "Segments",
+   "after": "iPad \\(filed\\)",
+   "kind": "sub",
+   "label": "iPad y/y",
+   "calc": {
+    "op": "yy",
+    "of": "iPad \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "iPad \\(filed\\)",
+   "kind": "sub",
+   "label": "iPad q/q",
+   "calc": {
+    "op": "qq",
+    "of": "iPad \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "iPad \\(filed\\)",
+   "kind": "sub",
+   "label": "iPad % of revenue",
+   "calc": {
+    "op": "share",
+    "of": "iPad \\(filed\\)",
+    "den": "Total Revenue"
+   }
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Wearables, Home and Accessories",
+   "v": {
+    "1Q25": "11,747",
+    "2Q25": "7,522",
+    "3Q25": "7,404",
+    "4Q25": "9,013",
+    "1Q26": "11,493",
+    "2Q26": "7,901",
+    "3Q26": "7,883",
+    "4Q26": "8,300",
+    "FY25": "35,686",
+    "FY26": "35,577"
+   },
+   "src": "Apple 8-Ks Q2/Q3/Q4 FY26 (30-Apr, 30-Jul, 2-Nov-26) and FY26 10-K; 1Q = six-month YTD less 2Q"
+  },
+  {
+   "section": "Segments",
+   "after": "Wearables, Home and Accessories \\(filed\\)",
+   "kind": "sub",
+   "label": "Wearables, Home and Accessories y/y",
+   "calc": {
+    "op": "yy",
+    "of": "Wearables, Home and Accessories \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "Wearables, Home and Accessories \\(filed\\)",
+   "kind": "sub",
+   "label": "Wearables, Home and Accessories q/q",
+   "calc": {
+    "op": "qq",
+    "of": "Wearables, Home and Accessories \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "Wearables, Home and Accessories \\(filed\\)",
+   "kind": "sub",
+   "label": "Wearables, Home and Accessories % of revenue",
+   "calc": {
+    "op": "share",
+    "of": "Wearables, Home and Accessories \\(filed\\)",
+    "den": "Total Revenue"
+   }
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Services",
+   "v": {
+    "1Q25": "26,340",
+    "2Q25": "26,645",
+    "3Q25": "27,423",
+    "4Q25": "28,750",
+    "1Q26": "30,013",
+    "2Q26": "30,976",
+    "3Q26": "30,739",
+    "4Q26": "31,573",
+    "FY25": "109,158",
+    "FY26": "123,301"
+   },
+   "src": "Apple 8-Ks Q2/Q3/Q4 FY26 (30-Apr, 30-Jul, 2-Nov-26) and FY26 10-K; 1Q = six-month YTD less 2Q"
+  },
+  {
+   "section": "Segments",
+   "after": "Services \\(filed\\)",
+   "kind": "sub",
+   "label": "Services y/y",
+   "calc": {
+    "op": "yy",
+    "of": "Services \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "Services \\(filed\\)",
+   "kind": "sub",
+   "label": "Services q/q",
+   "calc": {
+    "op": "qq",
+    "of": "Services \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "Services \\(filed\\)",
+   "kind": "sub",
+   "label": "Services % of revenue",
+   "calc": {
+    "op": "share",
+    "of": "Services \\(filed\\)",
+    "den": "Total Revenue"
+   }
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Americas",
+   "v": {
+    "1Q25": "52,648",
+    "2Q25": "40,315",
+    "3Q25": "41,198",
+    "4Q25": "44,192",
+    "1Q26": "58,529",
+    "2Q26": "45,093",
+    "3Q26": "45,781",
+    "4Q26": "48,680",
+    "FY25": "178,353",
+    "FY26": "198,083"
+   },
+   "src": "Apple 8-Ks Q2/Q3/Q4 FY26 (30-Apr, 30-Jul, 2-Nov-26) and FY26 10-K; 1Q = six-month YTD less 2Q"
+  },
+  {
+   "section": "Segments",
+   "after": "Americas \\(filed\\)",
+   "kind": "sub",
+   "label": "Americas y/y",
+   "calc": {
+    "op": "yy",
+    "of": "Americas \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "Americas \\(filed\\)",
+   "kind": "sub",
+   "label": "Americas % of revenue",
+   "calc": {
+    "op": "share",
+    "of": "Americas \\(filed\\)",
+    "den": "Total Revenue"
+   }
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Europe",
+   "v": {
+    "1Q25": "33,861",
+    "2Q25": "24,454",
+    "3Q25": "24,014",
+    "4Q25": "28,703",
+    "1Q26": "38,146",
+    "2Q26": "28,055",
+    "3Q26": "29,395",
+    "4Q26": "32,008",
+    "FY25": "111,032",
+    "FY26": "127,604"
+   },
+   "src": "Apple 8-Ks Q2/Q3/Q4 FY26 (30-Apr, 30-Jul, 2-Nov-26) and FY26 10-K; 1Q = six-month YTD less 2Q"
+  },
+  {
+   "section": "Segments",
+   "after": "Europe \\(filed\\)",
+   "kind": "sub",
+   "label": "Europe y/y",
+   "calc": {
+    "op": "yy",
+    "of": "Europe \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "Europe \\(filed\\)",
+   "kind": "sub",
+   "label": "Europe % of revenue",
+   "calc": {
+    "op": "share",
+    "of": "Europe \\(filed\\)",
+    "den": "Total Revenue"
+   }
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Greater China",
+   "v": {
+    "1Q25": "18,513",
+    "2Q25": "16,002",
+    "3Q25": "15,369",
+    "4Q25": "14,493",
+    "1Q26": "25,526",
+    "2Q26": "20,497",
+    "3Q26": "18,816",
+    "4Q26": "17,539",
+    "FY25": "64,377",
+    "FY26": "82,378"
+   },
+   "src": "Apple 8-Ks Q2/Q3/Q4 FY26 (30-Apr, 30-Jul, 2-Nov-26) and FY26 10-K; 1Q = six-month YTD less 2Q"
+  },
+  {
+   "section": "Segments",
+   "after": "Greater China \\(filed\\)",
+   "kind": "sub",
+   "label": "Greater China y/y",
+   "calc": {
+    "op": "yy",
+    "of": "Greater China \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "Greater China \\(filed\\)",
+   "kind": "sub",
+   "label": "Greater China % of revenue",
+   "calc": {
+    "op": "share",
+    "of": "Greater China \\(filed\\)",
+    "den": "Total Revenue"
+   }
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Japan",
+   "v": {
+    "1Q25": "8,987",
+    "2Q25": "7,298",
+    "3Q25": "5,782",
+    "4Q25": "6,636",
+    "1Q26": "9,413",
+    "2Q26": "8,401",
+    "3Q26": "6,554",
+    "4Q26": "6,540",
+    "FY25": "28,703",
+    "FY26": "30,908"
+   },
+   "src": "Apple 8-Ks Q2/Q3/Q4 FY26 (30-Apr, 30-Jul, 2-Nov-26) and FY26 10-K; 1Q = six-month YTD less 2Q"
+  },
+  {
+   "section": "Segments",
+   "after": "Japan \\(filed\\)",
+   "kind": "sub",
+   "label": "Japan y/y",
+   "calc": {
+    "op": "yy",
+    "of": "Japan \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "Japan \\(filed\\)",
+   "kind": "sub",
+   "label": "Japan % of revenue",
+   "calc": {
+    "op": "share",
+    "of": "Japan \\(filed\\)",
+    "den": "Total Revenue"
+   }
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Rest of Asia Pacific",
+   "v": {
+    "1Q25": "10,291",
+    "2Q25": "7,290",
+    "3Q25": "7,673",
+    "4Q25": "8,442",
+    "1Q26": "12,142",
+    "2Q26": "9,138",
+    "3Q26": "8,871",
+    "4Q26": "9,710",
+    "FY25": "33,696",
+    "FY26": "39,861"
+   },
+   "src": "Apple 8-Ks Q2/Q3/Q4 FY26 (30-Apr, 30-Jul, 2-Nov-26) and FY26 10-K; 1Q = six-month YTD less 2Q"
+  },
+  {
+   "section": "Segments",
+   "after": "Rest of Asia Pacific \\(filed\\)",
+   "kind": "sub",
+   "label": "Rest of Asia Pacific y/y",
+   "calc": {
+    "op": "yy",
+    "of": "Rest of Asia Pacific \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "Rest of Asia Pacific \\(filed\\)",
+   "kind": "sub",
+   "label": "Rest of Asia Pacific % of revenue",
+   "calc": {
+    "op": "share",
+    "of": "Rest of Asia Pacific \\(filed\\)",
+    "den": "Total Revenue"
+   }
+  },
+  {
+   "section": "Gross profit",
+   "kind": "sub",
+   "label": "Products gross margin %",
+   "v": {
+    "4Q25": "36.2%",
+    "4Q26": "37.2%",
+    "FY25": "36.8%",
+    "FY26": "39.3%"
+   },
+   "src": "Q4 FY26 8-K: products net sales less products cost of sales (4Q25 26,697/73,716; 4Q26 30,840/82,904; FY25 112,887/307,003; FY26 139,659/355,533); 4Q26 incl. ~1pt tariff refund benefit",
+   "after": "PF Gross Profit"
+  },
+  {
+   "section": "Gross profit",
+   "kind": "sub",
+   "label": "Services gross margin %",
+   "v": {
+    "4Q25": "75.3%",
+    "4Q26": "76.0%",
+    "FY25": "75.4%",
+    "FY26": "76.2%"
+   },
+   "src": "Q4 FY26 8-K: services net sales less services cost of sales (4Q25 21,644/28,750; 4Q26 23,980/31,573; FY25 82,314/109,158; FY26 93,943/123,301)",
+   "after": "PF Gross Profit"
+  },
+  {
+   "section": "Gross profit",
+   "kind": "gd",
+   "label": "GM guide (mgmt)",
+   "v": {
+    "1Q27": "45-46%"
+   },
+   "src": "Q4 FY26 call 2-Nov-26: 45% to 46%, higher memory costs and Siri AI ramp costs",
+   "after": "PF Gross Profit"
+  },
+  {
+   "section": "Operating expenses",
+   "kind": "gd",
+   "label": "Opex guide (mgmt)",
+   "v": {
+    "1Q27": "20,400-20,800"
+   },
+   "src": "Q4 FY26 call: $20.4B to $20.8B (+11-13% y/y)",
+   "after": "PF Total OPEX"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "Active installed base (devices)",
+   "v": {
+    "4Q26": ">2.5bn"
+   },
+   "src": "Q4 FY26 call: over 2.5 billion active devices, all-time high"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "Paid subscriptions",
+   "v": {
+    "4Q26": ">1.5bn"
+   },
+   "src": "Q4 FY26 call"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "Siri requests per day",
+   "v": {
+    "4Q26": ">2.5bn"
+   },
+   "src": "Q4 FY26 call: Siri AI beta launched Sept (US English), 5 more languages Oct"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "Tariff refund benefit",
+   "v": {
+    "4Q26": "~1pt GM, $0.05 EPS"
+   },
+   "src": "Q4 FY26 call and 8-K"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "Greater China growth y/y (mgmt)",
+   "v": {
+    "4Q26": "+21% (record)",
+    "FY26": "+28%"
+   },
+   "src": "Q4 FY26 call"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "Services growth guide (mgmt)",
+   "v": {
+    "1Q27": "8-9% y/y"
+   },
+   "src": "Q4 FY26 call"
+  },
+  {
+   "section": "Cash flow",
+   "kind": "main",
+   "label": "Capex (payments for PP&E)",
+   "v": {
+    "4Q26": "2,242",
+    "FY25": "12,715",
+    "FY26": "9,041"
+   },
+   "src": "FY26 10-K / Q4 8-K cash flow (FY); 4Q26 = FY26 less nine-month YTD implied by the model; Apple does not split out finance leases"
+  },
+  {
+   "section": "Cash flow",
+   "kind": "main",
+   "label": "Cash & securities / debt",
+   "v": {
+    "4Q26": "137,000 / 80,000"
+   },
+   "src": "Q4 FY26 call: $137B cash and marketable securities, $80B debt; net cash neutral no longer a target"
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus (VA)",
+   "v": {
+    "1Q25": "124,376",
+    "2Q25": "94,724",
+    "3Q25": "89,541",
+    "4Q25": "101,687",
+    "1Q26": "138,111",
+    "2Q26": "109,342",
+    "3Q26": "108,199",
+    "4Q26": "113,576",
+    "1Q27": "156,762",
+    "2Q27": "124,970",
+    "3Q27": "120,615",
+    "4Q27": "125,082",
+    "FY25": "415,618",
+    "FY26": "477,378",
+    "FY27": "527,201",
+    "FY28": "567,359",
+    "FY29": "601,698"
+   },
+   "src": "Visible Alpha consensus: Total revenue (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus y/y (VA)",
+   "v": {
+    "1Q26": "11.1%",
+    "2Q26": "14.7%",
+    "3Q26": "15.1%",
+    "4Q26": "10.8%",
+    "1Q27": "9.0%",
+    "2Q27": "12.4%",
+    "3Q27": "10.2%",
+    "4Q27": "9.3%",
+    "FY26": "14.7%",
+    "FY27": "10.1%",
+    "FY28": "7.6%",
+    "FY29": "6.1%"
+   },
+   "src": "Visible Alpha consensus: Total revenue (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Beat vs consensus (VA)",
+   "v": {
+    "1Q25": "(0.1%)",
+    "2Q25": "0.7%",
+    "3Q25": "5.0%",
+    "4Q25": "0.8%",
+    "1Q26": "4.1%",
+    "2Q26": "1.7%",
+    "3Q26": "1.1%",
+    "4Q26": "0.8%",
+    "FY25": "0.1%",
+    "FY26": "0.3%"
+   },
+   "src": "Visible Alpha consensus: Total revenue (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Segments",
+   "after": "iPhone \\(filed\\)",
+   "kind": "gd",
+   "label": "Consensus (VA)",
+   "v": {
+    "1Q25": "70,727",
+    "2Q25": "46,303",
+    "3Q25": "40,447",
+    "4Q25": "49,314",
+    "1Q26": "78,600",
+    "2Q26": "56,470",
+    "3Q26": "53,109",
+    "4Q26": "56,413",
+    "1Q27": "93,854",
+    "2Q27": "67,216",
+    "3Q27": "61,593",
+    "4Q27": "63,894"
+   },
+   "src": "Visible Alpha consensus: Net sales - iPhone (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Segments",
+   "after": "iPhone \\(filed\\)",
+   "kind": "gd",
+   "label": "Consensus y/y (VA)",
+   "v": {
+    "1Q26": "13.7%",
+    "2Q26": "20.6%",
+    "3Q26": "19.1%",
+    "4Q26": "15.1%",
+    "1Q27": "10.1%",
+    "2Q27": "17.9%",
+    "3Q27": "13.5%",
+    "4Q27": "11.0%"
+   },
+   "src": "Visible Alpha consensus: Net sales - iPhone (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Segments",
+   "after": "iPhone \\(filed\\)",
+   "kind": "gd",
+   "label": "Beat vs consensus (VA)",
+   "v": {
+    "1Q25": "(2.2%)",
+    "2Q25": "1.2%",
+    "3Q25": "10.2%",
+    "4Q25": "(0.6%)",
+    "1Q26": "8.5%",
+    "2Q26": "0.9%",
+    "3Q26": "2.2%",
+    "4Q26": "2.1%"
+   },
+   "src": "Visible Alpha consensus: Net sales - iPhone (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Segments",
+   "after": "Services \\(filed\\)",
+   "kind": "gd",
+   "label": "Consensus (VA)",
+   "v": {
+    "1Q25": "26,062",
+    "2Q25": "26,708",
+    "3Q25": "26,810",
+    "4Q25": "28,222",
+    "1Q26": "30,057",
+    "2Q26": "30,327",
+    "3Q26": "31,389",
+    "4Q26": "31,695",
+    "1Q27": "32,643",
+    "2Q27": "33,699",
+    "3Q27": "33,762",
+    "4Q27": "34,726"
+   },
+   "src": "Visible Alpha consensus: Net sales - Services (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Segments",
+   "after": "Services \\(filed\\)",
+   "kind": "gd",
+   "label": "Consensus y/y (VA)",
+   "v": {
+    "1Q26": "14.1%",
+    "2Q26": "13.8%",
+    "3Q26": "14.5%",
+    "4Q26": "10.2%",
+    "1Q27": "8.8%",
+    "2Q27": "8.8%",
+    "3Q27": "9.8%",
+    "4Q27": "10.0%"
+   },
+   "src": "Visible Alpha consensus: Net sales - Services (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Segments",
+   "after": "Services \\(filed\\)",
+   "kind": "gd",
+   "label": "Beat vs consensus (VA)",
+   "v": {
+    "1Q25": "1.1%",
+    "2Q25": "(0.2%)",
+    "3Q25": "2.3%",
+    "4Q25": "1.9%",
+    "1Q26": "(0.1%)",
+    "2Q26": "2.1%",
+    "3Q26": "(2.1%)",
+    "4Q26": "(0.4%)"
+   },
+   "src": "Visible Alpha consensus: Net sales - Services (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Gross profit",
+   "after": "PF Gross Profit",
+   "kind": "gd",
+   "label": "Consensus GM (VA)",
+   "v": {
+    "1Q25": "46.5%",
+    "2Q25": "47.1%",
+    "3Q25": "46.0%",
+    "4Q25": "46.6%",
+    "1Q26": "47.5%",
+    "2Q26": "48.3%",
+    "3Q26": "48.0%",
+    "4Q26": "47.6%",
+    "1Q27": "45.6%",
+    "2Q27": "46.5%",
+    "3Q27": "46.8%",
+    "4Q27": "46.8%",
+    "FY25": "46.8%",
+    "FY26": "48.7%",
+    "FY27": "46.4%",
+    "FY28": "46.9%",
+    "FY29": "47.4%"
+   },
+   "src": "Visible Alpha consensus: Gross margin % (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Gross profit",
+   "after": "PF Gross Profit",
+   "kind": "gd",
+   "label": "Beat vs consensus GM (VA)",
+   "v": {
+    "1Q25": "+0.4pts",
+    "2Q25": "(0.1pts)",
+    "3Q25": "+0.4pts",
+    "4Q25": "+0.6pts",
+    "1Q26": "+0.7pts",
+    "2Q26": "+0.9pts",
+    "3Q26": "+2.1pts",
+    "4Q26": "+0.3pts",
+    "FY25": "+0.1pts",
+    "FY26": "+0.1pts"
+   },
+   "src": "Visible Alpha consensus: Gross margin % (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Operating income",
+   "after": "PF EBIT",
+   "kind": "gd",
+   "label": "Consensus op. margin (VA)",
+   "v": {
+    "1Q25": "34.2%",
+    "2Q25": "31.1%",
+    "3Q25": "28.9%",
+    "4Q25": "31.2%",
+    "1Q26": "34.3%",
+    "2Q26": "31.5%",
+    "3Q26": "30.5%",
+    "4Q26": "30.6%",
+    "1Q27": "32.5%",
+    "2Q27": "30.1%",
+    "3Q27": "29.6%",
+    "4Q27": "30.1%",
+    "FY25": "31.9%",
+    "FY26": "32.8%",
+    "FY27": "30.8%",
+    "FY28": "31.3%",
+    "FY29": "31.4%"
+   },
+   "src": "Visible Alpha consensus: Operating income/(loss) (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Operating income",
+   "after": "PF EBIT",
+   "kind": "gd",
+   "label": "Beat vs consensus op. margin (VA)",
+   "v": {
+    "1Q25": "+0.2pts",
+    "2Q25": "(0.0pts)",
+    "3Q25": "+1.1pts",
+    "4Q25": "+0.5pts",
+    "1Q26": "+1.1pts",
+    "2Q26": "+0.8pts",
+    "3Q26": "+2.1pts",
+    "4Q26": "+0.5pts",
+    "FY25": "+0.1pts",
+    "FY26": "+0.2pts"
+   },
+   "src": "Visible Alpha consensus: Operating income/(loss) (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS (VA)",
+   "v": {
+    "1Q25": "$2.35",
+    "2Q25": "$1.62",
+    "3Q25": "$1.44",
+    "4Q25": "$1.77",
+    "1Q26": "$2.67",
+    "2Q26": "$1.94",
+    "3Q26": "$1.87",
+    "4Q26": "$1.99",
+    "1Q27": "$2.92",
+    "2Q27": "$2.17",
+    "3Q27": "$2.07",
+    "4Q27": "$2.21",
+    "FY25": "$7.39",
+    "FY26": "$8.84",
+    "FY27": "$9.38",
+    "FY28": "$10.48",
+    "FY29": "$11.43"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS y/y (VA)",
+   "v": {
+    "1Q26": "11.2%",
+    "2Q26": "17.4%",
+    "3Q26": "19.1%",
+    "4Q26": "7.8%",
+    "1Q27": "2.9%",
+    "2Q27": "8.0%",
+    "3Q27": "2.6%",
+    "4Q27": "5.2%",
+    "FY26": "18.5%",
+    "FY27": "4.5%",
+    "FY28": "11.7%",
+    "FY29": "9.0%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Beat vs consensus EPS (VA)",
+   "v": {
+    "1Q25": "2.0%",
+    "2Q25": "1.5%",
+    "3Q25": "9.3%",
+    "4Q25": "4.4%",
+    "1Q26": "6.4%",
+    "2Q26": "3.8%",
+    "3Q26": "8.0%",
+    "4Q26": "5.3%",
+    "FY25": "0.9%",
+    "FY26": "1.6%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  }
+ ],
+ "headers": [
+  {
+   "section": "Segments",
+   "before": "iPhone \\(filed\\)",
+   "label": "Net sales by category"
+  },
+  {
+   "section": "Segments",
+   "before": "Americas \\(filed\\)",
+   "label": "Net sales by reportable segment"
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(iPhone|Mac|iPad|Wearables, Home and Accessories|Services|Americas|Europe|Greater China|Japan|Rest of Asia Pacific) \\(filed\\)",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "PF (SG&A|R&D|G&A)",
+   "level": 1
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "notes": "Model ties to 3Q26 (revenue $1.99B +0.2% y/y vs $2.0B guide mid; GM 18.3%; OPM 11.3%; EPS $0.76) and carries the 4Q26 guide ($1.9-2.0B, GM 18-19%, opex ~$140M, EPS $0.65-0.75). No reporting-basis change (four end markets; computing is the data-center proxy, +25% q/q, +37% y/y). FY26 capex ~$2.5B; 2027 capex step-up (Arizona, Korea, Vietnam) to be guided in Feb; computing >30% growth in 2026 and similar or higher in 2027. Model VA rows kept. Stray '24.0%' growth row, zero G&A row and empty FY-label notes hidden.",
+ "hide": [
+  "24\\.0%",
+  "PF G&A"
+ ],
+ "hide_sub": [
+  {
+   "label": "SRS vs VA margin \\(calc\\)"
+  },
+  {
+   "section": "Commentary",
+   "label": ".*\u00b7 (FY24|A- .*)"
+  }
+ ],
+ "rows": [
+  {
+   "section": "Commentary",
+   "kind": "note",
+   "label": "Guidance \u00b7 Q3 call",
+   "v": {
+    "3Q26": "4Q26 rev $1.9-2.0B, GM 18-19%, opex ~$140M, NI $160-185M, EPS $0.65-0.75; comms -HSD, auto/ind +LSD, consumer -mid-teens, computing +LDD q/q; FY26 capex ~$2.5B; computing 2027 growth >=30%"
+   },
+   "src": "Amkor Q3 2026 earnings call (26-Oct-26), Quartr"
+  }
+ ],
+ "headers": [
+  {
+   "section": "Segments",
+   "before": "Communications.*",
+   "label": "Revenue by end market"
+  },
+  {
+   "section": "Segments",
+   "before": "Advanced products",
+   "label": "Revenue by product type"
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(Communications.*|Computing.*|Automotive, Industrial.*|Consumer.*|Advanced products|Mainstream products)",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "PF (SG&A|R&D)",
+   "level": 1
+  }
+ ]
+}

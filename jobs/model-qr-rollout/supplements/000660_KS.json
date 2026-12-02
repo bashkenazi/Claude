@@ -1,0 +1,354 @@
+{
+ "notes": "KRW bn. Model carries Q3 2026 actuals but still flags 3Q26 as an estimate (rolled here). The QR tab has no estimates beyond 3Q26: 4Q26E and FY26E-FY28E are blank, so VA consensus is the only forward view shown. Q3 2026 (provisional): revenue KRW 104.6tn (+32% q/q, +328% y/y), GP 89.7tn (86%), OP 83.3tn (80%), EBITDA 87.7tn, net cash 98.7tn; DRAM 75% of revenue; HBM4 mass shipments began. Q4 guide: DRAM bits mid-20% q/q, NAND mid-single-digit; HBM4 to pass HBM3E in Q4. LTAs with 14 customers cover >50% of 2027-28 capacity.",
+ "hide": [
+  "qq",
+  "Total DRAM OP"
+ ],
+ "roll": {
+  "last_reported": "3Q26",
+  "src": "SK hynix Q3 2026 earnings deck and call (28-Oct-26), K-IFRS consolidated, provisional",
+  "actuals": [
+   {
+    "section": "Revenue & guidance",
+    "label": "Total Revenue",
+    "v": {
+     "3Q26": "104,615"
+    }
+   },
+   {
+    "section": "Segments",
+    "label": "DRAM revenue",
+    "v": {
+     "3Q26": "78,461"
+    }
+   },
+   {
+    "section": "Segments",
+    "label": "NAND revenue",
+    "v": {
+     "3Q26": "25,108"
+    }
+   },
+   {
+    "section": "Segments",
+    "label": "Book Value",
+    "v": {
+     "3Q26": "309,088"
+    }
+   },
+   {
+    "section": "Segments",
+    "label": "Book Value/share",
+    "v": {
+     "3Q26": "$428,100"
+    }
+   },
+   {
+    "section": "Gross profit",
+    "label": "Total Gross Profit",
+    "v": {
+     "3Q26": "89,652"
+    }
+   },
+   {
+    "section": "Operating expenses",
+    "label": "Selling and administrative expense",
+    "v": {
+     "3Q26": "6,319"
+    }
+   },
+   {
+    "section": "Operating expenses",
+    "label": "Opex",
+    "v": {
+     "3Q26": "6,319"
+    }
+   },
+   {
+    "section": "Operating income",
+    "label": "PF Operating Profit",
+    "v": {
+     "3Q26": "83,333"
+    }
+   },
+   {
+    "section": "Operating income",
+    "label": "PF EBITDA",
+    "v": {
+     "3Q26": "87,674"
+    }
+   },
+   {
+    "section": "EPS",
+    "label": "PF Diluted EPS",
+    "v": {
+     "3Q26": "$55,091"
+    }
+   },
+   {
+    "section": "Cash flow",
+    "label": "Net Cash flow from Operations",
+    "v": {
+     "3Q26": "54,781"
+    }
+   },
+   {
+    "section": "Cash flow",
+    "label": "PP&E Capex",
+    "v": {
+     "3Q26": "12,670"
+    }
+   },
+   {
+    "section": "Cash flow",
+    "label": "FCF",
+    "v": {
+     "3Q26": "42,111"
+    }
+   },
+   {
+    "section": "Cash flow",
+    "label": "FCF per share",
+    "v": {
+     "3Q26": "$58,325"
+    }
+   },
+   {
+    "section": "Cash flow",
+    "label": "Net Debt",
+    "v": {
+     "3Q26": "(98,661)"
+    }
+   },
+   {
+    "section": "Commentary",
+    "kind": "note",
+    "label": "Total DRAM Bits \\(Gb m\\) \u00b7 Given",
+    "v": {
+     "3Q26": "~10% q/q"
+    }
+   },
+   {
+    "section": "Commentary",
+    "kind": "note",
+    "label": "Total DRAM Bits \\(Gb m\\) \u00b7 Guidance",
+    "v": {
+     "4Q26": "mid-20% q/q"
+    }
+   }
+  ]
+ },
+ "rows": [
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Revenue mix DRAM / NAND",
+   "v": {
+    "2Q26": "DRAM 73%",
+    "3Q26": "DRAM 75% / NAND 24%"
+   },
+   "src": "SK hynix Q3 2026 earnings deck and call (28-Oct-26), K-IFRS consolidated, provisional"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "DRAM bit shipments q/q (reported)",
+   "v": {
+    "3Q26": "~+10%",
+    "4Q26": "mid-20% (guide)"
+   },
+   "src": "SK hynix Q3 2026 earnings deck and call (28-Oct-26), K-IFRS consolidated, provisional; server DDR5 shipments >+40% q/q"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "DRAM ASP q/q (reported)",
+   "v": {
+    "3Q26": "high-20% up"
+   },
+   "src": "SK hynix Q3 2026 earnings deck and call (28-Oct-26), K-IFRS consolidated, provisional"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "NAND bit shipments q/q (reported)",
+   "v": {
+    "3Q26": "slight decrease",
+    "4Q26": "mid-single-digit % (guide)"
+   },
+   "src": "SK hynix Q3 2026 earnings deck and call (28-Oct-26), K-IFRS consolidated, provisional"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "NAND ASP q/q (reported)",
+   "v": {
+    "3Q26": "mid-20% up"
+   },
+   "src": "SK hynix Q3 2026 earnings deck and call (28-Oct-26), K-IFRS consolidated, provisional"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "HBM4 ramp (mgmt)",
+   "v": {
+    "3Q26": "Full-scale HBM4 mass production/shipments began",
+    "4Q26": "HBM4 to surpass HBM3E in shipment and revenue share"
+   },
+   "src": "SK hynix Q3 2026 earnings deck and call (28-Oct-26), K-IFRS consolidated, provisional; M15X full capacity by end-2026; 2027 HBM volume and price finalized"
+  },
+  {
+   "section": "Customers",
+   "kind": "main",
+   "label": "Long-term agreements (mgmt)",
+   "v": {
+    "3Q26": "14 key customers incl. CSPs; >50% of 2027-28 capacity; deposits"
+   },
+   "src": "SK hynix Q3 2026 earnings deck and call (28-Oct-26), K-IFRS consolidated, provisional; DRAM and HBM volume through 2029 effectively sold out; HBM requests >2x supply"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "2027 achievable demand bit growth (mgmt)",
+   "v": {
+    "FY27": "DRAM mid-20%, NAND high-teens"
+   },
+   "src": "SK hynix Q3 2026 earnings deck and call (28-Oct-26), K-IFRS consolidated, provisional; supply constrained through 2030; 2027 capex to rise significantly"
+  },
+  {
+   "section": "EPS",
+   "kind": "main",
+   "label": "Net profit (reported)",
+   "v": {
+    "2Q26": "93,923",
+    "3Q26": "39,776"
+   },
+   "src": "SK hynix Q3 2026 earnings deck and call (28-Oct-26), K-IFRS consolidated, provisional: Q3 incl. FX loss 11.6tn and investment valuation loss 22.9tn"
+  },
+  {
+   "section": "Cash flow",
+   "kind": "main",
+   "label": "Shareholder return FY26 (mgmt)",
+   "v": {
+    "3Q26": "~100tn (>=30tn dividends, >=60tn buybacks)"
+   },
+   "src": "SK hynix Q3 2026 earnings deck and call (28-Oct-26), K-IFRS consolidated, provisional; Q3 DPS KRW 20,000 incl. KRW 10,000 Kioxia special"
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus (VA)",
+   "v": {
+    "1Q25": "17,497",
+    "2Q25": "20,740",
+    "3Q25": "24,565",
+    "4Q25": "31,485",
+    "1Q26": "49,695",
+    "2Q26": "79,964",
+    "3Q26": "99,504",
+    "4Q26": "130,921",
+    "1Q27": "136,220",
+    "2Q27": "145,443",
+    "3Q27": "154,414",
+    "FY24": "66,364",
+    "FY25": "95,846",
+    "FY26": "368,214",
+    "FY27": "602,052",
+    "FY28": "695,698"
+   },
+   "src": "Visible Alpha consensus: Total revenue (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus y/y (VA)",
+   "v": {
+    "1Q26": "181.7%",
+    "2Q26": "259.7%",
+    "3Q26": "307.0%",
+    "4Q26": "298.8%",
+    "1Q27": "159.1%",
+    "2Q27": "83.4%",
+    "3Q27": "47.6%",
+    "FY25": "44.8%",
+    "FY26": "279.0%",
+    "FY27": "63.5%",
+    "FY28": "15.6%"
+   },
+   "src": "Visible Alpha consensus: Total revenue (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Beat vs consensus (VA)",
+   "v": {
+    "1Q25": "0.8%",
+    "2Q25": "7.2%",
+    "3Q25": "(0.5%)",
+    "4Q25": "4.3%",
+    "1Q26": "5.8%",
+    "2Q26": "(0.8%)",
+    "3Q26": "5.1%",
+    "FY24": "(0.3%)",
+    "FY25": "1.4%"
+   },
+   "src": "Visible Alpha consensus: Total revenue (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Operating income",
+   "after": "PF Operating Profit",
+   "kind": "gd",
+   "label": "Consensus op. margin (VA)",
+   "v": {
+    "1Q25": "38.2%",
+    "2Q25": "43.3%",
+    "3Q25": "45.8%",
+    "4Q25": "54.5%",
+    "1Q26": "71.2%",
+    "2Q26": "75.7%",
+    "3Q26": "78.7%",
+    "4Q26": "81.1%",
+    "1Q27": "81.2%",
+    "2Q27": "80.9%",
+    "3Q27": "80.4%"
+   },
+   "src": "Visible Alpha consensus: Operating income/(loss) (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Operating income",
+   "after": "PF Operating Profit",
+   "kind": "gd",
+   "label": "Beat vs consensus op. margin (VA)",
+   "v": {
+    "1Q25": "+3.9pts",
+    "2Q25": "(1.8pts)",
+    "3Q25": "+0.7pts",
+    "4Q25": "+3.9pts",
+    "1Q26": "+0.4pts",
+    "2Q26": "+0.6pts",
+    "3Q26": "+1.0pts"
+   },
+   "src": "Visible Alpha consensus: Operating income/(loss) (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(DRAM revenue|NAND revenue|HBM Revenue Won Bn)",
+   "level": 1
+  },
+  {
+   "section": "Segments",
+   "label": "Revenue mix.*",
+   "level": 1
+  }
+ ]
+}

@@ -1,0 +1,194 @@
+{
+ "notes": "Reporting: CCG renamed CCPG (Client Computing and Physical AI Group) in 2Q26 (10-Q notes prior periods conformed to current presentation); Altera deconsolidated 12-Sep-2025 (now in All Other history and an external foundry customer); NEX, Device/Desktop/Notebook and the old IFS lines are no longer reported (hidden). Q3'26: DCAI $7.3B (+~80% y/y, 42% op. margin), External Foundry $411M (non-recurring program), purpose-built silicon >50% q/q; Q4 guide $15.0-16.0B incl. ~$300M Fab 28 hit, GM 38%, EPS $0.25; server CPU units >30% in 2026 and 2027, PC TAM ~-12% 2026 / ~-10% 2027.",
+ "hide": [
+  "organic - y/y",
+  "IoT, Memory, PSG - y/y",
+  "Device Revenue \\$mn",
+  "Desktop",
+  "Notebook",
+  "Other/Adjacent Revenue - older",
+  "NB Volume",
+  "DT Volume",
+  "Altera",
+  "NEX \\(networking & Edge\\)",
+  "Other-Old reporting",
+  "Less NAND Business",
+  "NEX \\(networking & Edge\\) · segment op\\. income",
+  "Altera · segment op\\. income",
+  "Mobileye · segment op\\. income",
+  "IFS",
+  "Server Volume yy",
+  "Server ASP yy",
+  "Server CPU Units \\('000 - from IDC\\)",
+  "Server ASP",
+  "Adj\\. GM"
+ ],
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Revenue guidance (range)",
+   "v": {
+    "2Q26": "13,800-14,800",
+    "3Q26": "15,800-16,800",
+    "4Q26": "15,000-16,000"
+   },
+   "src": "INTC CFO prepared remarks Q1'26 (2026-04-23), Q2'26 (2026-07-23), Q3'26 (2026-10-29)",
+   "after": "Total Revenue.*"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Fab 28 incident impact in guide",
+   "v": {
+    "4Q26": "~300 revenue; ~200bps GM"
+   },
+   "src": "INTC Q3'26 prepared remarks (mostly 10nm server products)",
+   "after": "Total Revenue.*"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Server Volume yy",
+   "v": {
+    "1Q25": "16.0%",
+    "2Q25": "13.0%",
+    "3Q25": "flat",
+    "1Q26": "(5.0%)",
+    "2Q26": "9.0%",
+    "3Q26": "10.0%",
+    "4Q26": "20.0%",
+    "FY24": "(8.0%)",
+    "FY25": "9.0%",
+    "FY26": "8.5%",
+    "FY27": "20.0%",
+    "FY28": "15.0%"
+   },
+   "src": "SRS model INTC v139 (first of two duplicate 'Server Volume yy' rows; duplicate hidden)",
+   "after": "Datacenter Server CPU"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "External Foundry revenue",
+   "v": {
+    "3Q25": "32",
+    "1Q26": "174",
+    "2Q26": "293",
+    "3Q26": "411"
+   },
+   "src": "INTC Q3'26 10-Q (Q3'26 411, Q3'25 32; Q3 incl. non-recurring contract); prepared remarks Q1'26 (174), Q2'26 (293)",
+   "after": "IFS External"
+  },
+  {
+   "section": "Segments",
+   "after": "External Foundry revenue \\(filed\\)",
+   "kind": "sub",
+   "label": "External Foundry q/q",
+   "calc": {
+    "op": "qq",
+    "of": "External Foundry revenue \\(filed\\)"
+   }
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "Server ASP yy",
+   "v": {
+    "1Q25": "(10.0%)",
+    "2Q25": "(8.0%)",
+    "3Q25": "flat",
+    "1Q26": "27.0%",
+    "2Q26": "48.0%",
+    "3Q26": "54.0%",
+    "4Q26": "46.4%",
+    "FY24": "11.0%",
+    "FY25": "(4.0%)",
+    "FY26": "46.5%",
+    "FY27": "22.9%",
+    "FY28": "7.3%"
+   },
+   "src": "SRS model INTC v139 (first of two duplicate 'Server ASP yy' rows; duplicate hidden)",
+   "after": "Total CCG ASP yy"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "Purpose-built silicon (custom ASIC) growth",
+   "v": {
+    "1Q26": ">30% q/q, ~2x y/y",
+    "2Q26": "~20% q/q, ~3x y/y",
+    "3Q26": ">50% q/q, >2x y/y",
+    "4Q26": "faster than DCAI (mid-teens q/q)"
+   },
+   "src": "INTC CFO prepared remarks Q1-Q3'26"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "18A share of client CPU revenue",
+   "v": {
+    "3Q26": "nearly 1/3"
+   },
+   "src": "INTC Q3'26 prepared remarks (from <5%)"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "Industry server CPU units (mgmt)",
+   "v": {
+    "FY26": ">30%",
+    "FY27": ">30%"
+   },
+   "src": "INTC Q3'26 prepared remarks (supply-constrained)"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "PC unit TAM (mgmt)",
+   "v": {
+    "FY26": "~-12%",
+    "FY27": "~-10%"
+   },
+   "src": "INTC Q3'26 prepared remarks (2H26 units down >20%)"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "Customer supply deposits",
+   "v": {
+    "1Q26": "1,700",
+    "3Q26": "1,200"
+   },
+   "src": "INTC Q3'26 10-Q (1Q26 LT arrangements $1.7B, cash received Q2; $1.2B in other LT liabilities at Q3)"
+  },
+  {
+   "section": "Gross profit",
+   "after": "PF Gross Profit.*",
+   "kind": "gd",
+   "label": "Gross margin guide (mid)",
+   "v": {
+    "4Q24": "39.5%",
+    "1Q25": "36.0%",
+    "2Q25": "36.5%",
+    "3Q25": "36.0%",
+    "4Q25": "36.5%",
+    "1Q26": "34.5%",
+    "2Q26": "39.0%",
+    "3Q26": "42.0%",
+    "4Q26": "38.0%"
+   },
+   "src": "SRS model 'Adj. GM % Rev' row (moved; it holds the guide midpoint)"
+  }
+ ],
+ "hide_sub": [
+  {
+   "parent": "PF Operating Profit",
+   "label": "% Rev"
+  },
+  {
+   "parent": "PF Operating Profit",
+   "label": "Beat % margin"
+  }
+ ]
+}

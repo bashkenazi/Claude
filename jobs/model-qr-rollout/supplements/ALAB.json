@@ -1,0 +1,462 @@
+{
+ "notes": "Model ties to 3Q26 (revenue $584.9M +154% y/y vs $550M guide mid; GM 72.4%; OPM 44.7%; EPS $1.32). Model estimates are stale: 4Q26E revenue $420M vs guide $730-750M and VA $742M (FY26E $1.71B vs VA $2.03B). No reporting-basis change; X-series passed P-series in Q3, Scorpio >$1B annualized. 4Q26 guide: GM ~72%, opex $194-200M, OPM ~45%, EPS $1.62-1.66. Gross profit and EBIT sat as guidance lines under revenue and opex in the model and are moved to their own sections. Model VA rows kept; VA EPS added.",
+ "hide": [],
+ "hide_sub": [
+  {
+   "parent": "Total Revenue",
+   "label": "PF Gross Profit \\(LT Guidance - 70%\\)"
+  },
+  {
+   "parent": "Total Revenue",
+   "label": "% margin"
+  },
+  {
+   "parent": "Total Revenue",
+   "label": "% rev"
+  },
+  {
+   "parent": "Total Revenue",
+   "label": "Beat % margin"
+  },
+  {
+   "parent": "Total Revenue",
+   "label": "Consensus",
+   "nth": 2
+  },
+  {
+   "parent": "PF Total OPEX",
+   "label": "PF EBIT \\(LT Guidance - 40%\\)"
+  },
+  {
+   "parent": "PF Total OPEX",
+   "label": "% margin"
+  },
+  {
+   "parent": "PF Total OPEX",
+   "label": "incremental margins"
+  },
+  {
+   "parent": "PF Total OPEX",
+   "label": "Q - Implied EBIT"
+  },
+  {
+   "parent": "PF Total OPEX",
+   "label": "% Rev",
+   "nth": 2
+  },
+  {
+   "parent": "PF Total OPEX",
+   "label": "Beat %"
+  },
+  {
+   "parent": "PF Total OPEX",
+   "label": "Consensus"
+  }
+ ],
+ "rows": [
+  {
+   "section": "Gross profit",
+   "kind": "main",
+   "label": "PF Gross Profit",
+   "v": {
+    "4Q24": "105",
+    "1Q25": "119",
+    "2Q25": "146",
+    "3Q25": "176",
+    "4Q25": "205",
+    "1Q26": "236",
+    "2Q26": "289",
+    "3Q26": "424",
+    "4Q26": "305",
+    "1Q27": "369",
+    "2Q27": "356",
+    "3Q27": "352",
+    "FY24": "304",
+    "FY25": "646",
+    "FY26": "1,253",
+    "FY27": "1,433",
+    "FY28": "1,614"
+   },
+   "src": "SRS model row (moved; it sat as a guidance line under revenue)"
+  },
+  {
+   "section": "Gross profit",
+   "kind": "sub",
+   "label": "% margin",
+   "v": {
+    "4Q24": "74.1%",
+    "1Q25": "74.9%",
+    "2Q25": "76.0%",
+    "3Q25": "76.4%",
+    "4Q25": "75.7%",
+    "1Q26": "76.4%",
+    "2Q26": "73.7%",
+    "3Q26": "72.4%",
+    "4Q26": "72.6%",
+    "1Q27": "71.9%",
+    "2Q27": "71.6%",
+    "3Q27": "71.2%",
+    "FY24": "76.6%",
+    "FY25": "75.8%",
+    "FY26": "73.5%",
+    "FY27": "71.4%",
+    "FY28": "70.0%"
+   },
+   "src": "SRS model row (moved; it sat as a guidance line under revenue)",
+   "after": "PF Gross Profit \\(filed\\)"
+  },
+  {
+   "section": "Gross profit",
+   "kind": "gd",
+   "label": "Gd: GM",
+   "v": {
+    "4Q24": "75.0%",
+    "1Q25": "74.0%",
+    "2Q25": "74.0%",
+    "3Q25": "75.0%",
+    "4Q25": "75.0%",
+    "1Q26": "74.0%",
+    "2Q26": "73.0%",
+    "3Q26": "72.0%",
+    "4Q26": "72.0%"
+   },
+   "src": "SRS model row (moved; it sat as a guidance line under revenue)",
+   "after": "PF Gross Profit \\(filed\\)"
+  },
+  {
+   "section": "Gross profit",
+   "kind": "gd",
+   "label": "Margin beat vs guide (pts)",
+   "v": {
+    "4Q24": "(0.9%)",
+    "1Q25": "0.9%",
+    "2Q25": "2.0%",
+    "3Q25": "1.4%",
+    "4Q25": "0.7%",
+    "1Q26": "2.4%",
+    "2Q26": "0.7%",
+    "3Q26": "0.4%",
+    "4Q26": "0.6%"
+   },
+   "src": "SRS model row (moved; it sat as a guidance line under revenue)",
+   "after": "PF Gross Profit \\(filed\\)"
+  },
+  {
+   "section": "Gross profit",
+   "kind": "gd",
+   "label": "VA consensus GM",
+   "v": {
+    "4Q24": "74.1%",
+    "1Q25": "74.9%",
+    "2Q25": "76.0%",
+    "3Q25": "76.4%",
+    "4Q25": "75.7%",
+    "1Q26": "76.4%",
+    "2Q26": "73.7%",
+    "3Q26": "72.4%",
+    "4Q26": "72.1%",
+    "1Q27": "71.4%",
+    "2Q27": "71.1%",
+    "3Q27": "70.7%",
+    "FY24": "76.6%",
+    "FY25": "75.8%",
+    "FY26": "73.1%",
+    "FY27": "70.9%",
+    "FY28": "70.3%"
+   },
+   "src": "SRS model row (moved; it sat as a guidance line under revenue)",
+   "after": "PF Gross Profit \\(filed\\)"
+  },
+  {
+   "section": "Operating income",
+   "kind": "main",
+   "label": "PF EBIT",
+   "v": {
+    "4Q24": "48",
+    "1Q25": "54",
+    "2Q25": "75",
+    "3Q25": "96",
+    "4Q25": "109",
+    "1Q26": "112",
+    "2Q26": "153",
+    "3Q26": "262",
+    "4Q26": "186",
+    "1Q27": "221",
+    "2Q27": "211",
+    "3Q27": "208",
+    "FY24": "120",
+    "FY25": "334",
+    "FY26": "713",
+    "FY27": "847",
+    "FY28": "968"
+   },
+   "src": "SRS model row (moved; it sat as a guidance line under opex)"
+  },
+  {
+   "section": "Operating income",
+   "kind": "sub",
+   "label": "% margin",
+   "v": {
+    "4Q24": "34.3%",
+    "1Q25": "33.7%",
+    "2Q25": "39.2%",
+    "3Q25": "41.7%",
+    "4Q25": "40.2%",
+    "1Q26": "36.2%",
+    "2Q26": "39.1%",
+    "3Q26": "44.7%",
+    "4Q26": "44.2%",
+    "1Q27": "43.1%",
+    "2Q27": "42.3%",
+    "3Q27": "42.0%",
+    "FY24": "30.2%",
+    "FY25": "39.2%",
+    "FY26": "41.8%",
+    "FY27": "42.2%",
+    "FY28": "41.9%"
+   },
+   "src": "SRS model row (moved; it sat as a guidance line under opex)",
+   "after": "PF EBIT \\(filed\\)"
+  },
+  {
+   "section": "Operating income",
+   "kind": "sub",
+   "label": "incremental margin",
+   "v": {
+    "4Q24": "39.8%",
+    "1Q25": "40.2%",
+    "2Q25": "49.1%",
+    "3Q25": "50.6%",
+    "4Q25": "46.8%",
+    "1Q26": "38.9%",
+    "2Q26": "39.0%",
+    "3Q26": "46.7%",
+    "4Q26": "51.5%",
+    "1Q27": "53.4%",
+    "2Q27": "54.4%",
+    "3Q27": "59.9%"
+   },
+   "src": "SRS model row (moved; it sat as a guidance line under opex)",
+   "after": "PF EBIT \\(filed\\)"
+  },
+  {
+   "section": "Operating income",
+   "kind": "gd",
+   "label": "Gd: implied EBIT",
+   "v": {
+    "4Q24": "41.5",
+    "1Q25": "46.7",
+    "2Q25": "53.7",
+    "3Q25": "76.9",
+    "4Q25": "99.3",
+    "1Q26": "100.7",
+    "2Q26": "133.3",
+    "3Q26": "238.0",
+    "4Q26": "335.8"
+   },
+   "src": "SRS model row (moved; it sat as a guidance line under opex)",
+   "after": "PF EBIT \\(filed\\)"
+  },
+  {
+   "section": "Operating income",
+   "kind": "gd",
+   "label": "Gd: implied margin",
+   "v": {
+    "4Q24": "32.4%",
+    "1Q25": "30.5%",
+    "2Q25": "31.1%",
+    "3Q25": "37.2%",
+    "4Q25": "39.9%",
+    "1Q26": "34.5%",
+    "2Q26": "37.0%",
+    "3Q26": "43.3%",
+    "4Q26": "45.4%"
+   },
+   "src": "SRS model row (moved; it sat as a guidance line under opex)",
+   "after": "PF EBIT \\(filed\\)"
+  },
+  {
+   "section": "Operating income",
+   "kind": "gd",
+   "label": "Beat % vs implied",
+   "v": {
+    "4Q24": "16.5%",
+    "1Q25": "15.0%",
+    "2Q25": "40.3%",
+    "3Q25": "25.1%",
+    "4Q25": "9.7%",
+    "1Q26": "10.9%",
+    "2Q26": "15.1%",
+    "3Q26": "9.9%",
+    "4Q26": "(44.7%)"
+   },
+   "src": "SRS model row (moved; it sat as a guidance line under opex)",
+   "after": "PF EBIT \\(filed\\)"
+  },
+  {
+   "section": "Operating income",
+   "kind": "gd",
+   "label": "VA consensus EBIT margin",
+   "v": {
+    "4Q24": "34.3%",
+    "1Q25": "33.7%",
+    "2Q25": "39.2%",
+    "3Q25": "41.5%",
+    "4Q25": "40.2%",
+    "1Q26": "36.2%",
+    "2Q26": "39.1%",
+    "3Q26": "44.7%",
+    "4Q26": "45.5%",
+    "1Q27": "44.0%",
+    "2Q27": "43.4%",
+    "3Q27": "43.0%",
+    "FY24": "30.1%",
+    "FY25": "39.2%",
+    "FY26": "42.6%",
+    "FY27": "43.3%",
+    "FY28": "44.2%"
+   },
+   "src": "SRS model row (moved; it sat as a guidance line under opex)",
+   "after": "PF EBIT \\(filed\\)"
+  },
+  {
+   "section": "EPS",
+   "kind": "gd",
+   "label": "Gd: low",
+   "v": {
+    "4Q26": "$1.62"
+   },
+   "src": "Astera Labs Q3 2026 earnings call (3-Nov-26), Quartr",
+   "after": "PF Diluted EPS"
+  },
+  {
+   "section": "EPS",
+   "kind": "gd",
+   "label": "Gd: high",
+   "v": {
+    "4Q26": "$1.66"
+   },
+   "src": "Astera Labs Q3 2026 earnings call (3-Nov-26), Quartr",
+   "after": "PF Diluted EPS"
+  },
+  {
+   "section": "Commentary",
+   "kind": "note",
+   "label": "Guidance \u00b7 Q3 call",
+   "v": {
+    "3Q26": "4Q26 rev $730-750M (+27% q/q mid), GM ~72%, opex $194-200M, OPM ~45%, EPS $1.62-1.66; Scorpio >$1B annualized, X-series passed P-series in Q3; Leo ramp mid-27, NPO late-27, custom silicon late-27"
+   },
+   "src": "Astera Labs Q3 2026 earnings call (3-Nov-26), Quartr"
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS (VA)",
+   "v": {
+    "2Q24": "$0.11",
+    "3Q24": "$0.17",
+    "4Q24": "$0.26",
+    "1Q25": "$0.29",
+    "2Q25": "$0.32",
+    "3Q25": "$0.39",
+    "4Q25": "$0.51",
+    "1Q26": "$0.54",
+    "2Q26": "$0.69",
+    "3Q26": "$1.19",
+    "4Q26": "$1.65",
+    "1Q27": "$1.66",
+    "2Q27": "$1.71",
+    "3Q27": "$1.80",
+    "4Q27": "$1.92",
+    "1Q28": "$2.09",
+    "2Q28": "$2.20",
+    "3Q28": "$2.32",
+    "4Q28": "$2.43",
+    "FY24": "$0.72",
+    "FY25": "$1.78",
+    "FY26": "$4.38",
+    "FY27": "$7.18",
+    "FY28": "$9.16"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS y/y (VA)",
+   "v": {
+    "1Q25": "186.1%",
+    "2Q25": "149.6%",
+    "3Q25": "68.8%",
+    "4Q25": "39.2%",
+    "1Q26": "62.8%",
+    "2Q26": "56.6%",
+    "3Q26": "142.4%",
+    "4Q26": "184.4%",
+    "1Q27": "172.5%",
+    "2Q27": "113.7%",
+    "3Q27": "36.7%",
+    "4Q27": "16.2%",
+    "1Q28": "25.8%",
+    "2Q28": "29.0%",
+    "3Q28": "28.8%",
+    "4Q28": "27.0%",
+    "FY25": "109.5%",
+    "FY26": "138.3%",
+    "FY27": "63.7%",
+    "FY28": "27.6%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Beat vs consensus EPS (VA)",
+   "v": {
+    "2Q24": "21.5%",
+    "3Q24": "35.7%",
+    "4Q24": "42.2%",
+    "1Q25": "15.3%",
+    "2Q25": "35.6%",
+    "3Q25": "26.2%",
+    "4Q25": "12.6%",
+    "1Q26": "13.6%",
+    "2Q26": "16.1%",
+    "3Q26": "11.1%",
+    "FY24": "17.1%",
+    "FY25": "3.5%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  }
+ ],
+ "headers": [
+  {
+   "section": "Segments",
+   "before": "Aries Retimers",
+   "label": "Revenue by product (SRS estimates)"
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(X-series|P-series)",
+   "level": 2
+  },
+  {
+   "section": "Segments",
+   "label": "(Aries Retimers|Aries SCM|Leo Memory CXL|Taurus AEC|Scorpio Switches)",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "PF (S&M|R&D|G&A)",
+   "level": 1
+  }
+ ]
+}

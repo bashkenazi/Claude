@@ -1,0 +1,153 @@
+{
+ "notes": "JPY mn; fiscal year ending March (model FY27 = company FY2026). QR tab has no segment lines: Electronics / Ceramics / Others sales and OP filed from the results decks (the company publishes Q1 and half-years only; 2Q derived as 1H less Q1). 1H FY26: sales 262.5bn (+34%), OP 60.1bn (+85%); Electronics sales +52%, OP +97%. FY26 guide raised to sales 565bn / OP 133bn; FY27 OP target raised to 165bn. Model FY27E sales 598bn is above the 565bn guide and FY28E 979bn far above the 650bn target and VA 697bn. Empty R&D / G&A rows hidden.",
+ "hide": [
+  "PF R&D",
+  "PF G&A"
+ ],
+ "rows": [
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Electronics net sales",
+   "v": {
+    "1Q27": "77,500",
+    "2Q27": "95,000",
+    "FY26": "243,300",
+    "FY27": "385,000 (guide)",
+    "FY28": "460,000 (target)"
+   },
+   "src": "Ibiden results decks Q1 FY2026 (5-Aug-26) and 1H FY2026 (30-Oct-26), FY2025 (12-May-26); printed in JPY bn, shown here x1,000 (JPY mn); 2Q = 1H less Q1"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Electronics op. income",
+   "v": {
+    "1Q27": "21,400",
+    "2Q27": "28,600",
+    "FY26": "45,200",
+    "FY27": "114,000 (guide)",
+    "FY28": "144,000 (target)"
+   },
+   "src": "Ibiden results decks Q1 FY2026 (5-Aug-26) and 1H FY2026 (30-Oct-26), FY2025 (12-May-26); printed in JPY bn, shown here x1,000 (JPY mn); 2Q = 1H less Q1"
+  },
+  {
+   "section": "Segments",
+   "after": "Electronics op. income \\(filed\\)",
+   "kind": "sub",
+   "label": "Electronics op. margin",
+   "calc": {
+    "op": "share",
+    "of": "Electronics op. income \\(filed\\)",
+    "den": "Electronics net sales \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Ceramics net sales",
+   "v": {
+    "1Q27": "24,400",
+    "2Q27": "21,800",
+    "FY26": "82,600",
+    "FY27": "88,000 (guide)"
+   },
+   "src": "Ibiden results decks Q1 FY2026 (5-Aug-26) and 1H FY2026 (30-Oct-26), FY2025 (12-May-26); printed in JPY bn, shown here x1,000 (JPY mn); 2Q = 1H less Q1"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Ceramics op. income",
+   "v": {
+    "1Q27": "3,200",
+    "2Q27": "2,200",
+    "FY26": "7,600",
+    "FY27": "7,500 (guide)"
+   },
+   "src": "Ibiden results decks Q1 FY2026 (5-Aug-26) and 1H FY2026 (30-Oct-26), FY2025 (12-May-26); printed in JPY bn, shown here x1,000 (JPY mn); 2Q = 1H less Q1"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Others net sales",
+   "v": {
+    "1Q27": "21,300",
+    "2Q27": "22,500",
+    "FY26": "90,300",
+    "FY27": "92,000 (guide)"
+   },
+   "src": "Ibiden results decks Q1 FY2026 (5-Aug-26) and 1H FY2026 (30-Oct-26), FY2025 (12-May-26); printed in JPY bn, shown here x1,000 (JPY mn); 2Q = 1H less Q1"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Others op. income",
+   "v": {
+    "1Q27": "2,300",
+    "2Q27": "2,400",
+    "FY26": "9,100",
+    "FY27": "11,500 (guide)"
+   },
+   "src": "Ibiden results decks Q1 FY2026 (5-Aug-26) and 1H FY2026 (30-Oct-26), FY2025 (12-May-26); printed in JPY bn, shown here x1,000 (JPY mn); 2Q = 1H less Q1"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Mid-term targets (mgmt)",
+   "v": {
+    "FY28": "Sales 650,000; OP 165,000 (raised from 150,000)"
+   },
+   "src": "Ibiden results decks Q1 FY2026 (5-Aug-26) and 1H FY2026 (30-Oct-26), FY2025 (12-May-26); printed in JPY bn, shown here x1,000 (JPY mn); 2Q = 1H less Q1; FY2030 target sales >JPY 1tn, OP 300bn (30%)",
+   "after": "Total Revenue"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "2H guide (mgmt)",
+   "v": {
+    "2Q27": "Sales 302,500; OP 72,900"
+   },
+   "src": "Ibiden results decks Q1 FY2026 (5-Aug-26) and 1H FY2026 (30-Oct-26), FY2025 (12-May-26); printed in JPY bn, shown here x1,000 (JPY mn); 2Q = 1H less Q1: 2H FY26 (Oct-29); Electronics 212,500 / OP 64,000",
+   "after": "Total Revenue"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "Substrate demand (mgmt)",
+   "v": {
+    "2Q27": "SAP demand index CY27 135, CY28 170, CY30 350 (CY26=100); demand > industry supply"
+   },
+   "src": "Ibiden results decks Q1 FY2026 (5-Aug-26) and 1H FY2026 (30-Oct-26), FY2025 (12-May-26); printed in JPY bn, shown here x1,000 (JPY mn); 2Q = 1H less Q1; AI GPU/ASIC x5.4 CY26-30"
+  },
+  {
+   "section": "Cash flow",
+   "kind": "main",
+   "label": "Capex plan (mgmt)",
+   "v": {
+    "FY26": "64,300",
+    "FY27": "210,000 (plan)",
+    "FY28": "350,000 (plan)"
+   },
+   "src": "Ibiden results decks Q1 FY2026 (5-Aug-26) and 1H FY2026 (30-Oct-26), FY2025 (12-May-26); printed in JPY bn, shown here x1,000 (JPY mn); 2Q = 1H less Q1; Gama Cell6 +JPY150bn (from FY2029), Ono Cell8 JPY280bn (from FY2027)"
+  }
+ ],
+ "headers": [
+  {
+   "section": "Segments",
+   "before": "Electronics net sales \\(filed\\)",
+   "label": "Segments (net sales and operating income)"
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": ".*(net sales|op\\. income) \\(filed\\)",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "PF SG&A",
+   "level": 1
+  }
+ ]
+}

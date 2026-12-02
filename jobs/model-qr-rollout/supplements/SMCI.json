@@ -1,0 +1,153 @@
+{
+ "notes": "No segment change; two-class EPS from the mandatory convertible preferred (~$75M/qtr dividend). Q1 FY27 rev $19.9B (incl. $2.3B catch-up), GM 12.8%, OM 10.9%, EPS $1.81, FCF -$481M; top customer 44% of rev. Q2 guide rev $19.5-21.5B, GM 12-12.5%, EPS $1.66-1.90. FY27 raised to $72-82B (from $65-72B), GM 11.8-12.2%. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "1Q27": "2Q27: rev $19.5-21.5B; GM 12-12.5%; non-GAAP EPS $1.66-1.90; capex $70-80M"
+   },
+   "src": "Supermicro Q1 FY27 call, 3-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "1Q27": "FY27: rev $72-82B (raised from $65-72B); GM 11.8-12.2%; AI 70-80% of rev"
+   },
+   "src": "Supermicro Q1 FY27 call, 3-Nov-26"
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS (VA)",
+   "v": {
+    "FY24": "$2.39",
+    "FY25": "$2.08",
+    "FY26": "$2.83",
+    "FY27": "$7.74",
+    "FY28": "$8.10",
+    "FY29": "$8.01",
+    "FY30": "$8.23",
+    "1Q24": "$0.30",
+    "2Q24": "$0.50",
+    "3Q24": "$0.56",
+    "4Q24": "$0.80",
+    "1Q25": "$0.76",
+    "2Q25": "$0.65",
+    "3Q25": "$0.35",
+    "4Q25": "$0.45",
+    "1Q26": "$0.37",
+    "2Q26": "$0.49",
+    "3Q26": "$0.62",
+    "4Q26": "$0.94",
+    "1Q27": "$1.59",
+    "2Q27": "$2.11",
+    "3Q27": "$1.71",
+    "4Q27": "$1.73",
+    "1Q28": "$1.96",
+    "2Q28": "$2.08",
+    "3Q28": "$1.99",
+    "4Q28": "$2.07",
+    "1Q29": "$2.11",
+    "2Q29": "$2.20",
+    "3Q29": "$1.94",
+    "4Q29": "$1.99",
+    "1Q30": "$2.15",
+    "2Q30": "$2.16",
+    "3Q30": "$1.93",
+    "4Q30": "$1.98"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, Snowflake VA view, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS y/y (VA)",
+   "v": {
+    "FY25": "(1.8%)",
+    "FY26": "39.0%",
+    "FY27": "114.0%",
+    "FY28": "4.7%",
+    "FY29": "(1.1%)",
+    "FY30": "2.7%",
+    "1Q25": "120.3%",
+    "2Q25": "15.4%",
+    "3Q25": "(46.7%)",
+    "4Q25": "(15.8%)",
+    "1Q26": "(48.8%)",
+    "2Q26": "(18.4%)",
+    "3Q26": "103.4%",
+    "4Q26": "129.5%",
+    "1Q27": "351.5%",
+    "2Q27": "219.0%",
+    "3Q27": "109.4%",
+    "4Q27": "(1.0%)",
+    "1Q28": "(10.3%)",
+    "2Q28": "(1.2%)",
+    "3Q28": "16.1%",
+    "4Q28": "19.7%",
+    "1Q29": "7.4%",
+    "2Q29": "5.9%",
+    "3Q29": "(2.4%)",
+    "4Q29": "(3.7%)",
+    "1Q30": "2.2%",
+    "2Q30": "(1.8%)",
+    "3Q30": "(0.5%)",
+    "4Q30": "(0.6%)"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, Snowflake VA view, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Beat vs consensus EPS (VA)",
+   "v": {
+    "FY24": "(11.4%)",
+    "FY25": "(2.2%)",
+    "FY26": "27.7%",
+    "1Q24": "12.4%",
+    "2Q24": "11.8%",
+    "3Q24": "18.8%",
+    "4Q24": "(33.0%)",
+    "1Q25": "(3.5%)",
+    "2Q25": "(7.2%)",
+    "3Q25": "(13.9%)",
+    "4Q25": "(10.0%)",
+    "1Q26": "(5.7%)",
+    "2Q26": "35.2%",
+    "3Q26": "31.9%",
+    "4Q26": "86.2%",
+    "1Q27": "37.9%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, Snowflake VA view, pulled 2-Dec-26)",
+   "cons": true
+  }
+ ],
+ "hide": [
+  "Assumed Renewal Rate",
+  "LTM S&M",
+  "LTM PF S&M",
+  "Total Billings/PF S&M",
+  "PF S&M/Total Billings"
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

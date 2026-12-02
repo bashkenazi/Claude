@@ -1,0 +1,154 @@
+{
+ "notes": "No new recast (Juniper-normalized history from FY25; segments Networking, Cloud & AI). Q4 FY26 rev $14.5B (+50%), Networking $3.1B, Cloud & AI $11.3B, OM 16.9%, EPS $1.43. Q1 FY27 guide rev $14.0-14.6B, EPS $1.30-1.40; FY27 rev +27-35%, EPS $5.05-5.35, FCF >=$5.5B. Model segment rows are on the old (pre-Juniper) basis. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "4Q26": "1Q27: rev $14.0-14.6B; EPS $1.30-1.40"
+   },
+   "src": "HPE Q4 FY26 call, 23-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "4Q26": "FY27: rev +27-35%; EPS $5.05-5.35; FCF >=$5.5B"
+   },
+   "src": "HPE Q4 FY26 call, 23-Nov-26"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Networking",
+   "v": {
+    "4Q26": "3,100"
+   },
+   "src": "HPE Q4 FY26 call (23-Nov-26): $3.1B, +12%"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Cloud and AI",
+   "v": {
+    "4Q26": "11,300"
+   },
+   "src": "HPE Q4 FY26 call (23-Nov-26): $11.3B, +69%"
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS (VA)",
+   "v": {
+    "FY24": "$1.96",
+    "FY25": "$1.90",
+    "FY26": "$3.83",
+    "FY27": "$5.24",
+    "FY28": "$6.07",
+    "FY29": "$6.72",
+    "1Q24": "$0.45",
+    "2Q24": "$0.40",
+    "3Q24": "$0.47",
+    "4Q24": "$0.56",
+    "1Q25": "$0.50",
+    "2Q25": "$0.33",
+    "3Q25": "$0.43",
+    "4Q25": "$0.58",
+    "1Q26": "$0.58",
+    "2Q26": "$0.53",
+    "3Q26": "$1.03",
+    "4Q26": "$1.28",
+    "1Q27": "$1.35",
+    "2Q27": "$1.27",
+    "3Q27": "$1.28",
+    "4Q27": "$1.35",
+    "1Q28": "$1.36",
+    "2Q28": "$1.38",
+    "3Q28": "$1.58",
+    "4Q28": "$1.76",
+    "1Q29": "$1.62",
+    "2Q29": "$1.56",
+    "3Q29": "$1.69",
+    "4Q29": "$1.90"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS y/y (VA)",
+   "v": {
+    "FY25": "(4.4%)",
+    "FY26": "97.2%",
+    "FY27": "31.6%",
+    "FY28": "15.8%",
+    "FY29": "10.7%",
+    "1Q25": "4.0%",
+    "2Q25": "(22.4%)",
+    "3Q25": "(14.5%)",
+    "4Q25": "(0.5%)",
+    "1Q26": "18.2%",
+    "2Q26": "38.6%",
+    "3Q26": "134.1%",
+    "4Q26": "105.8%",
+    "1Q27": "107.4%",
+    "2Q27": "60.2%",
+    "3Q27": "15.1%",
+    "4Q27": "(5.9%)",
+    "1Q28": "0.9%",
+    "2Q28": "8.9%",
+    "3Q28": "23.4%",
+    "4Q28": "30.5%",
+    "1Q29": "19.2%",
+    "2Q29": "13.0%",
+    "3Q29": "7.3%",
+    "4Q29": "8.0%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Beat vs consensus EPS (VA)",
+   "v": {
+    "FY24": "1.0%",
+    "FY25": "2.3%",
+    "FY26": "4.0%",
+    "1Q24": "5.6%",
+    "2Q24": "6.2%",
+    "3Q24": "7.4%",
+    "4Q24": "3.9%",
+    "1Q25": "(1.8%)",
+    "2Q25": "17.8%",
+    "3Q25": "2.9%",
+    "4Q25": "7.5%",
+    "1Q26": "12.2%",
+    "2Q26": "48.4%",
+    "3Q26": "7.8%",
+    "4Q26": "12.1%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  }
+ ],
+ "hide": [],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX)).*",
+   "level": 1
+  }
+ ]
+}

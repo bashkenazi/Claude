@@ -1,0 +1,311 @@
+{
+ "notes": "Rolled to 3Q27 from the 1-Dec-26 release (model flagged 1Q27/2Q27 as estimates though they equal reported). No reporting change. Q4 FY27 guide rev $814-819M, op inc $171.7-175.7M, EPS $1.75-1.79; FY27 raised to rev $3.055-3.060B, EPS $6.64-6.68. Model 4Q27E rev $836.8M sits above the $814-819M guide. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "3Q27": "4Q27: rev $814-819M; non-GAAP op inc $171.7-175.7M; EPS $1.75-1.79"
+   },
+   "src": "MongoDB Q3 FY27 8-K, 1-Dec-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "3Q27": "FY27 (raised): rev $3.055-3.060B; non-GAAP op inc $641.7-645.7M; EPS $6.64-6.68"
+   },
+   "src": "MongoDB Q3 FY27 8-K, 1-Dec-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Reported 3Q27 (mgmt)",
+   "v": {
+    "3Q27": "Atlas +29% y/y (~77% of rev); customers 71,900+; FCF $169.2M"
+   },
+   "src": "MongoDB Q3 FY27 8-K, 1-Dec-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus (VA)",
+   "v": {
+    "FY24": "1,660",
+    "FY25": "1,977",
+    "FY26": "2,439",
+    "FY27": "3,030",
+    "FY28": "3,632",
+    "FY29": "4,359",
+    "1Q24": "348",
+    "2Q24": "393",
+    "3Q24": "406",
+    "4Q24": "435",
+    "1Q25": "441",
+    "2Q25": "465",
+    "3Q25": "497",
+    "4Q25": "519",
+    "1Q26": "528",
+    "2Q26": "554",
+    "3Q26": "594",
+    "4Q26": "670",
+    "1Q27": "664",
+    "2Q27": "735",
+    "3Q27": "763",
+    "4Q27": "807",
+    "1Q28": "823",
+    "2Q28": "903",
+    "3Q28": "923",
+    "4Q28": "976",
+    "1Q29": "992",
+    "2Q29": "1,083",
+    "3Q29": "1,101",
+    "4Q29": "1,159"
+   },
+   "src": "Visible Alpha consensus: Revenue (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus y/y (VA)",
+   "v": {
+    "FY25": "17.5%",
+    "FY26": "21.6%",
+    "FY27": "23.0%",
+    "FY28": "19.9%",
+    "FY29": "20.0%",
+    "1Q25": "19.8%",
+    "2Q25": "9.7%",
+    "3Q25": "14.9%",
+    "4Q25": "13.3%",
+    "1Q26": "17.1%",
+    "2Q26": "15.8%",
+    "3Q26": "12.3%",
+    "4Q26": "22.2%",
+    "1Q27": "21.0%",
+    "2Q27": "24.3%",
+    "3Q27": "21.5%",
+    "4Q27": "16.2%",
+    "1Q28": "19.7%",
+    "2Q28": "17.0%",
+    "3Q28": "18.0%",
+    "4Q28": "20.9%",
+    "1Q29": "20.5%",
+    "2Q29": "19.9%",
+    "3Q29": "19.3%",
+    "4Q29": "18.7%"
+   },
+   "src": "Visible Alpha consensus: Revenue (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Beat vs consensus (VA)",
+   "v": {
+    "FY24": "1.4%",
+    "FY25": "1.5%",
+    "FY26": "1.0%",
+    "1Q24": "5.7%",
+    "2Q24": "7.8%",
+    "3Q24": "6.7%",
+    "4Q24": "5.4%",
+    "1Q25": "2.1%",
+    "2Q25": "2.9%",
+    "3Q25": "6.4%",
+    "4Q25": "5.6%",
+    "1Q26": "4.1%",
+    "2Q26": "6.8%",
+    "3Q26": "5.7%",
+    "4Q26": "3.7%",
+    "1Q27": "3.5%",
+    "2Q27": "5.0%",
+    "3Q27": "2.4%"
+   },
+   "src": "Visible Alpha consensus: Revenue (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS (VA)",
+   "v": {
+    "FY24": "$2.95",
+    "FY25": "$3.04",
+    "FY26": "$4.80",
+    "FY27": "$6.57",
+    "FY28": "$8.02",
+    "FY29": "$9.94",
+    "1Q24": "$0.21",
+    "2Q24": "$0.47",
+    "3Q24": "$0.53",
+    "4Q24": "$0.49",
+    "1Q25": "$0.42",
+    "2Q25": "$0.51",
+    "3Q25": "$0.70",
+    "4Q25": "$0.65",
+    "1Q26": "$0.67",
+    "2Q26": "$0.65",
+    "3Q26": "$0.82",
+    "4Q26": "$1.48",
+    "1Q27": "$1.19",
+    "2Q27": "$1.61",
+    "3Q27": "$1.62",
+    "4Q27": "$1.74",
+    "1Q28": "$1.64",
+    "2Q28": "$2.06",
+    "3Q28": "$2.05",
+    "4Q28": "$2.22",
+    "1Q29": "$2.08",
+    "2Q29": "$2.56",
+    "3Q29": "$2.51",
+    "4Q29": "$2.68"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS y/y (VA)",
+   "v": {
+    "FY25": "(8.1%)",
+    "FY26": "31.2%",
+    "FY27": "32.1%",
+    "FY28": "22.1%",
+    "FY29": "24.0%",
+    "1Q25": "(25.1%)",
+    "2Q25": "(45.3%)",
+    "3Q25": "(27.2%)",
+    "4Q25": "(24.0%)",
+    "1Q26": "31.3%",
+    "2Q26": "(6.4%)",
+    "3Q26": "(29.7%)",
+    "4Q26": "15.4%",
+    "1Q27": "18.8%",
+    "2Q27": "61.3%",
+    "3Q27": "22.5%",
+    "4Q27": "5.3%",
+    "1Q28": "24.6%",
+    "2Q28": "8.3%",
+    "3Q28": "22.2%",
+    "4Q28": "27.5%",
+    "1Q29": "26.6%",
+    "2Q29": "24.3%",
+    "3Q29": "22.3%",
+    "4Q29": "20.9%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Beat vs consensus EPS (VA)",
+   "v": {
+    "FY24": "11.9%",
+    "FY25": "20.6%",
+    "FY26": "3.5%",
+    "1Q24": "167.7%",
+    "2Q24": "95.8%",
+    "3Q24": "80.2%",
+    "4Q24": "74.7%",
+    "1Q25": "23.3%",
+    "2Q25": "37.7%",
+    "3Q25": "66.6%",
+    "4Q25": "95.8%",
+    "1Q26": "48.6%",
+    "2Q26": "52.7%",
+    "3Q26": "61.1%",
+    "4Q26": "11.7%",
+    "1Q27": "11.1%",
+    "2Q27": "17.8%",
+    "3Q27": "3.9%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  }
+ ],
+ "hide": [],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX)).*",
+   "level": 1
+  }
+ ],
+ "roll": {
+  "last_reported": "3Q27",
+  "src": "MongoDB Q3 FY27 8-K (1-Dec-26)",
+  "actuals": [
+   {
+    "label": "Total Revenue",
+    "v": {
+     "3Q27": "781.7"
+    }
+   },
+   {
+    "label": "Subscription Revenue",
+    "v": {
+     "3Q27": "757.7"
+    }
+   },
+   {
+    "label": "Services Revenue",
+    "v": {
+     "3Q27": "24.0"
+    }
+   },
+   {
+    "label": "PF Gross Profit",
+    "v": {
+     "3Q27": "583.0"
+    }
+   },
+   {
+    "label": "PF Operating Income",
+    "v": {
+     "3Q27": "161.0"
+    }
+   },
+   {
+    "label": "PF Net Income",
+    "v": {
+     "3Q27": "143.7"
+    }
+   },
+   {
+    "label": "PF Diluted EPS",
+    "v": {
+     "3Q27": "$1.68"
+    }
+   },
+   {
+    "label": "Net Cash Flow from Operations",
+    "v": {
+     "3Q27": "173.7"
+    }
+   },
+   {
+    "label": "FCF",
+    "v": {
+     "3Q27": "169.2"
+    }
+   }
+  ]
+ }
+}

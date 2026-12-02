@@ -1,0 +1,44 @@
+{
+ "notes": "No recast. Q4 guide rev $191-193M, EPS $2.05-2.12; FY26 raised to rev $736.9-738.9M, EPS $8.07-8.14. 90 bottom rows of the wide tab cut. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "3Q26": "4Q26: rev $191-193M; non-GAAP EPS $2.05-2.12"
+   },
+   "src": "Qualys Q3 2026 8-K, 9-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "3Q26": "FY26 (raised): rev $736.9-738.9M (prior 732-738); non-GAAP EPS $8.07-8.14 (prior 7.74-7.88)"
+   },
+   "src": "Qualys Q3 2026 8-K, 9-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Reported 3Q26 (mgmt)",
+   "v": {
+    "3Q26": "Adj EBITDA $89.9M (48%); calc current billings $211.9M (+14%); CFO $101.8M"
+   },
+   "src": "Qualys Q3 2026 8-K, 9-Nov-26"
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

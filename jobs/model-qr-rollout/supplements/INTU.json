@@ -1,0 +1,36 @@
+{
+ "notes": "No segment change (refund-transfer processing moves ~$30M revenue from Q2 to Q3). Q2 FY27 guide rev +6-7%, EPS $3.17-3.22; FY27 rev $23.081-23.365B (+8-9%), GBS +13-14%, Consumer +2-4%, EPS $22.88-23.12 (ex Mailchimp sale). ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "1Q27": "2Q27: rev +6-7%; non-GAAP EPS $3.17-3.22 (GAAP $2.55-2.60)"
+   },
+   "src": "Intuit Q1 FY27 call, 19-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "1Q27": "FY27: rev $23.081-23.365B (+8-9%); GBS +13-14%; Consumer +2-4% (TurboTax 2-3%, CK 3-7%, ProTax ~2%); non-GAAP op inc +17-18%; EPS $22.88-23.12; excl. Mailchimp sale"
+   },
+   "src": "Intuit Q1 FY27 call, 19-Nov-26"
+  }
+ ],
+ "hide": [],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX)).*",
+   "level": 1
+  }
+ ]
+}

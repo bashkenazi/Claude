@@ -1,0 +1,398 @@
+{
+ "notes": "ISG is reported as AI-optimized servers, Traditional servers & networking and Storage; the model's combined 'Servers and networking' line is no longer reported and is hidden. AI servers are now added as their own line. Q3 FY27: revenue $54,937M (+103%), AI server revenue $22,031M, orders $60.2B, backlog $132.3B, non-GAAP EPS $9.45. Guidance: Q4 FY27 $56.25B +/- $0.5B and EPS $8.40 +/- $0.10; FY27 $202.0B, AI servers $78B, EPS $29.68. MODEL ESTIMATES BELOW GUIDE: model 4Q27E revenue $38.5B vs company guide $55.75-56.75B; FY27E $183.8B vs guide $201.5-202.5B.",
+ "hide": [
+  "Total Client Solutions revenue",
+  "Total segment Revenue",
+  "Servers and networking",
+  "Storage",
+  "profitabili ty ISG",
+  "improve in 2H Total Operating Profit"
+ ],
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "main",
+   "label": "Total net revenue",
+   "v": {
+    "4Q25": "23,931",
+    "1Q26": "23,378",
+    "2Q26": "29,776",
+    "3Q26": "27,005",
+    "4Q26": "33,379",
+    "1Q27": "43,842",
+    "2Q27": "46,971",
+    "3Q27": "54,937",
+    "FY25": "95,567",
+    "FY26": "113,538",
+    "4Q27": "38,478",
+    "1Q28": "49,685",
+    "2Q28": "50,887",
+    "3Q28": "64,773",
+    "FY27": "183,772",
+    "FY28": "209,213",
+    "FY29": "229,811"
+   },
+   "src": "DELL earnings slides Q4 FY26 (2026-02-26) and Q3 FY27 (2026-11-24); estimates from the model segment-revenue total (ISG + CSG)"
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total net revenue \\(filed\\)",
+   "kind": "sub",
+   "label": "Total net revenue y/y",
+   "calc": {
+    "op": "yy",
+    "of": "Total net revenue \\(filed\\)"
+   }
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total net revenue \\(filed\\)",
+   "kind": "sub",
+   "label": "Total net revenue q/q",
+   "calc": {
+    "op": "qq",
+    "of": "Total net revenue \\(filed\\)"
+   }
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total net revenue \\(filed\\)",
+   "kind": "gd",
+   "label": "Quarterly revenue guide (range)",
+   "v": {
+    "1Q27": "34,700-35,700",
+    "2Q27": "44,000-45,000",
+    "3Q27": "48,500-49,500",
+    "4Q27": "55,750-56,750"
+   },
+   "src": "DELL earnings releases/slides Q4 FY26 2026-02-26, Q1 FY27 2026-05-28, Q2 FY27 2026-09-01, Q3 FY27 2026-11-24 (midpoint +/- $0.5B)"
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total net revenue \\(filed\\)",
+   "kind": "gd",
+   "label": "FY27 revenue guide (as given each quarter)",
+   "v": {
+    "4Q26": "138,000-142,000",
+    "1Q27": "165,000-169,000",
+    "2Q27": "190,000-194,000",
+    "3Q27": "201,500-202,500"
+   },
+   "src": "DELL earnings slides Q4 FY26, Q1 FY27, Q2 FY27, Q3 FY27"
+  },
+  {
+   "section": "Segments",
+   "after": "Total Infrastructure Solutions Group \\(ISG\\) revenue",
+   "kind": "main",
+   "label": "Client Solutions Group (CSG) revenue",
+   "v": {
+    "4Q25": "11,881",
+    "1Q26": "12,509",
+    "2Q26": "12,503",
+    "3Q26": "12,478",
+    "4Q26": "13,494",
+    "1Q27": "14,609",
+    "2Q27": "15,034",
+    "3Q27": "12,886",
+    "FY25": "48,393",
+    "FY26": "50,984"
+   },
+   "src": "DELL earnings slides Q4 FY26 and Q3 FY27"
+  },
+  {
+   "section": "Segments",
+   "after": "Client Solutions Group \\(CSG\\) revenue \\(filed\\)",
+   "kind": "sub",
+   "label": "CSG y/y",
+   "calc": {
+    "op": "yy",
+    "of": "Client Solutions Group \\(CSG\\) revenue \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "Infrastructure Solution Group \\(earlier ESG\\) Traditional servers",
+   "kind": "main",
+   "label": "AI-optimized servers revenue",
+   "v": {
+    "4Q25": "2,026",
+    "1Q26": "1,882",
+    "2Q26": "8,208",
+    "3Q26": "5,641",
+    "4Q26": "8,952",
+    "1Q27": "16,132",
+    "2Q27": "16,401",
+    "3Q27": "22,031",
+    "FY25": "9,286",
+    "FY26": "24,683"
+   },
+   "src": "DELL earnings slides Q4 FY26 (2026-02-26), Q1 FY27, Q3 FY27 (2026-11-24)"
+  },
+  {
+   "section": "Segments",
+   "after": "AI-optimized servers revenue \\(filed\\)",
+   "kind": "sub",
+   "label": "AI-optimized servers y/y",
+   "calc": {
+    "op": "yy",
+    "of": "AI-optimized servers revenue \\(filed\\)"
+   },
+   "v": {
+    "2Q26": "188%",
+    "3Q26": "104%"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "AI-optimized servers revenue \\(filed\\)",
+   "kind": "sub",
+   "label": "AI-optimized servers % of ISG",
+   "calc": {
+    "op": "share",
+    "of": "AI-optimized servers revenue \\(filed\\)",
+    "den": "Total Infrastructure Solutions Group \\(ISG\\) revenue"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "AI-optimized servers revenue \\(filed\\)",
+   "kind": "gd",
+   "label": "AI server revenue guide",
+   "v": {
+    "2Q27": "~15,500",
+    "3Q27": "~19,000",
+    "4Q27": "~23,500",
+    "FY27": "~78,000 (raised from 50,000 / 60,000 / 74,000)"
+   },
+   "src": "DELL earnings slides Q4 FY26, Q1 FY27, Q2 FY27, Q3 FY27"
+  },
+  {
+   "section": "Segments",
+   "after": "AI-optimized servers revenue \\(filed\\)",
+   "kind": "main",
+   "label": "Storage revenue",
+   "v": {
+    "4Q25": "4,718",
+    "1Q26": "3,996",
+    "2Q26": "3,856",
+    "3Q26": "3,982",
+    "4Q26": "4,797",
+    "1Q27": "4,334",
+    "2Q27": "4,850",
+    "3Q27": "4,930",
+    "FY25": "16,457",
+    "FY26": "16,631"
+   },
+   "src": "DELL earnings slides Q4 FY26 and Q3 FY27"
+  },
+  {
+   "section": "Segments",
+   "after": "Storage revenue \\(filed\\)",
+   "kind": "sub",
+   "label": "Storage y/y",
+   "calc": {
+    "op": "yy",
+    "of": "Storage revenue \\(filed\\)"
+   }
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "AI server orders ($bn)",
+   "v": {
+    "4Q25": "1.7",
+    "1Q26": "12.1",
+    "2Q26": "5.6",
+    "3Q26": "12.3",
+    "4Q26": "34.1",
+    "1Q27": "24.4",
+    "2Q27": "60.9",
+    "3Q27": "60.2"
+   },
+   "src": "DELL Q3 FY27 earnings slides 2026-11-24"
+  },
+  {
+   "section": "KPIs",
+   "after": "AI server orders \\(\\$bn\\) \\(filed\\)",
+   "kind": "main",
+   "label": "AI server backlog ($bn)",
+   "v": {
+    "4Q25": "4.1",
+    "1Q26": "14.4",
+    "2Q26": "11.7",
+    "3Q26": "18.4",
+    "4Q26": "43.0",
+    "1Q27": "51.3",
+    "2Q27": "95.0",
+    "3Q27": "132.3"
+   },
+   "src": "DELL Q3 FY27 earnings slides 2026-11-24"
+  },
+  {
+   "section": "KPIs",
+   "after": "AI server backlog \\(\\$bn\\) \\(filed\\)",
+   "kind": "main",
+   "label": "Dell AI Factory customers",
+   "v": {
+    "3Q27": ">7,500"
+   },
+   "src": "DELL Q3 FY27 earnings release 2026-11-24"
+  },
+  {
+   "section": "Operating income",
+   "kind": "main",
+   "label": "ISG operating income",
+   "v": {
+    "4Q25": "2,051",
+    "1Q26": "998",
+    "2Q26": "1,470",
+    "3Q26": "1,743",
+    "4Q26": "2,900",
+    "1Q27": "3,055",
+    "2Q27": "4,781",
+    "3Q27": "7,118",
+    "FY25": "5,579",
+    "FY26": "7,111"
+   },
+   "src": "DELL earnings slides Q4 FY26 and Q3 FY27"
+  },
+  {
+   "section": "Operating income",
+   "after": "ISG operating income \\(filed\\)",
+   "kind": "sub",
+   "label": "ISG operating margin",
+   "calc": {
+    "op": "share",
+    "of": "ISG operating income \\(filed\\)",
+    "den": "Total Infrastructure Solutions Group \\(ISG\\) revenue"
+   }
+  },
+  {
+   "section": "Operating income",
+   "after": "ISG operating income \\(filed\\)",
+   "kind": "main",
+   "label": "Non-GAAP operating income",
+   "v": {
+    "4Q25": "2,674",
+    "1Q26": "1,666",
+    "2Q26": "2,284",
+    "3Q26": "2,503",
+    "4Q26": "3,538",
+    "1Q27": "4,235",
+    "2Q27": "5,929",
+    "3Q27": "7,826",
+    "FY25": "8,529",
+    "FY26": "9,991"
+   },
+   "src": "DELL earnings slides Q4 FY26 and Q3 FY27"
+  },
+  {
+   "section": "Operating income",
+   "after": "Non-GAAP operating income \\(filed\\)",
+   "kind": "sub",
+   "label": "Non-GAAP operating margin",
+   "calc": {
+    "op": "share",
+    "of": "Non-GAAP operating income \\(filed\\)",
+    "den": "Total net revenue \\(filed\\)"
+   }
+  },
+  {
+   "section": "Operating income",
+   "after": "Non-GAAP operating income \\(filed\\)",
+   "kind": "sub",
+   "label": "Non-GAAP operating income y/y",
+   "calc": {
+    "op": "yy",
+    "of": "Non-GAAP operating income \\(filed\\)"
+   }
+  },
+  {
+   "section": "EPS",
+   "kind": "main",
+   "label": "Non-GAAP diluted EPS",
+   "v": {
+    "4Q25": "$2.68",
+    "1Q26": "$1.55",
+    "2Q26": "$2.32",
+    "3Q26": "$2.59",
+    "4Q26": "$3.89",
+    "1Q27": "$4.86",
+    "2Q27": "$7.04",
+    "3Q27": "$9.45",
+    "FY25": "$8.14",
+    "FY26": "$10.30"
+   },
+   "src": "DELL earnings slides Q4 FY26 and Q3 FY27"
+  },
+  {
+   "section": "EPS",
+   "after": "Non-GAAP diluted EPS \\(filed\\)",
+   "kind": "sub",
+   "label": "Non-GAAP EPS y/y",
+   "calc": {
+    "op": "yy",
+    "of": "Non-GAAP diluted EPS \\(filed\\)"
+   }
+  },
+  {
+   "section": "EPS",
+   "after": "Non-GAAP diluted EPS \\(filed\\)",
+   "kind": "gd",
+   "label": "Quarterly non-GAAP EPS guide (range)",
+   "v": {
+    "1Q27": "$2.80-$3.00",
+    "2Q27": "$4.70-$4.90",
+    "3Q27": "$6.40-$6.60",
+    "4Q27": "$8.30-$8.50"
+   },
+   "src": "DELL earnings slides Q4 FY26, Q1 FY27, Q2 FY27, Q3 FY27 (midpoint +/- $0.10)"
+  },
+  {
+   "section": "EPS",
+   "after": "Non-GAAP diluted EPS \\(filed\\)",
+   "kind": "gd",
+   "label": "FY27 non-GAAP EPS guide (as given each quarter)",
+   "v": {
+    "4Q26": "$12.65-$13.15",
+    "1Q27": "$17.65-$18.15",
+    "2Q27": "$25.25-$25.75",
+    "3Q27": "$29.58-$29.78"
+   },
+   "src": "DELL earnings slides Q4 FY26, Q1 FY27, Q2 FY27, Q3 FY27"
+  },
+  {
+   "section": "EPS",
+   "after": "Non-GAAP diluted EPS \\(filed\\)",
+   "kind": "main",
+   "label": "GAAP diluted EPS",
+   "v": {
+    "4Q25": "$2.15",
+    "1Q26": "$1.37",
+    "2Q26": "$1.70",
+    "3Q26": "$2.28",
+    "4Q26": "$3.37",
+    "1Q27": "$5.24",
+    "2Q27": "$6.34",
+    "3Q27": "$8.82",
+    "FY25": "$6.38",
+    "FY26": "$8.68"
+   },
+   "src": "DELL earnings slides Q4 FY26 and Q3 FY27"
+  },
+  {
+   "section": "Cash flow",
+   "kind": "main",
+   "label": "Adjusted free cash flow",
+   "v": {
+    "3Q26": "1,670",
+    "4Q26": "5,088",
+    "1Q27": "3,165",
+    "2Q27": "8,149",
+    "3Q27": "4,288",
+    "FY26": "11,508"
+   },
+   "src": "DELL Q3 FY27 earnings slides 2026-11-24"
+  }
+ ]
+}

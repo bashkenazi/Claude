@@ -1,0 +1,148 @@
+{
+ "notes": "NT$ mn (sheet title says $mm). Model (v24) was not rolled for 3Q26: rolled here; the company reports in US$ (revenue $819.3M +267% y/y, GP $147.5M / 18.0%, opex $33.5M, OP $114.0M / 13.9%, EPS NT$37.7), converted at the implied NT$31.80. Mix 3Q26: HPC 87%, North America 84%, 3/2nm 80%. No reporting-basis change. No numeric guide: 4Q26 another record with GM similar to 3Q, FY26 GM >20% target, 2027 triple-digit growth (new ~$1B production win from 2Q27), N2 low-volume production 4Q27. Model's HPC line sat under Cash flow and is moved to Segments. Model VA lines kept.",
+ "roll": {
+  "last_reported": "3Q26",
+  "src": "Alchip 3Q26 earnings deck and call (6-Nov-26), Quartr; US$ figures converted at the implied NT$31.80/US$ (VA-reported NT$ revenue 26,051 / US$819.3M)",
+  "actuals": [
+   {
+    "section": "Revenue & guidance",
+    "label": "Total Revenue",
+    "v": {
+     "3Q26": "26,051"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Gross profit",
+    "label": "PF Gross Profit",
+    "v": {
+     "3Q26": "4,689"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Operating expenses",
+    "label": "PF Total OPEX",
+    "v": {
+     "3Q26": "1,065"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Operating income",
+    "label": "PF EBIT",
+    "v": {
+     "3Q26": "3,624"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "EPS",
+    "label": "PF Diluted EPS",
+    "v": {
+     "3Q26": "$37.70"
+    },
+    "kind": "main"
+   }
+  ]
+ },
+ "hide": [],
+ "hide_sub": [
+  {
+   "section": "Cash flow",
+   "label": "High Performance Computing \\(HPC\\)"
+  },
+  {
+   "section": "Cash flow",
+   "label": "% of total revenue"
+  },
+  {
+   "section": "Cash flow",
+   "label": "y/y growth",
+   "parent": "FCF/share",
+   "nth": 2
+  },
+  {
+   "label": "SRS vs VA margin \\(calc\\)"
+  }
+ ],
+ "rows": [
+  {
+   "section": "Segments",
+   "label": "High Performance Computing (HPC)",
+   "v": {
+    "3Q24": "14,321",
+    "4Q24": "3,176",
+    "1Q25": "9,986",
+    "2Q25": "7,427",
+    "3Q25": "5,159",
+    "1Q26": "2,924",
+    "2Q26": "3,837",
+    "3Q26": "22,664",
+    "4Q26": "17,265",
+    "1Q27": "16,497",
+    "2Q27": "16,896",
+    "FY24": "48,501",
+    "FY25": "25,748",
+    "FY26": "35,536",
+    "FY27": "66,290",
+    "FY28": "73,594"
+   },
+   "kind": "main",
+   "src": "SRS model row (moved from Cash flow); 3Q26 = 87% reported mix x revenue, Alchip 3Q26 earnings deck and call (6-Nov-26), Quartr; US$ figures converted at the implied NT$31.80/US$ (VA-reported NT$ revenue 26,051 / US$819.3M)"
+  },
+  {
+   "section": "Segments",
+   "kind": "sub",
+   "label": "% of revenue",
+   "calc": {
+    "op": "share",
+    "of": "High Performance Computing \\(HPC\\) \\(filed\\)",
+    "den": "Total Revenue"
+   },
+   "after": "High Performance Computing \\(HPC\\) \\(filed\\)"
+  },
+  {
+   "section": "Segments",
+   "kind": "sub",
+   "label": "y/y growth",
+   "calc": {
+    "op": "yy",
+    "of": "High Performance Computing \\(HPC\\) \\(filed\\)"
+   },
+   "after": "High Performance Computing \\(HPC\\) \\(filed\\)"
+  },
+  {
+   "section": "Segments",
+   "label": "Mix 3Q26 (reported)",
+   "v": {
+    "3Q26": "HPC 87% / Consumer 8% / Networking 5%; N.America 84%; 3/2nm 80%"
+   },
+   "kind": "sub",
+   "src": "Alchip 3Q26 earnings deck and call (6-Nov-26), Quartr; US$ figures converted at the implied NT$31.80/US$ (VA-reported NT$ revenue 26,051 / US$819.3M)",
+   "after": "High Performance Computing \\(HPC\\) \\(filed\\)"
+  },
+  {
+   "section": "Commentary",
+   "label": "Outlook \u00b7 3Q26 call",
+   "v": {
+    "3Q26": "No numeric guide; 4Q26 record revenue, GM similar to 3Q; FY26 GM >20%; 2027 triple-digit growth, new ~$1B production win from 2Q27; N2 tape-outs now, low-volume 4Q27; LT OPM high teens"
+   },
+   "kind": "note",
+   "src": "Alchip 3Q26 earnings deck and call (6-Nov-26), Quartr; US$ figures converted at the implied NT$31.80/US$ (VA-reported NT$ revenue 26,051 / US$819.3M)"
+  }
+ ],
+ "headers": [],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "High Performance Computing.*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "PF (S&M|R&D|G&A)",
+   "level": 1
+  }
+ ]
+}

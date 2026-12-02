@@ -1,0 +1,36 @@
+{
+ "notes": "No reporting change. Q4 guide rev $2.0B +/-$25M, GM ~31.5%, OM 19.8%, EPS $0.59 +/-$0.05; 2027 net capex ~$4B, silicon photonics exit run-rate ~$1B. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "3Q26": "4Q26: rev $2.0B +/-$25M; GM ~31.5% +/-100bp; OM 19.8% +/-170bp; EPS $0.59 +/-$0.05"
+   },
+   "src": "GlobalFoundries Q3 26 call, 4-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "3Q26": "2026: CI & DC +60-70%, auto LDD, smart mobile down low teens, IoT +10-15%; net capex 15-20% of rev; FCF ~10%. 2027: net capex ~$4B; ASP/mix ~+10%; SiPh exit ~$1B run-rate"
+   },
+   "src": "GlobalFoundries Q3 26 call, 4-Nov-26"
+  }
+ ],
+ "hide": [],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX)).*",
+   "level": 1
+  }
+ ]
+}

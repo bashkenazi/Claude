@@ -1,0 +1,62 @@
+{
+ "notes": "Model ties to 3Q26 (revenue $1.633B +22% y/y vs $1.61B guide mid; non-GAAP OPM 44.1%; EPS $2.11; OCF $424M) and carries the Q4/FY26 guides (Q4 $1.695-1.725B, OPM 44-45%, EPS $2.19-2.25; FY26 $6.387-6.417B, OPM 44.2-45.2%, EPS $8.37-8.43). Model 4Q26E revenue $1.571B is below the guide low end. Backlog: company says record $8.2B, model RPO row 8,100. No product-group recast; Hexagon D&E ~$160M in 2026; recurring revenue +18%; 45% of business from system companies; 2027 outlook in Feb. The tab's period header used '26 Q3A' style labels, normalised in the read (values unchanged). Model VA rows kept; placeholder rows (guide text) hidden.",
+ "hide": [
+  "380-420",
+  "70\\.0%",
+  ">90%"
+ ],
+ "hide_sub": [
+  {
+   "section": "Commentary",
+   "label": ".*Annual Guidan.*"
+  },
+  {
+   "label": "SRS vs VA margin \\(calc\\)"
+  }
+ ],
+ "rows": [
+  {
+   "section": "Commentary",
+   "kind": "note",
+   "label": "Guidance \u00b7 Q3 call",
+   "v": {
+    "3Q26": "Q4 rev $1.695-1.725B, OPM 44-45%, EPS $2.19-2.25; FY26 rev $6.387-6.417B (+21%), OPM 44.2-45.2%, EPS $8.37-8.43, OCF ~$2B; backlog record $8.2B; new $2.5B buyback; 2027 guide in Feb"
+   },
+   "src": "Cadence Q3 2026 earnings call (26-Oct-26), Quartr"
+  }
+ ],
+ "headers": [
+  {
+   "section": "Segments",
+   "before": "Functional Verification.*",
+   "label": "Revenue by product group"
+  },
+  {
+   "section": "Segments",
+   "before": "Product and maintenance",
+   "label": "Revenue by type"
+  },
+  {
+   "section": "Segments",
+   "before": "America",
+   "label": "Revenue by region"
+  },
+  {
+   "section": "Segments",
+   "before": "Quarterly Upfront Revenue.*",
+   "label": "Revenue mix"
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(Functional Verification.*|Digital IC Design and Signoff|Custom IC Design|System Interconnect and Analysis|IP|Product and maintenance|Services|America|Asia|EMEA|Japan)",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "PF (S&M|G&A|R&D)",
+   "level": 1
+  }
+ ]
+}

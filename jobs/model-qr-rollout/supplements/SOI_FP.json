@@ -1,0 +1,42 @@
+{
+ "notes": "Half-year model: columns are H1 (shown as 2Q) and H2 (shown as 4Q) of the March fiscal year; units EUR M. Model not rolled for H1 FY27 (reported 18-Nov-26). Tool useful life extended 8->10 yrs from FY27 (lower D&A). H1 FY27 rev EUR317M (+39% organic), GP EUR106M (33%), current OI EUR35M (11%), NI EUR30M, FCF EUR236M. FY27 guide rev ~+40% organic, GM slightly >30%, FCF ~EUR25M, Photonics-SOI >$300M. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Reported H1 FY27",
+   "v": {
+    "2Q27": "Rev EUR317M (+39% organic; Q2 EUR204M +50%); GP EUR106M (33%); current OI EUR35M (11%); current NI EUR30M; FCF EUR236M (EUR150M ex down payments); net cash EUR169M"
+   },
+   "src": "Soitec H1 FY27 call, 18-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "2Q27": "FY27: rev ~+40% organic; GM slightly >30%; FCF ~EUR25M; Photonics-SOI >$300M; Q3 rev ~+40% organic"
+   },
+   "src": "Soitec H1 FY27 call, 18-Nov-26"
+  }
+ ],
+ "hide": [
+  "Assumed Renewal Rate",
+  "LTM S&M",
+  "LTM PF S&M",
+  "Total Billings/PF S&M",
+  "PF S&M/Total Billings"
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

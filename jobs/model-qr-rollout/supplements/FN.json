@@ -1,0 +1,27 @@
+{
+ "notes": "No reporting change. Q2 FY27 guide rev $1.60-1.65B, EPS $4.77-4.92; no FY guide. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "1Q27": "2Q27: rev $1.60-1.65B; EPS $4.77-4.92"
+   },
+   "src": "Fabrinet Q1 FY27 call, 2-Nov-26"
+  }
+ ],
+ "hide": [],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX)).*",
+   "level": 1
+  }
+ ]
+}

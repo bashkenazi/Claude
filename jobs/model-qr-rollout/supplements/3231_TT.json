@@ -1,0 +1,33 @@
+{
+ "notes": "No recast. Units TWD M. Q3 rev NT$1,149,090M (+102% y/y), GM 5.90%, OM 4.24%, EPS NT$5.74; 1-3Q26 AI 80% of rev. No guidance. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Reported 3Q26",
+   "v": {
+    "3Q26": "Rev NT$1,149,090M (+28.3% q/q, +102.4% y/y); GM 5.90%; OI NT$48,672M (4.24%); EPS NT$5.74"
+   },
+   "src": "Wistron Q3 26 slides, 12-Nov-26"
+  }
+ ],
+ "hide": [
+  "Assumed Renewal Rate",
+  "LTM S&M",
+  "LTM PF S&M",
+  "Total Billings/PF S&M",
+  "PF S&M/Total Billings"
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

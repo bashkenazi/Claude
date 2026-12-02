@@ -1,0 +1,152 @@
+{
+ "notes": "From 3Q26 adj EBITDA and non-GAAP NI exclude acquisition costs (Passport) and non-GAAP NI excludes the $49.0M valuation-allowance release. Q4 guide rev $464-488M, adj EBITDA $113.5-123.5M; FY26 midpoints raised. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "3Q26": "4Q26: GMV $3,085-3,245M; rev $464-488M; adj EBITDA $113.5-123.5M"
+   },
+   "src": "Global-E Q3 2026 6-K, 18-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "3Q26": "FY26 (raised): GMV $8,957-9,117M (prior 8,810-9,110); rev $1,329-1,353M (1,305-1,355); adj EBITDA $290-300M (278-300)"
+   },
+   "src": "Global-E Q3 2026 6-K, 18-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Reported 3Q26 (mgmt)",
+   "v": {
+    "3Q26": "GMV $2,042M (+35%); service fees $134.0M; fulfillment $180.1M; adj EBITDA $63.7M (20.3%); FCF $66.4M"
+   },
+   "src": "Global-E Q3 2026 6-K, 18-Nov-26"
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS (VA)",
+   "v": {
+    "FY24": "$0.78",
+    "FY25": "$0.99",
+    "FY26": "$1.63",
+    "FY27": "$2.04",
+    "FY28": "$2.61",
+    "FY29": "$3.43",
+    "FY30": "$4.29",
+    "1Q24": "$0.04",
+    "2Q24": "$0.10",
+    "3Q24": "$0.11",
+    "4Q24": "$0.25",
+    "1Q25": "$0.12",
+    "2Q25": "$0.18",
+    "3Q25": "$0.20",
+    "4Q25": "$0.42",
+    "1Q26": "$0.25",
+    "2Q26": "$0.29",
+    "3Q26": "$0.31",
+    "4Q26": "$0.63",
+    "1Q27": "$0.33",
+    "2Q27": "$0.42",
+    "3Q27": "$0.43",
+    "4Q27": "$0.86",
+    "1Q28": "$0.44",
+    "2Q28": "$0.55",
+    "3Q28": "$0.55",
+    "4Q28": "$1.08",
+    "1Q29": "$0.60",
+    "2Q29": "$0.76",
+    "3Q29": "$0.77",
+    "4Q29": "$1.44",
+    "1Q30": "$0.76",
+    "2Q30": "$1.00",
+    "3Q30": "$1.08",
+    "4Q30": "$1.95"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (Snowflake VA view, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS y/y (VA)",
+   "v": {
+    "FY25": "36.7%",
+    "FY26": "49.2%",
+    "FY27": "24.9%",
+    "FY28": "28.0%",
+    "FY29": "31.3%",
+    "FY30": "24.9%",
+    "1Q25": "14.3%",
+    "2Q25": "(0.1%)",
+    "3Q25": "16.5%",
+    "4Q25": "39.1%",
+    "1Q26": "30.7%",
+    "2Q26": "33.0%",
+    "3Q26": "49.0%",
+    "4Q26": "28.9%",
+    "1Q27": "22.9%",
+    "2Q27": "14.4%",
+    "3Q27": "15.4%",
+    "4Q27": "36.2%",
+    "1Q28": "31.8%",
+    "2Q28": "30.4%",
+    "3Q28": "29.0%",
+    "4Q28": "26.3%",
+    "1Q29": "37.7%",
+    "2Q29": "37.4%",
+    "3Q29": "38.9%",
+    "4Q29": "33.1%",
+    "1Q30": "27.0%",
+    "2Q30": "32.1%",
+    "3Q30": "40.8%",
+    "4Q30": "35.2%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (Snowflake VA view, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Beat vs consensus EPS (VA)",
+   "v": {
+    "FY24": "(7.3%)",
+    "FY25": "10.9%",
+    "1Q24": "168.9%",
+    "2Q24": "73.8%",
+    "3Q24": "56.9%",
+    "4Q24": "22.4%",
+    "1Q25": "54.6%",
+    "2Q25": "22.9%",
+    "3Q25": "4.3%",
+    "4Q25": "16.4%",
+    "1Q26": "8.1%",
+    "2Q26": "26.5%",
+    "3Q26": "18.2%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (Snowflake VA view, pulled 2-Dec-26)",
+   "cons": true
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

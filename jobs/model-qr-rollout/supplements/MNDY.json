@@ -1,0 +1,44 @@
+{
+ "notes": "New KPI AI ARR ($36M); adj FCF now excludes restructuring cash (2026 Restructuring Plan). Q4 guide rev $380-382M (~14%), op inc $68-70M; FY26 rev $1,473-1,475M, op inc $268-270M, adj FCF $282-288M. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "3Q26": "4Q26: rev $380-382M (~14% y/y); non-GAAP op inc $68-70M"
+   },
+   "src": "monday.com Q3 2026 6-K, 9-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "3Q26": "FY26: rev $1,473-1,475M; non-GAAP op inc $268-270M; adj FCF $282-288M"
+   },
+   "src": "monday.com Q3 2026 6-K, 9-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Reported 3Q26 (mgmt)",
+   "v": {
+    "3Q26": "AI ARR $36M; >$50k 5,038 (+26%); >$100k 2,127 (+33%); NDR 108%; FCF $15.8M (adj $63.0M)"
+   },
+   "src": "monday.com Q3 2026 6-K, 9-Nov-26"
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

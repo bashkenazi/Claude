@@ -1,0 +1,44 @@
+{
+ "notes": "No recast (new non-GAAP add-back for acquired-intangible amortization; new adj FCF). Q4 guide rev $421-425M, op inc $66.5-69.5M; FY26 rev raised to $1,537-1,541M. 88 bottom rows of the wide tab cut. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "3Q26": "4Q26: rev $421-425M; non-GAAP op inc $66.5-69.5M"
+   },
+   "src": "Klaviyo Q3 2026 8-K, 4-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "3Q26": "FY26 (rev raised): rev $1,537-1,541M; non-GAAP op inc $233-236M"
+   },
+   "src": "Klaviyo Q3 2026 8-K, 4-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Reported 3Q26 (mgmt)",
+   "v": {
+    "3Q26": "Customers >211k; >$50k ARR 4,725 (+33%); NRR 108%; FCF $24.8M (adj $40.1M); 22% of ARR from 3+ product customers"
+   },
+   "src": "Klaviyo Q3 2026 8-K, 4-Nov-26"
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

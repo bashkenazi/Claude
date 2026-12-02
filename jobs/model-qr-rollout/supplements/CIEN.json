@@ -1,0 +1,36 @@
+{
+ "notes": "No reporting change (Q3 FY26 GM includes ~70bp one-time tariff refund). Q4 FY26 guide rev $1.75B +/-$50M, GM 45%, OM ~20%; FY26 rev mid $6.42B; FY27 prelim rev >=30% growth (>= $8.3-8.4B), GM 45-46%, OM 25-27%. Q4 FY26 print due mid-Dec. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "3Q26": "4Q26: rev $1.75B +/-$50M; GM 45% +/-50bp; OM ~20% +/-50bp; opex ~$415M"
+   },
+   "src": "Ciena Q3 FY26 call, 3-Sep-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "3Q26": "FY26 rev mid $6.42B (+$120M); GM ~45%; OM 20-21%; FY27 prelim rev >=30% (>=$8.3-8.4B), GM 45-46%, OM 25-27%"
+   },
+   "src": "Ciena Q3 FY26 call, 3-Sep-26"
+  }
+ ],
+ "hide": [],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX)).*",
+   "level": 1
+  }
+ ]
+}

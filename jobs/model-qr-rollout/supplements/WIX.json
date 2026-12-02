@@ -1,0 +1,242 @@
+{
+ "notes": "Rolled to 3Q26 from the 10-Nov-26 release (model last 2Q26). No segment recast (Base44 inside Creative Subscriptions). FY26 rev low-to-mid-teens and bookings low-teens growth maintained; FCF margin cut to ~16% (from high teens) on Base44 marketing; Q4 rev growth low double digits. Nir Zohar named co-CEO. ",
+ "roll": {
+  "last_reported": "3Q26",
+  "src": "Wix Q3 2026 6-K, 10-Nov-26",
+  "actuals": [
+   {
+    "label": "Total\\ Revenue\\ \\(2025:\\ 2\\.5bn\\)\\ \\(17%\\ in\\ LT\\)",
+    "v": {
+     "3Q26": "570.2"
+    }
+   },
+   {
+    "label": "Bookings\\ \\(Collections\\ \\(Billings\\ Reported\\)\\)",
+    "v": {
+     "3Q26": "573.0"
+    }
+   },
+   {
+    "label": "Creative\\ Subscriptions\\ Collection",
+    "v": {
+     "3Q26": "407.0"
+    }
+   },
+   {
+    "label": "Business\\ Solutions\\ \\ Collection",
+    "v": {
+     "3Q26": "166.0"
+    }
+   },
+   {
+    "label": "Creative\\ Subscriptions\\ Revenue",
+    "v": {
+     "3Q26": "406.7"
+    }
+   },
+   {
+    "label": "Business\\ Solutions\\ Revenue",
+    "v": {
+     "3Q26": "163.5"
+    }
+   },
+   {
+    "label": "Partner\\ revenue\\ mn",
+    "v": {
+     "3Q26": "212.4"
+    }
+   },
+   {
+    "label": "Transaction\\ revenue\\ mn",
+    "v": {
+     "3Q26": "73.1"
+    }
+   },
+   {
+    "label": "Non\\ \\-GAAP\\ \\-\\ Creative\\ Subscriptions\\ GP",
+    "v": {
+     "3Q26": "336.9"
+    }
+   },
+   {
+    "label": "Non\\ \\-\\ GAAP\\ \\-\\ Business\\ Solutions\\ \\ GP",
+    "v": {
+     "3Q26": "54.3"
+    }
+   },
+   {
+    "label": "PF\\ Gross\\ Profit",
+    "v": {
+     "3Q26": "391.2"
+    }
+   },
+   {
+    "label": "PF\\ Operating\\ Profit",
+    "v": {
+     "3Q26": "68.7"
+    }
+   },
+   {
+    "label": "PF\\ Diluted\\ EPS",
+    "v": {
+     "3Q26": "$1.42"
+    }
+   },
+   {
+    "label": "Net\\ Cash\\ flow\\ from\\ Operations",
+    "v": {
+     "3Q26": "78.3"
+    }
+   }
+  ]
+ },
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "3Q26": "4Q26: rev growth low double digits y/y; bookings growth to lag revenue"
+   },
+   "src": "Wix Q3 2026 6-K, 10-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "3Q26": "FY26: rev growth low-to-mid teens (maintained); bookings low teens (maintained); FCF margin ex deal/restructuring ~16% (cut from high teens)"
+   },
+   "src": "Wix Q3 2026 6-K, 10-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Reported 3Q26 (mgmt)",
+   "v": {
+    "3Q26": "Total ARR $2,021.5M (+15%); Base44 ARR nearing $250M; FCF $74.5M"
+   },
+   "src": "Wix Q3 2026 6-K, 10-Nov-26"
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS (VA)",
+   "v": {
+    "FY24": "$6.02",
+    "FY25": "$6.81",
+    "FY26": "$4.73",
+    "FY27": "$6.17",
+    "FY28": "$7.56",
+    "FY29": "$9.49",
+    "FY30": "$11.29",
+    "1Q24": "$1.06",
+    "2Q24": "$1.37",
+    "3Q24": "$1.49",
+    "4Q24": "$1.58",
+    "1Q25": "$1.59",
+    "2Q25": "$1.78",
+    "3Q25": "$1.51",
+    "4Q25": "$1.41",
+    "1Q26": "$1.46",
+    "2Q26": "$1.07",
+    "3Q26": "$1.40",
+    "4Q26": "$1.37",
+    "1Q27": "$1.22",
+    "2Q27": "$1.52",
+    "3Q27": "$1.68",
+    "4Q27": "$1.81",
+    "1Q28": "$1.54",
+    "2Q28": "$1.88",
+    "3Q28": "$2.00",
+    "4Q28": "$2.16",
+    "1Q29": "$2.48",
+    "2Q29": "$3.28",
+    "3Q29": "$3.52",
+    "4Q29": "$3.73",
+    "1Q30": "$3.06",
+    "2Q30": "$4.04",
+    "3Q30": "$4.36",
+    "4Q30": "$4.66"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (Snowflake VA view, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS y/y (VA)",
+   "v": {
+    "FY25": "6.6%",
+    "FY26": "(35.4%)",
+    "FY27": "30.5%",
+    "FY28": "22.5%",
+    "FY29": "25.5%",
+    "FY30": "19.0%",
+    "1Q25": "23.4%",
+    "2Q25": "6.7%",
+    "3Q25": "0.9%",
+    "4Q25": "(27.0%)",
+    "1Q26": "(6.0%)",
+    "2Q26": "(53.0%)",
+    "3Q26": "(16.8%)",
+    "4Q26": "(24.3%)",
+    "1Q27": "79.1%",
+    "2Q27": "9.1%",
+    "3Q27": "18.6%",
+    "4Q27": "32.4%",
+    "1Q28": "26.5%",
+    "2Q28": "23.8%",
+    "3Q28": "18.7%",
+    "4Q28": "19.3%",
+    "1Q29": "60.9%",
+    "2Q29": "74.8%",
+    "3Q29": "75.9%",
+    "4Q29": "72.4%",
+    "1Q30": "23.5%",
+    "2Q30": "23.2%",
+    "3Q30": "24.0%",
+    "4Q30": "25.0%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (Snowflake VA view, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Beat vs consensus EPS (VA)",
+   "v": {
+    "FY24": "6.2%",
+    "FY25": "7.5%",
+    "1Q24": "21.5%",
+    "2Q24": "22.0%",
+    "3Q24": "1.0%",
+    "4Q24": "22.4%",
+    "1Q25": "(2.4%)",
+    "2Q25": "27.9%",
+    "3Q25": "11.2%",
+    "4Q25": "28.5%",
+    "1Q26": "(53.5%)",
+    "2Q26": "29.6%",
+    "3Q26": "1.5%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (Snowflake VA view, pulled 2-Dec-26)",
+   "cons": true
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

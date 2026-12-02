@@ -1,0 +1,131 @@
+{
+ "notes": "NT$ mn. Model (v9, saved 23-Sep-26) was not rolled for 3Q26: rolled from the 3Q26 deck (revenue NT$27.88bn, +51% y/y vs the model 3Q25; GM 32.53%; OPM 20.78%; net profit NT$4.29bn; EPS NT$21.93); GP, OP and application revenue are derived from the reported margins and mix (IT DataComm 48%, Industrial 31%, Automotive 8%, Electrical Appliance 12%). Opex split, CFO and capex not disclosed. Interplex acquisition consolidated from late Sep-26 (7 days in 3Q; October Interplex revenue US$67M) and will not be broken out. HPC 46% of 3Q sales. No numeric guidance; 'very optimistic about 2027'. Model VA rows kept.",
+ "roll": {
+  "last_reported": "3Q26",
+  "src": "Bizlink 3Q26 investor presentation and call (13-Nov-26), Quartr; revenue NT$27,875M as reported to VA; GP, OP and application $ derived from reported margins / mix %",
+  "actuals": [
+   {
+    "section": "Revenue & guidance",
+    "label": "Total Revenue",
+    "v": {
+     "3Q26": "27,875"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Segments",
+    "label": "Industrial",
+    "v": {
+     "3Q26": "8,641"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Segments",
+    "label": "IT DataComm",
+    "v": {
+     "3Q26": "13,380"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Segments",
+    "label": "Automotive",
+    "v": {
+     "3Q26": "2,230"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Segments",
+    "label": "Electrical Appliance",
+    "v": {
+     "3Q26": "3,345"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Gross profit",
+    "label": "PF Gross Profit",
+    "v": {
+     "3Q26": "9,068"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Operating income",
+    "label": "PF EBIT",
+    "v": {
+     "3Q26": "5,792"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "EPS",
+    "label": "PF Diluted EPS",
+    "v": {
+     "3Q26": "$21.93"
+    },
+    "kind": "main"
+   }
+  ]
+ },
+ "hide": [
+  "Assumed Renewal Rate",
+  "LTM S&M",
+  "GAAP EBIT/PF EBIT",
+  "CFO/PF Net Income"
+ ],
+ "hide_sub": [
+  {
+   "section": "Revenue & guidance",
+   "label": "(Guidance - Low end|Average|Guidance - High end)"
+  },
+  {
+   "section": "Commentary",
+   "label": ".*Outlook"
+  },
+  {
+   "label": "SRS vs VA margin \\(calc\\)"
+  }
+ ],
+ "rows": [
+  {
+   "section": "KPIs",
+   "label": "HPC % of revenue (reported)",
+   "v": {
+    "3Q26": "46% (+61% y/y)"
+   },
+   "kind": "main",
+   "src": "Bizlink 3Q26 investor presentation and call (13-Nov-26), Quartr; revenue NT$27,875M as reported to VA; GP, OP and application $ derived from reported margins / mix %"
+  },
+  {
+   "section": "Commentary",
+   "label": "Outlook \u00b7 3Q26 call",
+   "v": {
+    "3Q26": "No numeric guide; HPC/AI main 2027 driver, very strong SPE demand; Interplex consolidated from late Sep (Oct rev US$67M); component-cost and AI-customer risks flagged"
+   },
+   "kind": "note",
+   "src": "Bizlink 3Q26 investor presentation and call (13-Nov-26), Quartr; revenue NT$27,875M as reported to VA; GP, OP and application $ derived from reported margins / mix %"
+  }
+ ],
+ "headers": [
+  {
+   "section": "Segments",
+   "before": "Industrial",
+   "label": "Revenue by application"
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(Industrial|IT DataComm|Automotive|Electrical Appliance|Others)",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "PF (S&M|R&D|G&A)",
+   "level": 1
+  }
+ ]
+}

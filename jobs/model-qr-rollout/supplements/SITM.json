@@ -1,0 +1,42 @@
+{
+ "notes": "Renesas Timing Products (TPD) consolidated from 1-Jul-26: Q3 TPD $86.3M shown separately this quarter only; combined basis from Q4. Q3 rev $298.7M (+257% y/y; ex-TPD $212.4M), GM 70.7%, OM 43%, EPS $4.01. Q4 guide rev $331-341M, GM ~70% +/-1pt, EPS ~$4.76. 3-for-1 split, split-adjusted trading from 7-Dec-26 (model and VA EPS are pre-split). ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "3Q26": "4Q26: rev $331-341M; GM ~70% +/-1pt; opex ~flat q/q; EPS ~$4.76 at mid (pre-split)"
+   },
+   "src": "SiTime Q3 26 call, 4-Nov-26"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Timing Products Division (TPD, acquired)",
+   "v": {
+    "3Q26": "86.3"
+   },
+   "src": "SiTime Q3 26 call (4-Nov-26): TPD $86.3M; ex-TPD $212.4M"
+  }
+ ],
+ "hide": [
+  "Assumed Renewal Rate",
+  "LTM S&M",
+  "LTM PF S&M",
+  "Total Billings/PF S&M",
+  "PF S&M/Total Billings"
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

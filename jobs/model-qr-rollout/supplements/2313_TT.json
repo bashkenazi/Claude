@@ -1,0 +1,10 @@
+{"notes":"NT$ mn. Model carries 3Q26 actuals (revenue 22,585, +12.6% y/y). Segment and customer (SpaceX, Amazon) dollars are SRS estimates. No Quartr transcript/release coverage and no Visible Alpha coverage for Compeq, so no filed lines or consensus; the model's own VA rows were empty (#NotAvailable) and are hidden. No company guidance in model (Low/High rows blank).",
+"hide":[],
+"hide_sub":[{"section":"Commentary","label":".*· VA"}],
+"rows":[],
+"headers":[{"section":"Segments","before":"Apple iPhone revenue","label":"Revenue by application (SRS estimates)"},{"section":"Segments","before":"Mobile Phone · segment op\\. income","label":"Segment operating income (SRS estimates)"}],
+"indent":[
+{"section":"Segments","label":"(Macbook revenue|iPad revenue|Space X|Amazon)","level":3},
+{"section":"Segments","label":"(Apple iPhone revenue|Android revenue|Apple PC revenue|Non-Apple PC revenue|Optical Module|Others|Sky Satellite revenue|Ground Satellite revenue)","level":2},
+{"section":"Segments","label":"(Mobile Phone|PC|Data Center/ Networking|RF\\+FPC|SMT|Aerospace|Consumer & Others|.*segment op\\. income)","level":1},
+{"section":"Operating expenses","label":"PF (S&M|R&D|G&A)","level":1}]}

@@ -1,0 +1,42 @@
+{
+ "notes": "New organization and reportable segments from 1-Jan-27 (no recast figures yet). Q3 rev $3.76B, GM 37.3%, non-GAAP OM 11.4%, EPS $0.37, FCF $351M; book-to-bill >2. Q4 guide rev $4.15B +/-350bp, GM ~39% +/-200bp; FY26 rev ~$14.5B, GM ~36.4%. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "3Q26": "4Q26: rev $4.15B +/-350bp; GM ~39% +/-200bp; non-GAAP opex ~$1.035B"
+   },
+   "src": "STMicro Q3 26 call, 29-Oct-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "3Q26": "FY26: rev ~$14.5B (+22.8%); GM ~36.4%; opex slightly >$3.8B. 1Q27 rev and GM at least at consensus. DC ~$1.3B 2026, >$2B 2027"
+   },
+   "src": "STMicro Q3 26 call, 29-Oct-26"
+  }
+ ],
+ "hide": [
+  "Assumed Renewal Rate",
+  "LTM S&M",
+  "LTM PF S&M",
+  "Total Billings/PF S&M",
+  "PF S&M/Total Billings"
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

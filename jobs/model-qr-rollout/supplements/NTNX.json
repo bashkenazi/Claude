@@ -1,0 +1,222 @@
+{
+ "notes": "No recast. Q2 guide rev $820-830M, OM 27-28%; FY27 rev $3.18-3.23B (unchanged), OM 24.5-25.5% (+50bps), FCF $875-975M. Q1 ties: rev $772.4M, ARR $2.633B, EPS $0.73. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "1Q27": "2Q27: rev $820-830M; non-GAAP OM 27-28%; ~295M shares"
+   },
+   "src": "Nutanix Q1 FY27 call, 24-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "1Q27": "FY27: rev $3.18-3.23B (unch); OM 24.5-25.5% (+50bps); FCF $875-975M (~29% margin at mid)"
+   },
+   "src": "Nutanix Q1 FY27 call, 24-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus (VA)",
+   "v": {
+    "1Q24": "501",
+    "2Q24": "551",
+    "3Q24": "516",
+    "4Q24": "537",
+    "1Q25": "572",
+    "2Q25": "642",
+    "3Q25": "627",
+    "4Q25": "643",
+    "1Q26": "677",
+    "2Q26": "710",
+    "3Q26": "686",
+    "4Q26": "738",
+    "1Q27": "763",
+    "2Q27": "828",
+    "3Q27": "772",
+    "4Q27": "844",
+    "1Q28": "863",
+    "2Q28": "935",
+    "3Q28": "886",
+    "4Q28": "960",
+    "FY24": "2,138",
+    "FY25": "2,527",
+    "FY26": "2,834",
+    "FY27": "3,217",
+    "FY28": "3,644",
+    "FY29": "4,154"
+   },
+   "src": "Visible Alpha consensus: Total revenue (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus y/y (VA)",
+   "v": {
+    "1Q25": "11.9%",
+    "2Q25": "13.6%",
+    "3Q25": "19.6%",
+    "4Q25": "17.3%",
+    "1Q26": "14.5%",
+    "2Q26": "8.4%",
+    "3Q26": "7.4%",
+    "4Q26": "13.0%",
+    "1Q27": "13.8%",
+    "2Q27": "14.5%",
+    "3Q27": "9.9%",
+    "4Q27": "11.5%",
+    "1Q28": "11.8%",
+    "2Q28": "12.9%",
+    "3Q28": "14.7%",
+    "4Q28": "13.7%",
+    "FY25": "17.6%",
+    "FY26": "11.7%",
+    "FY27": "12.7%",
+    "FY28": "13.3%",
+    "FY29": "14.0%"
+   },
+   "src": "Visible Alpha consensus: Total revenue (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Beat vs consensus (VA)",
+   "v": {
+    "1Q24": "2.0%",
+    "2Q24": "2.5%",
+    "3Q24": "1.6%",
+    "4Q24": "2.0%",
+    "1Q25": "3.3%",
+    "2Q25": "2.0%",
+    "3Q25": "1.9%",
+    "4Q25": "1.6%",
+    "1Q26": "(0.9%)",
+    "2Q26": "1.8%",
+    "3Q26": "2.4%",
+    "4Q26": "2.6%",
+    "1Q27": "1.3%",
+    "FY24": "0.5%",
+    "FY25": "0.4%",
+    "FY26": "0.7%"
+   },
+   "src": "Visible Alpha consensus: Total revenue (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS - REPORTED",
+   "kind": "gd",
+   "label": "Consensus EPS (VA)",
+   "v": {
+    "1Q24": "$0.17",
+    "2Q24": "$0.29",
+    "3Q24": "$0.16",
+    "4Q24": "$0.20",
+    "1Q25": "$0.31",
+    "2Q25": "$0.46",
+    "3Q25": "$0.38",
+    "4Q25": "$0.31",
+    "1Q26": "$0.41",
+    "2Q26": "$0.44",
+    "3Q26": "$0.35",
+    "4Q26": "$0.49",
+    "1Q27": "$0.60",
+    "2Q27": "$0.68",
+    "3Q27": "$0.47",
+    "4Q27": "$0.54",
+    "1Q28": "$0.65",
+    "2Q28": "$0.74",
+    "3Q28": "$0.60",
+    "4Q28": "$0.70",
+    "FY24": "$1.22",
+    "FY25": "$1.72",
+    "FY26": "$1.93",
+    "FY27": "$2.42",
+    "FY28": "$2.70",
+    "FY29": "$3.20"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS - REPORTED",
+   "kind": "gd",
+   "label": "Consensus EPS y/y (VA)",
+   "v": {
+    "1Q25": "5.5%",
+    "2Q25": "0.1%",
+    "3Q25": "57.2%",
+    "4Q25": "16.6%",
+    "1Q26": "(0.5%)",
+    "2Q26": "(21.9%)",
+    "3Q26": "(16.7%)",
+    "4Q26": "31.3%",
+    "1Q27": "47.5%",
+    "2Q27": "21.3%",
+    "3Q27": "(0.3%)",
+    "4Q27": "(9.2%)",
+    "1Q28": "(10.5%)",
+    "2Q28": "8.5%",
+    "3Q28": "28.7%",
+    "4Q28": "29.3%",
+    "FY25": "32.0%",
+    "FY26": "9.0%",
+    "FY27": "18.8%",
+    "FY28": "11.3%",
+    "FY29": "18.7%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS - REPORTED",
+   "kind": "gd",
+   "label": "Beat vs consensus EPS (VA)",
+   "v": {
+    "1Q24": "70.6%",
+    "2Q24": "59.7%",
+    "3Q24": "49.4%",
+    "4Q24": "38.1%",
+    "1Q25": "35.9%",
+    "2Q25": "22.3%",
+    "3Q25": "11.1%",
+    "4Q25": "17.5%",
+    "1Q26": "(0.9%)",
+    "2Q26": "27.3%",
+    "3Q26": "34.3%",
+    "4Q26": "23.5%",
+    "1Q27": "20.7%",
+    "FY24": "6.2%",
+    "FY25": "3.1%",
+    "FY26": "5.7%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  }
+ ],
+ "hide": [],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

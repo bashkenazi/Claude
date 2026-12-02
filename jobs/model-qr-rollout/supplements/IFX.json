@@ -1,0 +1,298 @@
+{
+ "notes": "Read incomplete: the connector returned only the top 34 of 245 rows (formula-heavy sheet), so the tab shows old-basis segment lines only. Model not rolled for Q4 FY26. New divisional setup from FY27 (Automotive, Edge Systems, Power Systems); Q4 FY26 was the last quarter on the old four divisions; backlog no longer disclosed. Q4 rev EUR4,706M, segment result 23.8%; FY26 EUR16,353M (19.7%). Q1 FY27 guide ~EUR4.6B, ~23%; FY27 ~EUR20B (>20%), margin mid-20s, investments EUR3-3.5B. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "main",
+   "label": "Revenue",
+   "v": {
+    "4Q26": "4,706",
+    "FY26": "16,353"
+   },
+   "src": "Infineon Q4 FY26 call (10-Nov-26), EUR mn"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "sub",
+   "label": "Segment result margin",
+   "v": {
+    "4Q26": "23.8%",
+    "FY26": "19.7%"
+   },
+   "src": "Infineon Q4 FY26 call (10-Nov-26)",
+   "after": "Revenue \\(filed\\)"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "4Q26": "1Q27: rev ~EUR4.6B; segment result margin ~23%"
+   },
+   "src": "Infineon Q4 FY26 call, 10-Nov-26",
+   "after": "Revenue \\(filed\\)"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "4Q26": "FY27: rev ~EUR20B (>20%); SR margin mid-20s; adj GM mid-high 40s; investments EUR3-3.5B; FCF ~EUR1.8B (adj ~2.2B)"
+   },
+   "src": "Infineon Q4 FY26 call, 10-Nov-26",
+   "after": "Revenue \\(filed\\)"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "ATV (Q4 FY26, old basis)",
+   "v": {
+    "4Q26": "2,890 / 468"
+   },
+   "src": "Infineon Q4 FY26 call (10-Nov-26): revenue / segment result EUR mn"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "GIP (Q4 FY26, old basis)",
+   "v": {
+    "4Q26": "503 / 69"
+   },
+   "src": "Infineon Q4 FY26 call (10-Nov-26): revenue / segment result EUR mn"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "PSS (Q4 FY26, old basis)",
+   "v": {
+    "4Q26": "1,796 / 554"
+   },
+   "src": "Infineon Q4 FY26 call (10-Nov-26): revenue / segment result EUR mn"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "CSS (Q4 FY26, old basis)",
+   "v": {
+    "4Q26": "318 / 25"
+   },
+   "src": "Infineon Q4 FY26 call (10-Nov-26): revenue / segment result EUR mn"
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Revenue \\(filed\\)",
+   "kind": "gd",
+   "label": "Consensus (VA)",
+   "v": {
+    "FY24": "15,005",
+    "FY25": "14,645",
+    "FY26": "16,357",
+    "FY27": "20,052",
+    "FY28": "23,239",
+    "FY29": "25,956",
+    "1Q24": "3,829",
+    "2Q24": "3,600",
+    "3Q24": "3,787",
+    "4Q24": "3,967",
+    "1Q25": "3,216",
+    "2Q25": "3,606",
+    "3Q25": "3,711",
+    "4Q25": "3,904",
+    "1Q26": "3,619",
+    "2Q26": "3,817",
+    "3Q26": "4,131",
+    "4Q26": "4,709",
+    "1Q27": "4,629",
+    "2Q27": "4,847",
+    "3Q27": "5,117",
+    "4Q27": "5,458",
+    "1Q28": "5,355",
+    "2Q28": "5,627",
+    "3Q28": "5,974",
+    "4Q28": "6,377",
+    "1Q29": "6,099",
+    "2Q29": "6,312",
+    "3Q29": "6,557",
+    "4Q29": "6,758"
+   },
+   "src": "Visible Alpha consensus: Revenue (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Revenue \\(filed\\)",
+   "kind": "gd",
+   "label": "Consensus y/y (VA)",
+   "v": {
+    "FY25": "(2.1%)",
+    "FY26": "11.6%",
+    "FY27": "22.6%",
+    "FY28": "15.9%",
+    "FY29": "11.7%",
+    "1Q25": "(13.1%)",
+    "2Q25": "(0.7%)",
+    "3Q25": "0.2%",
+    "4Q25": "(0.4%)",
+    "1Q26": "5.7%",
+    "2Q26": "6.3%",
+    "3Q26": "11.5%",
+    "4Q26": "19.4%",
+    "1Q27": "26.4%",
+    "2Q27": "27.2%",
+    "3Q27": "22.7%",
+    "4Q27": "16.0%",
+    "1Q28": "15.7%",
+    "2Q28": "16.1%",
+    "3Q28": "16.7%",
+    "4Q28": "16.8%",
+    "1Q29": "13.9%",
+    "2Q29": "12.2%",
+    "3Q29": "9.7%",
+    "4Q29": "6.0%"
+   },
+   "src": "Visible Alpha consensus: Revenue (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Revenue \\(filed\\)",
+   "kind": "gd",
+   "label": "Beat vs consensus (VA)",
+   "v": {
+    "FY24": "(0.3%)",
+    "FY25": "0.1%",
+    "FY26": "(0.0%)",
+    "1Q24": "(3.3%)",
+    "2Q24": "0.9%",
+    "3Q24": "(2.2%)",
+    "4Q24": "(1.2%)",
+    "1Q25": "6.5%",
+    "2Q25": "(0.4%)",
+    "3Q25": "(0.2%)",
+    "4Q25": "1.0%",
+    "1Q26": "1.2%",
+    "2Q26": "(0.1%)",
+    "3Q26": "1.0%",
+    "4Q26": "(0.1%)"
+   },
+   "src": "Visible Alpha consensus: Revenue (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS (VA)",
+   "v": {
+    "FY24": "EUR1.82",
+    "FY25": "EUR1.46",
+    "FY26": "EUR1.75",
+    "FY27": "EUR2.86",
+    "FY28": "EUR3.76",
+    "FY29": "EUR4.50",
+    "1Q24": "EUR0.49",
+    "2Q24": "EUR0.37",
+    "3Q24": "EUR0.41",
+    "4Q24": "EUR0.46",
+    "1Q25": "EUR0.27",
+    "2Q25": "EUR0.32",
+    "3Q25": "EUR0.32",
+    "4Q25": "EUR0.42",
+    "1Q26": "EUR0.32",
+    "2Q26": "EUR0.36",
+    "3Q26": "EUR0.44",
+    "4Q26": "EUR0.64",
+    "1Q27": "EUR0.59",
+    "2Q27": "EUR0.65",
+    "3Q27": "EUR0.73",
+    "4Q27": "EUR0.83",
+    "1Q28": "EUR0.80",
+    "2Q28": "EUR0.87",
+    "3Q28": "EUR0.96",
+    "4Q28": "EUR1.07",
+    "1Q29": "EUR0.95",
+    "2Q29": "EUR1.01",
+    "3Q29": "EUR1.07",
+    "4Q29": "EUR1.17"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS y/y (VA)",
+   "v": {
+    "FY25": "(22.1%)",
+    "FY26": "26.0%",
+    "FY27": "65.6%",
+    "FY28": "31.4%",
+    "FY29": "19.8%",
+    "1Q25": "(48.6%)",
+    "2Q25": "(25.0%)",
+    "3Q25": "(25.6%)",
+    "4Q25": "216.7%",
+    "1Q26": "(4.8%)",
+    "2Q26": "4.6%",
+    "3Q26": "15.7%",
+    "4Q26": "86.0%",
+    "1Q27": "69.1%",
+    "2Q27": "89.8%",
+    "3Q27": "66.2%",
+    "4Q27": "38.7%",
+    "1Q28": "36.1%",
+    "2Q28": "33.9%",
+    "3Q28": "31.7%",
+    "4Q28": "28.9%",
+    "1Q29": "19.4%",
+    "2Q29": "15.8%",
+    "3Q29": "11.8%",
+    "4Q29": "8.8%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Beat vs consensus EPS (VA)",
+   "v": {
+    "FY24": "2.8%",
+    "FY25": "(4.5%)",
+    "FY26": "(1.5%)",
+    "1Q24": "6.5%",
+    "2Q24": "15.0%",
+    "3Q24": "6.7%",
+    "4Q24": "(71.3%)",
+    "1Q25": "25.3%",
+    "2Q25": "8.5%",
+    "3Q25": "18.0%",
+    "4Q25": "(17.7%)",
+    "1Q26": "8.8%",
+    "2Q26": "(4.9%)",
+    "3Q26": "(0.5%)",
+    "4Q26": "(6.5%)"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  }
+ ],
+ "hide": [
+  "Old Automotive segment",
+  "Old Power & Sensor Systems.*"
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX)).*",
+   "level": 1
+  }
+ ]
+}

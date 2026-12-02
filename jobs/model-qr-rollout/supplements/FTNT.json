@@ -1,0 +1,44 @@
+{
+ "notes": "No recast (new SASE Firewall pillar disclosure, billings +31%). Q4 guide billings $2.775-2.925B, rev $2.155-2.245B, EPS $0.93-0.95; FY26 raised (billings $9.568-9.718B, rev $8.125-8.215B, EPS $3.54-3.58). 163 bottom rows of the wide tab cut by the connector. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "3Q26": "4Q26: billings $2.775-2.925B; rev $2.155-2.245B; GM 78-80%; op margin 35.5-37.5%; EPS $0.93-0.95"
+   },
+   "src": "Fortinet Q3 2026 prepared remarks, 28-Oct-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "3Q26": "FY26 (raised): billings $9.568-9.718B; rev $8.125-8.215B; service $5.15-5.17B; GM 79.7-80.3%; op margin 36.5-37.5%; EPS $3.54-3.58; capex $390-420M"
+   },
+   "src": "Fortinet Q3 2026 prepared remarks, 28-Oct-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Reported 3Q26 (mgmt)",
+   "v": {
+    "3Q26": "Billings $2.34B (+29%); product $765M (+37%); service $1.31B (+13%); FCF $865M"
+   },
+   "src": "Fortinet Q3 2026 prepared remarks, 28-Oct-26"
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

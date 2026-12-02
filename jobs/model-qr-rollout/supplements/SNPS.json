@@ -1,0 +1,48 @@
+{
+ "notes": "Two segments: Design Automation (incl. Ansys) and Design IP; Software Integrity discontinued, OSG/PowerArtist and Processor IP divested. Old-basis IP & System Integration and Software Integrity rows hidden. Q4 FY26 guide rev $2,530-2,580M, EPS $4.10-4.16; FY26 raised to rev $9,690-9,740M, EPS $15.04-15.10. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "3Q26": "4Q26: rev $2,530-2,580M; EPS $4.10-4.16"
+   },
+   "src": "Synopsys Q3 FY26 8-K, 26-Aug-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "3Q26": "FY26 (raised): rev $9,690-9,740M; op margin ~41.5%; EPS $15.04-15.10; OCF ~$2.8B; FCF ~$2.6B"
+   },
+   "src": "Synopsys Q3 FY26 8-K, 26-Aug-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Reported 3Q26 (mgmt)",
+   "v": {
+    "3Q26": "Design Automation $2,003.0M (adj op margin 45.2%); Design IP $473.8M (26.5%); op margin 41.6%"
+   },
+   "src": "Synopsys Q3 FY26 8-K, 26-Aug-26"
+  }
+ ],
+ "hide": [
+  "IP & System Integration\\(Old segmentation\\)",
+  "Software Integrity"
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

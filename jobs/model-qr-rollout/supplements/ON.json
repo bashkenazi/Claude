@@ -1,0 +1,139 @@
+{
+ "notes": "No recast (PSG/AMG/ISG). Q4 guide rev $1,715-1,815M, GM 41.5-43.5%, opex $303-318M, EPS $0.95-1.07. Synaptics deal revised to ~$5.7B cash; Ferric acquisition. VA has no EPS consensus series for ON in the SRS view. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "3Q26": "4Q26: rev $1,715-1,815M; non-GAAP GM 41.5-43.5%; opex $303-318M; EPS $0.95-1.07 (392M shares)"
+   },
+   "src": "onsemi Q3 26 8-K, 2-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Corporate (mgmt)",
+   "v": {
+    "3Q26": "Synaptics acquisition revised to ~$5.7B cash; Ferric acquisition lifts AI data center 2030 target to >$3B"
+   },
+   "src": "onsemi Q3 26 8-K, 2-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue \\(LT.*",
+   "kind": "gd",
+   "label": "Consensus (VA)",
+   "v": {
+    "FY24": "7,115",
+    "FY25": "6,001",
+    "FY26": "6,610",
+    "FY27": "7,585",
+    "FY28": "8,468",
+    "FY29": "9,272",
+    "1Q24": "1,848",
+    "2Q24": "1,729",
+    "3Q24": "1,752",
+    "4Q24": "1,755",
+    "1Q25": "1,403",
+    "2Q25": "1,451",
+    "3Q25": "1,517",
+    "4Q25": "1,535",
+    "1Q26": "1,488",
+    "2Q26": "1,589",
+    "3Q26": "1,706",
+    "4Q26": "1,770",
+    "1Q27": "1,790",
+    "2Q27": "1,853",
+    "3Q27": "1,948",
+    "4Q27": "1,994",
+    "1Q28": "1,979",
+    "2Q28": "2,073",
+    "3Q28": "2,176",
+    "4Q28": "2,221",
+    "1Q29": "2,157",
+    "2Q29": "2,279",
+    "3Q29": "2,385",
+    "4Q29": "2,437"
+   },
+   "src": "Visible Alpha consensus: Revenue (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue \\(LT.*",
+   "kind": "gd",
+   "label": "Consensus y/y (VA)",
+   "v": {
+    "FY25": "(15.3%)",
+    "FY26": "10.2%",
+    "FY27": "14.8%",
+    "FY28": "11.6%",
+    "FY29": "9.5%",
+    "1Q25": "(24.7%)",
+    "2Q25": "(16.4%)",
+    "3Q25": "(13.9%)",
+    "4Q25": "(10.9%)",
+    "1Q26": "2.9%",
+    "2Q26": "8.2%",
+    "3Q26": "10.0%",
+    "4Q26": "15.7%",
+    "1Q27": "18.3%",
+    "2Q27": "15.5%",
+    "3Q27": "13.1%",
+    "4Q27": "12.6%",
+    "1Q28": "10.6%",
+    "2Q28": "11.9%",
+    "3Q28": "11.7%",
+    "4Q28": "11.4%",
+    "1Q29": "9.0%",
+    "2Q29": "10.0%",
+    "3Q29": "9.6%",
+    "4Q29": "9.7%"
+   },
+   "src": "Visible Alpha consensus: Revenue (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue \\(LT.*",
+   "kind": "gd",
+   "label": "Beat vs consensus (VA)",
+   "v": {
+    "FY24": "(0.5%)",
+    "FY25": "(0.1%)",
+    "1Q24": "0.8%",
+    "2Q24": "0.3%",
+    "3Q24": "0.6%",
+    "4Q24": "(1.9%)",
+    "1Q25": "3.1%",
+    "2Q25": "1.2%",
+    "3Q25": "2.2%",
+    "4Q25": "(0.3%)",
+    "1Q26": "1.7%",
+    "2Q26": "0.9%",
+    "3Q26": "0.9%"
+   },
+   "src": "Visible Alpha consensus: Revenue (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  }
+ ],
+ "hide": [],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX)).*",
+   "level": 1
+  },
+  {
+   "section": "Segments",
+   "label": "Total",
+   "level": 1
+  }
+ ]
+}

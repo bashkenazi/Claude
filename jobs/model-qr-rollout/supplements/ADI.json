@@ -1,0 +1,310 @@
+{
+ "notes": "October FYE. Model ties to Q4 FY26 (revenue $4.373B +42% y/y vs $4.3B guide mid; GM 74.5%; OPM 52.3%; EPS $4.06). Reporting change from Q1 FY27: Data Center becomes a standalone end market and wireless moves into Industrial; recast history due with Q1 results (Feb-27), so the model's end markets will need re-basing then. Q4: data center 83% of Comms, 13% of sales, >100% y/y. Q1 FY27 guide $4.25-4.55B, OPM 50.5% \u00b11pt, EPS $3.82 \u00b1$0.20. Model revenue block sat at the bottom of Segments and is moved to Revenue & guidance. Model VA rows kept; VA EPS added.",
+ "hide": [
+  "PF Total Revenue"
+ ],
+ "hide_sub": [
+  {
+   "label": "SRS vs VA margin \\(calc\\)"
+  }
+ ],
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "main",
+   "label": "Total Revenue",
+   "v": {
+    "1Q25": "2,423",
+    "2Q25": "2,640",
+    "3Q25": "2,880",
+    "4Q25": "3,076",
+    "1Q26": "3,160",
+    "2Q26": "3,623",
+    "3Q26": "4,022",
+    "4Q26": "4,373",
+    "1Q27": "4,411",
+    "2Q27": "4,619",
+    "3Q27": "4,803",
+    "4Q27": "4,938",
+    "FY25": "11,020",
+    "FY26": "15,179",
+    "FY27": "18,771",
+    "FY28": "20,593",
+    "FY29": "21,928"
+   },
+   "src": "SRS model row (moved from Segments)"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "sub",
+   "label": "y/y growth",
+   "calc": {
+    "op": "yy",
+    "of": "Total Revenue \\(filed\\)"
+   },
+   "after": "Total Revenue \\(filed\\)"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "sub",
+   "label": "q/q growth",
+   "calc": {
+    "op": "qq",
+    "of": "Total Revenue \\(filed\\)"
+   },
+   "after": "Total Revenue \\(filed\\)"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Gd: low",
+   "v": {
+    "1Q25": "2,450",
+    "2Q25": "2,600",
+    "3Q25": "2,850",
+    "4Q25": "2,900",
+    "1Q26": "3,000",
+    "2Q26": "3,600",
+    "3Q26": "3,800",
+    "4Q26": "4,200",
+    "1Q27": "4,250"
+   },
+   "src": "SRS model row (moved from Segments)",
+   "after": "Total Revenue \\(filed\\)"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Gd: high",
+   "v": {
+    "1Q25": "2,250",
+    "2Q25": "2,400",
+    "3Q25": "2,650",
+    "4Q25": "3,100",
+    "1Q26": "3,200",
+    "2Q26": "3,400",
+    "3Q26": "4,000",
+    "4Q26": "4,400",
+    "1Q27": "4,550"
+   },
+   "src": "SRS model row (moved from Segments)",
+   "after": "Total Revenue \\(filed\\)"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Gd: midpoint",
+   "v": {
+    "1Q25": "2,350",
+    "2Q25": "2,500",
+    "3Q25": "2,750",
+    "4Q25": "3,000",
+    "1Q26": "3,100",
+    "2Q26": "3,500",
+    "3Q26": "3,900",
+    "4Q26": "4,300",
+    "1Q27": "4,400"
+   },
+   "src": "SRS model row (moved from Segments)",
+   "after": "Total Revenue \\(filed\\)"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Beat % vs midpoint",
+   "v": {
+    "1Q25": "3.1%",
+    "2Q25": "5.6%",
+    "3Q25": "4.7%",
+    "4Q25": "2.5%",
+    "1Q26": "1.9%",
+    "2Q26": "3.5%",
+    "3Q26": "3.1%",
+    "4Q26": "1.7%",
+    "1Q27": "0.2%"
+   },
+   "src": "SRS model row (moved from Segments)",
+   "after": "Total Revenue \\(filed\\)"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "VA consensus",
+   "v": {
+    "1Q25": "2,424",
+    "2Q25": "2,640",
+    "3Q25": "2,880",
+    "4Q25": "3,076",
+    "1Q26": "3,160",
+    "2Q26": "3,623",
+    "3Q26": "4,022",
+    "4Q26": "4,373",
+    "1Q27": "4,413",
+    "2Q27": "4,620",
+    "3Q27": "4,804",
+    "4Q27": "4,938",
+    "FY25": "11,020",
+    "FY26": "15,179",
+    "FY27": "18,775",
+    "FY28": "20,580",
+    "FY29": "21,935"
+   },
+   "src": "SRS model row (moved from Segments)",
+   "after": "Total Revenue \\(filed\\)"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "VA consensus y/y",
+   "v": {
+    "1Q25": "(3.5%)",
+    "2Q25": "22.3%",
+    "3Q25": "24.6%",
+    "4Q25": "25.9%",
+    "1Q26": "30.4%",
+    "2Q26": "37.2%",
+    "3Q26": "39.6%",
+    "4Q26": "42.2%",
+    "1Q27": "39.6%",
+    "2Q27": "27.5%",
+    "3Q27": "19.5%",
+    "4Q27": "12.9%",
+    "FY25": "16.9%",
+    "FY26": "37.7%",
+    "FY27": "23.7%",
+    "FY28": "9.6%",
+    "FY29": "6.6%"
+   },
+   "src": "SRS model row (moved from Segments)",
+   "after": "Total Revenue \\(filed\\)"
+  },
+  {
+   "section": "Segments",
+   "kind": "sub",
+   "label": "Data center % of Comms / of total (reported)",
+   "v": {
+    "4Q26": "83% / 13% (>100% y/y)"
+   },
+   "src": "ADI Q4 FY26 earnings call (24-Nov-26), Quartr",
+   "after": "Communication"
+  },
+  {
+   "section": "Commentary",
+   "kind": "note",
+   "label": "Guidance \u00b7 Q4 FY26 call",
+   "v": {
+    "4Q26": "Q1 FY27 rev $4.4B \u00b1$150M, GM ~74%, OPM 50.5% \u00b1100bps, EPS $3.82 \u00b1$0.20; Comms +MSD, Industrial +LSD-MSD, Auto -LSD, Consumer -10-15% q/q; FY27 capex $1.6-1.9B; opex growth ~half of revenue growth; from Q1 FY27 Data Center becomes its own end market (wireless moves to Industrial), 3-yr recast due Feb-27"
+   },
+   "src": "ADI Q4 FY26 earnings call (24-Nov-26), Quartr"
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS (VA)",
+   "v": {
+    "1Q24": "$1.72",
+    "2Q24": "$1.27",
+    "3Q24": "$1.51",
+    "4Q24": "$1.64",
+    "1Q25": "$1.55",
+    "2Q25": "$1.71",
+    "3Q25": "$1.96",
+    "4Q25": "$2.24",
+    "1Q26": "$2.32",
+    "2Q26": "$2.92",
+    "3Q26": "$3.35",
+    "4Q26": "$3.90",
+    "1Q27": "$3.86",
+    "2Q27": "$4.17",
+    "3Q27": "$4.46",
+    "4Q27": "$4.65",
+    "1Q28": "$4.54",
+    "2Q28": "$4.79",
+    "3Q28": "$5.06",
+    "4Q28": "$5.23",
+    "FY24": "$6.37",
+    "FY25": "$7.79",
+    "FY26": "$12.90",
+    "FY27": "$17.14",
+    "FY28": "$19.60"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS y/y (VA)",
+   "v": {
+    "1Q25": "(10.6%)",
+    "2Q25": "22.1%",
+    "3Q25": "23.9%",
+    "4Q25": "34.1%",
+    "1Q26": "42.2%",
+    "2Q26": "58.1%",
+    "3Q26": "63.5%",
+    "4Q26": "72.8%",
+    "1Q27": "57.0%",
+    "2Q27": "35.0%",
+    "3Q27": "29.1%",
+    "4Q27": "14.5%",
+    "1Q28": "17.5%",
+    "2Q28": "14.8%",
+    "3Q28": "13.6%",
+    "4Q28": "12.5%",
+    "FY25": "22.2%",
+    "FY26": "65.6%",
+    "FY27": "31.3%",
+    "FY28": "14.3%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Beat vs consensus EPS (VA)",
+   "v": {
+    "1Q24": "0.8%",
+    "2Q24": "10.2%",
+    "3Q24": "4.5%",
+    "4Q24": "1.6%",
+    "1Q25": "5.3%",
+    "2Q25": "8.2%",
+    "3Q25": "4.7%",
+    "4Q25": "0.9%",
+    "1Q26": "6.1%",
+    "2Q26": "5.7%",
+    "3Q26": "3.0%",
+    "4Q26": "4.0%",
+    "FY24": "0.2%",
+    "FY25": "(0.0%)",
+    "FY26": "1.2%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  }
+ ],
+ "headers": [
+  {
+   "section": "Segments",
+   "before": "Industrial",
+   "label": "Revenue by end market"
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(Industrial|Automotive|Consumer|Communication)",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "PF (R&D|G&A)",
+   "level": 1
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "notes": "Rolled to 4Q FY26 (Sep-26 quarter) from the 9-Nov-26 release; ZT Systems integrated, no segment split disclosed, so segment cells for 4Q26 are blank. Claude-template tab (header rewritten in the read; guidance-block rows hidden). FY27 guide rev $17.5-19.5B, OM 7.0-7.5%, EPS $15.50-17.50; Q1 FY27 rev $3.8-4.1B, EPS $3.50-3.85. The QR tab has no cash-flow block. Fresh VA lines not added: the model carries its own consensus rows and VA's pre-ZT 3Q26 consensus is stale. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "4Q26": "1Q27: rev $3,800-4,100M; non-GAAP OM 7.0-7.5%; EPS $3.50-3.85"
+   },
+   "src": "Sanmina Q4 FY26 8-K, 9-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "4Q26": "FY27: rev $17,500-19,500M; non-GAAP OM 7.0-7.5%; EPS $15.50-17.50"
+   },
+   "src": "Sanmina Q4 FY26 8-K, 9-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Reported 4Q26 (mgmt)",
+   "v": {
+    "4Q26": "CFO $242M; FCF $83M; FY26 rev $14.53B (+79%), EPS $13.28"
+   },
+   "src": "Sanmina Q4 FY26 8-K, 9-Nov-26"
+  }
+ ],
+ "hide": [
+  "not disclosed",
+  "\\$ disclosed.*",
+  "yy bps",
+  "qq bps"
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX)).*",
+   "level": 1
+  },
+  {
+   "section": "Revenue & guidance",
+   "label": "Sales.*",
+   "level": 1
+  }
+ ],
+ "hide_main": [
+  {
+   "label": "Sales - ZT systems",
+   "nth": 2
+  },
+  {
+   "label": "Total Revenue",
+   "nth": 2
+  }
+ ],
+ "roll": {
+  "last_reported": "4Q26",
+  "src": "Sanmina Q4 FY26 8-K (9-Nov-26)",
+  "actuals": [
+   {
+    "label": "Total Revenue",
+    "nth": 1,
+    "v": {
+     "4Q26": "3,858"
+    }
+   },
+   {
+    "label": "PF Operating Profit",
+    "v": {
+     "4Q26": "348"
+    }
+   },
+   {
+    "label": "PF Diluted EPS",
+    "v": {
+     "4Q26": "$4.43"
+    }
+   }
+  ]
+ }
+}

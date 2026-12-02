@@ -1,0 +1,284 @@
+{
+ "notes": "The newest file in the folder, BE v26.xlsx, is a Marvell (MRVL) model saved under the BE name, so BE v23 is used. v23 was not rolled for 3Q26: rolled from the Q3 release (revenue $1,235.8M +138% y/y; product $1,073.6M; non-GAAP GM 34.5%; non-GAAP opex $140.5M, no S&M/R&D/G&A split; op. income $285.7M / 23.1%; EPS $0.94; CFO $(27.1)M on a $430M contract-asset build; FCF $(180.6)M = CFO less capex). FY26 guide raised to $4.4-4.6B, GM ~34%, op. income $960M-1,030M, EPS $3.10-3.40; model FY26E $4.11B is below the guide. No reporting-basis change. FY guide rows for GP and EBIT sat under placeholder rows in Segments and are moved. Model VA rows kept (older vintage).",
+ "roll": {
+  "last_reported": "3Q26",
+  "src": "Bloom Energy Q3 2026 earnings release (8-K, 22-Oct-26), Quartr",
+  "actuals": [
+   {
+    "section": "Revenue & guidance",
+    "label": "Total Revenue.*",
+    "v": {
+     "3Q26": "1,235.8"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Revenue & guidance",
+    "label": "Low",
+    "v": {
+     "3Q26": "4,400"
+    },
+    "kind": "gd",
+    "nth": 2
+   },
+   {
+    "section": "Revenue & guidance",
+    "label": "High",
+    "v": {
+     "3Q26": "4,600"
+    },
+    "kind": "gd",
+    "nth": 2
+   },
+   {
+    "section": "Revenue & guidance",
+    "label": "A - Total Revenue",
+    "v": {
+     "3Q26": "4,500"
+    },
+    "kind": "gd"
+   },
+   {
+    "section": "Gross profit",
+    "label": "PF Gross Profit",
+    "v": {
+     "3Q26": "426.2"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Operating income",
+    "label": "PF EBIT",
+    "v": {
+     "3Q26": "285.7"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "EPS",
+    "label": "PF Diluted EPS",
+    "v": {
+     "3Q26": "$0.94"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "EPS",
+    "label": "Low",
+    "v": {
+     "3Q26": "3.10"
+    },
+    "kind": "gd"
+   },
+   {
+    "section": "EPS",
+    "label": "High",
+    "v": {
+     "3Q26": "3.40"
+    },
+    "kind": "gd"
+   },
+   {
+    "section": "EPS",
+    "label": "A - PF EPS",
+    "v": {
+     "3Q26": "3.25"
+    },
+    "kind": "gd"
+   },
+   {
+    "section": "Cash flow",
+    "label": "CFO",
+    "v": {
+     "3Q26": "(27.1)"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Cash flow",
+    "label": "FCF",
+    "v": {
+     "3Q26": "(180.6)"
+    },
+    "kind": "main"
+   }
+  ]
+ },
+ "hide": [
+  "4Q",
+  "1Q",
+  "2Q",
+  "3Q"
+ ],
+ "hide_sub": [
+  {
+   "section": "Commentary",
+   "label": ".*"
+  },
+  {
+   "label": "SRS vs VA margin \\(calc\\)"
+  }
+ ],
+ "rows": [
+  {
+   "section": "Gross profit",
+   "label": "Gd: FY gross profit (implied)",
+   "v": {
+    "3Q24": "420",
+    "4Q24": "508",
+    "1Q25": "508",
+    "2Q25": "508",
+    "4Q25": "1,024",
+    "1Q26": "1,224",
+    "2Q26": "1,377",
+    "3Q26": "1,530"
+   },
+   "kind": "gd",
+   "src": "SRS model guide row (moved from Segments); 3Q26 from Bloom Energy Q3 2026 earnings release (8-K, 22-Oct-26), Quartr",
+   "after": "PF Gross Profit"
+  },
+  {
+   "section": "Gross profit",
+   "label": "Gd: FY GM",
+   "v": {
+    "3Q24": "28.0%",
+    "4Q24": "29.0%",
+    "1Q25": "29.0%",
+    "2Q25": "29.0%",
+    "3Q25": "Better than previously stated guidance",
+    "4Q25": "32.0%",
+    "1Q26": "34.0%",
+    "2Q26": "34.0%",
+    "3Q26": "34.0%"
+   },
+   "kind": "gd",
+   "src": "SRS model guide row (moved from Segments); 3Q26 from Bloom Energy Q3 2026 earnings release (8-K, 22-Oct-26), Quartr",
+   "after": "PF Gross Profit"
+  },
+  {
+   "section": "Operating income",
+   "label": "Gd: FY EBIT low",
+   "v": {
+    "3Q24": "75",
+    "4Q24": "135",
+    "1Q25": "135",
+    "2Q25": "135",
+    "4Q25": "425",
+    "1Q26": "600",
+    "2Q26": "800",
+    "3Q26": "960"
+   },
+   "kind": "gd",
+   "src": "SRS model guide row (moved from Segments); 3Q26 from Bloom Energy Q3 2026 earnings release (8-K, 22-Oct-26), Quartr",
+   "after": "PF EBIT"
+  },
+  {
+   "section": "Operating income",
+   "label": "Gd: FY EBIT high",
+   "v": {
+    "3Q24": "100",
+    "4Q24": "165",
+    "1Q25": "165",
+    "2Q25": "165",
+    "4Q25": "475",
+    "1Q26": "750",
+    "2Q26": "900",
+    "3Q26": "1,030"
+   },
+   "kind": "gd",
+   "src": "SRS model guide row (moved from Segments); 3Q26 from Bloom Energy Q3 2026 earnings release (8-K, 22-Oct-26), Quartr",
+   "after": "PF EBIT"
+  },
+  {
+   "section": "Operating income",
+   "label": "Gd: FY EBIT midpoint",
+   "v": {
+    "3Q24": "88",
+    "4Q24": "150",
+    "1Q25": "150",
+    "2Q25": "150",
+    "3Q25": "Better than previously stated guidance",
+    "4Q25": "450",
+    "1Q26": "675",
+    "2Q26": "850",
+    "3Q26": "995"
+   },
+   "kind": "gd",
+   "src": "SRS model guide row (moved from Segments); 3Q26 from Bloom Energy Q3 2026 earnings release (8-K, 22-Oct-26), Quartr",
+   "after": "PF EBIT"
+  },
+  {
+   "section": "Segments",
+   "label": "Product revenue",
+   "v": {
+    "3Q26": "1,073.6"
+   },
+   "kind": "main",
+   "src": "Bloom Energy Q3 2026 earnings release (8-K, 22-Oct-26), Quartr"
+  },
+  {
+   "section": "Segments",
+   "label": "Installation revenue",
+   "v": {
+    "3Q26": "84.9"
+   },
+   "kind": "main",
+   "src": "Bloom Energy Q3 2026 earnings release (8-K, 22-Oct-26), Quartr"
+  },
+  {
+   "section": "Segments",
+   "label": "Service revenue",
+   "v": {
+    "3Q26": "67.6"
+   },
+   "kind": "main",
+   "src": "Bloom Energy Q3 2026 earnings release (8-K, 22-Oct-26), Quartr"
+  },
+  {
+   "section": "Segments",
+   "label": "Electricity revenue",
+   "v": {
+    "3Q26": "9.8"
+   },
+   "kind": "main",
+   "src": "Bloom Energy Q3 2026 earnings release (8-K, 22-Oct-26), Quartr"
+  },
+  {
+   "section": "Operating expenses",
+   "label": "PF Total opex",
+   "v": {
+    "3Q26": "140.5"
+   },
+   "kind": "main",
+   "src": "Bloom Energy Q3 2026 earnings release (8-K, 22-Oct-26), Quartr"
+  },
+  {
+   "section": "Commentary",
+   "label": "Guidance \u00b7 Q3 release",
+   "v": {
+    "3Q26": "FY26 raised (3rd time): revenue $4.4-4.6B (+122% mid), non-GAAP GM ~34%, op. income $960M-1,030M, EPS $3.10-3.40; no Q4 or 2027 guide"
+   },
+   "kind": "note",
+   "src": "Bloom Energy Q3 2026 earnings release (8-K, 22-Oct-26), Quartr"
+  }
+ ],
+ "headers": [
+  {
+   "section": "Segments",
+   "before": "Product revenue \\(filed\\)",
+   "label": "Revenue by type"
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(Product|Installation|Service|Electricity) revenue.*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "PF (S&M|R&D|G&A)",
+   "level": 1
+  }
+ ]
+}

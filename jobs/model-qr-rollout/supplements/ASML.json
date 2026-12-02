@@ -1,0 +1,238 @@
+{
+ "notes": "EUR mn. Model (v111) was not rolled for 3Q26: rolled from the Q3 release (net sales \u20ac11,662M +55% y/y; systems \u20ac8,373M, installed base \u20ac3,289M; GM 57.5%; R&D \u20ac1,174M, SG&A \u20ac353M; EBIT \u20ac5,173M / 44.4%; diluted EPS \u20ac12.93 incl. a \u20ac510M equity-investment gain; CFO \u20ac11,798M on a ~\u20ac7.0bn working-capital inflow (contract liabilities \u20ac9.3bn); FCF \u20ac11,350M = CFO less PP&E and intangibles capex). EUV/DUV, end-use, region, units and bookings are not in the release, so those 3Q26 cells are blank. Q4 guide \u20ac14.2-15.2bn (model 4Q26E \u20ac13.99bn is below the low end), GM ~57%, R&D ~\u20ac1.2bn, SG&A ~\u20ac0.4bn; FY26 \u20ac44-45bn, GM ~56%; 2027-28 supply will not fully meet demand. Model consensus (VA) rows kept; duplicated EUV sales/unit/ASP rows hidden.",
+ "roll": {
+  "last_reported": "3Q26",
+  "src": "ASML Q3 2026 earnings release (14-Oct-26), Quartr",
+  "actuals": [
+   {
+    "section": "Revenue & guidance",
+    "label": "Total Revenue.*",
+    "v": {
+     "3Q26": "11,662"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Revenue & guidance",
+    "label": "Low",
+    "v": {
+     "4Q26": "14200"
+    },
+    "kind": "gd",
+    "nth": 1
+   },
+   {
+    "section": "Revenue & guidance",
+    "label": "High",
+    "v": {
+     "4Q26": "15200"
+    },
+    "kind": "gd",
+    "nth": 1
+   },
+   {
+    "section": "Revenue & guidance",
+    "label": "Q - Total Revenue",
+    "v": {
+     "4Q26": "14700"
+    },
+    "kind": "gd"
+   },
+   {
+    "section": "Revenue & guidance",
+    "label": "Low",
+    "v": {
+     "3Q26": "44000"
+    },
+    "kind": "gd",
+    "nth": 2
+   },
+   {
+    "section": "Revenue & guidance",
+    "label": "High",
+    "v": {
+     "3Q26": "45000"
+    },
+    "kind": "gd",
+    "nth": 2
+   },
+   {
+    "section": "Revenue & guidance",
+    "label": "A - Total Revenue",
+    "v": {
+     "3Q26": "44500"
+    },
+    "kind": "gd"
+   },
+   {
+    "section": "Segments",
+    "label": "Net System Sales.*",
+    "v": {
+     "3Q26": "8,373"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Segments",
+    "label": "Services Sales.*",
+    "v": {
+     "3Q26": "3,289"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Gross profit",
+    "label": "PF Gross Profit.*",
+    "v": {
+     "3Q26": "6,700"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Gross profit",
+    "label": "Low",
+    "v": {
+     "4Q26": "57.0%"
+    },
+    "kind": "gd",
+    "nth": 1
+   },
+   {
+    "section": "Gross profit",
+    "label": "High",
+    "v": {
+     "4Q26": "57.0%"
+    },
+    "kind": "gd",
+    "nth": 1
+   },
+   {
+    "section": "Gross profit",
+    "label": "Low",
+    "v": {
+     "3Q26": "56.0%"
+    },
+    "kind": "gd",
+    "nth": 2
+   },
+   {
+    "section": "Gross profit",
+    "label": "High",
+    "v": {
+     "3Q26": "56.0%"
+    },
+    "kind": "gd",
+    "nth": 2
+   },
+   {
+    "section": "Operating expenses",
+    "label": "Total PF Operating Expenses",
+    "v": {
+     "3Q26": "1,527"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Operating income",
+    "label": "PF EBIT",
+    "v": {
+     "3Q26": "5,173"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "EPS",
+    "label": "PF Diluted EPS.*",
+    "v": {
+     "3Q26": "$12.93"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Cash flow",
+    "label": "Net Cash flow from Operations",
+    "v": {
+     "3Q26": "11,798"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Cash flow",
+    "label": "FCF",
+    "v": {
+     "3Q26": "11,350"
+    },
+    "kind": "main"
+   }
+  ]
+ },
+ "hide": [],
+ "hide_main": [
+  {
+   "label": "EUV Sales.*",
+   "nth": 2
+  },
+  {
+   "label": "EUV units.*",
+   "nth": 2
+  },
+  {
+   "label": "EUV - Blended ASP.*",
+   "nth": 2
+  }
+ ],
+ "hide_sub": [
+  {
+   "label": "SRS vs VA margin \\(calc\\)"
+  },
+  {
+   "section": "Commentary",
+   "label": ".*(\u00b7 $|Annual Guidance)"
+  }
+ ],
+ "rows": [
+  {
+   "section": "Commentary",
+   "label": "Guidance \u00b7 Q3 release",
+   "v": {
+    "3Q26": "Q4 sales \u20ac14.2-15.2bn, GM ~57%, R&D ~\u20ac1.2bn, SG&A ~\u20ac0.4bn; FY26 \u20ac44-45bn, GM ~56%; 2027-28 supply short of demand, studying >30% capacity add for 2028; some customers asking for 2029-30 slots"
+   },
+   "kind": "note",
+   "src": "ASML Q3 2026 earnings release (14-Oct-26), Quartr"
+  }
+ ],
+ "headers": [
+  {
+   "section": "Segments",
+   "before": "Net System Sales.*",
+   "label": "Revenue by type"
+  },
+  {
+   "section": "Segments",
+   "before": "Memory",
+   "label": "System sales by end use"
+  },
+  {
+   "section": "Segments",
+   "before": "ArF Dry",
+   "label": "System sales by technology, units and ASP"
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(Memory|Logic|EUV Sales.*|DUV Sales.*)",
+   "level": 2
+  },
+  {
+   "section": "Segments",
+   "label": "(non-China DUV sales|China Systems Sales.*)",
+   "level": 3
+  },
+  {
+   "section": "Segments",
+   "label": "(Net System Sales.*|Services Sales.*|Taiwan)",
+   "level": 1
+  }
+ ]
+}

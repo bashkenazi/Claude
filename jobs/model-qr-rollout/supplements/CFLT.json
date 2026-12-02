@@ -1,0 +1,27 @@
+{
+ "notes": "Model final: Confluent stockholders approved the IBM merger (agreement 7-Dec-25) on 12-Feb-26; no reporting after Q4 2025 and no VA coverage. Last reported 4Q25. Revenue label shortened in the read (fix_lbl.py). ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Corporate",
+   "v": {
+    "4Q25": "IBM merger agreement 7-Dec-25; stockholders approved 12-Feb-26 special meeting; no further earnings reports"
+   },
+   "src": "Confluent special meeting transcript, 12-Feb-26"
+  }
+ ],
+ "hide": [],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

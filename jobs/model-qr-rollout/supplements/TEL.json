@@ -1,0 +1,42 @@
+{
+ "notes": "Model not rolled for 4Q FY26 (reported 28-Oct-26). The connector cut the segment rows. Q4 sales $5.3B (+13% organic), adj OM 22.1%, adj EPS $3.14, FCF $1.2B, orders $6.1B. FY26 sales ~$20B, EPS $11.52. Q1 FY27 guide sales $5.35B, EPS ~$3.30; FY27 double-digit organic growth. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Reported 4Q26",
+   "v": {
+    "4Q26": "Sales $5.3B (+13% organic; Industrial +20%, Transportation +7% org); adj OM 22.1%; adj EPS $3.14; FCF $1.2B; orders $6.1B (B2B 1.14)"
+   },
+   "src": "TE Connectivity Q4 FY26 call, 28-Oct-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "4Q26": "1Q27: sales ~$5.35B (+15%); adj EPS ~$3.30. FY27: double-digit organic growth (similar to FY26 12%)"
+   },
+   "src": "TE Connectivity Q4 FY26 call, 28-Oct-26"
+  }
+ ],
+ "hide": [
+  "Assumed Renewal Rate",
+  "LTM S&M",
+  "LTM PF S&M",
+  "Total Billings/PF S&M",
+  "PF S&M/Total Billings"
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

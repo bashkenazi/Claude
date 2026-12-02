@@ -1,0 +1,420 @@
+{
+ "notes": "JPY mn; March FYE (model 2Q27 = Jul-Sep 2026). The newest file in the folder, Advantest_v3.xlsx, is an HP Inc. (HPQ) model saved under the Advantest name, so v2 (saved 12-Aug-26) is used. v2 was not rolled for 2Q27: rolled here from the 2Q27 deck (sales 477.7bn +81.7% y/y vs 434.5bn guide; SoC 353.3bn, Memory 53.4bn, GP 339.8bn / 71.1%, OP 266.8bn / 55.9%, net income 193.3bn; FCF 61.5bn). EPS not given for the quarter. FY27 guide raised: sales 1,863bn (from 1,714bn), OP 967bn (from 846bn), SoC 1,375bn, Memory 229bn, Services 148.5bn; 2H OPM >50%. No separate Q3 guide; no reporting-basis change. Model VA lines are from Aug-26; fresh VA revenue and EPS added. Model estimates are stale vs the raised guide (3Q27E \u00a5369bn vs VA \u00a5501bn; FY27E \u00a51,535bn vs guide \u00a51,863bn).",
+ "roll": {
+  "last_reported": "2Q27",
+  "src": "Advantest Q2 FY2026 (2Q27) earnings deck (28-Oct-26), Quartr; JPY bn x1,000",
+  "actuals": [
+   {
+    "section": "Revenue & guidance",
+    "label": "Total Revenue",
+    "v": {
+     "2Q27": "477,700"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Revenue & guidance",
+    "label": "A - Total Revenue",
+    "v": {
+     "2Q27": "1,863,000"
+    },
+    "kind": "gd"
+   },
+   {
+    "section": "Segments",
+    "label": "Memory Test Systems",
+    "v": {
+     "2Q27": "53,400"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Segments",
+    "label": "A - Memory Test system Revenue",
+    "v": {
+     "2Q27": "229,000"
+    },
+    "kind": "gd"
+   },
+   {
+    "section": "Segments",
+    "label": "SoC Test Systems",
+    "v": {
+     "2Q27": "353,300"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Segments",
+    "label": "A - SOC Test system Revenue",
+    "v": {
+     "2Q27": "1,375,000"
+    },
+    "kind": "gd"
+   },
+   {
+    "section": "Segments",
+    "label": "Test System Business",
+    "v": {
+     "2Q27": "436,700"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Segments",
+    "label": "A - Test system Revenue",
+    "v": {
+     "2Q27": "1,714,500"
+    },
+    "kind": "gd"
+   },
+   {
+    "section": "Segments",
+    "label": "Services and Others",
+    "v": {
+     "2Q27": "41,100"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Segments",
+    "label": "A - Services and Others revenue",
+    "v": {
+     "2Q27": "148,500"
+    },
+    "kind": "gd"
+   },
+   {
+    "section": "Gross profit",
+    "label": "PF Gross Profit",
+    "v": {
+     "2Q27": "339,800"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Operating expenses",
+    "label": "PF Total OPEX",
+    "v": {
+     "2Q27": "73,000"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Operating expenses",
+    "label": "R&D expenses",
+    "v": {
+     "2Q27": "23,400"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Operating income",
+    "label": "PF EBIT",
+    "v": {
+     "2Q27": "266,800"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Operating income",
+    "label": "A - EBIT",
+    "v": {
+     "2Q27": "967,000"
+    },
+    "kind": "gd"
+   },
+   {
+    "section": "Cash flow",
+    "label": "CFO",
+    "v": {
+     "2Q27": "169,800"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Cash flow",
+    "label": "FCF",
+    "v": {
+     "2Q27": "61,500"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Revenue & guidance",
+    "label": "Q - Total Revenue",
+    "kind": "gd",
+    "v": {
+     "2Q27": "434,500"
+    }
+   },
+   {
+    "section": "Revenue & guidance",
+    "label": "Beat %",
+    "kind": "gd",
+    "nth": 1,
+    "v": {
+     "2Q27": "9.9%"
+    }
+   },
+   {
+    "section": "Operating income",
+    "label": "Q - EBIT",
+    "kind": "gd",
+    "v": {
+     "2Q27": "224,500"
+    }
+   },
+   {
+    "section": "Operating income",
+    "label": "% beat",
+    "kind": "gd",
+    "nth": 1,
+    "v": {
+     "2Q27": "18.8%"
+    }
+   }
+  ]
+ },
+ "hide": [
+  "PF R&D",
+  "PF G&A",
+  "NVIDIA",
+  "TSMC",
+  "Samsung Electronics"
+ ],
+ "hide_sub": [
+  {
+   "label": "SRS vs VA margin \\(calc\\)"
+  }
+ ],
+ "rows": [
+  {
+   "section": "Commentary",
+   "label": "Guidance \u00b7 2Q27 deck",
+   "v": {
+    "2Q27": "FY27 sales \u00a51,863bn (prior 1,714bn), OP \u00a5967bn (846bn), NI \u00a5741.5bn, basic EPS \u00a51,027; SoC 1,375bn, Memory 229bn, Other systems 110.5bn, Services 148.5bn; 2H OPM >50%; R&D 114bn, capex 60bn; FX \u00a5155/$; buyback up to \u00a5280bn"
+   },
+   "kind": "note",
+   "src": "Advantest Q2 FY2026 (2Q27) earnings deck (28-Oct-26), Quartr; JPY bn x1,000"
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus (VA)",
+   "v": {
+    "1Q24": "112,386",
+    "2Q24": "112,742",
+    "3Q24": "120,380",
+    "4Q24": "131,295",
+    "1Q25": "122,441",
+    "2Q25": "156,374",
+    "3Q25": "190,372",
+    "4Q25": "201,899",
+    "1Q26": "229,813",
+    "2Q26": "243,026",
+    "3Q26": "206,499",
+    "4Q26": "286,260",
+    "1Q27": "336,253",
+    "2Q27": "430,628",
+    "3Q27": "501,444",
+    "4Q27": "562,002",
+    "1Q28": "602,879",
+    "2Q28": "666,920",
+    "3Q28": "676,341",
+    "4Q28": "724,359",
+    "FY24": "483,768",
+    "FY25": "740,847",
+    "FY26": "1,078,617",
+    "FY27": "1,900,258",
+    "FY28": "2,557,482"
+   },
+   "src": "Visible Alpha consensus: Total revenue (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus y/y (VA)",
+   "v": {
+    "1Q25": "20.9%",
+    "2Q25": "34.5%",
+    "3Q25": "42.9%",
+    "4Q25": "48.7%",
+    "1Q26": "65.7%",
+    "2Q26": "27.6%",
+    "3Q26": "(5.3%)",
+    "4Q26": "23.2%",
+    "1Q27": "27.5%",
+    "2Q27": "63.8%",
+    "3Q27": "83.1%",
+    "4Q27": "71.3%",
+    "1Q28": "64.1%",
+    "2Q28": "39.6%",
+    "3Q28": "34.9%",
+    "4Q28": "28.9%",
+    "FY25": "52.3%",
+    "FY26": "38.3%",
+    "FY27": "68.4%",
+    "FY28": "34.6%"
+   },
+   "src": "Visible Alpha consensus: Total revenue (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Beat vs consensus (VA)",
+   "v": {
+    "1Q24": "(9.9%)",
+    "2Q24": "3.1%",
+    "3Q24": "10.7%",
+    "4Q24": "3.4%",
+    "1Q25": "13.3%",
+    "2Q25": "21.8%",
+    "3Q25": "14.6%",
+    "4Q25": "15.1%",
+    "1Q26": "14.8%",
+    "2Q26": "8.2%",
+    "3Q26": "32.6%",
+    "4Q26": "14.6%",
+    "1Q27": "9.3%",
+    "2Q27": "10.9%",
+    "FY24": "0.6%",
+    "FY25": "5.2%",
+    "FY26": "4.6%"
+   },
+   "src": "Visible Alpha consensus: Total revenue (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS (VA)",
+   "v": {
+    "1Q24": "\u00a522.35",
+    "2Q24": "\u00a518.26",
+    "3Q24": "\u00a524.96",
+    "4Q24": "\u00a524.99",
+    "1Q25": "\u00a519.95",
+    "2Q25": "\u00a538.25",
+    "3Q25": "\u00a553.23",
+    "4Q25": "\u00a569.59",
+    "1Q26": "\u00a575.61",
+    "2Q26": "\u00a598.87",
+    "3Q26": "\u00a564.86",
+    "4Q26": "\u00a5127.66",
+    "1Q27": "\u00a5157.71",
+    "2Q27": "\u00a5222.02",
+    "3Q27": "\u00a5267.54",
+    "4Q27": "\u00a5305.26",
+    "1Q28": "\u00a5318.31",
+    "2Q28": "\u00a5370.79",
+    "3Q28": "\u00a5379.70",
+    "4Q28": "\u00a5410.73",
+    "FY24": "\u00a5100.09",
+    "FY25": "\u00a5229.19",
+    "FY26": "\u00a5458.33",
+    "FY27": "\u00a51067.11",
+    "FY28": "\u00a51408.99"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS y/y (VA)",
+   "v": {
+    "1Q25": "60.4%",
+    "2Q25": "69.1%",
+    "3Q25": "85.7%",
+    "4Q25": "240.5%",
+    "1Q26": "134.4%",
+    "2Q26": "61.1%",
+    "3Q26": "(7.4%)",
+    "4Q26": "135.1%",
+    "1Q27": "28.4%",
+    "2Q27": "104.3%",
+    "3Q27": "147.8%",
+    "4Q27": "75.6%",
+    "1Q28": "32.7%",
+    "2Q28": "39.3%",
+    "3Q28": "41.9%",
+    "4Q28": "34.5%",
+    "FY25": "171.4%",
+    "FY26": "109.6%",
+    "FY27": "107.1%",
+    "FY28": "32.0%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Beat vs consensus EPS (VA)",
+   "v": {
+    "1Q24": "(44.3%)",
+    "2Q24": "23.9%",
+    "3Q24": "14.8%",
+    "4Q24": "(18.2%)",
+    "1Q25": "61.7%",
+    "2Q25": "60.5%",
+    "3Q25": "31.7%",
+    "4Q25": "(22.0%)",
+    "1Q26": "62.4%",
+    "2Q26": "9.9%",
+    "3Q26": "66.4%",
+    "4Q26": "36.2%",
+    "1Q27": "52.1%",
+    "2Q27": "19.9%",
+    "FY24": "(15.6%)",
+    "FY25": "(4.6%)",
+    "FY26": "12.4%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  }
+ ],
+ "headers": [
+  {
+   "section": "Segments",
+   "before": "DRAM",
+   "label": "Revenue by segment"
+  },
+  {
+   "section": "Segments",
+   "before": "Test System Business \u00b7 segment op\\. income",
+   "label": "Segment operating income"
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(DRAM|Non-Volatile Memory|Computing / Communications|Automotive / Industrial / Consumer / DDIC)",
+   "level": 3
+  },
+  {
+   "section": "Segments",
+   "label": "(Memory Test Systems|SoC Test Systems)",
+   "level": 2
+  },
+  {
+   "section": "Segments",
+   "label": "(Test System Business|Services and Others|.*segment op\\. income)",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(PF SG&A|R&D expenses)",
+   "level": 1
+  }
+ ]
+}

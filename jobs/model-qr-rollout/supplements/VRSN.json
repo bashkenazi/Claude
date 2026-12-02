@@ -1,0 +1,36 @@
+{
+ "notes": "No recast ($7.5M loss on assets held for sale, -$0.06 EPS). No quarterly guide; FY26 rev $1.755-1.760B, op inc $1.188-1.192B, domain base growth 6.5-7.0%, capex $55-65M. No VA coverage in the view. 67 rows cut. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "3Q26": "FY26: rev $1.755-1.760B; op inc $1.188-1.192B; domain base growth 6.5-7.0% (raised); capex $55-65M; tax 22-25%"
+   },
+   "src": "VeriSign Q3 26 call, 22-Oct-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "KPIs (mgmt)",
+   "v": {
+    "3Q26": "Domain base 182.5M (+6.1%); new registrations 13.1M (record); renewal rate 74.3% (est.); FCF $261M"
+   },
+   "src": "VeriSign Q3 26 call, 22-Oct-26"
+  }
+ ],
+ "hide": [],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

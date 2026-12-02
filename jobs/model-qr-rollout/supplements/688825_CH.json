@@ -1,0 +1,176 @@
+{
+ "notes": "Model not rolled since 1Q26 (Q2/Q3 2026 reported). Q3 2026 rev RMB118,714M (+613% y/y, +19.3% q/q), GM ~89.5%, NP RMB54,435M; 9M rev RMB269,024M. Model 2Q26E/3Q26E (63,242/54,275) far below actuals and VA. No company guidance. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "main",
+   "label": "Revenue as reported",
+   "v": {
+    "1Q26": "50,800",
+    "2Q26": "99,510",
+    "3Q26": "118,714"
+   },
+   "src": "CXMT Q3 2026 report (30-Oct-26): Q3 RMB118,714.0M; 9M RMB269,024.1M; 2Q26 = 9M - Q3 - 1Q26 (RMB50,800.1M)",
+   "after": "Total Revenue"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Reported 3Q26",
+   "v": {
+    "3Q26": "GM ~89.5% (+1.9pt q/q); NP attrib RMB54,435M; NP ex-NRI RMB55,237M; 9M op. profit RMB216,184M"
+   },
+   "src": "CXMT Q3 2026 report, 30-Oct-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus (VA)",
+   "v": {
+    "FY26": "401,688",
+    "FY27": "698,782",
+    "FY28": "923,357",
+    "FY29": "974,074",
+    "2Q26": "71,635",
+    "3Q26": "111,273",
+    "4Q26": "132,703",
+    "1Q27": "144,418",
+    "2Q27": "164,767",
+    "3Q27": "185,401",
+    "4Q27": "200,867",
+    "1Q28": "207,753",
+    "2Q28": "225,500",
+    "3Q28": "233,841",
+    "4Q28": "229,342",
+    "1Q29": "207,914",
+    "2Q29": "214,927",
+    "3Q29": "223,135",
+    "4Q29": "233,057"
+   },
+   "src": "Visible Alpha consensus: Total revenue (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus y/y (VA)",
+   "v": {
+    "FY26": "550.0%",
+    "FY27": "74.0%",
+    "FY28": "32.1%",
+    "FY29": "5.5%",
+    "2Q26": "675.6%",
+    "3Q26": "568.5%",
+    "4Q26": "346.6%",
+    "1Q27": "184.3%",
+    "2Q27": "65.6%",
+    "3Q27": "56.2%",
+    "4Q27": "51.4%",
+    "1Q28": "43.9%",
+    "2Q28": "36.9%",
+    "3Q28": "26.1%",
+    "4Q28": "14.2%",
+    "1Q29": "0.1%",
+    "2Q29": "(4.7%)",
+    "3Q29": "(4.6%)",
+    "4Q29": "1.6%"
+   },
+   "src": "Visible Alpha consensus: Total revenue (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Beat vs consensus (VA)",
+   "v": {
+    "2Q26": "38.9%",
+    "3Q26": "6.7%"
+   },
+   "src": "Visible Alpha consensus: Total revenue (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS (VA)",
+   "v": {
+    "FY26": "RMB3.01",
+    "FY27": "RMB5.20",
+    "FY28": "RMB6.65",
+    "FY29": "RMB6.79",
+    "2Q26": "RMB0.54",
+    "3Q26": "RMB0.88",
+    "4Q26": "RMB1.00",
+    "1Q27": "RMB1.09",
+    "2Q27": "RMB1.27",
+    "3Q27": "RMB1.44",
+    "4Q27": "RMB1.60",
+    "1Q28": "RMB1.57",
+    "2Q28": "RMB1.71",
+    "3Q28": "RMB1.76",
+    "4Q28": "RMB1.67",
+    "1Q29": "RMB1.53",
+    "2Q29": "RMB1.62",
+    "3Q29": "RMB1.69",
+    "4Q29": "RMB1.71"
+   },
+   "src": "Visible Alpha consensus: EPS-Diluted (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS y/y (VA)",
+   "v": {
+    "FY27": "72.7%",
+    "FY28": "27.9%",
+    "FY29": "2.0%",
+    "4Q26": "720.6%",
+    "1Q27": "171.3%",
+    "2Q27": "47.2%",
+    "3Q27": "69.9%",
+    "4Q27": "59.7%",
+    "1Q28": "43.8%",
+    "2Q28": "35.1%",
+    "3Q28": "22.3%",
+    "4Q28": "4.4%",
+    "1Q29": "(2.5%)",
+    "2Q29": "(5.4%)",
+    "3Q29": "(3.9%)",
+    "4Q29": "2.4%"
+   },
+   "src": "Visible Alpha consensus: EPS-Diluted (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Beat vs consensus EPS (VA)",
+   "v": {
+    "2Q26": "58.8%",
+    "3Q26": "(3.2%)"
+   },
+   "src": "Visible Alpha consensus: EPS-Diluted (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  }
+ ],
+ "hide": [],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX)).*",
+   "level": 1
+  }
+ ]
+}

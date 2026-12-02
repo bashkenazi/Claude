@@ -1,0 +1,243 @@
+{
+ "notes": "Rolled to 3Q26 (revenue and EPS from the reported figures; Q3 call 4-Nov-26). No recast (commercial, government, education; UK/Canada other); Lovelytics closed 25-Sep ($525M). Q3 GM 20.5%, non-GAAP op inc ~$620M (9.2%). FY26 raised: GP up MSD-HSD, EPS up LDD. 226 rows cut (wide tab). Revenue/EPS labels shortened in the read (fix_lbl.py). ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Reported 3Q26 (mgmt)",
+   "v": {
+    "3Q26": "Net sales $6.8B (+18%); GP $1.4B (+10.3%), GM 20.5% (-140bps); non-GAAP op inc ~$620M (9.2%); EPS $3.26 (+20.4%); commercial +21%, intl +26%, government +10%, education +8%"
+   },
+   "src": "CDW Q3 26 call, 4-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "3Q26": "4Q26: GP up MSD y/y; non-GAAP SG&A up LSD; EPS up LDD y/y"
+   },
+   "src": "CDW Q3 26 call, 4-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "3Q26": "FY26 (raised): GP up MSD-HSD; GM down y/y; EPS up LDD; net interest $255-260M; US IT market HSD, CDW +300-400bps"
+   },
+   "src": "CDW Q3 26 call, 4-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus (VA)",
+   "v": {
+    "1Q24": "4,980",
+    "2Q24": "5,443",
+    "3Q24": "5,724",
+    "4Q24": "5,041",
+    "1Q25": "4,940",
+    "2Q25": "5,546",
+    "3Q25": "5,746",
+    "4Q25": "5,344",
+    "1Q26": "5,469",
+    "2Q26": "6,250",
+    "3Q26": "6,180",
+    "4Q26": "6,291",
+    "1Q27": "6,172",
+    "2Q27": "6,879",
+    "3Q27": "7,012",
+    "4Q27": "6,615",
+    "1Q28": "6,420",
+    "2Q28": "7,061",
+    "3Q28": "7,303",
+    "4Q28": "6,907",
+    "FY24": "20,854",
+    "FY25": "22,257",
+    "FY26": "25,297",
+    "FY27": "26,679",
+    "FY28": "27,719",
+    "FY29": "29,003"
+   },
+   "src": "Visible Alpha consensus: Net sales (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus y/y (VA)",
+   "v": {
+    "1Q25": "1.4%",
+    "2Q25": "2.3%",
+    "3Q25": "4.2%",
+    "4Q25": "3.0%",
+    "1Q26": "5.2%",
+    "2Q26": "4.6%",
+    "3Q26": "7.7%",
+    "4Q26": "14.2%",
+    "1Q27": "8.7%",
+    "2Q27": "4.7%",
+    "3Q27": "3.8%",
+    "4Q27": "5.2%",
+    "1Q28": "4.0%",
+    "2Q28": "2.6%",
+    "3Q28": "4.1%",
+    "4Q28": "4.4%",
+    "FY25": "6.0%",
+    "FY26": "12.8%",
+    "FY27": "5.5%",
+    "FY28": "3.9%",
+    "FY29": "4.6%"
+   },
+   "src": "Visible Alpha consensus: Net sales (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Beat vs consensus (VA)",
+   "v": {
+    "1Q24": "(2.2%)",
+    "2Q24": "(0.4%)",
+    "3Q24": "(3.6%)",
+    "4Q24": "2.9%",
+    "1Q25": "5.3%",
+    "2Q25": "7.8%",
+    "3Q25": "(0.1%)",
+    "4Q25": "3.1%",
+    "1Q26": "3.8%",
+    "2Q26": "5.2%",
+    "3Q26": "9.3%",
+    "FY24": "0.7%",
+    "FY25": "0.8%"
+   },
+   "src": "Visible Alpha consensus: Net sales (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS (VA)",
+   "v": {
+    "1Q24": "$2.15",
+    "2Q24": "$2.53",
+    "3Q24": "$2.86",
+    "4Q24": "$2.32",
+    "1Q25": "$1.97",
+    "2Q25": "$2.51",
+    "3Q25": "$2.66",
+    "4Q25": "$2.45",
+    "1Q26": "$2.29",
+    "2Q26": "$2.80",
+    "3Q26": "$2.95",
+    "4Q26": "$2.85",
+    "1Q27": "$2.58",
+    "2Q27": "$3.14",
+    "3Q27": "$3.50",
+    "4Q27": "$3.23",
+    "1Q28": "$2.86",
+    "2Q28": "$3.35",
+    "3Q28": "$3.71",
+    "4Q28": "$3.54",
+    "FY24": "$9.38",
+    "FY25": "$9.90",
+    "FY26": "$11.30",
+    "FY27": "$12.45",
+    "FY28": "$13.56",
+    "FY29": "$14.22"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS y/y (VA)",
+   "v": {
+    "1Q25": "2.4%",
+    "2Q25": "0.4%",
+    "3Q25": "1.3%",
+    "4Q25": "(1.1%)",
+    "1Q26": "6.7%",
+    "2Q26": "7.8%",
+    "3Q26": "8.9%",
+    "4Q26": "11.1%",
+    "1Q27": "13.0%",
+    "2Q27": "8.0%",
+    "3Q27": "7.4%",
+    "4Q27": "13.3%",
+    "1Q28": "11.0%",
+    "2Q28": "6.7%",
+    "3Q28": "6.0%",
+    "4Q28": "9.4%",
+    "FY25": "4.0%",
+    "FY26": "12.8%",
+    "FY27": "10.2%",
+    "FY28": "8.9%",
+    "FY29": "4.9%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Beat vs consensus EPS (VA)",
+   "v": {
+    "1Q24": "(10.8%)",
+    "2Q24": "(1.2%)",
+    "3Q24": "(8.1%)",
+    "4Q24": "6.9%",
+    "1Q25": "9.4%",
+    "2Q25": "3.6%",
+    "3Q25": "1.8%",
+    "4Q25": "4.8%",
+    "1Q26": "(0.6%)",
+    "2Q26": "3.8%",
+    "3Q26": "10.5%",
+    "FY24": "1.4%",
+    "FY25": "1.2%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  }
+ ],
+ "hide": [],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ],
+ "roll": {
+  "last_reported": "3Q26",
+  "src": "CDW Q3 26 results (net sales $6,754.5M, EPS $3.26 as reported; call 4-Nov-26)",
+  "actuals": [
+   {
+    "label": "Total Revenue",
+    "v": {
+     "3Q26": "6,754.5"
+    }
+   },
+   {
+    "label": "PF Diluted EPS",
+    "v": {
+     "3Q26": "$3.26"
+    }
+   }
+  ]
+ }
+}

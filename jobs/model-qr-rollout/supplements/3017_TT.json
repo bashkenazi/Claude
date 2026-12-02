@@ -1,0 +1,232 @@
+{
+ "notes": "NT$ mn. Model ties to 3Q26 revenue (59,089, +51.8% y/y; GM 33.9%, OPM 28.5%); model EPS 29.09 vs reported 29.32. No reporting-basis change; deck splits product into Thermal / Chassis / System assembly & peripheral / Fositek (model combines Chassis + System assembly) and application into Server 65% (NT$38.8bn, +84% y/y) / Telecom / 3C / Other / SIG / Fositek. No numeric guidance; capex ~NT$15bn 2026 and ~NT$17bn 2027 (Vietnam), liquid-cooling capacity +>50% in 2027, ASIC to exceed GPU in server mix in 2027. Model has no VA rows; VA revenue and EPS added.",
+ "hide": [],
+ "rows": [
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Server revenue (application)",
+   "v": {
+    "3Q25": "21,000",
+    "3Q26": "38,800"
+   },
+   "src": "AVC 3Q26 results deck and call (10-Nov-26), Quartr (NT$bn, rounded)"
+  },
+  {
+   "section": "Segments",
+   "kind": "sub",
+   "label": "Server % of revenue (reported)",
+   "v": {
+    "3Q25": "54%",
+    "3Q26": "65%"
+   },
+   "src": "AVC 3Q26 results deck and call (10-Nov-26), Quartr",
+   "after": "Server revenue \\(application\\) \\(filed\\)"
+  },
+  {
+   "section": "Commentary",
+   "kind": "note",
+   "label": "Outlook \u00b7 3Q26 call",
+   "v": {
+    "3Q26": "No numeric guide; revenue and margins to grow over next few quarters, 4Q GM directionally up (ASIC mix); capex ~NT$15bn 2026 / ~NT$17bn 2027 (Vietnam); liquid-cooling capacity +>50% in 2027; ASIC > GPU in server 2027"
+   },
+   "src": "AVC 3Q26 results deck and call (10-Nov-26), Quartr"
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus (VA)",
+   "v": {
+    "2Q24": "16,188",
+    "3Q24": "18,756",
+    "4Q24": "20,517",
+    "1Q25": "22,971",
+    "2Q25": "29,119",
+    "3Q25": "38,989",
+    "4Q25": "47,484",
+    "1Q26": "49,217",
+    "2Q26": "50,072",
+    "3Q26": "58,271",
+    "4Q26": "66,932",
+    "1Q27": "71,190",
+    "2Q27": "76,451",
+    "3Q27": "84,379",
+    "4Q27": "92,927",
+    "1Q28": "92,922",
+    "2Q28": "97,389",
+    "3Q28": "104,127",
+    "4Q28": "109,258",
+    "FY24": "71,298",
+    "FY25": "139,349",
+    "FY26": "224,180",
+    "FY27": "324,948",
+    "FY28": "403,696"
+   },
+   "src": "Visible Alpha consensus: Total revenues (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus y/y (VA)",
+   "v": {
+    "1Q25": "50.1%",
+    "2Q25": "76.6%",
+    "3Q25": "104.5%",
+    "4Q25": "127.2%",
+    "1Q26": "110.9%",
+    "2Q26": "69.2%",
+    "3Q26": "49.7%",
+    "4Q26": "40.1%",
+    "1Q27": "45.2%",
+    "2Q27": "55.6%",
+    "3Q27": "42.8%",
+    "4Q27": "38.8%",
+    "1Q28": "30.5%",
+    "2Q28": "27.4%",
+    "3Q28": "23.4%",
+    "4Q28": "17.6%",
+    "FY25": "94.2%",
+    "FY26": "60.5%",
+    "FY27": "44.9%",
+    "FY28": "24.2%"
+   },
+   "src": "Visible Alpha consensus: Total revenues (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Beat vs consensus (VA)",
+   "v": {
+    "2Q24": "1.8%",
+    "3Q24": "1.6%",
+    "4Q24": "1.9%",
+    "1Q25": "1.6%",
+    "2Q25": "1.6%",
+    "3Q25": "(0.1%)",
+    "4Q25": "0.6%",
+    "1Q26": "(0.4%)",
+    "2Q26": "(1.9%)",
+    "3Q26": "1.4%",
+    "FY24": "0.6%",
+    "FY25": "0.2%"
+   },
+   "src": "Visible Alpha consensus: Total revenues (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS (VA)",
+   "v": {
+    "2Q24": "NT$4.00",
+    "3Q24": "NT$5.21",
+    "4Q24": "NT$6.32",
+    "1Q25": "NT$7.32",
+    "2Q25": "NT$9.99",
+    "3Q25": "NT$13.47",
+    "4Q25": "NT$16.93",
+    "1Q26": "NT$20.48",
+    "2Q26": "NT$22.06",
+    "3Q26": "NT$28.70",
+    "4Q26": "NT$33.67",
+    "1Q27": "NT$36.34",
+    "2Q27": "NT$39.54",
+    "3Q27": "NT$44.15",
+    "4Q27": "NT$49.46",
+    "1Q28": "NT$48.64",
+    "2Q28": "NT$51.82",
+    "3Q28": "NT$55.07",
+    "4Q28": "NT$60.93",
+    "FY24": "NT$21.18",
+    "FY25": "NT$49.06",
+    "FY26": "NT$107.21",
+    "FY27": "NT$169.39",
+    "FY28": "NT$216.24"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS y/y (VA)",
+   "v": {
+    "1Q25": "85.3%",
+    "2Q25": "104.2%",
+    "3Q25": "127.2%",
+    "4Q25": "179.1%",
+    "1Q26": "154.1%",
+    "2Q26": "120.2%",
+    "3Q26": "113.2%",
+    "4Q26": "98.0%",
+    "1Q27": "83.5%",
+    "2Q27": "65.3%",
+    "3Q27": "51.8%",
+    "4Q27": "46.9%",
+    "1Q28": "33.8%",
+    "2Q28": "31.1%",
+    "3Q28": "24.7%",
+    "4Q28": "23.2%",
+    "FY25": "137.9%",
+    "FY26": "122.2%",
+    "FY27": "58.0%",
+    "FY28": "27.7%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Beat vs consensus EPS (VA)",
+   "v": {
+    "2Q24": "22.4%",
+    "3Q24": "13.8%",
+    "4Q24": "(4.0%)",
+    "1Q25": "10.1%",
+    "2Q25": "0.3%",
+    "3Q25": "(0.1%)",
+    "4Q25": "0.4%",
+    "1Q26": "(3.3%)",
+    "2Q26": "8.4%",
+    "3Q26": "1.4%",
+    "FY24": "(2.6%)",
+    "FY25": "(1.7%)"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  }
+ ],
+ "headers": [
+  {
+   "section": "Segments",
+   "before": "Thermal",
+   "label": "Revenue by product"
+  },
+  {
+   "section": "Segments",
+   "before": "Server revenue \\(application\\) \\(filed\\)",
+   "label": "Revenue by application"
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(Thermal|Chassis/Cabinet/System assembly|Fositek \\+ peripheral|Server revenue.*)",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "PF (S&M|R&D|G&A)",
+   "level": 1
+  }
+ ]
+}

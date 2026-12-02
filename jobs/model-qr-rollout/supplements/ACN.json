@@ -1,0 +1,87 @@
+{
+ "notes": "August FYE. Model ties to Q4 FY26 (revenue $18.68B +6.2% USD / +7% LC; PF EBIT margin 15.3%; EPS $3.29). Q1 FY27 report due mid-Dec. No segment recast for FY27 (ecosystem partners now one combined group, reported annually). Q4 bookings $22.2B (consulting $9.4B, managed services $12.8B, book-to-bill 1.2). Q1 FY27 guide $18.95-19.6B (2-6% LC, FX -1%); FY27 guide LC +3-6%, op. margin 15.9-16.1%, EPS $14.39-14.81, OCF $11.9-12.7B, FCF $11.0-11.8B, buybacks $5.5B. Model consensus (VA) rows kept. Consulting bookings row moved from Segments to KPIs; empty FY-label commentary rows hidden.",
+ "hide": [],
+ "hide_main": [
+  {
+   "label": "Consulting",
+   "nth": 2,
+   "section": "Segments"
+  }
+ ],
+ "hide_sub": [
+  {
+   "section": "Commentary",
+   "label": ".*(Annual Guidance|FY13)"
+  },
+  {
+   "label": "SRS vs VA margin \\(calc\\)",
+   "section": "Gross profit"
+  }
+ ],
+ "rows": [
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "Consulting bookings ($B)",
+   "v": {
+    "1Q25": "9.22",
+    "2Q25": "10.47",
+    "3Q25": "9.08",
+    "4Q25": "8.87",
+    "1Q26": "9.88",
+    "2Q26": "11.33",
+    "3Q26": "10.26",
+    "4Q26": "9.40",
+    "FY25": "37.64",
+    "FY26": "40.87"
+   },
+   "src": "SRS model row 'Consulting' (2nd, $B; moved from Segments); 4Q26 ties to Accenture Q4 FY26 earnings call (1-Oct-26), Quartr"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "Total bookings ($B)",
+   "v": {
+    "4Q26": "22.2"
+   },
+   "src": "Accenture Q4 FY26 earnings call (1-Oct-26), Quartr"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "Managed services bookings ($B)",
+   "v": {
+    "4Q26": "12.8"
+   },
+   "src": "Accenture Q4 FY26 earnings call (1-Oct-26), Quartr"
+  },
+  {
+   "section": "Commentary",
+   "kind": "note",
+   "label": "Guidance \u00b7 Q4 FY26 call",
+   "v": {
+    "4Q26": "Q1 FY27 rev $18.95-19.6B (2-6% LC, FX -1%); FY27 LC +3-6% (inorganic 2-2.5%), op. margin 15.9-16.1%, EPS $14.39-14.81, OCF $11.9-12.7B, FCF $11.0-11.8B, buyback $5.5B, ~$5B M&A"
+   },
+   "src": "Accenture Q4 FY26 earnings call (1-Oct-26), Quartr"
+  }
+ ],
+ "headers": [
+  {
+   "section": "Segments",
+   "before": "Consulting",
+   "label": "Revenue by type of work"
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(Consulting|Managed Services \\(Prior: Outsourcing\\))",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(S&M|G&A)",
+   "level": 1
+  }
+ ]
+}

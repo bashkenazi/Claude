@@ -1,0 +1,176 @@
+{
+ "notes": "Model carries Q3 FY27 actuals (8-K 23-Nov-26). Per-share lines are on the post 4:1 split basis (split 1-Jul-26); the model's EPS VA row and FCF/share consensus are pre-split (hidden; VA consensus re-pulled), and its 2Q27 EPS guide (1.16-1.17) is pre-split (= ~$0.29 post-split, so the 0.0% beat shown is wrong). Q3 FY27: revenue $1,583.4M +28%, NNARR $419.2M +58%, ending ARR $6.26B +27%, non-GAAP op. margin 26%, EPS $0.34, FCF $474.4M; Flex ARR >$2.79B. Q4 guide revenue $1,638.1-1,644.1M, op. income $438.1-441.5M, EPS $0.36; FY27 NNARR $1,459-1,463M; FY28 NNARR growth >=20%. Zscaler all-stock acquisition (~$43.9B) announced, excluded from guidance.",
+ "hide": [],
+ "hide_sub": [
+  {
+   "label": "SRS vs VA margin \\(calc\\)"
+  },
+  {
+   "parent": "PF Diluted EPS",
+   "label": "VA Consensues"
+  },
+  {
+   "parent": "FCF/share",
+   "label": "Consensus"
+  }
+ ],
+ "rows": [
+  {
+   "section": "Billings, RPO & ARR",
+   "kind": "gd",
+   "label": "Net new ARR guide (mgmt)",
+   "v": {
+    "4Q27": "452-456",
+    "FY27": "1,459-1,463 (+44-45%)",
+    "FY28": ">=20% y/y growth"
+   },
+   "src": "CrowdStrike Q3 FY27 8-K and call (23-Nov-26): FY27 NNARR growth raised 1,060 bps to 45% at midpoint; FY28 at least 20% ex Zscaler",
+   "after": "Change in ARR"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "Falcon Flex ending ARR",
+   "v": {
+    "3Q27": ">2,790 (+100% y/y)"
+   },
+   "src": "CrowdStrike Q3 FY27 8-K and call (23-Nov-26): >1,100 net new Flex accounts, >4,000 total"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "Cloud ending ARR",
+   "v": {
+    "3Q27": ">1,000"
+   },
+   "src": "CrowdStrike Q3 FY27 8-K and call (23-Nov-26)"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "Falcon Shield (identity/SaaS) ARR growth",
+   "v": {
+    "3Q27": "+135% y/y"
+   },
+   "src": "CrowdStrike Q3 FY27 8-K and call (23-Nov-26)"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "Falcon Guardian ARR",
+   "v": {
+    "3Q27": ">100 (after quarter end)"
+   },
+   "src": "CrowdStrike Q3 FY27 8-K and call (23-Nov-26): more than doubled q/q"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "Zscaler acquisition (announced)",
+   "v": {
+    "3Q27": "~$43.9B all-stock, 1.135x; close 2H FY28"
+   },
+   "src": "CrowdStrike Q3 FY27 8-K and call (23-Nov-26): Zscaler ARR $3.9B, combined >$10B; ~$1B revenue and ~$500M cost synergies; not in guidance"
+  },
+  {
+   "section": "Cash flow",
+   "kind": "gd",
+   "label": "FCF guide (mgmt)",
+   "v": {
+    "4Q27": "553-557",
+    "FY27": "1,873-1,877"
+   },
+   "src": "CrowdStrike Q3 FY27 8-K and call (23-Nov-26)",
+   "after": "FCF"
+  },
+  {
+   "section": "Cash flow",
+   "kind": "main",
+   "label": "Cash & equivalents",
+   "v": {
+    "3Q27": "5,370"
+   },
+   "src": "CrowdStrike Q3 FY27 8-K and call (23-Nov-26)"
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS (VA)",
+   "v": {
+    "1Q26": "$0.17",
+    "2Q26": "$0.21",
+    "3Q26": "$0.23",
+    "4Q26": "$0.28",
+    "1Q27": "$0.27",
+    "2Q27": "$0.29",
+    "3Q27": "$0.31",
+    "4Q27": "$0.36",
+    "1Q28": "$0.36",
+    "2Q28": "$0.40",
+    "3Q28": "$0.42",
+    "FY26": "$0.93",
+    "FY27": "$1.28",
+    "FY28": "$1.65",
+    "FY29": "$2.14"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS y/y (VA)",
+   "v": {
+    "1Q27": "47.5%",
+    "2Q27": "26.3%",
+    "3Q27": "31.0%",
+    "4Q27": "29.3%",
+    "1Q28": "34.4%",
+    "2Q28": "28.1%",
+    "3Q28": "25.0%",
+    "FY27": "37.7%",
+    "FY28": "28.4%",
+    "FY29": "30.1%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Beat vs consensus EPS (VA)",
+   "v": {
+    "1Q26": "8.4%",
+    "2Q26": "11.5%",
+    "3Q26": "1.7%",
+    "4Q26": "1.4%",
+    "1Q27": "1.1%",
+    "2Q27": "5.8%",
+    "3Q27": "8.6%",
+    "FY26": "0.3%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(Subscription Rev|Professional Services Rev)",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "PF (R&D|G&A|S&M)",
+   "level": 1
+  },
+  {
+   "section": "Billings, RPO & ARR",
+   "label": "(ST Sub Billings|Change in ARR|Q-Average ARR|A-Average ARR|New customer ARR|Existing customer ARR|RPO bookings|RPO Sub Bookings|ST RPO Sub Bookings)",
+   "level": 1
+  }
+ ]
+}

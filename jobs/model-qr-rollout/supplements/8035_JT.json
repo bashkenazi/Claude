@@ -1,0 +1,33 @@
+{
+ "notes": "No recast; 5:1 split effective 1-Oct-26. Units JPY bn. Q2 FY27 sales Y935.0bn, GM 47.8%, OP Y295.3bn (31.6%), NP Y212.5bn. FY27 guide sales Y3,700bn, GP Y1,772bn, OP Y1,169bn; H2 sales >Y2tn. WFE ~$160bn CY26, >$210bn CY27. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "2Q27": "FY27 (Mar-27): sales Y3,700bn; GP Y1,772bn; OP Y1,169bn; H2 sales >Y2tn, H2 GM +1pt vs H1. WFE ~$160bn CY26, >$210bn CY27"
+   },
+   "src": "Tokyo Electron Q2 FY27 call, 30-Oct-26"
+  }
+ ],
+ "hide": [
+  "Assumed Renewal Rate",
+  "LTM S&M",
+  "LTM PF S&M",
+  "Total Billings/PF S&M",
+  "PF S&M/Total Billings"
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

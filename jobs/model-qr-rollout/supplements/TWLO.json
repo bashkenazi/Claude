@@ -1,0 +1,155 @@
+{
+ "notes": "Model carries Q3 2026 actuals. No reporting change (RCS/WhatsApp moved into Messaging from Q4'25, recast). Q3 2026: revenue $1,559.5M +20% (organic +16%), DBNE 114%, non-GAAP op. income $325.7M (20.9%), EPS $1.65, FCF $369.6M. Q4 guide $1.595-1.605B (organic 11-12%), op. income $300-310M, EPS $1.48-1.53; FY26 raised to organic 15%; FY27 preliminary organic >=10%, op. income and FCF >=$1.35B. Analytics rows (assumed renewal rate, LTM S&M) hidden.",
+ "hide": [
+  "Assumed Renewal Rate",
+  "LTM S&M",
+  "LTM PF S&M",
+  "Total Billings/PF S&M",
+  "PF S&M/Total Billings",
+  "LTM Incremental Gross Profit"
+ ],
+ "hide_main": [
+  {
+   "label": "yy",
+   "nth": 1,
+   "section": "Segments"
+  }
+ ],
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "sub",
+   "label": "Organic revenue",
+   "v": {
+    "3Q26": "1,504.6"
+   },
+   "src": "Twilio Q3 2026 8-K, slides and call (29-Oct-26): GAAP revenue $1,559.5M less A2P carrier fees $53.1M and acquisition revenue $1.8M",
+   "after": "Total Revenue"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY26 guide (mgmt)",
+   "v": {
+    "3Q26": "Reported +20%, organic +15%; op. inc. $1.19-1.20B; FCF $1.19-1.20B"
+   },
+   "src": "Twilio Q3 2026 8-K, slides and call (29-Oct-26): raised from 18-18.5% / 13-13.5% / $1.135-1.155B",
+   "after": "Total Revenue"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY27 preliminary outlook (mgmt)",
+   "v": {
+    "FY27": "Organic >=10%; op. inc. >=$1.35B; FCF >=$1.35B"
+   },
+   "src": "Twilio Q3 2026 8-K, slides and call (29-Oct-26): vs 2025 investor day 7-8%; investor day 13-14 Apr 2027",
+   "after": "Total Revenue"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "main",
+   "label": "Carrier passthrough fees (A2P)",
+   "v": {
+    "3Q26": "53.1",
+    "4Q26": "~75 (guide)",
+    "FY26": "~245 (guide)"
+   },
+   "src": "Twilio Q3 2026 8-K, slides and call (29-Oct-26): ~200 bps drag on FY26 non-GAAP GM"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "Channel growth (mgmt)",
+   "v": {
+    "3Q26": "Messaging +24% (organic 17%, ~59% of rev); Voice 20%+; add-ons 25%+; self-serve 30%+; ISV 20%+"
+   },
+   "src": "Twilio Q3 2026 8-K, slides and call (29-Oct-26)"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "Voice AI (mgmt)",
+   "v": {
+    "3Q26": "~1% of voice minutes; self-serve voice +50%+"
+   },
+   "src": "Twilio Q3 2026 8-K, slides and call (29-Oct-26)"
+  },
+  {
+   "section": "Cash flow",
+   "kind": "main",
+   "label": "Share repurchases",
+   "v": {
+    "3Q26": "127.2"
+   },
+   "src": "Twilio Q3 2026 8-K, slides and call (29-Oct-26): ~$700M left of $2.0B program (to Dec-2027)"
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus (VA)",
+   "v": {
+    "1Q25": "1,143",
+    "2Q25": "1,188",
+    "3Q25": "1,253",
+    "4Q25": "1,319",
+    "1Q26": "1,343",
+    "2Q26": "1,428",
+    "3Q26": "1,513",
+    "4Q26": "1,604",
+    "1Q27": "1,599",
+    "2Q27": "1,673",
+    "3Q27": "1,728"
+   },
+   "src": "Visible Alpha consensus: Revenue (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus y/y (VA)",
+   "v": {
+    "1Q26": "14.6%",
+    "2Q26": "16.2%",
+    "3Q26": "16.4%",
+    "4Q26": "17.5%",
+    "1Q27": "13.6%",
+    "2Q27": "11.6%",
+    "3Q27": "10.8%"
+   },
+   "src": "Visible Alpha consensus: Revenue (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Beat vs consensus (VA)",
+   "v": {
+    "1Q25": "2.6%",
+    "2Q25": "3.4%",
+    "3Q25": "3.8%",
+    "4Q25": "3.6%",
+    "1Q26": "4.7%",
+    "2Q26": "5.0%",
+    "3Q26": "3.0%"
+   },
+   "src": "Visible Alpha consensus: Revenue (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(Messaging|Voice|Other|Verizon A2P fees)",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "PF (S&M|R&D|G&A).*",
+   "level": 1
+  }
+ ]
+}

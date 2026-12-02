@@ -1,0 +1,233 @@
+{
+ "notes": "October FYE. Model ties to Q3 FY26 (revenue $29.59B +86% y/y vs $29.4B guide; AI semi $16.7B; software $8.75B; GM 75.0%; OPM 67.9%; EPS $3.32). Q4 FY26 report due 9-Dec-26. No reporting-basis change; new multi-year AI guide (FY27 ~$115B, FY28 $230B). Q4 guide $34.8B (AI $21.7B, software ~$8.7B, GM ~73%, OPM ~66%); model 4Q26E $36.7B is above the guide. The model's FY26 AI revenue row (35,900) is stale vs the company's $58B. Total revenue block moved from the bottom of Segments to Revenue & guidance; cRPO and leverage rows moved to their sections. Model consensus (VA) rows kept.",
+ "hide": [
+  "PF Total Revenue",
+  "Net Leverage",
+  "cRPO",
+  "cRPO booking",
+  "cRPO recognized in next 12months"
+ ],
+ "hide_sub": [
+  {
+   "label": "SRS vs VA margin \\(calc\\)"
+  }
+ ],
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "main",
+   "label": "Total Revenue",
+   "v": {
+    "4Q24": "14,054",
+    "1Q25": "14,916",
+    "2Q25": "15,004",
+    "3Q25": "15,952",
+    "4Q25": "18,015",
+    "1Q26": "19,311",
+    "2Q26": "22,187",
+    "3Q26": "29,591",
+    "4Q26": "36,710",
+    "1Q27": "39,547",
+    "2Q27": "41,572",
+    "3Q27": "47,493",
+    "FY24": "51,574",
+    "FY25": "63,887",
+    "FY26": "107,799",
+    "FY27": "183,005",
+    "FY28": "240,455"
+   },
+   "src": "SRS model row (moved from Segments)"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "sub",
+   "label": "y/y growth",
+   "calc": {
+    "op": "yy",
+    "of": "Total Revenue \\(filed\\)"
+   },
+   "after": "Total Revenue \\(filed\\)"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "sub",
+   "label": "q/q growth",
+   "calc": {
+    "op": "qq",
+    "of": "Total Revenue \\(filed\\)"
+   },
+   "after": "Total Revenue \\(filed\\)"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Gd: revenue",
+   "v": {
+    "4Q24": "14000",
+    "1Q25": "14600",
+    "2Q25": "14900",
+    "3Q25": "15800",
+    "4Q25": "17400",
+    "1Q26": "19100",
+    "2Q26": "22000",
+    "3Q26": "29400",
+    "4Q26": "34800"
+   },
+   "src": "SRS model row (moved from Segments)",
+   "after": "Total Revenue \\(filed\\)"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Beat % vs guide",
+   "v": {
+    "4Q24": "0.4%",
+    "1Q25": "2.2%",
+    "2Q25": "0.7%",
+    "3Q25": "1.0%",
+    "4Q25": "3.5%",
+    "1Q26": "1.1%",
+    "2Q26": "0.8%",
+    "3Q26": "0.6%",
+    "4Q26": "5.5%"
+   },
+   "src": "SRS model row (moved from Segments)",
+   "after": "Total Revenue \\(filed\\)"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Consensus VA",
+   "v": {
+    "4Q24": "14,054",
+    "1Q25": "14,916",
+    "2Q25": "15,004",
+    "3Q25": "15,952",
+    "4Q25": "18,015",
+    "1Q26": "19,311",
+    "2Q26": "22,187",
+    "3Q26": "29,591",
+    "4Q26": "34,861",
+    "1Q27": "37,734",
+    "2Q27": "40,920",
+    "3Q27": "44,590",
+    "FY24": "51,574",
+    "FY25": "63,887",
+    "FY26": "105,936",
+    "FY27": "173,304",
+    "FY28": "281,353"
+   },
+   "src": "SRS model row (moved from Segments)",
+   "after": "Total Revenue \\(filed\\)"
+  },
+  {
+   "section": "Billings, RPO & ARR",
+   "kind": "main",
+   "label": "cRPO (mn)",
+   "v": {
+    "4Q24": "8,815",
+    "1Q25": "8,960",
+    "2Q25": "8,892",
+    "3Q25": "9,350",
+    "4Q25": "11,655",
+    "1Q26": "14,850",
+    "2Q26": "49,380"
+   },
+   "src": "SRS model row (moved from Cash flow)"
+  },
+  {
+   "section": "Billings, RPO & ARR",
+   "kind": "main",
+   "label": "cRPO booking (mn)",
+   "v": {
+    "4Q24": "13,541",
+    "1Q25": "15,061",
+    "2Q25": "14,936",
+    "3Q25": "16,410",
+    "4Q25": "20,320",
+    "1Q26": "22,506",
+    "2Q26": "56,717"
+   },
+   "src": "SRS model row (moved from Cash flow)"
+  },
+  {
+   "section": "Cash flow",
+   "kind": "main",
+   "label": "Net Leverage (x)",
+   "v": {
+    "4Q24": "1.8",
+    "1Q25": "1.6",
+    "2Q25": "1.5",
+    "3Q25": "1.3",
+    "4Q25": "1.1",
+    "1Q26": "1.1",
+    "2Q26": "0.9",
+    "3Q26": "0.6",
+    "4Q26": "0.3",
+    "1Q27": "0.0",
+    "2Q27": "(0.2)",
+    "3Q27": "(0.3)",
+    "FY24": "1.8",
+    "FY25": "1.1",
+    "FY26": "0.3",
+    "FY27": "(0.5)",
+    "FY28": "(1.0)"
+   },
+   "src": "SRS model row (moved from Segments)"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "AI semiconductor revenue target (FY, company)",
+   "v": {
+    "FY26": "58,000",
+    "FY27": "~115,000",
+    "FY28": "230,000"
+   },
+   "src": "Broadcom Q3 FY26 earnings call (2-Sep-26), Quartr (FY26 per Q3 call; FY27 ~$115B and FY28 $230B multi-year guide)"
+  },
+  {
+   "section": "Commentary",
+   "kind": "note",
+   "label": "Guidance \u00b7 Q3 FY26 call",
+   "v": {
+    "3Q26": "4Q26 rev $34.8B (+93% y/y): AI semi $21.7B, non-AI semi ~$4.3B, software ~$8.7B; GM ~73%, OPM ~66%; FY26 AI $58B; FY27 AI ~$115B, FY28 $230B; FY28 EPS >$30; XPU 73% of Q3 AI revenue"
+   },
+   "src": "Broadcom Q3 FY26 earnings call (2-Sep-26), Quartr"
+  }
+ ],
+ "headers": [
+  {
+   "section": "Segments",
+   "before": "Infrastructure Revenue",
+   "label": "Revenue by segment"
+  },
+  {
+   "section": "Segments",
+   "before": "Networking revenue",
+   "label": "Semiconductor revenue by end market"
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(Networking revenue|Storage connectivity revenue|Broadband revenue|Wireless revenue|Industrial revenue)",
+   "level": 2
+  },
+  {
+   "section": "Segments",
+   "label": "(Infrastructure Revenue|Semiconductor revenue.*)",
+   "level": 1
+  },
+  {
+   "section": "KPIs",
+   "label": "AI semiconductor revenue.*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "PF (R&D|SG&A)",
+   "level": 1
+  }
+ ]
+}

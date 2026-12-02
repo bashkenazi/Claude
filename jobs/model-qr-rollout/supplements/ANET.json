@@ -1,0 +1,75 @@
+{
+ "notes": "Model ties to 3Q26 (revenue $3.66B +58.5% y/y vs $3.3B guide; GM 64.0%; OPM 49.1%; EPS $1.20) and carries the 4Q26 guide ($3.9-4.0B, GM 63-64%, OPM 48-49%; EPS $1.26-1.30). No reporting-basis change. FY26 guide raised to $13.3B (+48%; AI $3.5B, campus $1.25B); FY27 guide +38-40% (~$18.5B), AI ~$7B, campus ~$2B, GM 62-64%, OPM ~49%. Purchase commitments $11.4B, deferred ~$6.8B. Model consensus (VA) rows kept; empty FY-label notes hidden.",
+ "hide": [],
+ "hide_sub": [
+  {
+   "section": "Commentary",
+   "label": ".*"
+  }
+ ],
+ "rows": [
+  {
+   "section": "Commentary",
+   "kind": "note",
+   "label": "Guidance \u00b7 Q3 call",
+   "v": {
+    "3Q26": "4Q26 rev $3.9-4.0B, GM 63-64%, OPM 48-49%, EPS $1.26-1.30; FY26 $13.3B (AI $3.5B, campus $1.25B); FY27 +38-40% (~$18.5B), AI ~$7B, campus ~$2B, GM 62-64%, OPM ~49%"
+   },
+   "src": "Arista Q3 2026 earnings call (3-Nov-26), Quartr"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "AI networking revenue target (FY)",
+   "v": {
+    "FY26": "3,500",
+    "FY27": "~7,000"
+   },
+   "src": "Arista Q3 2026 earnings call (3-Nov-26), Quartr"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "Campus revenue target (FY)",
+   "v": {
+    "FY26": "1,250",
+    "FY27": "~2,000"
+   },
+   "src": "Arista Q3 2026 earnings call (3-Nov-26), Quartr"
+  }
+ ],
+ "headers": [
+  {
+   "section": "Segments",
+   "before": "Products",
+   "label": "Revenue by type"
+  },
+  {
+   "section": "Segments",
+   "before": "ST Deferred",
+   "label": "Deferred revenue and commitments"
+  },
+  {
+   "section": "Segments",
+   "before": "Enterprise.*",
+   "label": "Revenue by customer vertical (SRS estimates)"
+  },
+  {
+   "section": "Segments",
+   "before": "United States",
+   "label": "Revenue by region"
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(Products|Services|Enterprise.*|United States|EMEA|APAC)",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "PF (R&D|G&A|S&M)",
+   "level": 1
+  }
+ ]
+}

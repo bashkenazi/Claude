@@ -1,0 +1,29 @@
+{
+ "notes": "No reporting change (traditional cloud sold Aug-26). Model header typo (3Q25 labelled 2024 Q3) fixed in the read. Q3 rev $71.1M (Compute $68.4M), adj EBITDA $33M. 949 MW IT contracted, ~$27B contracted revenue; Texas 700 MW expected 1Q27; pipeline >6.4 GW. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Contracted capacity (mgmt)",
+   "v": {
+    "3Q26": "949 MW IT contracted, ~$27B contracted revenue; Beacon Point Ph2 lease 17 yrs; Texas 700 MW expected 1Q27; pipeline >6.4 GW"
+   },
+   "src": "Hut 8 Q3 26 call, 4-Nov-26"
+  }
+ ],
+ "hide": [
+  "Assumed Renewal Rate"
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX)).*",
+   "level": 1
+  }
+ ]
+}

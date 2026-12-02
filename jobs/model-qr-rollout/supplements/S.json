@@ -1,0 +1,44 @@
+{
+ "notes": "No recast (17% non-GAAP tax rate; adj FCF excludes ITA tax payments). Q3 FY27 guide rev $309-311M, op inc $38-40M; FY27 raised to rev $1.202-1.207B, op inc $124-128M. Q3 FY27 print due early Dec. QR read has no operating-income block (121 bottom rows cut). ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "2Q27": "3Q27: rev $309-311M; non-GAAP op inc $38-40M; EPS $0.08-0.09"
+   },
+   "src": "SentinelOne Q2 FY27 8-K, 27-Aug-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "2Q27": "FY27 (raised): rev $1.202-1.207B; non-GAAP op inc $124-128M; EPS $0.30-0.32"
+   },
+   "src": "SentinelOne Q2 FY27 8-K, 27-Aug-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Reported 2Q27 (mgmt)",
+   "v": {
+    "2Q27": "ARR $1,218M (+22%); >$100k 1,715; non-GAAP op inc $30.5M (10%); FCF $(13.2)M"
+   },
+   "src": "SentinelOne Q2 FY27 8-K, 27-Aug-26"
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

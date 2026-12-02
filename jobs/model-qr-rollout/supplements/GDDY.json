@@ -1,0 +1,40 @@
+{
+ "notes": "Segments A&C / Core Platform (no recast); old Domains / Business Applications / Hosting rows (model extrapolations) hidden. New KPI: Airo annualized bookings >$100M. No numeric Q4 guide; FY26 rev toward high end of $5.215-5.255B, NEBITDA margin >33%, FCF ~$1.8B. Investor Night 1-Dec-26 not reviewed. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "3Q26": "FY26: rev toward high end of $5.215-5.255B; A&C ~+10%; Core ~+4%; NEBITDA margin >33% (reaffirmed); FCF ~$1.8B (reaffirmed). No numeric Q4 guide"
+   },
+   "src": "GoDaddy Q3 2026 prepared remarks, 29-Oct-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Reported 3Q26 (mgmt)",
+   "v": {
+    "3Q26": "A&C $524M (+9%, seg EBITDA 47%); Core $818M (+4%, 33%); bookings $1.4B (+6%); NEBITDA $449M; FCF $481M; ARR $4.5B; Airo run-rate >$100M"
+   },
+   "src": "GoDaddy Q3 2026 prepared remarks, 29-Oct-26"
+  }
+ ],
+ "hide": [
+  "Domains",
+  "Business Applications",
+  "Hosting and Presence"
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

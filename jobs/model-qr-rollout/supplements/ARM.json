@@ -1,0 +1,405 @@
+{
+ "notes": "March FYE (model 2Q27 = Jul-Sep 2026). Model (ARM_n28) was not rolled for 2Q27: rolled from the Q2 FY27 shareholder letter (revenue $1,443M +27% y/y vs $1.38B guide; license $773M +50%, royalty $670M +8%; GM 97.9%; opex $774M; OP $638M / 44.2%; EPS $0.52; ACV $1.79B +12%). Quarterly CFO = six-month $1,109M less 1Q; quarterly FCF not legible in the letter. Reporting change from Q1 FY27: RPO and licence counts no longer reported. 3Q27 guide revenue $1.54B \u00b1$50M, opex ~$825M, EPS $0.56 \u00b1$0.04; up to $2B AGI CPU revenue over FY27-28, first deliveries 4Q27. QR tab has no license/royalty lines (bottom rows cut): 2Q27 filed. VA revenue and EPS added.",
+ "roll": {
+  "last_reported": "2Q27",
+  "src": "Arm Q2 FY27 shareholder letter (4-Nov-26), Quartr",
+  "actuals": [
+   {
+    "section": "Revenue & guidance",
+    "label": "Total Revenue",
+    "v": {
+     "2Q27": "1,443"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Revenue & guidance",
+    "label": "Low",
+    "v": {
+     "3Q27": "1490"
+    },
+    "kind": "gd"
+   },
+   {
+    "section": "Revenue & guidance",
+    "label": "High",
+    "v": {
+     "3Q27": "1590"
+    },
+    "kind": "gd"
+   },
+   {
+    "section": "Revenue & guidance",
+    "label": "Q - Total Revenue",
+    "v": {
+     "2Q27": "1380",
+     "3Q27": "1540"
+    },
+    "kind": "gd"
+   },
+   {
+    "section": "Gross profit",
+    "label": "PF Gross Profit",
+    "v": {
+     "2Q27": "1,412"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Operating expenses",
+    "label": "PF SG&A",
+    "v": {
+     "2Q27": "227"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Operating expenses",
+    "label": "PF R&D",
+    "v": {
+     "2Q27": "547"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Operating expenses",
+    "label": "PF Total OPEX",
+    "v": {
+     "2Q27": "774"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Operating income",
+    "label": "PF EBIT",
+    "v": {
+     "2Q27": "638"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "EPS",
+    "label": "PF Diluted EPS",
+    "v": {
+     "2Q27": "$0.52"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "EPS",
+    "label": "Low",
+    "v": {
+     "3Q27": "$0.52"
+    },
+    "kind": "gd"
+   },
+   {
+    "section": "EPS",
+    "label": "High",
+    "v": {
+     "3Q27": "$0.60"
+    },
+    "kind": "gd"
+   },
+   {
+    "section": "EPS",
+    "label": "Q - PF EPS",
+    "v": {
+     "2Q27": "$0.47",
+     "3Q27": "$0.56"
+    },
+    "kind": "gd"
+   },
+   {
+    "section": "Cash flow",
+    "label": "CFO",
+    "v": {
+     "2Q27": "207"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Revenue & guidance",
+    "label": "Beat %",
+    "kind": "gd",
+    "v": {
+     "2Q27": "4.6%"
+    }
+   },
+   {
+    "section": "EPS",
+    "label": "Beat %",
+    "kind": "gd",
+    "v": {
+     "2Q27": "10.6%"
+    }
+   }
+  ]
+ },
+ "hide": [
+  "PF G&A"
+ ],
+ "hide_sub": [
+  {
+   "section": "Commentary",
+   "label": ".*"
+  }
+ ],
+ "rows": [
+  {
+   "section": "Segments",
+   "label": "License and other revenue",
+   "v": {
+    "2Q27": "773"
+   },
+   "kind": "main",
+   "src": "Arm Q2 FY27 shareholder letter (4-Nov-26), Quartr"
+  },
+  {
+   "section": "Segments",
+   "label": "y/y growth (reported)",
+   "v": {
+    "2Q27": "+50%"
+   },
+   "kind": "sub",
+   "src": "Arm Q2 FY27 shareholder letter (4-Nov-26), Quartr",
+   "after": "License and other revenue \\(filed\\)"
+  },
+  {
+   "section": "Segments",
+   "label": "Royalty revenue",
+   "v": {
+    "2Q27": "670"
+   },
+   "kind": "main",
+   "src": "Arm Q2 FY27 shareholder letter (4-Nov-26), Quartr"
+  },
+  {
+   "section": "Segments",
+   "label": "y/y growth (reported)",
+   "v": {
+    "2Q27": "+8%"
+   },
+   "kind": "sub",
+   "src": "Arm Q2 FY27 shareholder letter (4-Nov-26), Quartr",
+   "after": "Royalty revenue \\(filed\\)"
+  },
+  {
+   "section": "KPIs",
+   "label": "ACV ($M)",
+   "v": {
+    "2Q27": "1,790"
+   },
+   "kind": "main",
+   "src": "Arm Q2 FY27 shareholder letter (4-Nov-26), Quartr"
+  },
+  {
+   "section": "Commentary",
+   "label": "Guidance \u00b7 Q2 FY27 letter",
+   "v": {
+    "2Q27": "3Q27 rev $1.54B \u00b1$50M, opex ~$825M, EPS $0.56 \u00b1$0.04; up to $2B Arm AGI CPU revenue over FY27-28, first deliveries 4Q27; RPO and licence counts no longer reported"
+   },
+   "kind": "note",
+   "src": "Arm Q2 FY27 shareholder letter (4-Nov-26), Quartr"
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus (VA)",
+   "v": {
+    "2Q24": "747",
+    "3Q24": "761",
+    "4Q24": "881",
+    "1Q25": "912",
+    "2Q25": "812",
+    "3Q25": "947",
+    "4Q25": "1,237",
+    "1Q26": "1,053",
+    "2Q26": "1,059",
+    "3Q26": "1,235",
+    "4Q26": "1,474",
+    "1Q27": "1,266",
+    "2Q27": "1,377",
+    "3Q27": "1,542",
+    "4Q27": "1,858",
+    "1Q28": "1,737",
+    "2Q28": "1,946",
+    "3Q28": "2,165",
+    "4Q28": "2,516",
+    "FY24": "3,186",
+    "FY25": "4,003",
+    "FY26": "4,902",
+    "FY27": "6,132",
+    "FY28": "8,379"
+   },
+   "src": "Visible Alpha consensus: Total revenue (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus y/y (VA)",
+   "v": {
+    "1Q25": "35.1%",
+    "2Q25": "0.7%",
+    "3Q25": "15.0%",
+    "4Q25": "33.2%",
+    "1Q26": "12.2%",
+    "2Q26": "25.5%",
+    "3Q26": "25.7%",
+    "4Q26": "18.8%",
+    "1Q27": "20.2%",
+    "2Q27": "21.3%",
+    "3Q27": "24.2%",
+    "4Q27": "24.7%",
+    "1Q28": "34.8%",
+    "2Q28": "34.8%",
+    "3Q28": "40.4%",
+    "4Q28": "35.4%",
+    "FY25": "23.8%",
+    "FY26": "22.3%",
+    "FY27": "24.6%",
+    "FY28": "36.7%"
+   },
+   "src": "Visible Alpha consensus: Total revenue (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Beat vs consensus (VA)",
+   "v": {
+    "2Q24": "7.9%",
+    "3Q24": "8.2%",
+    "4Q24": "5.3%",
+    "1Q25": "3.0%",
+    "2Q25": "4.0%",
+    "3Q25": "3.8%",
+    "4Q25": "0.4%",
+    "1Q26": "(0.0%)",
+    "2Q26": "7.1%",
+    "3Q26": "0.5%",
+    "4Q26": "1.1%",
+    "1Q27": "1.8%",
+    "2Q27": "4.8%",
+    "FY24": "1.5%",
+    "FY25": "0.1%",
+    "FY26": "0.4%"
+   },
+   "src": "Visible Alpha consensus: Total revenue (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS (VA)",
+   "v": {
+    "2Q24": "$0.26",
+    "3Q24": "$0.25",
+    "4Q24": "$0.31",
+    "1Q25": "$0.35",
+    "2Q25": "$0.26",
+    "3Q25": "$0.34",
+    "4Q25": "$0.53",
+    "1Q26": "$0.35",
+    "2Q26": "$0.33",
+    "3Q26": "$0.42",
+    "4Q26": "$0.59",
+    "1Q27": "$0.41",
+    "2Q27": "$0.48",
+    "3Q27": "$0.56",
+    "4Q27": "$0.72",
+    "1Q28": "$0.58",
+    "2Q28": "$0.69",
+    "3Q28": "$0.80",
+    "4Q28": "$1.00",
+    "FY24": "$1.21",
+    "FY25": "$1.62",
+    "FY26": "$1.76",
+    "FY27": "$2.26",
+    "FY28": "$3.07"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS y/y (VA)",
+   "v": {
+    "1Q25": "46.2%",
+    "2Q25": "(30.7%)",
+    "3Q25": "10.1%",
+    "4Q25": "46.2%",
+    "1Q26": "(26.4%)",
+    "2Q26": "9.9%",
+    "3Q26": "7.4%",
+    "4Q26": "6.6%",
+    "1Q27": "15.8%",
+    "2Q27": "22.0%",
+    "3Q27": "31.2%",
+    "4Q27": "20.8%",
+    "1Q28": "29.7%",
+    "2Q28": "32.8%",
+    "3Q28": "41.9%",
+    "4Q28": "37.8%",
+    "FY25": "27.5%",
+    "FY26": "7.7%",
+    "FY27": "27.6%",
+    "FY28": "35.9%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Beat vs consensus EPS (VA)",
+   "v": {
+    "2Q24": "41.9%",
+    "3Q24": "23.3%",
+    "4Q24": "15.4%",
+    "1Q25": "35.2%",
+    "2Q25": "16.9%",
+    "3Q25": "15.0%",
+    "4Q25": "4.5%",
+    "1Q26": "0.2%",
+    "2Q26": "18.3%",
+    "3Q26": "2.6%",
+    "4Q26": "2.4%",
+    "1Q27": "11.0%",
+    "2Q27": "9.3%",
+    "FY24": "4.9%",
+    "FY25": "0.9%",
+    "FY26": "0.8%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  }
+ ],
+ "headers": [
+  {
+   "section": "Segments",
+   "before": "License and other revenue \\(filed\\)",
+   "label": "Revenue by type"
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(License and other revenue|Royalty revenue).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "PF (SG&A|R&D)",
+   "level": 1
+  }
+ ]
+}

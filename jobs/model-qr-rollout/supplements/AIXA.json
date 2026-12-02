@@ -1,0 +1,336 @@
+{
+ "notes": "EUR mn. Model (v5) was not rolled for 3Q26: rolled from the Q3 release (revenue 183.6 +54% y/y vs 180 \u00b120 guide; orders 274.9 +122%; backlog 549.4; GM 48%; EBIT 56.7 / 31%; EPS \u20ac0.31; FCF 127.8). Equipment/service and regional splits not in the release (blank for 3Q26). FY26 guide confirmed: revenue \u20ac560m \u00b130m, GM ~42%, EBIT margin 17-20%; implied 4Q26 ~\u20ac172-232m; 2027 'strong growth year' led by optoelectronics. No reporting-basis change. Model EPS line sat in Commentary and is moved to EPS. Model VA lines kept; VA EPS added.",
+ "roll": {
+  "last_reported": "3Q26",
+  "src": "Aixtron Q3 2026 earnings release (29-Oct-26), Quartr",
+  "actuals": [
+   {
+    "section": "Revenue & guidance",
+    "label": "Total Revenue",
+    "v": {
+     "3Q26": "183.6"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Revenue & guidance",
+    "label": "Low",
+    "v": {
+     "3Q26": "530.0"
+    },
+    "kind": "gd",
+    "nth": 2
+   },
+   {
+    "section": "Revenue & guidance",
+    "label": "High",
+    "v": {
+     "3Q26": "590.0"
+    },
+    "kind": "gd",
+    "nth": 2
+   },
+   {
+    "section": "Revenue & guidance",
+    "label": "A - Total Revenue",
+    "v": {
+     "3Q26": "560.0"
+    },
+    "kind": "gd"
+   },
+   {
+    "section": "Billings, RPO & ARR",
+    "label": "Equipment order backlog, EoP",
+    "v": {
+     "3Q26": "549.4"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Segments",
+    "label": "Order intake \\(inc\\. equipment and after sales\\)",
+    "v": {
+     "3Q26": "274.9"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Gross profit",
+    "label": "PF Gross Profit",
+    "v": {
+     "3Q26": "87.3"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Gross profit",
+    "label": "Low",
+    "v": {
+     "3Q26": "42.0%"
+    },
+    "kind": "gd"
+   },
+   {
+    "section": "Gross profit",
+    "label": "High",
+    "v": {
+     "3Q26": "42.0%"
+    },
+    "kind": "gd"
+   },
+   {
+    "section": "Gross profit",
+    "label": "A - GP",
+    "v": {
+     "3Q26": "235.2"
+    },
+    "kind": "gd"
+   },
+   {
+    "section": "Operating expenses",
+    "label": "PF Total OPEX",
+    "v": {
+     "3Q26": "30.6"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Operating income",
+    "label": "PF EBIT",
+    "v": {
+     "3Q26": "56.7"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Operating income",
+    "label": "Low",
+    "v": {
+     "3Q26": "17.0%"
+    },
+    "kind": "gd"
+   },
+   {
+    "section": "Operating income",
+    "label": "High",
+    "v": {
+     "3Q26": "20.0%"
+    },
+    "kind": "gd"
+   },
+   {
+    "section": "Operating income",
+    "label": "A - EBIT",
+    "v": {
+     "3Q26": "103.6"
+    },
+    "kind": "gd"
+   },
+   {
+    "section": "Cash flow",
+    "label": "CFO",
+    "v": {
+     "3Q26": "138.4"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Cash flow",
+    "label": "FCF",
+    "v": {
+     "3Q26": "127.8"
+    },
+    "kind": "main"
+   },
+   {
+    "section": "Revenue & guidance",
+    "label": "Q - Total Revenue",
+    "kind": "gd",
+    "v": {
+     "3Q26": "180.0"
+    }
+   },
+   {
+    "section": "Revenue & guidance",
+    "label": "Beat %",
+    "kind": "gd",
+    "nth": 1,
+    "v": {
+     "3Q26": "2.0%"
+    }
+   },
+   {
+    "section": "Revenue & guidance",
+    "label": "Beat \\$",
+    "kind": "gd",
+    "v": {
+     "3Q26": "4"
+    }
+   }
+  ]
+ },
+ "hide": [
+  "-32%",
+  "CFO/PF Net Income"
+ ],
+ "hide_sub": [
+  {
+   "section": "Commentary",
+   "label": ".*(Annual Guidance|PF Diluted EPS|\u00b7 VA)"
+  },
+  {
+   "label": "SRS vs VA margin \\(calc\\)"
+  },
+  {
+   "section": "Revenue & guidance",
+   "label": "y/y growth \\$"
+  }
+ ],
+ "rows": [
+  {
+   "section": "EPS",
+   "label": "PF Diluted EPS",
+   "v": {
+    "3Q24": "\u20ac0.27",
+    "4Q24": "\u20ac0.48",
+    "1Q25": "\u20ac0.05",
+    "2Q25": "\u20ac0.17",
+    "3Q25": "\u20ac0.12",
+    "4Q25": "\u20ac0.42",
+    "1Q26": "(\u20ac0.19)",
+    "2Q26": "\u20ac0.17",
+    "3Q26": "\u20ac0.31",
+    "4Q26": "\u20ac0.51",
+    "1Q27": "\u20ac0.07",
+    "2Q27": "\u20ac0.20",
+    "FY24": "\u20ac0.94",
+    "FY25": "\u20ac0.76",
+    "FY26": "\u20ac0.68",
+    "FY27": "\u20ac1.03",
+    "FY28": "\u20ac1.33"
+   },
+   "kind": "main",
+   "src": "SRS model EPS row (moved from Commentary); 3Q26 from Aixtron Q3 2026 earnings release (29-Oct-26), Quartr"
+  },
+  {
+   "section": "Commentary",
+   "label": "Guidance \u00b7 Q3 release",
+   "v": {
+    "3Q26": "FY26 confirmed: rev \u20ac560m \u00b130m, GM ~42%, EBIT margin 17-20% (implied Q4 ~\u20ac172-232m); orders to stay at or above current level; strong 2027 led by optoelectronics; opto ~68% / power ~24% of Q3 equipment orders"
+   },
+   "kind": "note",
+   "src": "Aixtron Q3 2026 earnings release (29-Oct-26), Quartr"
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS \\(filed\\)",
+   "kind": "gd",
+   "label": "Consensus EPS (VA)",
+   "v": {
+    "1Q24": "\u20ac0.12",
+    "2Q24": "\u20ac0.15",
+    "3Q24": "\u20ac0.32",
+    "4Q24": "\u20ac0.57",
+    "1Q25": "\u20ac0.06",
+    "2Q25": "\u20ac0.16",
+    "3Q25": "\u20ac0.15",
+    "4Q25": "\u20ac0.33",
+    "1Q26": "(\u20ac0.09)",
+    "2Q26": "\u20ac0.10",
+    "3Q26": "\u20ac0.32",
+    "4Q26": "\u20ac0.39",
+    "1Q27": "\u20ac0.31",
+    "2Q27": "\u20ac0.36",
+    "3Q27": "\u20ac0.43",
+    "4Q27": "\u20ac0.50",
+    "1Q28": "\u20ac0.36",
+    "2Q28": "\u20ac0.40",
+    "3Q28": "\u20ac0.47",
+    "4Q28": "\u20ac0.52",
+    "FY24": "\u20ac1.03",
+    "FY25": "\u20ac0.66",
+    "FY26": "\u20ac0.69",
+    "FY27": "\u20ac1.59",
+    "FY28": "\u20ac1.95"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS \\(filed\\)",
+   "kind": "gd",
+   "label": "Consensus EPS y/y (VA)",
+   "v": {
+    "1Q25": "(44.9%)",
+    "2Q25": "58.3%",
+    "3Q25": "(45.3%)",
+    "4Q25": "(29.7%)",
+    "1Q26": "(329.8%)",
+    "2Q26": "(45.4%)",
+    "3Q26": "173.7%",
+    "4Q26": "(9.4%)",
+    "2Q27": "111.8%",
+    "3Q27": "37.6%",
+    "4Q27": "29.0%",
+    "1Q28": "18.2%",
+    "2Q28": "10.7%",
+    "3Q28": "9.1%",
+    "4Q28": "3.1%",
+    "FY25": "(29.9%)",
+    "FY26": "(9.0%)",
+    "FY27": "130.5%",
+    "FY28": "22.7%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS \\(filed\\)",
+   "kind": "gd",
+   "label": "Beat vs consensus EPS (VA)",
+   "v": {
+    "1Q24": "(18.3%)",
+    "2Q24": "(31.4%)",
+    "3Q24": "(14.5%)",
+    "4Q24": "(17.1%)",
+    "1Q25": "(27.4%)",
+    "2Q25": "13.7%",
+    "3Q25": "(21.8%)",
+    "4Q25": "30.1%",
+    "1Q26": "(106.7%)",
+    "2Q26": "72.9%",
+    "3Q26": "(1.9%)",
+    "FY24": "(8.5%)",
+    "FY25": "15.4%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  }
+ ],
+ "headers": [
+  {
+   "section": "Segments",
+   "before": "Equipment revenues",
+   "label": "Revenue by type"
+  },
+  {
+   "section": "Segments",
+   "before": "Americas",
+   "label": "Revenue by region"
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(Equipment revenues|Service & spare parts revenue|Americas|Europe|APAC)",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "PF (S&M|R&D|G&A)",
+   "level": 1
+  }
+ ]
+}

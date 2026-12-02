@@ -1,0 +1,42 @@
+{
+ "notes": "Model not rolled for 1Q27 (Oct-26 qtr). 23-Nov-26: CrowdStrike agreed to acquire Zscaler (~$43.9B; 1.135 CRWD shares per ZS share, ~$260/sh; close expected 2H CRWD FY28). Q1 FY27 reported rev $949.3M, EPS $1.23 (VA). FY27 guide (Sep-26): ARR $4.396-4.426B, rev $3.908-3.938B, OP $924-932M, EPS $4.86-4.90. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Reported 1Q27",
+   "v": {
+    "1Q27": "Rev $949.3M; EPS $1.23 (Visible Alpha reported)"
+   },
+   "src": "Visible Alpha reported values via SRS Snowflake, pulled 2-Dec-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Corporate action",
+   "v": {
+    "1Q27": "CrowdStrike to acquire Zscaler, ~$43.9B all-stock (1.135x; ~$260.41/sh); close 2H CRWD FY28"
+   },
+   "src": "CrowdStrike Q3 FY27 / M&A call, 23-Nov-26"
+  }
+ ],
+ "hide": [
+  "Assumed Renewal Rate",
+  "LTM S&M",
+  "LTM PF S&M",
+  "Total Billings/PF S&M",
+  "PF S&M/Total Billings"
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

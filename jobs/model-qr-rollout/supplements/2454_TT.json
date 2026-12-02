@@ -1,0 +1,448 @@
+{
+ "notes": "NT$ mn. Model (v28, saved 31-Jul-26) was not rolled for 3Q26: rolled here from the 3Q26 deck (revenue 168,058 +18.3% y/y, GM 46.3%, OP 27,102, EPS NT$17.50, CFO (4,256)). Platform 3Q26 $ derived from reported mix (Mobile 37%, Smart Edge 58%, Power IC 5%). No reporting-basis change. 4Q26 guide NT$210.1-221.8bn (+25-32% q/q) at 31.7, GM 45% +/-1.5pts, opex 26% +/-2pts; cloud ASIC ~$2.5bn in 4Q26; FY27 first AI accelerator at high end of ~$16bn target, FY27 OPM 20%+. Model 4Q26E revenue NT$207.5bn sits below the low end of the guide. Model VA lines are from Jul-26; fresh VA revenue and EPS added under the top lines. FY26 column is the model's pre-print total (not re-summed).",
+ "roll": {
+  "last_reported": "3Q26",
+  "src": "MediaTek 3Q26 investor conference deck and call (30-Oct-26), Quartr",
+  "actuals": [
+   {
+    "section": "Revenue & guidance",
+    "label": "Total Revenue",
+    "v": {
+     "3Q26": "168,058"
+    }
+   },
+   {
+    "section": "Revenue & guidance",
+    "kind": "gd",
+    "label": "Low",
+    "v": {
+     "4Q26": "210,100"
+    }
+   },
+   {
+    "section": "Revenue & guidance",
+    "kind": "gd",
+    "label": "High",
+    "v": {
+     "4Q26": "221,800"
+    }
+   },
+   {
+    "section": "Segments",
+    "label": "Mobile Phone",
+    "v": {
+     "3Q26": "62,181"
+    }
+   },
+   {
+    "section": "Segments",
+    "label": "Smart Edge Platforms",
+    "v": {
+     "3Q26": "97,474"
+    }
+   },
+   {
+    "section": "Segments",
+    "label": "Power IC",
+    "v": {
+     "3Q26": "8,403"
+    }
+   },
+   {
+    "section": "Gross profit",
+    "label": "Total Gross Profit",
+    "v": {
+     "3Q26": "77,848"
+    }
+   },
+   {
+    "section": "Operating expenses",
+    "label": "Selling exp",
+    "v": {
+     "3Q26": "4,874"
+    }
+   },
+   {
+    "section": "Operating expenses",
+    "label": "R&D",
+    "v": {
+     "3Q26": "42,237"
+    }
+   },
+   {
+    "section": "Operating expenses",
+    "label": "Total Operating Expenses",
+    "v": {
+     "3Q26": "50,746"
+    }
+   },
+   {
+    "section": "Operating income",
+    "label": "PF EBIT",
+    "v": {
+     "3Q26": "27,102"
+    }
+   },
+   {
+    "section": "EPS",
+    "label": "PF Diluted EPS",
+    "v": {
+     "3Q26": "$17.50"
+    }
+   },
+   {
+    "section": "Cash flow",
+    "label": "Net Cash flow from Operations",
+    "v": {
+     "3Q26": "(4,256)"
+    }
+   },
+   {
+    "section": "Cash flow",
+    "label": "Total Debt",
+    "v": {
+     "3Q26": "41,950"
+    }
+   },
+   {
+    "section": "Commentary",
+    "kind": "note",
+    "label": "Total Gross Profit \u00b7 Q-Guidance",
+    "v": {
+     "4Q26": "45% \u00b1 1.5%"
+    }
+   },
+   {
+    "section": "Commentary",
+    "kind": "note",
+    "label": "Total Operating Expenses \u00b7 Q-Guidance",
+    "v": {
+     "4Q26": "26% \u00b1 2%"
+    }
+   },
+   {
+    "section": "Segments",
+    "label": "Q-Average revenue",
+    "v": {
+     "3Q26": "156,000",
+     "4Q26": "215,950"
+    }
+   },
+   {
+    "section": "Gross profit",
+    "label": "Q-Gross Profit",
+    "v": {
+     "3Q26": "71,760",
+     "4Q26": "97,178"
+    }
+   },
+   {
+    "section": "Operating expenses",
+    "label": "Q-Opex",
+    "v": {
+     "3Q26": "48,360",
+     "4Q26": "56,147"
+    }
+   },
+   {
+    "section": "Gross profit",
+    "kind": "sub",
+    "label": "% margin",
+    "nth": 1,
+    "v": {
+     "3Q26": "46.0%",
+     "4Q26": "45.0%"
+    }
+   },
+   {
+    "section": "Operating expenses",
+    "kind": "sub",
+    "label": "% margin",
+    "nth": 1,
+    "v": {
+     "3Q26": "31.0%",
+     "4Q26": "26.0%"
+    }
+   },
+   {
+    "section": "Segments",
+    "label": "% Beat",
+    "kind": "gd",
+    "nth": 1,
+    "v": {
+     "3Q26": "7.7%"
+    }
+   },
+   {
+    "section": "Gross profit",
+    "label": "% Beat",
+    "kind": "gd",
+    "v": {
+     "3Q26": "8.5%"
+    }
+   },
+   {
+    "section": "Operating expenses",
+    "label": "% Beat",
+    "kind": "gd",
+    "v": {
+     "3Q26": "4.9%"
+    }
+   }
+  ]
+ },
+ "hide": [],
+ "hide_main": [
+  {
+   "label": "Admin exp",
+   "section": "Segments"
+  }
+ ],
+ "hide_sub": [
+  {
+   "label": "SRS vs VA margin \\(calc\\)"
+  }
+ ],
+ "rows": [
+  {
+   "section": "Operating expenses",
+   "kind": "main",
+   "label": "Admin exp",
+   "v": {
+    "3Q24": "2,985",
+    "4Q24": "3,194",
+    "1Q25": "2,985",
+    "2Q25": "2,632",
+    "3Q25": "2,588",
+    "4Q25": "2,653",
+    "1Q26": "2,804",
+    "2Q26": "3,395",
+    "3Q26": "3,635",
+    "4Q26": "4,144",
+    "1Q27": "4,080",
+    "2Q27": "4,332",
+    "FY24": "11,947",
+    "FY25": "10,857",
+    "FY26": "13,817",
+    "FY27": "17,945",
+    "FY28": "22,847"
+   },
+   "src": "SRS model Admin exp row (moved from Segments); 3Q26 from MediaTek 3Q26 investor conference deck and call (30-Oct-26), Quartr",
+   "after": "Selling exp"
+  },
+  {
+   "section": "Commentary",
+   "kind": "note",
+   "label": "Guidance \u00b7 3Q26 call",
+   "v": {
+    "3Q26": "4Q26 rev NT$210.1-221.8bn (+25-32% q/q, +40-48% y/y) @31.7; GM 45%\u00b11.5; opex 26%\u00b12; FY26 USD growth > prior HSD target; cloud ASIC ~$2.5bn in 4Q26; FY27 AI accelerator at high end of ~$16bn, OPM 20%+"
+   },
+   "src": "MediaTek 3Q26 investor conference deck and call (30-Oct-26), Quartr"
+  },
+  {
+   "section": "Segments",
+   "kind": "sub",
+   "label": "Platform mix (reported)",
+   "v": {
+    "3Q26": "Mobile 37% / Smart Edge 58% / Power IC 5%"
+   },
+   "src": "MediaTek 3Q26 investor conference deck and call (30-Oct-26), Quartr",
+   "after": "Power IC"
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus (VA)",
+   "v": {
+    "1Q24": "128,612",
+    "2Q24": "126,756",
+    "3Q24": "130,777",
+    "4Q24": "133,235",
+    "1Q25": "148,233",
+    "2Q25": "149,748",
+    "3Q25": "141,140",
+    "4Q25": "147,608",
+    "1Q26": "146,641",
+    "2Q26": "147,431",
+    "3Q26": "163,476",
+    "4Q26": "219,529",
+    "1Q27": "248,758",
+    "2Q27": "280,704",
+    "3Q27": "321,453",
+    "4Q27": "369,370",
+    "1Q28": "404,175",
+    "2Q28": "491,158",
+    "3Q28": "570,861",
+    "4Q28": "674,736",
+    "FY24": "525,377",
+    "FY25": "593,386",
+    "FY26": "688,920",
+    "FY27": "1,220,285",
+    "FY28": "2,140,930"
+   },
+   "src": "Visible Alpha consensus: Net sales (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus y/y (VA)",
+   "v": {
+    "1Q25": "11.1%",
+    "2Q25": "17.7%",
+    "3Q25": "7.1%",
+    "4Q25": "6.9%",
+    "1Q26": "(4.4%)",
+    "2Q26": "(2.0%)",
+    "3Q26": "15.0%",
+    "4Q26": "46.2%",
+    "1Q27": "66.8%",
+    "2Q27": "84.5%",
+    "3Q27": "91.3%",
+    "4Q27": "68.3%",
+    "1Q28": "62.5%",
+    "2Q28": "75.0%",
+    "3Q28": "77.6%",
+    "4Q28": "82.7%",
+    "FY25": "11.8%",
+    "FY26": "15.6%",
+    "FY27": "77.1%",
+    "FY28": "75.4%"
+   },
+   "src": "Visible Alpha consensus: Net sales (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Beat vs consensus (VA)",
+   "v": {
+    "1Q24": "3.8%",
+    "2Q24": "0.4%",
+    "3Q24": "0.8%",
+    "4Q24": "3.6%",
+    "1Q25": "3.4%",
+    "2Q25": "0.4%",
+    "3Q25": "0.7%",
+    "4Q25": "1.7%",
+    "1Q26": "1.7%",
+    "2Q26": "3.2%",
+    "3Q26": "2.8%",
+    "FY24": "1.0%",
+    "FY25": "0.4%"
+   },
+   "src": "Visible Alpha consensus: Net sales (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS (VA)",
+   "v": {
+    "1Q24": "NT$14.83",
+    "2Q24": "NT$13.53",
+    "3Q24": "NT$14.48",
+    "4Q24": "NT$14.49",
+    "1Q25": "NT$17.37",
+    "2Q25": "NT$17.44",
+    "3Q25": "NT$15.48",
+    "4Q25": "NT$14.87",
+    "1Q26": "NT$14.40",
+    "2Q26": "NT$14.18",
+    "3Q26": "NT$16.55",
+    "4Q26": "NT$25.43",
+    "1Q27": "NT$30.79",
+    "2Q27": "NT$35.79",
+    "3Q27": "NT$42.00",
+    "4Q27": "NT$50.30",
+    "1Q28": "NT$58.85",
+    "2Q28": "NT$72.75",
+    "3Q28": "NT$86.36",
+    "4Q28": "NT$99.72",
+    "FY24": "NT$66.41",
+    "FY25": "NT$66.40",
+    "FY26": "NT$73.20",
+    "FY27": "NT$158.18",
+    "FY28": "NT$312.39"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS y/y (VA)",
+   "v": {
+    "1Q25": "(12.3%)",
+    "2Q25": "8.0%",
+    "3Q25": "(2.7%)",
+    "4Q25": "(0.5%)",
+    "1Q26": "(21.8%)",
+    "2Q26": "(18.8%)",
+    "3Q26": "4.6%",
+    "4Q26": "77.0%",
+    "1Q27": "103.0%",
+    "2Q27": "134.2%",
+    "3Q27": "139.9%",
+    "4Q27": "97.8%",
+    "1Q28": "91.1%",
+    "2Q28": "103.3%",
+    "3Q28": "105.6%",
+    "4Q28": "98.3%",
+    "FY25": "(0.8%)",
+    "FY26": "10.8%",
+    "FY27": "116.1%",
+    "FY28": "97.5%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Beat vs consensus EPS (VA)",
+   "v": {
+    "1Q24": "33.5%",
+    "2Q24": "19.3%",
+    "3Q24": "9.9%",
+    "4Q24": "3.2%",
+    "1Q25": "6.0%",
+    "2Q25": "0.1%",
+    "3Q25": "2.2%",
+    "4Q25": "(3.4%)",
+    "1Q26": "5.4%",
+    "2Q26": "7.8%",
+    "3Q26": "5.8%",
+    "FY24": "0.8%",
+    "FY25": "(0.6%)"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  }
+ ],
+ "headers": [
+  {
+   "section": "Segments",
+   "before": "Mobile Phone",
+   "label": "Revenue by platform"
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(Mobile Phone|Smart Edge Platforms|Power IC|Cloud ASIC)",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(Selling exp|R&D|Admin exp.*)",
+   "level": 1
+  }
+ ]
+}

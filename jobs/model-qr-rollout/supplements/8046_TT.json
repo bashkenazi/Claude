@@ -1,0 +1,253 @@
+{
+ "notes": "Rolled to 3Q26 from the 5-Nov-26 interim report (rev, GP, op inc, EPS). Company now discloses revenue by application (9M26: Networking 50%, AI&HPC 18%, Computer 16%, Consumer 10%, Automotive 6%); no ABF/BT split. Qualitative Q4 outlook only. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Reported 3Q26",
+   "v": {
+    "3Q26": "Rev NT$16,378M (+20.6% q/q); GP NT$4,801M (29.3%); op inc NT$4,323M (26.4%); NI NT$3,298M; EPS NT$5.10"
+   },
+   "src": "Nan Ya PCB 3Q26 interim report, 5-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Application mix",
+   "v": {
+    "3Q26": "9M26: Networking 50%, AI&HPC 18%, Computer 16%, Consumer 10%, Automotive 6% (2025: 49/16/17/12/6)"
+   },
+   "src": "Nan Ya PCB 3Q26 briefing deck"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Outlook (mgmt)",
+   "v": {
+    "3Q26": "Q4: optimise mix, move into ASIC production; revenue momentum positive (no numeric guide)"
+   },
+   "src": "Nan Ya PCB 3Q26 briefing deck"
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus (VA)",
+   "v": {
+    "1Q24": "7,279",
+    "2Q24": "8,931",
+    "3Q24": "9,304",
+    "4Q24": "8,441",
+    "1Q25": "8,322",
+    "2Q25": "9,499",
+    "3Q25": "10,860",
+    "4Q25": "11,143",
+    "1Q26": "11,224",
+    "2Q26": "13,473",
+    "3Q26": "16,264",
+    "4Q26": "18,319",
+    "1Q27": "19,844",
+    "2Q27": "22,693",
+    "3Q27": "26,343",
+    "4Q27": "29,250",
+    "1Q28": "30,593",
+    "2Q28": "32,229",
+    "3Q28": "34,704",
+    "4Q28": "36,295",
+    "FY24": "32,813",
+    "FY25": "40,151",
+    "FY26": "59,301",
+    "FY27": "98,130",
+    "FY28": "133,821",
+    "FY29": "246,840"
+   },
+   "src": "Visible Alpha consensus: Revenue (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus y/y (VA)",
+   "v": {
+    "1Q25": "17.2%",
+    "2Q25": "17.0%",
+    "3Q25": "18.1%",
+    "4Q25": "41.6%",
+    "1Q26": "32.7%",
+    "2Q26": "40.6%",
+    "3Q26": "48.3%",
+    "4Q26": "64.1%",
+    "1Q27": "77.5%",
+    "2Q27": "67.2%",
+    "3Q27": "60.8%",
+    "4Q27": "59.7%",
+    "1Q28": "54.2%",
+    "2Q28": "42.0%",
+    "3Q28": "31.7%",
+    "4Q28": "24.1%",
+    "FY25": "24.4%",
+    "FY26": "47.6%",
+    "FY27": "65.5%",
+    "FY28": "36.4%",
+    "FY29": "84.5%"
+   },
+   "src": "Visible Alpha consensus: Revenue (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Beat vs consensus (VA)",
+   "v": {
+    "1Q24": "(2.4%)",
+    "2Q24": "(9.1%)",
+    "3Q24": "(1.2%)",
+    "4Q24": "(6.8%)",
+    "1Q25": "1.6%",
+    "2Q25": "0.9%",
+    "3Q25": "1.0%",
+    "4Q25": "0.2%",
+    "1Q26": "(0.4%)",
+    "2Q26": "0.8%",
+    "3Q26": "0.7%",
+    "FY24": "(1.6%)",
+    "FY25": "0.1%"
+   },
+   "src": "Visible Alpha consensus: Revenue (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS (VA)",
+   "v": {
+    "1Q24": "NT$0.17",
+    "2Q24": "NT$0.89",
+    "3Q24": "NT$0.80",
+    "4Q24": "NT$0.42",
+    "1Q25": "NT$0.25",
+    "2Q25": "NT$0.46",
+    "3Q25": "NT$1.16",
+    "4Q25": "NT$1.50",
+    "1Q26": "NT$2.07",
+    "2Q26": "NT$3.38",
+    "3Q26": "NT$5.47",
+    "4Q26": "NT$7.32",
+    "1Q27": "NT$8.91",
+    "2Q27": "NT$11.02",
+    "3Q27": "NT$14.95",
+    "4Q27": "NT$18.17",
+    "1Q28": "NT$19.48",
+    "2Q28": "NT$20.77",
+    "3Q28": "NT$21.63",
+    "4Q28": "NT$22.98",
+    "FY24": "NT$0.38",
+    "FY25": "NT$2.73",
+    "FY26": "NT$18.26",
+    "FY27": "NT$51.07",
+    "FY28": "NT$82.46",
+    "FY29": "NT$154.76"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS y/y (VA)",
+   "v": {
+    "2Q25": "156.5%",
+    "3Q25": "1186.9%",
+    "4Q25": "441.5%",
+    "1Q26": "548.4%",
+    "3Q26": "388.4%",
+    "4Q26": "293.7%",
+    "1Q27": "339.1%",
+    "2Q27": "214.7%",
+    "3Q27": "193.1%",
+    "4Q27": "148.2%",
+    "1Q28": "118.5%",
+    "2Q28": "88.5%",
+    "3Q28": "44.7%",
+    "4Q28": "26.5%",
+    "FY25": "754.7%",
+    "FY26": "506.5%",
+    "FY27": "179.8%",
+    "FY28": "61.5%",
+    "FY29": "87.7%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Beat vs consensus EPS (VA)",
+   "v": {
+    "1Q24": "(237.4%)",
+    "2Q24": "(79.7%)",
+    "3Q24": "(88.8%)",
+    "4Q24": "(34.8%)",
+    "1Q25": "26.7%",
+    "2Q25": "(162.8%)",
+    "3Q25": "(3.3%)",
+    "4Q25": "24.2%",
+    "1Q26": "(2.2%)",
+    "2Q26": "3.6%",
+    "3Q26": "(6.8%)",
+    "FY24": "(15.6%)",
+    "FY25": "10.3%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  }
+ ],
+ "hide": [],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ],
+ "roll": {
+  "last_reported": "3Q26",
+  "src": "Nan Ya PCB 3Q26 interim report (5-Nov-26)",
+  "actuals": [
+   {
+    "label": "Total Revenue",
+    "v": {
+     "3Q26": "16,378"
+    }
+   },
+   {
+    "label": "PF Gross Profit",
+    "v": {
+     "3Q26": "4,801"
+    }
+   },
+   {
+    "label": "PF EBIT",
+    "v": {
+     "3Q26": "4,323"
+    }
+   },
+   {
+    "label": "PF Diluted EPS",
+    "v": {
+     "3Q26": "$5.10"
+    }
+   }
+  ]
+ }
+}

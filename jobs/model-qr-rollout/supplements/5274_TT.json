@@ -1,0 +1,156 @@
+{
+ "notes": "Rolled to 3Q26 from the 11-Nov-26 interim report (rev, GP, op inc, diluted EPS). Single segment; EPS restated for the 13-Jul-26 bonus shares. No guidance given. VA has EPS consensus only (no revenue series). ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Reported 3Q26",
+   "v": {
+    "3Q26": "Rev NT$4,786.3M; GP NT$3,325.3M (69.5%); op inc NT$2,496.5M (52.2%); NI NT$2,001.4M; EPS basic NT$48.13 / diluted NT$48.09"
+   },
+   "src": "Aspeed 3Q26 interim report, 11-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Outlook (mgmt)",
+   "v": {
+    "3Q26": "No numeric guidance; investor deck (13-Nov-26) shows BMC, SMC, SMC+eFPGA (AST1840), PRoT and I/O expander families"
+   },
+   "src": "Aspeed investor deck, 13-Nov-26"
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS (VA)",
+   "v": {
+    "1Q24": "NT$8.09",
+    "2Q24": "NT$11.05",
+    "3Q24": "NT$18.05",
+    "4Q24": "NT$19.41",
+    "1Q25": "NT$18.74",
+    "2Q25": "NT$20.10",
+    "3Q25": "NT$22.79",
+    "4Q25": "NT$25.86",
+    "1Q26": "NT$31.56",
+    "2Q26": "NT$43.36",
+    "3Q26": "NT$48.81",
+    "4Q26": "NT$73.64",
+    "1Q27": "NT$81.03",
+    "2Q27": "NT$87.05",
+    "3Q27": "NT$93.93",
+    "4Q27": "NT$96.79",
+    "1Q28": "NT$102.44",
+    "2Q28": "NT$115.41",
+    "3Q28": "NT$130.66",
+    "4Q28": "NT$142.82",
+    "FY24": "NT$58.55",
+    "FY25": "NT$91.30",
+    "FY26": "NT$200.73",
+    "FY27": "NT$358.78",
+    "FY28": "NT$491.30",
+    "FY29": "NT$505.26"
+   },
+   "src": "Visible Alpha consensus: EPS-Diluted (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS y/y (VA)",
+   "v": {
+    "1Q25": "99.4%",
+    "2Q25": "64.7%",
+    "3Q25": "30.2%",
+    "4Q25": "14.7%",
+    "1Q26": "48.3%",
+    "2Q26": "187.0%",
+    "3Q26": "67.2%",
+    "4Q26": "156.0%",
+    "1Q27": "138.6%",
+    "2Q27": "96.6%",
+    "3Q27": "95.3%",
+    "4Q27": "31.4%",
+    "1Q28": "26.4%",
+    "2Q28": "32.6%",
+    "3Q28": "39.1%",
+    "4Q28": "47.6%",
+    "FY25": "48.1%",
+    "FY26": "112.9%",
+    "FY27": "78.7%",
+    "FY28": "36.9%",
+    "FY29": "2.8%"
+   },
+   "src": "Visible Alpha consensus: EPS-Diluted (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Beat vs consensus EPS (VA)",
+   "v": {
+    "1Q24": "16.2%",
+    "2Q24": "10.4%",
+    "3Q24": "(3.0%)",
+    "4Q24": "16.2%",
+    "1Q25": "13.5%",
+    "2Q25": "(24.8%)",
+    "3Q25": "28.1%",
+    "4Q25": "11.2%",
+    "1Q26": "7.6%",
+    "2Q26": "2.1%",
+    "3Q26": "(1.5%)",
+    "FY24": "5.3%",
+    "FY25": "3.3%"
+   },
+   "src": "Visible Alpha consensus: EPS-Diluted (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  }
+ ],
+ "hide": [],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ],
+ "roll": {
+  "last_reported": "3Q26",
+  "src": "Aspeed 3Q26 interim report (11-Nov-26)",
+  "actuals": [
+   {
+    "label": "Total Revenue",
+    "v": {
+     "3Q26": "4,786"
+    }
+   },
+   {
+    "label": "PF Gross Profit",
+    "v": {
+     "3Q26": "3,325"
+    }
+   },
+   {
+    "label": "PF EBIT",
+    "v": {
+     "3Q26": "2,496"
+    }
+   },
+   {
+    "label": "PF Diluted EPS",
+    "v": {
+     "3Q26": "$48.09"
+    }
+   }
+  ]
+ }
+}

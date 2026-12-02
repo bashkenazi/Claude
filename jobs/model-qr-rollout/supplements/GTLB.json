@@ -1,0 +1,125 @@
+{
+ "notes": "Rolled to 3Q27 from the 1-Dec-26 release (model last 2Q27). No reporting change (ARR now includes Flex; ~$6M Flex rev-timing impact). Q4 FY27 guide rev $312-314M, op inc $33-35M, EPS $0.19-0.20; FY27 raised to rev $1,156-1,158M. RPO, cRPO and >$5k customers not in the release. VA not yet updated for 3Q27. ",
+ "roll": {
+  "last_reported": "3Q27",
+  "src": "GitLab Q3 FY27 8-K, 1-Dec-26",
+  "actuals": [
+   {
+    "label": "Total\\ Revenue\\ \\(MT\\ target:1bn\\)",
+    "v": {
+     "3Q27": "293.6"
+    }
+   },
+   {
+    "label": "Subscription\u2014self\\-managed\\ and\\ SaaS",
+    "v": {
+     "3Q27": "273.6"
+    }
+   },
+   {
+    "label": "License\u2014self\\-managed\\ and\\ other",
+    "v": {
+     "3Q27": "20.0"
+    }
+   },
+   {
+    "label": "PF\\ Gross\\ Profit",
+    "v": {
+     "3Q27": "249.4"
+    }
+   },
+   {
+    "label": "PF\\ S\\&M",
+    "v": {
+     "3Q27": "102.8"
+    }
+   },
+   {
+    "label": "PF\\ R\\&D",
+    "v": {
+     "3Q27": "60.7"
+    }
+   },
+   {
+    "label": "PF\\ G\\&A",
+    "v": {
+     "3Q27": "42.4"
+    }
+   },
+   {
+    "label": "PF\\ Total\\ OPEX",
+    "v": {
+     "3Q27": "205.9"
+    }
+   },
+   {
+    "label": "PF\\ EBIT",
+    "v": {
+     "3Q27": "43.4"
+    }
+   },
+   {
+    "label": "PF\\ Diluted\\ EPS",
+    "v": {
+     "3Q27": "$0.24"
+    }
+   },
+   {
+    "label": "CFO",
+    "v": {
+     "3Q27": "63.5"
+    }
+   },
+   {
+    "label": "PF\\ Adjusted\\ FCF",
+    "v": {
+     "3Q27": "51.0"
+    }
+   },
+   {
+    "label": "\\$100k\\ ARR\\ Customers",
+    "v": {
+     "3Q27": "1,643"
+    }
+   },
+   {
+    "label": "Dollar\\-Based\\ Net\\ Retention\\ Rate\\ \\(DBNR\\)",
+    "v": {
+     "3Q27": "119.0%"
+    }
+   }
+  ]
+ },
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "3Q27": "4Q27: rev $312-314M; non-GAAP op inc $33-35M; EPS $0.19-0.20"
+   },
+   "src": "GitLab Q3 FY27 8-K, 1-Dec-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "3Q27": "FY27 (raised): rev $1,156-1,158M; non-GAAP op inc $156-158M; EPS $0.90-0.91"
+   },
+   "src": "GitLab Q3 FY27 8-K, 1-Dec-26"
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

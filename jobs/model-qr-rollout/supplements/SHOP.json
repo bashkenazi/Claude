@@ -1,0 +1,141 @@
+{
+ "notes": "No reporting change (merchant cash advance accounting change gave a temporary FCF lift). Q3 rev ~$3.7B (+32%), GMV $119B (+30% cc), GM 47.6%, FCF $816M (22%). Q4 guide: rev growth low-30s, GP $ growth high-20s, opex 29-30% of rev, FCF margin in line with 4Q25. No FY guide. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "3Q26": "4Q26: rev growth low-30s % (<1pt FX headwind); GP $ growth high-20s %; opex 29-30% of rev; FCF margin ~in line with 4Q25"
+   },
+   "src": "Shopify Q3 26 call, 3-Nov-26"
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS (VA)",
+   "v": {
+    "FY24": "$1.34",
+    "FY25": "$1.46",
+    "FY26": "$1.90",
+    "FY27": "$2.46",
+    "FY28": "$3.29",
+    "FY29": "$4.53",
+    "FY30": "$5.38",
+    "1Q24": "$0.16",
+    "2Q24": "$0.19",
+    "3Q24": "$0.27",
+    "4Q24": "$0.43",
+    "1Q25": "$0.26",
+    "2Q25": "$0.29",
+    "3Q25": "$0.35",
+    "4Q25": "$0.52",
+    "1Q26": "$0.34",
+    "2Q26": "$0.40",
+    "3Q26": "$0.46",
+    "4Q26": "$0.61",
+    "1Q27": "$0.46",
+    "2Q27": "$0.55",
+    "3Q27": "$0.61",
+    "4Q27": "$0.83",
+    "1Q28": "$0.59",
+    "2Q28": "$0.70",
+    "3Q28": "$0.76",
+    "4Q28": "$1.03",
+    "1Q29": "$0.86",
+    "2Q29": "$1.04",
+    "3Q29": "$1.12",
+    "4Q29": "$1.51",
+    "1Q30": "$0.98",
+    "2Q30": "$1.21",
+    "3Q30": "$1.33",
+    "4Q30": "$1.78"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, Snowflake VA view, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS y/y (VA)",
+   "v": {
+    "FY25": "15.6%",
+    "FY26": "32.7%",
+    "FY27": "29.9%",
+    "FY28": "33.4%",
+    "FY29": "37.7%",
+    "FY30": "19.0%",
+    "1Q25": "31.6%",
+    "2Q25": "8.9%",
+    "3Q25": "(1.2%)",
+    "4Q25": "18.9%",
+    "1Q26": "30.5%",
+    "2Q26": "16.4%",
+    "3Q26": "37.2%",
+    "4Q26": "27.4%",
+    "1Q27": "27.2%",
+    "2Q27": "31.9%",
+    "3Q27": "24.6%",
+    "4Q27": "35.8%",
+    "1Q28": "28.5%",
+    "2Q28": "26.9%",
+    "3Q28": "24.9%",
+    "4Q28": "23.7%",
+    "1Q29": "46.4%",
+    "2Q29": "48.3%",
+    "3Q29": "46.6%",
+    "4Q29": "46.8%",
+    "1Q30": "13.7%",
+    "2Q30": "15.9%",
+    "3Q30": "18.6%",
+    "4Q30": "18.2%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, Snowflake VA view, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Beat vs consensus EPS (VA)",
+   "v": {
+    "FY24": "(6.2%)",
+    "FY25": "(1.7%)",
+    "1Q24": "24.2%",
+    "2Q24": "36.5%",
+    "3Q24": "30.2%",
+    "4Q24": "1.3%",
+    "1Q25": "(1.2%)",
+    "2Q25": "20.3%",
+    "3Q25": "(2.9%)",
+    "4Q25": "(8.2%)",
+    "1Q26": "6.7%",
+    "2Q26": "3.8%",
+    "3Q26": "5.6%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, Snowflake VA view, pulled 2-Dec-26)",
+   "cons": true
+  }
+ ],
+ "hide": [
+  "Assumed Renewal Rate",
+  "LTM S&M",
+  "LTM PF S&M",
+  "Total Billings/PF S&M",
+  "PF S&M/Total Billings"
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

@@ -1,0 +1,944 @@
+{
+ "notes": "Model carries Q3 2026 actuals but still flags 3Q26 as an estimate (rolled here); Q3/Q4 guidance rows were not filled and the annual-guide rows held stray text in FY columns (cleared). Q3 2026: revenue $5.83B +83% (CCS $4.87B +102%, ATS $957M +23%), adj. op. margin 8.5%, adj. EPS $3.30. Communications renamed Networking and Enterprise renamed Compute & Storage from Q3 2026 (no recast). Q4 guide $6.275-6.575B, EPS $3.37-3.57, 8.7% margin; FY26 raised to $21.0B / $11.55; initial FY27 $40B, 9.0%, $21.50. Model FY27E revenue $46.5B is well above the $40B outlook and VA $40.3B.",
+ "hide": [],
+ "roll": {
+  "last_reported": "3Q26",
+  "src": "Celestica Q3 2026 release (26-Oct-26)",
+  "actuals": [
+   {
+    "section": "Revenue & guidance",
+    "label": "Total Revenue",
+    "v": {
+     "3Q26": "5,830"
+    }
+   },
+   {
+    "section": "Revenue & guidance",
+    "kind": "gd",
+    "label": "Low",
+    "nth": 1,
+    "v": {
+     "3Q26": "5,250",
+     "4Q26": "6,275"
+    }
+   },
+   {
+    "section": "Revenue & guidance",
+    "kind": "gd",
+    "label": "High",
+    "nth": 1,
+    "v": {
+     "3Q26": "5,550",
+     "4Q26": "6,575"
+    }
+   },
+   {
+    "section": "Revenue & guidance",
+    "kind": "gd",
+    "label": "Q - Total Revenue",
+    "v": {
+     "3Q26": "5,400",
+     "4Q26": "6,425"
+    }
+   },
+   {
+    "section": "Revenue & guidance",
+    "kind": "gd",
+    "label": "y/y growth",
+    "nth": 1,
+    "v": {
+     "3Q26": "69.1%",
+     "4Q26": "75.8%"
+    }
+   },
+   {
+    "section": "Revenue & guidance",
+    "kind": "gd",
+    "label": "Beat %",
+    "nth": 1,
+    "v": {
+     "3Q26": "8.0%"
+    }
+   },
+   {
+    "section": "Revenue & guidance",
+    "kind": "gd",
+    "label": "Low",
+    "nth": 2,
+    "v": {
+     "3Q26": "21,000",
+     "FY25": "",
+     "FY26": ""
+    }
+   },
+   {
+    "section": "Revenue & guidance",
+    "kind": "gd",
+    "label": "High",
+    "nth": 2,
+    "v": {
+     "3Q26": "21,000",
+     "FY25": "",
+     "FY26": ""
+    }
+   },
+   {
+    "section": "Revenue & guidance",
+    "kind": "gd",
+    "label": "A - Total Revenue",
+    "v": {
+     "3Q26": "21,000",
+     "FY25": "",
+     "FY26": ""
+    }
+   },
+   {
+    "section": "Revenue & guidance",
+    "kind": "gd",
+    "label": "y/y growth",
+    "nth": 2,
+    "v": {
+     "3Q26": "69.5%",
+     "FY25": "",
+     "FY26": ""
+    }
+   },
+   {
+    "section": "Revenue & guidance",
+    "kind": "gd",
+    "label": "% Raise",
+    "v": {
+     "3Q26": "2.4%",
+     "FY25": "",
+     "FY26": ""
+    }
+   },
+   {
+    "section": "Gross profit",
+    "label": "PF Gross Profit",
+    "v": {
+     "3Q26": "652.4"
+    }
+   },
+   {
+    "section": "Operating expenses",
+    "label": "PF SG&A",
+    "v": {
+     "3Q26": "104.6"
+    }
+   },
+   {
+    "section": "Operating expenses",
+    "label": "PF R&D",
+    "v": {
+     "3Q26": "51.2"
+    }
+   },
+   {
+    "section": "Operating expenses",
+    "label": "PF G&A",
+    "v": {
+     "3Q26": "0.0"
+    }
+   },
+   {
+    "section": "Operating expenses",
+    "label": "PF Total OPEX",
+    "v": {
+     "3Q26": "156.3"
+    }
+   },
+   {
+    "section": "Operating income",
+    "label": "PF EBIT",
+    "v": {
+     "3Q26": "496.1"
+    }
+   },
+   {
+    "section": "Operating income",
+    "kind": "gd",
+    "label": "Q - EBIT",
+    "v": {
+     "3Q26": "454",
+     "4Q26": "559"
+    }
+   },
+   {
+    "section": "Operating income",
+    "kind": "gd",
+    "label": "% Rev",
+    "nth": 1,
+    "v": {
+     "3Q26": "8.4%",
+     "4Q26": "8.7%"
+    }
+   },
+   {
+    "section": "Operating income",
+    "kind": "gd",
+    "label": "Beat %",
+    "nth": 1,
+    "v": {
+     "3Q26": "9.4%"
+    }
+   },
+   {
+    "section": "Operating income",
+    "kind": "gd",
+    "label": "A - EBIT",
+    "v": {
+     "3Q26": "1,764",
+     "FY25": "",
+     "FY26": ""
+    }
+   },
+   {
+    "section": "Operating income",
+    "kind": "gd",
+    "label": "% Rev",
+    "nth": 2,
+    "v": {
+     "3Q26": "8.4%",
+     "FY25": "",
+     "FY26": ""
+    }
+   },
+   {
+    "section": "Operating income",
+    "kind": "gd",
+    "label": "% Raise",
+    "v": {
+     "3Q26": "2.4%",
+     "FY25": "",
+     "FY26": ""
+    }
+   },
+   {
+    "section": "Operating income",
+    "kind": "gd",
+    "label": "Beat %",
+    "nth": 2,
+    "v": {
+     "FY25": "",
+     "FY26": ""
+    }
+   },
+   {
+    "section": "EPS",
+    "label": "PF Diluted EPS",
+    "v": {
+     "3Q26": "$3.30"
+    }
+   },
+   {
+    "section": "EPS",
+    "kind": "gd",
+    "label": "Low",
+    "nth": 1,
+    "v": {
+     "3Q26": "$2.88",
+     "4Q26": "$3.37",
+     "2Q26": "$2.14"
+    }
+   },
+   {
+    "section": "EPS",
+    "kind": "gd",
+    "label": "High",
+    "nth": 1,
+    "v": {
+     "3Q26": "$3.08",
+     "4Q26": "$3.57",
+     "2Q26": "$2.34"
+    }
+   },
+   {
+    "section": "EPS",
+    "kind": "gd",
+    "label": "Q - PF EPS",
+    "v": {
+     "3Q26": "$2.98",
+     "4Q26": "$3.47",
+     "2Q26": "$2.24"
+    }
+   },
+   {
+    "section": "EPS",
+    "kind": "gd",
+    "label": "Beat %",
+    "nth": 1,
+    "v": {
+     "3Q26": "10.7%",
+     "2Q26": "13.4%"
+    }
+   },
+   {
+    "section": "EPS",
+    "kind": "gd",
+    "label": "Low",
+    "nth": 2,
+    "v": {
+     "3Q26": "$11.55",
+     "FY25": "",
+     "FY26": "",
+     "1Q26": "$10.15",
+     "2Q26": "$11.30"
+    }
+   },
+   {
+    "section": "EPS",
+    "kind": "gd",
+    "label": "High",
+    "nth": 2,
+    "v": {
+     "3Q26": "$11.55",
+     "FY25": "",
+     "FY26": "",
+     "1Q26": "$10.15",
+     "2Q26": "$11.30"
+    }
+   },
+   {
+    "section": "EPS",
+    "kind": "gd",
+    "label": "A - PF EPS",
+    "v": {
+     "3Q26": "$11.55",
+     "FY25": "",
+     "FY26": "",
+     "1Q26": "$10.15",
+     "2Q26": "$11.30"
+    }
+   },
+   {
+    "section": "EPS",
+    "kind": "gd",
+    "label": "y/y growth",
+    "nth": 1,
+    "v": {
+     "3Q26": "90.9%",
+     "FY25": "",
+     "FY26": ""
+    }
+   },
+   {
+    "section": "EPS",
+    "kind": "gd",
+    "label": "% Raise",
+    "v": {
+     "3Q26": "2.2%"
+    }
+   },
+   {
+    "section": "Cash flow",
+    "label": "CAPEX",
+    "v": {
+     "3Q26": "274.1"
+    }
+   },
+   {
+    "section": "Commentary",
+    "kind": "note",
+    "label": "Total Revenue \u00b7 Annual Guidance",
+    "v": {
+     "3Q26": "FY26"
+    }
+   },
+   {
+    "section": "Revenue & guidance",
+    "kind": "gd",
+    "label": "4Q Implied",
+    "v": {
+     "3Q26": "6,425"
+    }
+   },
+   {
+    "section": "Revenue & guidance",
+    "kind": "gd",
+    "label": "y/y growth",
+    "v": {
+     "3Q26": ""
+    },
+    "nth": 3
+   },
+   {
+    "section": "Revenue & guidance",
+    "kind": "gd",
+    "label": "y/y growth",
+    "v": {
+     "3Q26": "75.8%"
+    },
+    "nth": 4
+   },
+   {
+    "section": "Operating income",
+    "kind": "gd",
+    "label": "4Q Implied",
+    "v": {
+     "3Q26": "556"
+    }
+   },
+   {
+    "section": "Operating income",
+    "kind": "gd",
+    "label": "% Rev",
+    "v": {
+     "3Q26": ""
+    },
+    "nth": 3
+   },
+   {
+    "section": "Operating income",
+    "kind": "gd",
+    "label": "% Rev",
+    "v": {
+     "3Q26": "8.7%"
+    },
+    "nth": 4
+   },
+   {
+    "section": "EPS",
+    "kind": "gd",
+    "label": "4Q Implied",
+    "v": {
+     "3Q26": "$3.52"
+    }
+   },
+   {
+    "section": "EPS",
+    "kind": "gd",
+    "label": "y/y growth",
+    "v": {
+     "3Q26": ""
+    },
+    "nth": 2
+   },
+   {
+    "section": "EPS",
+    "kind": "gd",
+    "label": "y/y growth",
+    "v": {
+     "3Q26": "86.2%"
+    },
+    "nth": 3
+   }
+  ]
+ },
+ "rows": [
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "CCS segment revenue",
+   "v": {
+    "1Q25": "1,841.4",
+    "2Q25": "2,074.3",
+    "3Q25": "2,413.0",
+    "1Q26": "3,241.0",
+    "2Q26": "3,810.3",
+    "3Q26": "4,872.3"
+   },
+   "src": "Celestica 10-Q segment note (Note 3), Q1/Q2/Q3 2026 (28-Apr, 28-Jul, 27-Oct-26), prior-year columns"
+  },
+  {
+   "section": "Segments",
+   "after": "CCS segment revenue \\(filed\\)",
+   "kind": "sub",
+   "label": "CCS y/y",
+   "calc": {
+    "op": "yy",
+    "of": "CCS segment revenue \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "CCS segment revenue \\(filed\\)",
+   "kind": "sub",
+   "label": "CCS q/q",
+   "calc": {
+    "op": "qq",
+    "of": "CCS segment revenue \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "CCS segment revenue \\(filed\\)",
+   "kind": "sub",
+   "label": "CCS % of revenue",
+   "calc": {
+    "op": "share",
+    "of": "CCS segment revenue \\(filed\\)",
+    "den": "Total Revenue"
+   }
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Networking (formerly Communications)",
+   "v": {
+    "1Q25": "1,427.7",
+    "2Q25": "1,641.2",
+    "3Q25": "1,942.9",
+    "1Q26": "2,410.6",
+    "2Q26": "2,653.2",
+    "3Q26": "3,263.2"
+   },
+   "src": "Celestica 10-Q segment note (Note 3), Q1/Q2/Q3 2026 (28-Apr, 28-Jul, 27-Oct-26), prior-year columns; renamed Q3 2026, composition unchanged"
+  },
+  {
+   "section": "Segments",
+   "after": "Networking \\(formerly Communications\\) \\(filed\\)",
+   "kind": "sub",
+   "label": "Networking y/y",
+   "calc": {
+    "op": "yy",
+    "of": "Networking \\(formerly Communications\\) \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "Networking \\(formerly Communications\\) \\(filed\\)",
+   "kind": "sub",
+   "label": "Networking q/q",
+   "calc": {
+    "op": "qq",
+    "of": "Networking \\(formerly Communications\\) \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Compute & Storage (formerly Enterprise)",
+   "v": {
+    "1Q25": "413.7",
+    "2Q25": "433.1",
+    "3Q25": "470.1",
+    "1Q26": "830.4",
+    "2Q26": "1,157.1",
+    "3Q26": "1,609.1"
+   },
+   "src": "Celestica 10-Q segment note (Note 3), Q1/Q2/Q3 2026 (28-Apr, 28-Jul, 27-Oct-26), prior-year columns; renamed Q3 2026"
+  },
+  {
+   "section": "Segments",
+   "after": "Compute & Storage \\(formerly Enterprise\\) \\(filed\\)",
+   "kind": "sub",
+   "label": "Compute & Storage y/y",
+   "calc": {
+    "op": "yy",
+    "of": "Compute & Storage \\(formerly Enterprise\\) \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "Compute & Storage \\(formerly Enterprise\\) \\(filed\\)",
+   "kind": "sub",
+   "label": "Compute & Storage q/q",
+   "calc": {
+    "op": "qq",
+    "of": "Compute & Storage \\(formerly Enterprise\\) \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "HPS revenue (approx.)",
+   "v": {
+    "1Q26": "~1,700",
+    "2Q26": "~1,900",
+    "3Q26": "~2,300"
+   },
+   "src": "Celestica Q1-Q3 2026 releases/MD&A: ~$1.7B (+63%), ~$1.9B (+58%), ~$2.3B (+70%, 40% of revenue)"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "CCS segment income",
+   "v": {
+    "1Q25": "147.1",
+    "2Q25": "171.2",
+    "3Q25": "199.4",
+    "1Q26": "277.2",
+    "2Q26": "329.9",
+    "3Q26": "433.2"
+   },
+   "src": "Celestica 10-Q segment note (Note 3), Q1/Q2/Q3 2026 (28-Apr, 28-Jul, 27-Oct-26), prior-year columns"
+  },
+  {
+   "section": "Segments",
+   "after": "CCS segment income \\(filed\\)",
+   "kind": "sub",
+   "label": "CCS segment margin",
+   "calc": {
+    "op": "share",
+    "of": "CCS segment income \\(filed\\)",
+    "den": "CCS segment revenue \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "ATS segment revenue",
+   "v": {
+    "1Q25": "807.2",
+    "2Q25": "819.1",
+    "3Q25": "781.0",
+    "1Q26": "806.0",
+    "2Q26": "888.3",
+    "3Q26": "957.4"
+   },
+   "src": "Celestica 10-Q segment note (Note 3), Q1/Q2/Q3 2026 (28-Apr, 28-Jul, 27-Oct-26), prior-year columns"
+  },
+  {
+   "section": "Segments",
+   "after": "ATS segment revenue \\(filed\\)",
+   "kind": "sub",
+   "label": "ATS y/y",
+   "calc": {
+    "op": "yy",
+    "of": "ATS segment revenue \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "ATS segment revenue \\(filed\\)",
+   "kind": "sub",
+   "label": "ATS q/q",
+   "calc": {
+    "op": "qq",
+    "of": "ATS segment revenue \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "ATS segment revenue \\(filed\\)",
+   "kind": "sub",
+   "label": "ATS % of revenue",
+   "calc": {
+    "op": "share",
+    "of": "ATS segment revenue \\(filed\\)",
+    "den": "Total Revenue"
+   }
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "ATS segment income",
+   "v": {
+    "1Q25": "40.7",
+    "2Q25": "43.5",
+    "3Q25": "42.8",
+    "1Q26": "48.0",
+    "2Q26": "56.4",
+    "3Q26": "62.9"
+   },
+   "src": "Celestica 10-Q segment note (Note 3), Q1/Q2/Q3 2026 (28-Apr, 28-Jul, 27-Oct-26), prior-year columns"
+  },
+  {
+   "section": "Segments",
+   "after": "ATS segment income \\(filed\\)",
+   "kind": "sub",
+   "label": "ATS segment margin",
+   "calc": {
+    "op": "share",
+    "of": "ATS segment income \\(filed\\)",
+    "den": "ATS segment revenue \\(filed\\)"
+   }
+  },
+  {
+   "section": "Customers",
+   "kind": "main",
+   "label": "Customers >10% of revenue",
+   "v": {
+    "1Q25": "28%, 13%, 10%",
+    "2Q25": "31%, 13%",
+    "3Q25": "30%, 15%, 14%",
+    "1Q26": "35%, 15%, 15%",
+    "2Q26": "32%, 17%, 14%",
+    "3Q26": "35%, 17%, 14%"
+   },
+   "src": "Celestica 10-Q concentration disclosure (all in CCS)"
+  },
+  {
+   "section": "Customers",
+   "kind": "main",
+   "label": "Largest customer % of revenue",
+   "v": {
+    "1Q25": "28%",
+    "2Q25": "31%",
+    "3Q25": "30%",
+    "1Q26": "35%",
+    "2Q26": "32%",
+    "3Q26": "35%"
+   },
+   "src": "Celestica 10-Q concentration disclosure (all in CCS)"
+  },
+  {
+   "section": "Customers",
+   "kind": "main",
+   "label": "Top 10 customers % of revenue",
+   "v": {
+    "1Q25": "78%",
+    "2Q25": "78%",
+    "3Q25": "80%",
+    "1Q26": "84%",
+    "2Q26": "83%",
+    "3Q26": "85%"
+   },
+   "src": "Celestica 10-Qs"
+  },
+  {
+   "section": "Customers",
+   "kind": "main",
+   "label": "Hyperscaler revenue growth (mgmt)",
+   "v": {
+    "FY26": "~5x 2023-26 (71% CAGR)"
+   },
+   "src": "Q3 2026 call / investor day 27-Oct-26"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "1.6T programs won",
+   "v": {
+    "3Q26": "10 (4 scale-up, 6 scale-out)"
+   },
+   "src": "Q3 2026 investor day"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "800G+ switch share (mgmt)",
+   "v": {
+    "3Q26": "#1: 31% of revenue, 44% of ports"
+   },
+   "src": "Q3 2026 investor day"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "Segment outlook (mgmt)",
+   "v": {
+    "4Q26": "Networking ~+65%, C&S ~+160%, ATS low-20s%",
+    "FY26": "CCS $17.4B; Networking $11.8B +66%; C&S $5.6B +170%; ATS $3.6B +13%",
+    "FY27": "CCS ~+110%, ATS ~+10%; 1.6T > 800G; TPU and OpenAI ramps 2H"
+   },
+   "src": "Q3 2026 call / investor day"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY27 outlook (mgmt)",
+   "v": {
+    "FY27": "Rev $40.0B, op. margin 9.0%, EPS $21.50"
+   },
+   "src": "Q3 2026 release 26-Oct-26: initial 2027 outlook",
+   "after": "Total Revenue"
+  },
+  {
+   "section": "Cash flow",
+   "kind": "main",
+   "label": "Capex guide (mgmt)",
+   "v": {
+    "FY26": "~1,000",
+    "FY27": "1,500-2,000"
+   },
+   "src": "Q3 2026 call: 2026 ~$1B (YTD $767M), 2027 $1.5-2.0B"
+  },
+  {
+   "section": "Cash flow",
+   "kind": "main",
+   "label": "Free cash flow (non-GAAP)",
+   "v": {
+    "1Q25": "93.6",
+    "2Q25": "119.9",
+    "3Q25": "88.9",
+    "1Q26": "137.9",
+    "2Q26": "147.1",
+    "3Q26": "127.5",
+    "FY26": "460 (guide)"
+   },
+   "src": "Celestica Q1-Q3 2026 releases; FY26 outlook cut to $460M from $600M (working capital for 2027)"
+  },
+  {
+   "section": "Cash flow",
+   "kind": "main",
+   "label": "Net cash",
+   "v": {
+    "3Q26": "3,200"
+   },
+   "src": "Q3 2026 call: ~$4B cash, net cash $3.2B after $3.45B equity raise"
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus (VA)",
+   "v": {
+    "1Q25": "2,568",
+    "2Q25": "2,669",
+    "3Q25": "3,048",
+    "4Q25": "3,498",
+    "1Q26": "4,058",
+    "2Q26": "4,391",
+    "3Q26": "5,388",
+    "4Q26": "6,482",
+    "1Q27": "7,309",
+    "2Q27": "8,750",
+    "3Q27": "11,122",
+    "FY24": "9,625",
+    "FY25": "12,233",
+    "FY26": "21,047",
+    "FY27": "40,273",
+    "FY28": "57,328"
+   },
+   "src": "Visible Alpha consensus: Revenue (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus y/y (VA)",
+   "v": {
+    "1Q26": "53.2%",
+    "2Q26": "51.8%",
+    "3Q26": "68.7%",
+    "4Q26": "77.4%",
+    "1Q27": "80.6%",
+    "2Q27": "86.2%",
+    "3Q27": "90.8%",
+    "FY25": "26.8%",
+    "FY26": "69.9%",
+    "FY27": "91.3%",
+    "FY28": "42.3%"
+   },
+   "src": "Visible Alpha consensus: Revenue (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Beat vs consensus (VA)",
+   "v": {
+    "1Q25": "3.2%",
+    "2Q25": "8.4%",
+    "3Q25": "4.8%",
+    "4Q25": "4.5%",
+    "1Q26": "(0.3%)",
+    "2Q26": "7.0%",
+    "3Q26": "8.2%",
+    "FY24": "0.2%",
+    "FY25": "1.3%"
+   },
+   "src": "Visible Alpha consensus: Revenue (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS (VA)",
+   "v": {
+    "1Q25": "$1.12",
+    "2Q25": "$1.23",
+    "3Q25": "$1.49",
+    "4Q25": "$1.76",
+    "1Q26": "$2.08",
+    "2Q26": "$2.31",
+    "3Q26": "$2.90",
+    "4Q26": "$3.52",
+    "1Q27": "$3.85",
+    "2Q27": "$4.74",
+    "3Q27": "$6.14",
+    "FY24": "$3.86",
+    "FY25": "$5.93",
+    "FY26": "$11.56",
+    "FY27": "$22.17",
+    "FY28": "$32.29"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Consensus EPS y/y (VA)",
+   "v": {
+    "1Q26": "73.3%",
+    "2Q26": "66.4%",
+    "3Q26": "83.5%",
+    "4Q26": "86.1%",
+    "1Q27": "78.3%",
+    "2Q27": "86.5%",
+    "3Q27": "86.2%",
+    "FY25": "52.9%",
+    "FY26": "91.1%",
+    "FY27": "91.7%",
+    "FY28": "45.7%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "gd",
+   "label": "Beat vs consensus EPS (VA)",
+   "v": {
+    "1Q25": "6.9%",
+    "2Q25": "12.6%",
+    "3Q25": "5.8%",
+    "4Q25": "7.1%",
+    "1Q26": "3.9%",
+    "2Q26": "9.8%",
+    "3Q26": "13.8%",
+    "FY24": "0.5%",
+    "FY25": "2.0%"
+   },
+   "src": "Visible Alpha consensus: EPS - Diluted - Operating (SRS MCP, pulled 1-Dec-26)",
+   "cons": true
+  }
+ ],
+ "headers": [
+  {
+   "section": "Segments",
+   "before": "CCS segment revenue \\(filed\\)",
+   "label": "Revenue by segment and end market"
+  },
+  {
+   "section": "Segments",
+   "before": "CCS segment income \\(filed\\)",
+   "label": "Segment income"
+  },
+  {
+   "section": "Customers",
+   "before": "Customers >10% of revenue \\(filed\\)",
+   "label": "Customer concentration"
+  }
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(CCS|ATS) segment revenue \\(filed\\)",
+   "level": 1
+  },
+  {
+   "section": "Segments",
+   "label": "(Networking|Compute & Storage|HPS).*",
+   "level": 2
+  },
+  {
+   "section": "Segments",
+   "label": "(CCS|ATS) segment income \\(filed\\)",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "PF (SG&A|R&D|G&A)",
+   "level": 1
+  }
+ ]
+}

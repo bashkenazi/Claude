@@ -1,0 +1,32 @@
+{
+  "notes": "No reporting change (one segment; CATV / Datacenter / Telecom / Other). Q3 26: 800G $47.5M (30.5% of DC, ~4x q/q), 400G $93.4M; three >10% customers 41% (CATV, Digicomm) / 28% / 23% (DC); Oct-26 hyperscaler 1.6T LTA (min 10% of its 1.6T needs Jun-26 to May-29, $1.0-1.5B expected revenue); ~$450M 1.6T orders in hand; capacity ~330k units/month, >500k by end-2026 (was 650k), >1M by end-2027. Q4 guide revenue $385-420M, DC $270-300M, CATV $105-115M. Customer rows moved from Segments to Customers.",
+  "hide": ["Microsoft", "Digicomm", "Oracle"],
+  "rows": [
+    {"section": "Segments", "after": "Datacenter", "kind": "gd", "label": "Q-guide Datacenter revenue (mgmt)",
+     "v": {"4Q26": "270-300"}, "src": "AAOI Q3 2026 earnings call 2026-11-05"},
+    {"section": "Segments", "after": "10G and 40G transceiver products", "kind": "main", "label": "800G transceiver products",
+     "v": {"1Q26": "4.6", "2Q26": "12.8", "3Q26": "47.5"}, "src": "AAOI Q1/Q2/Q3 2026 earnings calls (2026-05-07, 2026-08-06, 2026-11-05)"},
+    {"section": "Segments", "after": "800G transceiver products \\(filed\\)", "kind": "sub", "label": "800G % of Datacenter revenue",
+     "calc": {"op": "share", "of": "800G transceiver products \\(filed\\)", "den": "Datacenter"}},
+    {"section": "Segments", "after": "800G transceiver products \\(filed\\)", "kind": "sub", "label": "800G q/q",
+     "calc": {"op": "qq", "of": "800G transceiver products \\(filed\\)"}},
+    {"section": "Customers", "after": "Sales from top 10 customers", "kind": "main", "label": "Digicomm / largest CATV customer % of revenue",
+     "v": {"FY24": "35.1%", "FY25": "53.1%", "1Q26": "44%", "2Q26": "42%", "3Q26": "41%"},
+     "src": "FY25 10-K (2026-02-26, Digicomm named); Q1-Q3 2026 calls (largest CATV customer, unnamed); Q3 10-Q: Digicomm 9M26 ~$257.0M, 41.9%"},
+    {"section": "Customers", "after": "Digicomm / largest CATV customer % of revenue \\(filed\\)", "kind": "main", "label": "Microsoft % of revenue",
+     "v": {"FY24": "43.7%", "FY25": "28.8%"}, "src": "AAOI FY25 10-K (2026-02-26), Note B"},
+    {"section": "Customers", "after": "Microsoft % of revenue \\(filed\\)", "kind": "main", "label": "Oracle % of revenue",
+     "v": {"FY24": "12.4%"}, "src": "AAOI FY25 10-K (2026-02-26), Note B"},
+    {"section": "Customers", "after": "Oracle % of revenue \\(filed\\)", "kind": "main", "label": "Data center >10% customers % of revenue",
+     "v": {"1Q26": "26% / 25%", "2Q26": "26% / 24%", "3Q26": "28% / 23%"}, "src": "AAOI Q1-Q3 2026 earnings calls; Q3 10-Q (2026-11-05)"},
+    {"section": "Customers", "after": "Data center >10% customers % of revenue \\(filed\\)", "kind": "main", "label": "Hyperscaler 1.6T LTA",
+     "v": {"3Q26": "1,000-1,500 expected revenue Jun-26 to May-29; min 10% of customer's 1.6T needs"}, "src": "AAOI Q3 2026 call and 10-Q 2026-11-05 (LTA signed Oct-26)"},
+    {"section": "KPIs", "kind": "main", "label": "Manufacturing capacity (units/month)",
+     "v": {"2Q26": "~200,000", "3Q26": "~330,000", "4Q26": ">500,000 800G/1.6T by end-2026 (prior 650,000)", "FY27": ">1,000,000 by end-2027 (prior 930,000), ~30% Texas"},
+     "src": "AAOI Q3 2026 call and earnings release 2026-11-05"},
+    {"section": "KPIs", "kind": "main", "label": "1.6T orders in hand",
+     "v": {"3Q26": "~450 (only 50-70 deliverable in 4Q26)"}, "src": "AAOI Q3 2026 call 2026-11-05 (CEO)"},
+    {"section": "KPIs", "kind": "main", "label": "Capex",
+     "v": {"3Q26": "501 (incl. 142.8 equipment prepayments); 4Q26 higher q/q"}, "src": "AAOI Q3 2026 call 2026-11-05"}
+  ]
+}

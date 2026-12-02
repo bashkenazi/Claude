@@ -1,0 +1,281 @@
+{
+ "notes": "Segments are now ITS / RMS / CPI, with FY26 recast; old FAS/FRS and end-market one-offs are hidden. The model still stops at 1Q27, so Q2 FY27 actuals (reported 28 Oct 2026) are added. Q2 FY27: revenue $8,491M (+25%); CPI $2,508M (+54%) at 10.7% margin; adj. EPS $1.18; largest customer 14% of sales, mostly CPI. Q3 guide $8.87-9.17B with CPI +105-115%; FY27 guide raised to $34.9-35.9B and EPS $4.84-5.16. EPC Power ($4.4B) closed 14 Oct 2026. CPI spins off as Axiom in calendar Q1 2027; Axiom targets CY27 revenue of $20-21B.",
+ "hide": [
+  "Flex Agility Solutions \\(FAS\\)",
+  "Flex Reliability Solutions \\(FRS\\) \\(excluding Nextracker\\)",
+  "Flex Agility Solutions",
+  "Flex Reliability Solutions \\(excluding Nextracker\\)",
+  "Automotive",
+  "Health Solutions",
+  "Industrial",
+  "CEC",
+  "Lifestyle",
+  "Consumer Devices",
+  "Data center revenue \\(bn\\)"
+ ],
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Sales",
+   "kind": "main",
+   "label": "Net sales, 2Q27 reported (model not yet updated)",
+   "v": {
+    "2Q26": "6,804",
+    "2Q27": "8,491"
+   },
+   "src": "FLEX Q2 FY27 earnings release (8-K) 2026-10-28"
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Sales",
+   "kind": "gd",
+   "label": "Q3 FY27 revenue guide",
+   "v": {
+    "3Q27": "8,870-9,170"
+   },
+   "src": "FLEX Q2 FY27 earnings release 2026-10-28"
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Sales",
+   "kind": "gd",
+   "label": "FY27 revenue guide (updated 2Q27)",
+   "v": {
+    "2Q27": "34,900-35,900 (prior 33,700-35,200)"
+   },
+   "src": "FLEX Q2 FY27 earnings release 2026-10-28"
+  },
+  {
+   "section": "Segments",
+   "after": "Integrated Technology Solutions \\(ITS\\)",
+   "kind": "main",
+   "label": "ITS net sales, 2Q27 reported",
+   "v": {
+    "2Q26": "2,720",
+    "2Q27": "3,306"
+   },
+   "src": "FLEX Q2 FY27 10-Q 2026-10-28 (segment note, recast)"
+  },
+  {
+   "section": "Segments",
+   "after": "ITS net sales, 2Q27 reported \\(filed\\)",
+   "kind": "gd",
+   "label": "ITS guide y/y",
+   "v": {
+    "3Q27": "mid- to high-single-digit"
+   },
+   "src": "FLEX Q2 FY27 slides 2026-10-28"
+  },
+  {
+   "section": "Segments",
+   "after": "Regulated Manufacturing Solutions \\(RMS\\)",
+   "kind": "main",
+   "label": "RMS net sales, 2Q27 reported",
+   "v": {
+    "2Q26": "2,454",
+    "2Q27": "2,677"
+   },
+   "src": "FLEX Q2 FY27 10-Q 2026-10-28"
+  },
+  {
+   "section": "Segments",
+   "after": "RMS net sales, 2Q27 reported \\(filed\\)",
+   "kind": "gd",
+   "label": "RMS guide y/y",
+   "v": {
+    "3Q27": "low- to mid-single-digit",
+    "FY27": "RMS+ITS +8-11%, margin 5.9-6.1%"
+   },
+   "src": "FLEX Q2 FY27 slides and release 2026-10-28"
+  },
+  {
+   "section": "Segments",
+   "after": "Cloud and Power Infrastructure \\(CPI\\)",
+   "kind": "main",
+   "label": "CPI net sales, 2Q27 reported",
+   "v": {
+    "2Q26": "1,630",
+    "2Q27": "2,508"
+   },
+   "src": "FLEX Q2 FY27 10-Q 2026-10-28"
+  },
+  {
+   "section": "Segments",
+   "after": "CPI net sales, 2Q27 reported \\(filed\\)",
+   "kind": "gd",
+   "label": "CPI guide y/y",
+   "v": {
+    "3Q27": "+105-115%",
+    "FY27": "+75-85% (from +65-75%), margin 11.5-11.7%"
+   },
+   "src": "FLEX Q2 FY27 slides and call 2026-10-28"
+  },
+  {
+   "section": "Segments",
+   "after": "Integrated Technology Solutions \\(ITS\\) · segment op\\. income",
+   "kind": "main",
+   "label": "ITS segment income, 2Q27 reported",
+   "v": {
+    "2Q26": "144",
+    "2Q27": "181"
+   },
+   "src": "FLEX Q2 FY27 10-Q (margin 5.5% vs 5.3%)"
+  },
+  {
+   "section": "Segments",
+   "after": "Regulated Manufacturing Solutions \\(RMS\\) · segment op\\. income",
+   "kind": "main",
+   "label": "RMS segment income, 2Q27 reported",
+   "v": {
+    "2Q26": "144",
+    "2Q27": "172"
+   },
+   "src": "FLEX Q2 FY27 10-Q (margin 6.4% vs 5.9%)"
+  },
+  {
+   "section": "Segments",
+   "after": "Cloud and Power Infrastructure \\(CPI\\) · segment op\\. income",
+   "kind": "main",
+   "label": "CPI segment income, 2Q27 reported",
+   "v": {
+    "2Q26": "136",
+    "2Q27": "268"
+   },
+   "src": "FLEX Q2 FY27 10-Q (margin 10.7% vs 8.3%)"
+  },
+  {
+   "section": "Segments",
+   "after": "CPI segment income, 2Q27 reported \\(filed\\)",
+   "kind": "main",
+   "label": "Axiom (CPI spin) outlook",
+   "v": {
+    "FY27": "CY26E ~9,700 (Power ~3,500, Cloud & Cooling ~6,200)",
+    "FY28": "CY27 20,000-21,000; adj. EBITDA margin ~13-14%",
+    "FY29": "CY30E 37,000+"
+   },
+   "src": "FLEX Innovation Day slides 2026-11-10 (Axiom session)"
+  },
+  {
+   "section": "Customers",
+   "kind": "main",
+   "label": "Largest customer % of net sales (mostly CPI)",
+   "v": {
+    "1Q26": "<10%",
+    "1Q27": "12%",
+    "2Q27": "14%",
+    "FY25": "<10%",
+    "FY26": "<10%"
+   },
+   "src": "FLEX FY26 10-K (2026-05-06), Q1 FY27 10-Q (2026-07-29), Q2 FY27 10-Q (2026-10-28)"
+  },
+  {
+   "section": "Customers",
+   "after": "Largest customer % of net sales \\(mostly CPI\\) \\(filed\\)",
+   "kind": "main",
+   "label": "Top 10 customers % of net sales",
+   "v": {
+    "1Q26": "48%",
+    "1Q27": "49%",
+    "2Q27": "50%",
+    "FY25": "44%",
+    "FY26": "45%"
+   },
+   "src": "FLEX FY26 10-K, Q1 FY27 and Q2 FY27 10-Qs"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "China net sales (by manufacturing site)",
+   "v": {
+    "1Q26": "1,072",
+    "1Q27": "1,118",
+    "2Q27": "1,254",
+    "FY25": "4,319",
+    "FY26": "4,494"
+   },
+   "src": "FLEX FY26 10-K, Q1 FY27 10-Q, Q2 FY27 10-Q (2Q26 was 17% of sales)"
+  },
+  {
+   "section": "KPIs",
+   "after": "China net sales \\(by manufacturing site\\) \\(filed\\)",
+   "kind": "main",
+   "label": "China % of net sales",
+   "v": {
+    "1Q26": "16%",
+    "2Q26": "17%",
+    "1Q27": "14%",
+    "2Q27": "15%",
+    "FY25": "17%",
+    "FY26": "16%"
+   },
+   "src": "FLEX FY26 10-K, Q1 FY27 and Q2 FY27 10-Qs"
+  },
+  {
+   "section": "KPIs",
+   "after": "China % of net sales \\(filed\\)",
+   "kind": "main",
+   "label": "Flex RemainCo (RMS+ITS) targets",
+   "v": {
+    "FY26": "pro forma adj. op. margin 5.5%; HVM 24% of sales",
+    "FY27": "adj. op. margin 5.7-5.9% pro forma; HVM ~30%",
+    "FY29": "MSD organic CAGR; adj. op. margin 7%+; HVM 35-40%; FCF conv. 80%+"
+   },
+   "src": "FLEX Innovation Day slides and transcript 2026-11-10"
+  },
+  {
+   "section": "Operating income",
+   "after": "PF Operating Profit",
+   "kind": "main",
+   "label": "Adj. operating income, 2Q27 reported",
+   "v": {
+    "2Q26": "409",
+    "2Q27": "607"
+   },
+   "src": "FLEX Q2 FY27 slides 2026-10-28 (margin 7.1% vs 6.0%)"
+  },
+  {
+   "section": "Operating income",
+   "after": "Adj\\. operating income, 2Q27 reported \\(filed\\)",
+   "kind": "gd",
+   "label": "Adj. operating income guide",
+   "v": {
+    "3Q27": "685-715",
+    "FY27": "margin 7.6-7.8% (prior 7.0-7.2%)"
+   },
+   "src": "FLEX Q2 FY27 earnings release 2026-10-28"
+  },
+  {
+   "section": "EPS",
+   "after": "PF Diluted EPS",
+   "kind": "main",
+   "label": "Adj. EPS, 2Q27 reported",
+   "v": {
+    "2Q26": "$0.79",
+    "2Q27": "$1.18"
+   },
+   "src": "FLEX Q2 FY27 earnings release 2026-10-28 (GAAP $0.70 vs $0.52)"
+  },
+  {
+   "section": "EPS",
+   "after": "Adj\\. EPS, 2Q27 reported \\(filed\\)",
+   "kind": "gd",
+   "label": "Adj. EPS guide",
+   "v": {
+    "3Q27": "$1.19-$1.25",
+    "FY27": "$4.84-$5.16 (prior $4.42-$4.74)"
+   },
+   "src": "FLEX Q2 FY27 earnings release 2026-10-28"
+  },
+  {
+   "section": "Cash flow",
+   "after": "FCF \\(add in capital dispositions\\)",
+   "kind": "main",
+   "label": "FCF, 2Q27 reported",
+   "v": {
+    "2Q26": "305",
+    "2Q27": "261 (after 61 separation costs)"
+   },
+   "src": "FLEX Q2 FY27 slides 2026-10-28 (CFO 501, net capex 240; FY27 capex 1,500-1,600)"
+  }
+ ]
+}

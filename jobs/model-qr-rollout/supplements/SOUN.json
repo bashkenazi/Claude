@@ -1,0 +1,124 @@
+{
+ "notes": "LivePerson closed 4-Sep-26 (~$14M in Q3); revenue mix shifted to ~90% over-time. FY26 rev $250-260M (tightened); FY27 rev $350-400M (reaffirmed); adj EBITDA positive within 2H27; adj EBITDA a numeric guide metric from 2027. VA has no EPS series. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "3Q26": "FY26 rev $250-260M (tightened from $230-260M); FY27 rev $350-400M (reaffirmed); adj EBITDA positive within 2H27; >=$120M annualised cost cuts"
+   },
+   "src": "SoundHound Q3 26 call, 5-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Reported 3Q26 (mgmt)",
+   "v": {
+    "3Q26": "Rev $62.4M (+48%); non-GAAP GM 50.3% (-9pts y/y); cash >$200M; LivePerson ~26 days (~$14M)"
+   },
+   "src": "SoundHound Q3 26 call, 5-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus (VA)",
+   "v": {
+    "1Q24": "10.1",
+    "2Q24": "13.3",
+    "3Q24": "23.4",
+    "4Q24": "33.7",
+    "1Q25": "30.5",
+    "2Q25": "32.5",
+    "3Q25": "40.9",
+    "4Q25": "53.8",
+    "1Q26": "42.7",
+    "2Q26": "52.1",
+    "3Q26": "65.8",
+    "4Q26": "86.6",
+    "1Q27": "72.1",
+    "2Q27": "92.6",
+    "3Q27": "97.2",
+    "4Q27": "114",
+    "1Q28": "77.6",
+    "2Q28": "103",
+    "3Q28": "107",
+    "4Q28": "144",
+    "FY24": "83.8",
+    "FY25": "168",
+    "FY26": "255",
+    "FY27": "376",
+    "FY28": "431"
+   },
+   "src": "Visible Alpha consensus: Total revenue (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Consensus y/y (VA)",
+   "v": {
+    "1Q25": "162.8%",
+    "2Q25": "141.7%",
+    "3Q25": "63.1%",
+    "4Q25": "55.9%",
+    "1Q26": "46.7%",
+    "2Q26": "22.2%",
+    "3Q26": "56.5%",
+    "4Q26": "57.4%",
+    "1Q27": "63.2%",
+    "2Q27": "49.7%",
+    "3Q27": "55.7%",
+    "4Q27": "31.1%",
+    "1Q28": "7.6%",
+    "2Q28": "11.4%",
+    "3Q28": "9.8%",
+    "4Q28": "26.5%",
+    "FY25": "98.0%",
+    "FY26": "51.1%",
+    "FY27": "47.2%",
+    "FY28": "14.8%"
+   },
+   "src": "Visible Alpha consensus: Total revenue (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  },
+  {
+   "section": "Revenue & guidance",
+   "after": "Total Revenue",
+   "kind": "gd",
+   "label": "Beat vs consensus (VA)",
+   "v": {
+    "1Q24": "14.9%",
+    "2Q24": "1.5%",
+    "3Q24": "7.5%",
+    "4Q24": "2.5%",
+    "1Q25": "(4.4%)",
+    "2Q25": "31.2%",
+    "3Q25": "2.7%",
+    "4Q25": "2.3%",
+    "1Q26": "3.4%",
+    "2Q26": "18.7%",
+    "3Q26": "(5.1%)",
+    "FY24": "1.0%",
+    "FY25": "0.7%"
+   },
+   "src": "Visible Alpha consensus: Total revenue (SRS MCP, pulled 2-Dec-26)",
+   "cons": true
+  }
+ ],
+ "hide": [],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

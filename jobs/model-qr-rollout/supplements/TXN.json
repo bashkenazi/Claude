@@ -1,0 +1,33 @@
+{
+ "notes": "No recast. Q3 rev $6.1B (+28% y/y), GM 64%, OM 47%, EPS $2.62. Q4 guide rev $5.8-6.3B, EPS $2.45-2.79. 2026 capex $2-3B. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "3Q26": "4Q26: rev $5.8-6.3B; EPS $2.45-2.79; tax ~13%"
+   },
+   "src": "TI Q3 26 call, 21-Oct-26"
+  }
+ ],
+ "hide": [
+  "Assumed Renewal Rate",
+  "LTM S&M",
+  "LTM PF S&M",
+  "Total Billings/PF S&M",
+  "PF S&M/Total Billings"
+ ],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX|Opex)).*",
+   "level": 1
+  }
+ ]
+}

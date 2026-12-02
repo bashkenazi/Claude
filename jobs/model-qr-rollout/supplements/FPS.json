@@ -1,0 +1,36 @@
+{
+ "notes": "No reporting change. Model header typo (2Q26 column labelled 2025 Q2) fixed in the read. Q2 FY27 guide rev $560-590M, adj EBITDA $127-137M; FY27 raised to rev $2.45-2.65B, EBITDA $587-637M, EPS $1.30-1.44. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "1Q27": "2Q27: rev $560-590M; adj EBITDA $127-137M (~23%)"
+   },
+   "src": "Forgent Q1 FY27 call, 12-Nov-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "1Q27": "FY27 (raised): rev $2.45-2.65B; adj EBITDA $587-637M; adj EPS $1.30-1.44; ~40% of backlog beyond FY27"
+   },
+   "src": "Forgent Q1 FY27 call, 12-Nov-26"
+  }
+ ],
+ "hide": [],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX)).*",
+   "level": 1
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "notes": "Payer and provider businesses unified in Q3 (no recast). Q4 guide rev +3.2-4.7% cc (~200bp M&A); FY26 rev +4.0-4.4% cc (was 4-5.5%), adj OM ~16.1%, EPS $5.72-5.79. ",
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "Next-qtr guide (mgmt)",
+   "v": {
+    "3Q26": "4Q26: rev +3.2-4.7% cc incl. ~200bp M&A"
+   },
+   "src": "Cognizant Q3 26 call, 29-Oct-26"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY guide (mgmt)",
+   "v": {
+    "3Q26": "FY26: rev +4.0-4.4% cc (was 4-5.5%); adj OM ~16.1%; EPS $5.72-5.79; 2027 guide early 2027"
+   },
+   "src": "Cognizant Q3 26 call, 29-Oct-26"
+  }
+ ],
+ "hide": [],
+ "indent": [
+  {
+   "section": "Segments",
+   "label": "(?!(Total|Segment Total|PF Total)).*",
+   "level": 1
+  },
+  {
+   "section": "Operating expenses",
+   "label": "(?!.*(Total|Operating Expense|OPEX)).*",
+   "level": 1
+  }
+ ]
+}

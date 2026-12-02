@@ -1,0 +1,286 @@
+{
+ "notes": "No reporting change (single segment). Sheet was cut by the connector, so cloud/self-managed, customer and NDR lines were added from filings: Q3'26 cloud $101.5M (+60% y/y, 57% of revenue), self-managed $77.7M; customers >$1M ARR 112, >$100K 1,357; NDR 124% (FY26 floor raised to 122%), GRR 97%; RPO $812.4M (+60% y/y, 60% in next 12 months); $76M multi-year telecom SaaS deal. Guide: Q4 $183-185M, FY26 $680-682M, FY26 cloud growth 52-54%, FY26 EPS $1.14-1.16.",
+ "hide": [],
+ "rows": [
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY26 revenue guide (latest)",
+   "v": {
+    "2Q26": "648-652",
+    "3Q26": "680-682"
+   },
+   "src": "FROG Q2'26 release 2026-08-06; Q3'26 release 2026-11-05",
+   "after": "Total Revenue"
+  },
+  {
+   "section": "Revenue & guidance",
+   "kind": "gd",
+   "label": "FY26 cloud growth guide",
+   "v": {
+    "3Q26": "52-54%"
+   },
+   "src": "FROG Q3'26 call 2026-11-05 (baseline, excludes usage above commitments)",
+   "after": "Total Revenue"
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Cloud (SaaS) revenue",
+   "v": {
+    "1Q25": "52.6",
+    "2Q25": "57.1",
+    "3Q25": "63.4",
+    "1Q26": "78.9",
+    "2Q26": "87.5",
+    "3Q26": "101.5"
+   },
+   "src": "FROG 10-Q Note 3 Q1-Q3'26 (SaaS, incl. year-ago); Q3'26 release $101.5M +60% y/y"
+  },
+  {
+   "section": "Segments",
+   "after": "Cloud \\(SaaS\\) revenue \\(filed\\)",
+   "kind": "sub",
+   "label": "Cloud y/y",
+   "calc": {
+    "op": "yy",
+    "of": "Cloud \\(SaaS\\) revenue \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "Cloud \\(SaaS\\) revenue \\(filed\\)",
+   "kind": "sub",
+   "label": "Cloud % of revenue",
+   "calc": {
+    "op": "share",
+    "of": "Cloud \\(SaaS\\) revenue \\(filed\\)",
+    "den": "Total Revenue"
+   }
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Self-managed revenue",
+   "v": {
+    "1Q25": "69.8",
+    "2Q25": "70.1",
+    "3Q25": "73.5",
+    "1Q26": "75.1",
+    "2Q26": "76.3",
+    "3Q26": "77.7"
+   },
+   "src": "FROG 10-Q Note 3 Q1-Q3'26 (self-managed subscription + license, incl. year-ago)",
+   "after": "Cloud \\(SaaS\\) revenue \\(filed\\)"
+  },
+  {
+   "section": "Segments",
+   "after": "Self\\-managed revenue \\(filed\\)",
+   "kind": "sub",
+   "label": "Self-managed y/y",
+   "calc": {
+    "op": "yy",
+    "of": "Self\\-managed revenue \\(filed\\)"
+   }
+  },
+  {
+   "section": "Segments",
+   "after": "Self\\-managed revenue \\(filed\\)",
+   "kind": "sub",
+   "label": "Self-managed % of revenue",
+   "calc": {
+    "op": "share",
+    "of": "Self\\-managed revenue \\(filed\\)",
+    "den": "Total Revenue"
+   }
+  },
+  {
+   "section": "Segments",
+   "kind": "main",
+   "label": "Enterprise+ revenue",
+   "v": {
+    "4Q24": "62",
+    "1Q25": "67",
+    "2Q25": "70",
+    "3Q25": "76",
+    "4Q25": "83",
+    "1Q26": "90",
+    "2Q26": "97",
+    "3Q26": "109"
+   },
+   "src": "FROG Q3'26 slides (Enterprise+ quarterly revenue)",
+   "after": "Self\\-managed revenue \\(filed\\)"
+  },
+  {
+   "section": "Segments",
+   "after": "Enterprise\\+ revenue \\(filed\\)",
+   "kind": "sub",
+   "label": "Enterprise+ % of revenue",
+   "calc": {
+    "op": "share",
+    "of": "Enterprise\\+ revenue \\(filed\\)",
+    "den": "Total Revenue"
+   }
+  },
+  {
+   "section": "Billings, RPO & ARR",
+   "kind": "main",
+   "label": "RPO",
+   "v": {
+    "1Q26": "574.9",
+    "2Q26": "659.0",
+    "3Q26": "812.4"
+   },
+   "src": "FROG 10-Q Q1-Q3'26 (RPO note)"
+  },
+  {
+   "section": "Billings, RPO & ARR",
+   "kind": "main",
+   "label": "RPO y/y (reported)",
+   "v": {
+    "2Q26": "38%",
+    "3Q26": "60%"
+   },
+   "src": "FROG Q2'26 / Q3'26 releases",
+   "after": "RPO \\(filed\\)"
+  },
+  {
+   "section": "Billings, RPO & ARR",
+   "kind": "main",
+   "label": "RPO % recognized next 12 months",
+   "v": {
+    "1Q26": "67%",
+    "2Q26": "67%",
+    "3Q26": "60%"
+   },
+   "src": "FROG 10-Q Q1-Q3'26",
+   "after": "RPO y/y \\(reported\\) \\(filed\\)"
+  },
+  {
+   "section": "Customers",
+   "kind": "main",
+   "label": "Customers >$100K ARR",
+   "v": {
+    "2Q25": "1,076",
+    "3Q25": "1,121",
+    "4Q25": "1,168",
+    "1Q26": "1,225",
+    "2Q26": "1,291",
+    "3Q26": "1,357"
+   },
+   "src": "FROG Q2'26 / Q3'26 releases (incl. year-ago), Q1'26 10-Q (incl. 12/31/25)"
+  },
+  {
+   "section": "Customers",
+   "after": "Customers >\\$100K ARR \\(filed\\)",
+   "kind": "sub",
+   "label": "Customers >$100K y/y",
+   "calc": {
+    "op": "yy",
+    "of": "Customers >\\$100K ARR \\(filed\\)"
+   }
+  },
+  {
+   "section": "Customers",
+   "kind": "main",
+   "label": "Customers >$1M ARR",
+   "v": {
+    "2Q25": "61",
+    "3Q25": "71",
+    "4Q25": "74",
+    "1Q26": "80",
+    "2Q26": "97",
+    "3Q26": "112"
+   },
+   "src": "FROG Q2'26 / Q3'26 releases (incl. year-ago), Q1'26 10-Q (incl. 12/31/25)",
+   "after": "Customers >\\$100K ARR \\(filed\\)"
+  },
+  {
+   "section": "Customers",
+   "after": "Customers >\\$1M ARR \\(filed\\)",
+   "kind": "sub",
+   "label": "Customers >$1M y/y",
+   "calc": {
+    "op": "yy",
+    "of": "Customers >\\$1M ARR \\(filed\\)"
+   }
+  },
+  {
+   "section": "Customers",
+   "kind": "main",
+   "label": "Largest customer % of revenue",
+   "v": {
+    "3Q26": "<3%"
+   },
+   "src": "FROG Q3'26 call 2026-11-05",
+   "after": "Customers >\\$1M ARR \\(filed\\)"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "Net dollar retention (trailing 4Q)",
+   "v": {
+    "1Q25": "116%",
+    "2Q25": "118%",
+    "3Q25": "118%",
+    "4Q25": "119%",
+    "1Q26": "120%",
+    "2Q26": "121%",
+    "3Q26": "124%",
+    "FY26": "floor 122%"
+   },
+   "src": "FROG Q3'26 slides (NDR history), Q1'26 10-Q, Q2'26 release; FY26 floor from Q3'26 call"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "Gross dollar retention",
+   "v": {
+    "3Q26": "97%"
+   },
+   "src": "FROG Q3'26 slides / call"
+  },
+  {
+   "section": "KPIs",
+   "kind": "main",
+   "label": "Large deal (multi-year SaaS, telecom)",
+   "v": {
+    "3Q26": "76"
+   },
+   "src": "FROG Q3'26 call 2026-11-05: $76M multi-year SaaS agreement with a leading telecom"
+  },
+  {
+   "section": "Gross profit",
+   "kind": "gd",
+   "label": "FY gross margin guide (latest)",
+   "v": {
+    "3Q26": "83.0-83.5% (FY26)",
+    "FY27": "~80% (LT model)"
+   },
+   "src": "FROG Q3'26 call; Q3'26 slides LT target model",
+   "after": "PF Gross Profit"
+  },
+  {
+   "section": "EPS",
+   "kind": "gd",
+   "label": "FY26 EPS guide (latest)",
+   "v": {
+    "2Q26": "0.96-1.00",
+    "3Q26": "1.14-1.16"
+   },
+   "src": "FROG Q2'26 / Q3'26 releases",
+   "after": "PF Diluted EPS"
+  },
+  {
+   "section": "Cash flow",
+   "kind": "gd",
+   "label": "FCF guide (company)",
+   "v": {
+    "FY26": "194-196",
+    "FY27": "200-240"
+   },
+   "src": "FROG Q3'26 slides LT target model",
+   "after": "FCF \\(LT 2027: 200-240\\)"
+  }
+ ]
+}
