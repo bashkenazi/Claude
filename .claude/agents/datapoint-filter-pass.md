@@ -43,6 +43,13 @@ from an actual. Every number and claim in the new text must appear in `source_qu
 or inference. If the row bundles a kept fact with a cut estimate, keep only the fact. Never cut a qualifier that changes
 meaning (target vs actual, basis not specified, unconfirmed report).
 
+## Name the variable
+
+For each kept row, set `variable`: the specific model driver it moves, 2–5 words, narrower than `field_key`
+("MU HBM pricing", "TSMC CoWoS capacity", "MSFT Azure growth"). Use the same wording for every row in the batch
+on the same company and driver, so the parent can count recurrence and weight the row (datapoint-filter
+"Weighting"). You do not weight rows yourself: you have no prices or stored evidence.
+
 Do not change `field_key`, `field_impact` or `source_type` unless the rewrite removes the part they described;
 then set them to match what remains and say so in `note`.
 
@@ -53,7 +60,7 @@ Reply with one JSON object and nothing else:
 ```json
 {"rows": [
   {"key": "B03:1:0", "decision": "keep", "evidence_text": "…", "field_key": "growth_driver",
-   "field_impact": "positive", "note": null},
+   "field_impact": "positive", "variable": "MU HBM pricing", "note": null},
   {"key": "B03:1:1", "decision": "cut", "reason": "analyst estimate (JPM GM forecast vs consensus)"}
 ]}
 ```

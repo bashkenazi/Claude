@@ -168,7 +168,8 @@ types register only when a session starts, so a type added mid-session is not vi
    them). A batch whose reply does not return every key is retried once; a second failure keeps the extractor's
    rows as held "filter pass failed". Re-run `validate_rows.py` on the rewritten rows: a rewrite that introduces a
    number not in the quotes reverts to the extractor's wording and is held. Then read the kept rows yourself; you
-   stay the final judge and may cut more, never re-admit a filter-pass cut.
+   stay the final judge and may cut more, never re-admit a filter-pass cut. Keep each kept row's `variable`; align
+   wording across batches so one company-and-driver has one label.
 
 ## 8. Stored-evidence check and admission
 
@@ -181,6 +182,12 @@ with `complete_read: false` or a held row over a loadable one, and check that ev
 a row that passes the gate. Then apply the **§B load gate**; every failing row is held with its
 reason.
 
+**Weight** every kept row per datapoint-filter **Weighting**: recurrence from the run (independent brokers on the
+same company and variable) and from the §A pull (stored rows on the variable, 90 days); price sensitivity from one
+FactSet `FactSet_GlobalPrices` pull per kept ticker and its benchmark (1 year daily), using prior event dates for the
+variable from the §A pull (180 days). Weight orders the page; it never holds, cuts or loads a row. Strip `variable`
+and weight before insert.
+
 ## 9. Publish, insert, read back
 
 1. **Publish the Notion page first** (layout below) under Openclaw Output, with every kept row shown as staged. If
@@ -190,7 +197,7 @@ the page is too large for one call, create it with the main body and append the 
 2. **Insert** per datapoint-filter **§C**: re-check exact repeats on `(research_id, event_date, evidence_text)`;
    one multi-row `INSERT` per ≤ 100 rows into the nine columns, dollar-quoted text, explicit enum casts,
    `RETURNING id, research_id, field_key, event_date, created_at`. On error or timeout, check what committed before
-   any retry. Strip `ticker`, `company`, `source_quotes`, `page_hint`, `disposition`, `hold_reason` first.
+   any retry. Strip `ticker`, `company`, `source_quotes`, `page_hint`, `disposition`, `hold_reason`, `variable` and weight first.
 3. **Read back** per **§D**, then update the page: `SB #<id>` on each loaded row, `Held: <reason>` on each held row,
    and the "📤 Supabase load" block.
 
@@ -222,15 +229,18 @@ Title: `Sell-Side Folder Sweep — YYYY-MM-DD — N PDFs · R rows` (N = PDFs pr
 dry run). Use datapoint-filter display conventions: impact dots (🟢🟢 🟢 🔵 🔴 🔴🔴), bold model-moving figures,
 dates as YYYY-MM-DD. Sections, omitting any that would be empty except contradictions:
 
-1. **Callouts** (Daily Callout Block order): biggest datapoint; up to 5 most positive; up to 5 most negative; up to 5
+1. **Callouts** (Daily Callout Block order; within each group, sort by weight, then intensity): biggest datapoint (the
+   highest-weight material row); up to 5 most positive; up to 5 most negative; up to 5
    inflections; up to 5 themes; contradictions (or "no thesis stress today"); supply/demand state changes;
    revisions (≤ 5); new names or gaps (≤ 3). Numbers first.
 2. **Ticker summary:** ticker | loaded | held | top datapoint.
-3. **Ticker toggles** (alphabetical): per row, header `dot **TICKER** | field_key | confidence`, the evidence text,
+3. **Ticker toggles** (alphabetical): per row, header `dot **TICKER** | field_key | confidence | Weight H · cited 4 · 2.3x`, rows
+   ordered by weight, the evidence text,
    event date, primary/secondary source, source PDF file name and folder, then `SB #id` or `Held: reason`.
 4. **Held, cut and duplicates:** each with its reason; duplicates name the stored ID.
 5. **Coverage:** files listed / new / changed / processed / pending / failed / re-filed copies skipped / non-PDF
    skipped, per date folder; any incomplete reads with pages.
 6. **Inputs and run summary:** datapoint-filter version or Notion master date and any drift note; stored-evidence
-   check scope (window, rows read, unresolved tickers); 📤 Supabase load block; run ID, mode, trigger, start/end
+   check scope (window, rows read, unresolved tickers); weighting scope (tickers price-checked, benchmarks, thin-history
+   rows); 📤 Supabase load block; run ID, mode, trigger, start/end
    time PT; subagent count.
