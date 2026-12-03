@@ -746,6 +746,92 @@ def _reading_tracker_table():
     t.setStyle(ts)
     return t
 
+# ── NEW FIELDS: Products explained + Industry market share (added 2026-12-03) ──
+PRODUCTS_PRIMER = (
+    "Every electronic system needs a heartbeat: a part that ticks at a precise, steady rate so that "
+    "processors, memory and network links all stay in step. For 70 years that part has been a sliver of "
+    "quartz crystal that vibrates when electricity is applied (the same thing inside a quartz watch). "
+    "SiTime makes the same heartbeat out of silicon: a microscopic vibrating structure (MEMS, micro-electro-"
+    "mechanical system) paired with a control chip that corrects for heat and vibration. Silicon timing is "
+    "smaller, tougher, programmable (one chip can be set to any frequency) and holds its rhythm better when "
+    "temperatures swing, which matters in hot, fast AI servers and optical links where a tiny timing error "
+    "(jitter) causes data errors. Since buying Renesas' timing business in July 2026, SiTime also sells "
+    "clock ICs: chips that take one heartbeat and turn it into many clean, synchronised copies for every "
+    "part of a server or switch."
+)
+PRODUCTS_DATA = [
+    ["Product / family", "What it is", "What it does for the customer", "Where it ends up", "% of revenue", "Competing products / substitutes"],
+    ["MEMS oscillators (differential, Super-TCXO, Elite/Epoch)",
+     "A tiny silicon chip that ticks at an exact rate, like a quartz watch crystal but made of silicon",
+     "Keeps processors, switches and optical links in step; lower jitter means faster, error-free data links",
+     "AI servers, network switches, optical transceivers (800G/1.6T), telecom gear",
+     "~43% (CED segment, 3Q26; RC maps CED to this family)",
+     "Quartz oscillators (Epson, TXC, NDK, Kyocera); Microchip DSC MEMS"],
+    ["Clock ICs (FemtoClock, VersaClock, jitter attenuators, network synchronizers; ex-Renesas TPD)",
+     "A chip that takes one timing signal and makes many clean copies at the frequencies each part needs",
+     "Distributes and cleans timing across a whole board or rack; synchronises networks to the nanosecond",
+     "AI servers and racks, data-center networking, 5G/telecom, industrial",
+     "~29% (TPD, 3Q26)",
+     "Skyworks (ex-Silicon Labs timing), Texas Instruments, Microchip, Analog Devices"],
+    ["Low-power MEMS resonators and oscillators",
+     "The bare silicon 'tuning fork' (resonator) or a low-power oscillator, often packaged inside a customer's chip",
+     "Keeps time in phones, wearables and IoT devices while using very little battery and board space",
+     "Apple devices (incl. modem), wearables, hearables, IoT",
+     "~17% (MIC segment, 3Q26)",
+     "32 kHz quartz crystals; Apple qualifying a quartz alternative and a second MEMS source"],
+    ["Ruggedised and precision oscillators (Endura, automotive grade)",
+     "Oscillators built to survive shock, vibration and extreme temperatures",
+     "Keeps timing accurate in cars, factories, aircraft and defence systems where quartz can crack or drift",
+     "ADAS and car electronics, industrial automation, aerospace and defence",
+     "~12% (AIA segment, 3Q26)",
+     "Rakon, Microchip, quartz OCXO/TCXO makers (NDK, Epson)"],
+]
+
+MARKET_SHARE_DATA = [
+    {"market": "Total timing market (resonators + oscillators + clock ICs)",
+     "size": "$11-12B late 2026 (SiTime 10-Q, Nov-26; UBS conf. Dec-26) vs ~$8B c.2023 (Needham, Nov-24). Split: resonators ~$4B, oscillators ~$4B, clock ICs ~$3B (UBS, Dec-25)",
+     "basis": "revenue",
+     "source": "TXC investor conference Mar-24 (2022 vendor shares); SiTime filings; UBS Aug-25; Microchip expert call Mar-26; RC derived",
+     "rows": [
+        ["SiTime", "~10% (RC derived: 3Q26 revenue $298.7M x4 incl. TPD / $11.5B)", "~2% (RC derived: CY23 revenue $144M / ~$8B); &lt;5% per Needham Jun-24", "Gaining fast", "Renesas TPD acquisition (Jul-26) plus AI data-center MEMS ramp"],
+        ["TXC", "n/a (no 2026 figure found)", "11.1% (2022, TXC Mar-24)", "Stable to gaining in AI optics", "20%+ share of AI optical-communication timing (Jefferies, Aug-26)"],
+        ["Seiko Epson", "n/a", "9.5% (2022, TXC Mar-24)", "Stable; strong at the high end", "49% share of high-precision oscillators for AI servers/data centers (Nomura, Sep-26)"],
+        ["NDK (Nihon Dempa Kogyo)", "n/a", "8.8% (2022, TXC Mar-24)", "Stable", "Quartz crystals and precision oscillators; telecom, auto"],
+        ["Kyocera", "n/a", "7.8% (2022, TXC Mar-24)", "Stable", "High-volume quartz crystals for consumer and auto"],
+        ["Microchip", "8-10% per Microchip expert (Mar-26) vs ~2-3% RC derived ($250-350M total timing incl. atomic clocks / $11.5B; UBS Aug-25)", "n/a", "Stable", "Sources conflict; expert figure likely includes atomic/system timing"],
+        ["Others (Skyworks, TI, ADI, KDS, Murata, Rakon, Chinese quartz)", "remainder", "~63% (2022, implied)", "n/a", "Fragmented; no vendor-level 2026 data found"],
+     ]},
+    {"market": "MEMS timing (silicon oscillators and resonators)",
+     "size": "~$1B (2024, UBS Aug-25); a small slice of the $11-12B timing market, which is still mostly quartz",
+     "basis": "revenue",
+     "source": "UBS initiation Aug-25; William Blair Jun-20; expert calls Mar-26",
+     "rows": [
+        ["SiTime", "85-90% (UBS, Aug-25)", "&gt;85% (William Blair Jun-20 put Microchip, the only meaningful rival, under 15%)", "Stable / dominant", "6th-7th generation MEMS plus compensation algorithms; 4B+ units shipped (Investor presentation Oct-26)"],
+        ["Microchip (DSC / ex-Discera)", "10-15% (~$15-20M MEMS revenue, UBS Aug-25)", "&lt;15% (William Blair, Jun-20)", "Stable", "Earlier-generation MEMS; experts say performance trails SiTime"],
+        ["Emerging (Stathera, others)", "~0%", "~0%", "Entering", "Experts see 2-3 years to technical parity (expert call, Mar-26)"],
+     ]},
+    {"market": "Clock ICs (clock generators, buffers, jitter attenuators, network synchronizers)",
+     "size": "~$3B (UBS Aug-25 and Dec-25)",
+     "basis": "revenue",
+     "source": "SiTime 3Q26 results; UBS Aug-25; RC derived. No third-party vendor share table found",
+     "rows": [
+        ["SiTime (ex-Renesas TPD)", "~11% (RC derived: TPD $86.3M 3Q26 x4 / $3B)", "~0% (business then owned by Renesas)", "Gaining (acquired); supply-constrained to 2027", "Renesas/IDT was described as the clock leader; revenue inflection expected mid-2027 (Goldman, Sep-26)"],
+        ["Skyworks (ex-Silicon Labs timing)", "n/a (timing not broken out)", "n/a", "Stable to gaining in AI", "1.6T networking and AI rack design wins (Skyworks, Nov-26)"],
+        ["Texas Instruments", "n/a", "n/a", "Gaining per channel check", "Cited as share gainer across analog sockets incl. timing (channel check, Sep-26)"],
+        ["Microchip", "~3-4% (RC derived: $100-120M component timing / $3B; includes some oscillators)", "n/a", "Stable", "Zarlink/Symmetricom heritage in network sync"],
+        ["Analog Devices", "n/a", "n/a", "n/a", "Network synchronization and jitter cleaning"],
+     ]},
+]
+
+MARKET_SHARE_NOTES = [
+    "<b>MEMS is still a small slice of timing.</b> Quartz is about 90% of the $11-12B market; SiTime's long-run story is converting quartz sockets, not winning share inside MEMS, where it already holds 85-90% (UBS, Aug-25).",
+    "<b>AI is where share is moving.</b> SiTime expects its share of 1.6T optical-module timing to double to ~80% (Goldman Communacopia, Sep-26), and 1.6T parts carry 20-30% higher ASPs (UBS, Mar-26). Quartz incumbents are also winning here: Epson ~49% of high-precision AI-server oscillators (Nomura, Sep-26), TXC 20%+ of AI optical timing (Jefferies, Aug-26).",
+    "<b>The Renesas deal took SiTime from ~2% to ~10% of total timing overnight</b> (RC derived) and made it a top-two clock IC vendor alongside Skyworks, TI and Microchip.",
+    "<b>Where SiTime is losing:</b> Apple is qualifying a quartz alternative and a second MEMS source for at least one socket (MIC, 14-15% of revenue).",
+    "<b>Data conflicts to resolve:</b> (1) The $1B MEMS market (UBS) is inconsistent with SiTime's ~$330M pre-acquisition revenue at 85-90% share, so the $1B is likely addressable MEMS rather than actual sales. (2) Microchip's total timing share is 8-10% per its own expert but ~2-3% bottom-up. (3) Vendor shares for quartz are 2022 data; no 2025-26 tracker (Yole, TrendForce, Omdia) surfaced in AlphaSense.",
+]
+
+
 def build():
     hf = _HeaderFooter(TICKER, COMPANY, REPORT_DATE)
     doc = SimpleDocTemplate(

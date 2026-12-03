@@ -782,6 +782,94 @@ def _reading_tracker_table():
     t.setStyle(ts)
     return t
 
+# ── NEW FIELDS: Products explained + industry market share (backfill 2026-12-03) ──
+PRODUCTS_PRIMER = (
+    "Gartner sells expert opinion on technology and business decisions, mostly as an annual subscription per person (a \"seat\"). "
+    "A CIO, CFO or HR head who has to pick a software vendor, set an IT budget or restructure a team can read Gartner's research, "
+    "book calls with its analysts, compare notes with peers at other companies, and use its rankings of vendors (the Magic Quadrant), "
+    "which many companies use inside their buying process. Think of it as a membership that gives a manager an outside panel of specialists "
+    "on call. Around that core it runs large paid conferences (e.g. Symposium/Xpo) and a smaller consulting arm that helps clients negotiate "
+    "IT contracts and plan projects. Clients pay up front each year, so revenue is recurring and visible, but every seat must be renewed, "
+    "which is where AI chat tools now compete for the budget."
+)
+PRODUCTS_DATA = [
+    ["Product / family", "What it is", "What it does for the customer", "Where it ends up", "% of revenue", "Competing products / substitutes"],
+    ["Global Technology Sales (GTS) research seats",
+     "An annual per-person subscription to Gartner's IT research, analyst calls and vendor rankings, sold to CIOs and their teams",
+     "Helps IT leaders choose vendors, benchmark costs and plan strategy with less risk; Magic Quadrants feed procurement",
+     "Large and mid-size enterprises and governments, IT departments",
+     "~60% (RC est.: ~77% of Insights CV, GS Mar-24)",
+     "Forrester, IDC, Info-Tech (about half the price), peer networks; ChatGPT, Copilot, Perplexity, Claude for routine research"],
+    ["Global Business Sales (GBS) research seats",
+     "The same subscription model for non-IT leaders: HR, finance, supply chain, marketing, legal, sales",
+     "Gives functional heads benchmarks, peer data and playbooks for their own function",
+     "Functional leadership teams in enterprises",
+     "~18% (RC est.: ~23% of Insights CV)",
+     "McKinsey/BCG content, CEB-style peer councils, function-specific research firms, AI tools"],
+    ["AskGartner (inside the seats)",
+     "A GenAI chat interface over Gartner's own research, bundled into subscriptions",
+     "Makes the research faster to search and summarise, aimed at keeping users from switching to generic AI",
+     "All research seat holders",
+     "Bundled, not priced separately",
+     "Forrester AI Access (in Teams/Copilot), general-purpose AI assistants"],
+    ["Conferences",
+     "Paid in-person events (Symposium/Xpo and functional conferences) plus exhibitor fees",
+     "Networking with peers, analysts and vendors; vendors pay to reach buyers",
+     "Executives attending; technology vendors exhibiting",
+     "10% (FY25 $645M)",
+     "Vendor and industry events; least exposed to AI substitution"],
+    ["Consulting",
+     "Project work, mostly IT contract optimisation (renegotiating software and services contracts) and IT strategy",
+     "Cuts what clients pay vendors and supports large IT projects",
+     "Enterprises and governments with big IT contracts",
+     "9% (FY25 $552M)",
+     "Accenture, Deloitte, McKinsey, BCG, specialist sourcing advisers"],
+    ["Digital Markets (sold Feb-26)",
+     "Software review and lead-generation websites (Capterra, GetApp, Software Advice)",
+     "Sold leads to software vendors",
+     "Small software vendors",
+     "~4% (FY25 $227M 'Other'); exited",
+     "G2, TrustRadius, Google search"],
+]
+MARKET_SHARE_DATA = [
+    {"market": "Syndicated research subscriptions, named providers (revenue)",
+     "size": "~$5.7B across the three providers with figures (FY25); IDC (private) not disclosed",
+     "basis": "Research/subscription revenue, FY25",
+     "source": "FactSet segments (Gartner Insights $5,073M FY25); Forrester Q3-26 deck (research $296M FY25); Info-Tech ~$300M per ex-Info-Tech director expert call (2-Nov-26). RC derived",
+     "rows": [
+        ["Gartner (Insights)", "~89% (RC derived)", "n/a (peer 2022 research revenue not pulled)", "Stable to slightly losing", "Brand, Magic Quadrant in procurement, 3-5% annual price rises; but research revenue fell -1% in FY25 ($5,126M to $5,073M)"],
+        ["Info-Tech Research Group", "~5% (RC derived, expert est.)", "n/a", "Gaining (mid-market)", "Practical implementation blueprints at ~half Gartner's price; but high churn (766 new logos vs 730 lost in a year, expert)"],
+        ["Forrester (Research)", "~5% (RC derived)", "n/a", "Losing", "Total revenue $538M (2022) to $397M (2025); FY26 guide $350-360M; CV -3.5% (Q3-26)"],
+        ["IDC (Blackstone-owned)", "n/a", "n/a", "n/a", "Private; strong in market-size trackers rather than advisory seats. Not in the denominator"],
+        ["Others (HFS, Everest, ISG, Statista, boutiques)", "n/a", "n/a", "Niche gainers", "HFS and Everest growing in AI operations and services-provider ratings; not sized"],
+     ]},
+    {"market": "Gartner vs Forrester, the two listed pure plays (total revenue)",
+     "size": "$6.9B combined FY25",
+     "basis": "Total company revenue",
+     "source": "FactSet FF_SALES FY22 and FY25. RC derived",
+     "rows": [
+        ["Gartner", "94% ($6,497M FY25)", "91% ($5,476M FY22)", "Gaining vs Forrester", "Gartner 16x Forrester's size in FY25 vs 10x in FY22"],
+        ["Forrester", "6% ($397M FY25)", "9% ($538M FY22)", "Losing", "Platform transition to Forrester Decisions; small-vendor clients shed"],
+     ]},
+    {"market": "Gartner's own addressable market (management definition)",
+     "size": "~$200B total: ~$55B technology research and advisory + ~$145B functional (mgmt, JPM conference 17-Nov-22)",
+     "basis": "Gartner revenue vs mgmt TAM",
+     "source": "Gartner at JPM Ultimate Services Conference (17-Nov-22); FactSet segments; GS (26-Mar-24) for GTS ~77% of CV. RC derived",
+     "rows": [
+        ["Gartner GTS (tech research)", "~7% of ~$55B (RC derived, FY25)", "~6-7% (FY22, same method)", "Stable", "Penetration of a loosely defined TAM; mostly spend that would otherwise go to consultants or in-house staff"],
+        ["Gartner GBS (functional research)", "~1% of ~$145B (RC derived)", "~1% (FY22)", "Was gaining (double-digit 2023); now slowing", "The growth runway management points to; AI tools compete hardest here for junior seats"],
+        ["Everyone else (consultants, in-house teams, other research)", "~92% of total TAM", "n/a", "n/a", "TAM includes consulting and internal spend, so 'share' here is penetration, not head-to-head share"],
+     ]},
+]
+MARKET_SHARE_NOTES = [
+    "<b>Gartner is the scale leader by a wide margin:</b> about 16x Forrester and ~20x Info-Tech by revenue (ex-Info-Tech director expert call, 2-Nov-26). Among listed peers its share rose from ~91% to ~94% in FY22-FY25, mainly because Forrester shrank.",
+    "<b>Share is not the problem; the size of the pie is.</b> Gartner's research revenue fell ~1% in FY25 and contract value growth ex-federal slowed to 2.8% in Q3-26. The risk is that subscription spend shrinks as clients cut seats, not that a rival research firm takes them.",
+    "<b>AI substitution, mostly at the low end:</b> experts estimate only 2-3% of clients leave Gartner entirely for AI (expert, 26-Oct-26), but 30-50% of SMB and junior research-only seats could be at risk (Info-Tech director, 12-Nov-26). CIO-level seats stay protected by analyst access and Magic Quadrant use in procurement (IDC director, 28-Oct-26).",
+    "<b>Info-Tech is the main research-firm share taker</b> in the mid-market at about half the price, but its own churn is high. Forrester is responding with AI Access embedded in Teams and Copilot (~$10M bookings in 9 months, Sidoti 31-Jul-26).",
+    "<b>Gaps:</b> no third-party tracker sizes the IT research and advisory market; IDC and Info-Tech revenues are private (Info-Tech is an expert estimate); FY22 research revenue for Forrester and Info-Tech not pulled. All shares are RC derived and should be read as indicative.",
+]
+
+
 def build():
     hf = _HeaderFooter(TICKER, COMPANY, REPORT_DATE)
     doc = SimpleDocTemplate(
