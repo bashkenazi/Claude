@@ -41,6 +41,15 @@ Prices: one FactSet `FactSet_GlobalPrices` pull per ticker and benchmark per run
 
 Materiality still scales within a weight: a 2% order on a High-weight variable does not outrank a 10% order on a Medium one; flag the call when unclear.
 
+**4. Overrides: systemic company + top-tier source (Bobby, 2026-12-04).** Weight is **High** regardless of the matrix when both hold:
+
+- **Systemic company:** a company whose demand or funding sets the outlook for much of Bobby's coverage: OpenAI, Anthropic, xAI, the hyperscalers (MSFT, AMZN, GOOGL, META, ORCL), NVDA, TSMC. A change in its revenue, compute plans or funding is a read-through to the whole AI supply chain.
+- **Top-tier source:** a company disclosure, or a reporting outlet with an editorial standard and a track record on the company (WSJ, FT, Bloomberg, Reuters, The Information), carrying specific numbers. A tweet, aggregator or relay of the same story is not the source; trace it to the outlet.
+
+Example: WSJ, 2026-12-03 — OpenAI ended Nov at ~$50B ARR, ~20% below its internal target, flat since Q3; ads ~$3B run-rate; >$130B cash at Q3-end (SB #70971). Bobby: "the strongest of data points."
+
+Private companies have no stock to price-check: measure price sensitivity on the listed names the read-through runs to (for OpenAI: MSFT, ORCL, NVDA, AMD, CRWV, SoftBank) and name the basket on the page. The override sets weight only; `confidence` still follows the entry contract (Bobby may set it for a row).
+
 **Where weight shows.**
 
 - On the page beside each kept row: `Weight H · cited 4 · 2.3x` (recurrence count, historical move ratio; "n/c" when not checked). Callouts and in-section order sort by weight, then intensity (🟢🟢/🔴🔴), then date.
