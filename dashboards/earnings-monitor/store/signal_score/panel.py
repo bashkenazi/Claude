@@ -34,7 +34,7 @@ eps = {c['fs']: ser({k: v[0] for k, v in E['EPS'].get(c['fs'], {}).items()}) for
 sal = {c['fs']: ser({k: v[0] for k, v in E['SALES'].get(c['fs'], {}).items()}) for c in cs}
 ptg = {c['fs']: ser(PT.get(c['fs'], {})) for c in cs}
 sur = defaultdict(list)
-for s in SUR: sur[(s['requestId'], s['metric'])].append((D(s['surpriseDate']), s['surprisePercent']))
+for s in [x for x in SUR if x['surprisePercent'] is not None]: sur[(s['requestId'], s['metric'])].append((D(s['surpriseDate']), s['surprisePercent']))
 for k in sur: sur[k].sort()
 ins = defaultdict(list)
 for r in INS:
