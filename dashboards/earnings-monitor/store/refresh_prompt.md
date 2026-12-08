@@ -203,8 +203,17 @@ Then:
   as <S>/tabs/daily_YYYY-MM-DD.json. Store every tab you rebuild as a snapshot row (insert, on conflict do nothing):
   daily, today, routines.index, pipeline, ideas, screens, prep, signals, comps, earn_assess — so any day can be replayed.
 - Read the live artifact first (Artifact tool, action read, url above) and save its HTML as <S>/live.html.
+  DATA PARTS (Bobby, 2026-12-08; the page had hit the 16 MiB artifact cap): the page keeps only a small manifest in
+  its <script id="data"> block (key "__ext") and ships the big tabs as data/p0.txt, data/p1.txt … (each under 3 MB),
+  which an inline loader (/* data loader v1 */, right after the data block) merges back before the page code runs.
+  If the live data block has "__ext", download every file it lists (read_file with paths, at most 4 MB per call, so
+  one part per call) into <S>/live_data/ keeping the names (p0.txt …). build.py refuses to run --keep-full without
+  them rather than silently dropping carried-over tabs. To inspect the live payload (counts below):
+  python3 -I dashboards/earnings-monitor/payload.py dump <S>/live.html <S>/live_data <S>/live_payload.json
 - python3 dashboards/earnings-monitor/build.py <S>/bobby.json <S>/rebecca.json <S>/earnings-monitor.html
-  --since 2026-07-01 --tabs <S>/tabs --full <S>/review_md --keep-full <S>/live.html
+  --since 2026-07-01 --tabs <S>/tabs --full <S>/review_md --keep-full <S>/live.html --keep-parts <S>/live_data
+  It writes the page plus <S>/data/p*.txt; publish those parts with the page (files "data/p0.txt" …) in the same
+  publish call, every time, and never publish a page whose parts are not published with it.
   (MIDDAY: pass the live page's own bobby/rebecca by re-using last night's files if present; otherwise rely on
   --keep-full and check the counts below.)
 - Check the built page has at least as many full reviews and prints as the live one; if not, do not publish.
@@ -212,7 +221,8 @@ Then:
 - History (EVENING): insert today's tabs/daily.json into public.daily_moves (sector rows kind='sector', stock rows
   kind='stock'; on conflict do nothing), and upsert one public.tech_daily_snapshots row per tab
   (snapshot_date = today; split any payload over ~15KB into parts named tab.part.N).
-- Publish the built file to that same url. Do not create a new artifact. Do not commit built HTML or JSON.
+- Publish the built file, together with its data/p*.txt parts, to that same url. Do not create a new artifact. Do not
+  commit built HTML or JSON.
 - AI thesis tab (#thesis): its content lives only in the page database (collection "thesis", doc "ai", and collection
   "thesis_updates"), written by the "AI thesis tracker" scheduled task. The code comes from tabs.js/template.html; never
   write, rebuild or delete those database documents from this refresh.

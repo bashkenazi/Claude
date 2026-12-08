@@ -1,7 +1,9 @@
 import json, re, glob, os, sys, html
 S = sys.argv[1]
 H = open(S + '/earnings-monitor.html').read()
-D = json.loads(re.search(r'<script id="data"[^>]*>(.*?)</script>', H, re.S).group(1).replace('<\\/', '</'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from payload import read_payload
+D = read_payload(H, S)  # parts sit in S/data/ next to the built page
 keep = {str(r.get('url')).split('?')[0]: r for r in D['bobby'] if r.get('report_date', '') >= '2026-07-01'}
 files = {}
 for f in glob.glob(S + '/data/review_md/*.md'):

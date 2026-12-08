@@ -4,6 +4,9 @@
 Usage: python3 build.py <bobby.json> <rebecca.json> <out.html> [--since YYYY-MM-DD] [--tabs DIR]
 
 --keep-full HTML  previously built page: its full reviews, and any tab whose file is missing, are carried over
+--keep-parts DIR  folder holding that page's data/p*.txt parts (default: <keep-full folder>/live_data)
+
+The page's big tabs ship as data/p0.txt, p1.txt … written next to <out.html> (see payload.py); publish them with it.
 --full DIR   folder of full review pages as Notion markdown (<TICKER>_<date>.md; line 1 title, line 2 url)
 --tabs DIR   folder holding today.json, datapoints.json, screens.json, ideas.json, prep.json, sources.json
              (any missing file renders as an empty tab)
@@ -92,6 +95,11 @@ def main():
         i = args.index("--keep-full")
         keep_full = Path(args[i + 1])
         del args[i:i + 2]
+    keep_parts = None
+    if "--keep-parts" in args:
+        i = args.index("--keep-parts")
+        keep_parts = Path(args[i + 1])
+        del args[i:i + 2]
     routines_dir = None
     if "--routines" in args:  # full routine pages (Notion markdown: line 1 title, line 2 url) shown in full on the Routines tab
         i = args.index("--routines")
@@ -126,9 +134,10 @@ def main():
                 pass
     payload["full"] = {}
     if keep_full and keep_full.exists():
-        import base64, gzip, re as _re
-        m = _re.search(r'<script id="data"[^>]*>(.*?)</script>', keep_full.read_text(), _re.S)
-        prev = json.loads(m.group(1).replace("<\\/", "</")) if m else {}
+        import base64, gzip
+        sys.path.insert(0, str(HERE))
+        from payload import read_payload
+        prev = read_payload(keep_full.read_text(), keep_parts or keep_full.parent / "live_data")
         for k, v in prev.items():  # tabs not supplied this run keep the live page's content
             if k in payload and k not in ("since", "built_at", "bobby", "rebecca", "full") and not payload[k] and v:
                 payload[k] = v
@@ -168,13 +177,23 @@ def main():
     import base64, gzip
     payload["full_gz"] = base64.b64encode(gzip.compress(json.dumps(payload["full"], ensure_ascii=False).encode(), 9)).decode()
     payload["full"] = {}
+    # Big tabs go to data/p*.txt next to the page (16 MiB page cap); a small manifest stays inline.
+    sys.path.insert(0, str(HERE))
+    from payload import externalize, LOADER
+    inline = externalize(payload, out.parent)
     # Escape "</" so the JSON can't close the <script> block.
-    blob = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
+    blob = json.dumps(inline, ensure_ascii=False).replace("</", "<\\/")
     html = (HERE / "template.html").read_text()
     html = html.replace("/*__EXTRA_CSS__*/", (HERE / "tabs.css").read_text())
     html = html.replace("/*__EXTRA_JS__*/", (HERE / "tabs.js").read_text())
     html = html.replace("/*__DATA__*/", blob)
+    if "/* data loader v1 */" not in html:
+        tag = '<script id="data" type="application/json">'
+        j = html.index("</script>", html.index(tag)) + len("</script>")
+        html = html[:j] + LOADER + html[j:]
     out.write_text(html)
+    parts = (inline.get("__ext") or {}).get("parts") or []
+    print(f"data: {len(blob):,} bytes inline + {len(parts)} part(s) in {out.parent / 'data'} ({(inline.get('__ext') or {}).get('bytes', 0):,} bytes)")
     print(f"wrote {out} ({len(html):,} bytes): {len(bobby)} reviews, {len(rebecca)} recaps")
 
 
