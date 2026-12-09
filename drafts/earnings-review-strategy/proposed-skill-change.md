@@ -1,60 +1,44 @@
-# Proposed change to `earnings-review` — new Part B section "Strategy & Product Map"
+# Proposed change to `earnings-review` — new Part B section "Strategy & Products"
 
-Not applied yet. Apply to the private `earnings-review` SKILL.md once the SNOW draft is accepted.
+## 1. New workflow step §5a (before the Key Metrics table)
 
-## 1. New workflow step (insert as §5a, before the Key Metrics table)
+### 5a. Strategy & Products (Part B)
+Keep the section short: three blocks, with no stack diagram, GTM list or open questions.
 
-### 5a. Strategy & Product Map (Part B)
-What the company is trying to do, and how each product serves that aim. The section is kept as a rolling toggle and refreshed each quarter.
+**Sources**
+- Use the latest 10-K, investor day, current call and any conference since the print, via `srs_documents` (Quartr), with one `srs_documents_analyze` call.
+- Use web search only to explain what a product does in plain English.
 
-**Sources, in this order:**
-1. Latest 10-K or annual report (Business section)
-2. Latest investor/analyst day transcript and slides
-3. Current earnings call and slides
-4. Any conference transcript since the print
+**Blocks**
+1. **Strategy**
+   - 2–3 sentences: what the company wants to be, in management's words (cited), and how it monetizes.
+   - Then a numbered plan of 3–4 steps. Each step is one line, saying what it is and why it matters.
+2. **Products**
+   - One table: Product | What it does | Current metric (latest change).
+   - Cover only the 6–10 products that matter to the strategy or the stock.
+   - "What it does" is 1–2 plain-English lines.
+   - **Current metric:** give only the latest disclosed figure and its most recent growth rate (y/y or q/q, as disclosed). Do not give history; the quarterly review holds it.
+   - Write "Not disclosed" where there is no figure, and mark derived growth rates as derived.
+3. **What changed this quarter**
+   - 3–5 bold-led bullets covering new or retired products, renames, adoption inflections, new partnerships or deals, shifts in management's emphasis, and the margin or cost impact.
+   - Write "No change in strategy" if nothing moved.
 
-All four come from `srs_documents` (Quartr); the call is already pulled in §2. Run one `srs_documents_analyze` call over these documents. Use web search only to explain what a product does in plain English, or for launch and GA dates the filings lack. Cite web sources by link.
+**Rolling update**
+- Rewrite the Strategy block only if management changes the framing; if it does, quote the old and new framing.
+- Each quarter, refresh the Current metric column and add or remove products (★ new, ○ dropped). Rewrite What changed this quarter.
 
-**First run (no rolling toggle yet):** build the full section.
-- **Strategy in one paragraph.** State the aim in management's words, as short verbatim quotes with citations. Include the flywheel or pillars, and what the company says it will *not* do.
-- **The stack.** One table, ≤6 rows: Layer | Strategic job | Products. It shows how the products connect, bottom to top. Add one line on which layer actually gets billed.
-- **Product map.**
-  - Columns: Product | What it does (plain English) | Strategic role | Budget it targets / displaces | Status & traction.
-  - Cover every named product family, with acquisitions folded in.
-  - Put de-emphasized products in a last row.
-  - Give monetization once above the table, unless it differs by product.
-  - Status & traction = GA or preview with the date, plus the latest disclosed adoption metric, cited. Write "not disclosed" where there is none; never estimate.
-- **GTM and partnerships.** 3–5 bullets, only where they serve the strategy (hyperscalers, model providers, channel, largest deal).
-- **Strategy → numbers.** One table: Strategic bet | KPI to track | Latest. These KPIs feed the Key Metrics rows (§5).
-- **Investor read / open questions.** 3–5 numbered items, each tied to a number or a quote.
+## 2. Page layout: Part B order
+8. **Strategy & Products** (new) · 9. Key Metrics · 10. Thesis Tenet Tracker · 11. Call Notes · 12. What's Changing · 13. Key Questions · 14. Datapoints
 
-**Rolling update (every later quarter):**
-- Read the prior toggle. Re-check only the current call, conference transcripts since the print, and any new 10-K or investor day.
-- Update the Status & traction cells.
-- Add new products (★) and mark dropped or de-emphasized ones (○).
-- Write a **What changed this quarter** block of 2–5 bullets covering renames, new or retired products, emphasis shifts, new partnerships and new disclosed metrics. If nothing changed, write "no change in strategy".
-- Do not rewrite the strategy paragraph unless management changed the framing; if it did, say so and quote both versions.
+## 3. Publish
+- Add a **Strategy & Products (rolling)** toggle under Earnings, next to Key Metrics (rolling) and Thesis Tenet Tracker (rolling), and replace its contents each run.
+- The quarter toggle keeps that print's Products table and What changed bullets.
 
-**Rules:**
-- Plain English: a generalist PM should understand what each product does without knowing the jargon.
-- Verbatim only inside quotation marks.
-- Product revenue is "not disclosed" unless the company gives it.
-- Desk or analyst claims (e.g. a competitor's run-rate) are labelled with who said them.
+## 4. Checklist
+- [ ] Strategy & Products:
+  - strategy in management's words (cited), with a 3–4 step plan
+  - 6–10 products, each with a plain-English description and its current metric + latest change (or "Not disclosed")
+  - What changed this quarter written
 
-## 2. Page layout: Part B order becomes
-8. **Strategy & Product Map** (new; the full version on the first run, otherwise What changed this quarter plus the updated product map)
-9. Key Metrics — last 5 quarters
-10. Thesis Tenet Tracker
-11. Call Notes
-12. What's Changing
-13. Key Questions
-14. Datapoints
-
-## 3. Publish: add a rolling toggle
-Under Earnings, beside **Key Metrics (rolling)** and **Thesis Tenet Tracker (rolling)**, add **Strategy & Product Map (rolling)**. Replace its contents each run. The quarter toggle keeps only the What changed this quarter bullets and the product-map table as of that print.
-
-## 4. Checklist line
-- [ ] Strategy & Product Map: strategy in management's words (cited); every product family in the map with what-it-does, role, budget displaced, status & traction (or "not disclosed"); de-emphasized products listed; What changed this quarter written (or "no change in strategy")
-
-## 5. Precedence note
-This step adds layout only. It does not change datapoint admission. Product launches and adoption metrics from the call still go through the Datapoint Filter in §9 as usual.
+## 5. Precedence
+This step changes layout only. Datapoint admission is unchanged (§9).
