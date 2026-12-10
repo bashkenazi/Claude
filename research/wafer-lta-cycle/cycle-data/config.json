@@ -1,0 +1,4 @@
+{"title":"Silicon wafers","industries":{"WAFER":["SUMCO","GW","SILTRONIC"]},"memo":["SHINETSU"],
+"names":{"SUMCO":"SUMCO","GW":"GlobalWafers","SILTRONIC":"Siltronic","SHINETSU":"Shin-Etsu Chemical (memo, consolidated)"},
+"consensus_members":{"WAFER":["SUMCO","GW","SILTRONIC"]},
+"consensus_ids":{"SUMCO":"3436-JP","GW":"6488-TW","SILTRONIC":"WAF-DE","SHINETSU":"4063-JP"},"turn_threshold":0.05}
