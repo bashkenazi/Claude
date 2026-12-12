@@ -385,15 +385,18 @@ function paint(s, el, eq, co) {
   const flags = []; MINE.forEach(k => { if (!countOv(W.ov[k])) flags.push(`${CL[k]} has no changes yet, so it equals ${CL[W.seed[k] || SEED[k]]}.`); }); (I.flags || []).forEach(f => flags.push(f));
 
   // valuation
-  const vcols = ['Method', 'Book', 'Year', 'Multiple', 'Driver', 'Target price', 'vs price', "Today's P/E", 'P/FCF', 'EV/Sales', 'P/B', 'P/tangible B'].map(h => ({ h }));
+  const L0 = s.HQ[s.HQ.length - 1], SH = L0.sh_ye, NC = L0.net_cash, tn = x => fin(x) ? '₩' + nf(x / 1000, 1) + 'tn' : '–';
+  const mc0 = fin(s.px) ? s.px * SH / 1000 : null;   // KRW bn
+  const vcols = ['Method', 'Book', 'Year', 'Multiple', 'Driver', 'Price / target', 'vs price', 'Market cap', 'Net cash', 'EV', "Today's P/E", 'P/FCF', 'EV/Sales', 'P/B', 'P/tangible B'].map(h => ({ h }));
   const vt = `<h3>Valuation by case</h3><div class="qc-bar"><label>Upside uses <select data-pick="up">${opt(CASES, W.pick.up)}</select></label><label>Downside uses <select data-pick="dn">${opt(CASES, W.pick.dn)}</select></label></div>`
-    + table(vcols, CASES.map(([k, l]) => { const v = W.val[k], r = V[k], im = implied(s, R[k], v.y);
+    + table(vcols, `<tr class="tot"><td class="l">Today</td><td></td><td></td><td></td><td></td><td></td><td>₩${nf(s.px, 0)}</td><td></td><td>${tn(mc0)}</td><td>${tn(NC)}</td><td>${tn(fin(mc0) ? mc0 - NC : null)}</td><td></td><td></td><td></td><td></td><td></td></tr>`
+      + CASES.map(([k, l]) => { const v = W.val[k], r = V[k], im = implied(s, R[k], v.y), mc = fin(r.pt) ? r.pt * SH / 1000 : null;
       return `<tr class="${used(k) ? 'pk' : ''}"><td class="l"><b>${esc(l)}</b><span class="muted">${used(k)}</span></td><td class="lt"><select data-v="${k}" data-f="m">${opt(METH, v.m)}</select></td>
       <td class="lt">${v.m === 'pb' ? `<select data-v="${k}" data-f="bk">${opt([['total', 'Total'], ['tangible', 'Tangible'], ['tangible_xc', 'Tangible ex net cash']], v.bk)}</select>` : '<span class="muted">–</span>'}</td>
       <td class="lt"><select data-v="${k}" data-f="y">${opt(['FY27', 'FY28', 'FY29'].map(y => [y, y]), v.y)}</select></td><td><input class="qc-n" data-v="${k}" data-f="x" value="${esc(v.x)}" inputmode="decimal">x</td>
       <td title="${esc(r.note || '')}">${v.m === 'evs' ? '₩' + nf(r.drv / 1000, 1) + 'tn' : '₩' + nf(r.drv, 0)}</td><td><b>₩${nf(r.pt, 0)}</b></td><td class="${cls(r.ret)}">${spf(r.ret)}</td>
-      <td>${nf(im.pe, 1)}x</td><td>${nf(im.pfcf, 1)}x</td><td>${nf(im.evs, 1)}x</td><td>${nf(im.pb, 2)}x</td><td>${nf(im.ptb, 2)}x</td></tr>`; }).join(''), { w: 'val', lw: 230, cw: 96, corner: 'Case' })
-    + `<p class="qc-src">Driver = the case's EPS, FCF per share, revenue or book value per share in the year chosen. Today's multiples use that case's estimates for that year. EV/Sales adds the case's net cash at the prior year-end. Book value per share = period-end equity / period-end shares, so repurchases lower it (cash and equity fall by the amount spent).</p>`;
+      <td>${tn(mc)}</td><td>${tn(NC)}</td><td>${tn(fin(mc) ? mc - NC : null)}</td><td>${nf(im.pe, 1)}x</td><td>${nf(im.pfcf, 1)}x</td><td>${nf(im.evs, 1)}x</td><td>${nf(im.pb, 2)}x</td><td>${nf(im.ptb, 2)}x</td></tr>`; }).join(''), { w: 'val', lw: 220, cw: 90, corner: 'Case' })
+    + `<p class="qc-src">Market cap = price (or target) × ${nf(SH, 1)}m diluted shares at ${esc(L0.q)} period-end. Net cash = cash less debt at ${esc(L0.q)} (${tn(NC)}). Enterprise value = market cap less net cash. Driver = the case's EPS, FCF per share, revenue or book value per share in the year chosen. Today's multiples use that case's estimates for that year. EV/Sales adds the case's net cash at the prior year-end. Book value per share = period-end equity / period-end shares, so repurchases lower it (cash and equity fall by the amount spent).</p>`;
 
   // cases side by side
   const FYS = ['FY26', 'FY27', 'FY28', 'FY29'];
