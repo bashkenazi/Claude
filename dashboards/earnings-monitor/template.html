@@ -1,0 +1,519 @@
+<meta charset="utf-8">
+<title>Bobby Tech Daily</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: earnings ledger, same visual system as the Tech Coverage Monitor. Sticky masthead; season summary strip;
+   filter bar; a newest-first feed grouped by print date, one card per company-quarter with Bobby | Rebecca side by side. */
+:root {
+  --bg: #f4f5f7; --surface: #ffffff; --surface-2: #eef0f4; --ink: #12151c; --ink-2: #3b4150; --muted: #687083;
+  --rule: #dadde4; --rule-2: #c5cad4; --accent: #233fbf; --accent-wash: #e6eafb;
+  --pos: #0b8a3e; --neg: #c8362f; --warn: #b7791f; --pos-wash: #e3f4ea; --neg-wash: #fbe8e6; --warn-wash: #fbf1df;
+  --vpos: #066a2f; --vneg: #a3241e;
+  --hl: #fff0a3; --hl-ink: #4a3b00;
+  --f-ui: "Archivo", "Helvetica Neue", Arial, sans-serif; --f-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --r: 6px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e1116; --surface: #151922; --surface-2: #1c212c; --ink: #edf0f5; --ink-2: #c4c9d4; --muted: #8e96a7;
+  --rule: #2a303c; --rule-2: #39404e; --accent: #8fa2ff; --accent-wash: #20284a;
+  --pos: #37c46f; --neg: #ff6b60; --warn: #e3a64a; --pos-wash: #12301f; --neg-wash: #3a1916; --warn-wash: #33270f;
+  --vpos: #5fdc8f; --vneg: #ff8a80;
+  --hl: #5a4a00; --hl-ink: #fff3c2; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #0e1116; --surface: #151922; --surface-2: #1c212c; --ink: #edf0f5; --ink-2: #c4c9d4; --muted: #8e96a7;
+  --rule: #2a303c; --rule-2: #39404e; --accent: #8fa2ff; --accent-wash: #20284a;
+  --pos: #37c46f; --neg: #ff6b60; --warn: #e3a64a; --pos-wash: #12301f; --neg-wash: #3a1916; --warn-wash: #33270f;
+  --vpos: #5fdc8f; --vneg: #ff8a80;
+  --hl: #5a4a00; --hl-ink: #fff3c2; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-ui); font-size: 14px; line-height: 1.45; font-variation-settings: "wdth" 92; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* masthead */
+.mast { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--surface); border-bottom: 1px solid var(--rule); }
+.mast-in { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding-block: 10px; max-width: 1480px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.brand { display: flex; align-items: baseline; gap: 10px; }
+.brand b { font-weight: 800; font-size: 17px; letter-spacing: -0.01em; font-variation-settings: "wdth" 118; }
+.brand span { color: var(--muted); font-size: 12px; font-variation-settings: "wdth" 80; }
+nav.tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+nav.tabs a { cursor: grab; } nav.tabs a.dragging { opacity: .4; } nav.tabs a.drop-l { box-shadow: inset 2px 0 0 var(--ink); } nav.tabs a.drop-r { box-shadow: inset -2px 0 0 var(--ink); }
+.nav-reset { font: inherit; border: 1px solid var(--rule-2); background: var(--surface); color: var(--ink-2); border-radius: 6px; padding: 2px 7px; cursor: pointer; }
+.viewbar { display: flex; gap: 10px; align-items: center; font-size: 12.5px; flex-wrap: wrap; }
+.viewbar select { font: inherit; padding: 3px 6px; border-radius: 6px; border: 1px solid var(--rule-2); background: var(--surface); color: var(--ink); }
+nav.tabs a { text-decoration: none; padding: 6px 10px; border-radius: var(--r); color: var(--ink-2); font-weight: 560; font-variation-settings: "wdth" 88; }
+nav.tabs a[aria-current="page"] { background: var(--ink); color: var(--surface); }
+nav.tabs a:hover:not([aria-current="page"]) { background: var(--surface-2); }
+.stamp { margin-left: auto; font-size: 12px; color: var(--muted); }
+
+main { max-width: 1480px; margin: 0 auto; padding-block: 18px 60px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 18px; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 26px; font-weight: 750; letter-spacing: -0.015em; font-variation-settings: "wdth" 112; }
+h2 { font-size: 17px; font-weight: 700; font-variation-settings: "wdth" 108; }
+h3 { font-size: 14px; font-weight: 680; }
+.eyebrow { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; font-variation-settings: "wdth" 100; }
+.panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.lede { margin: 0; color: var(--ink-2); max-width: 80ch; }
+
+/* summary strip */
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 0; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); overflow: hidden; }
+.stat { padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; border-right: 1px solid var(--rule); min-width: 0; }
+.stat:last-child { border-right: 0; }
+.stat .v { font-family: var(--f-mono); font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.stat .l { font-size: 12px; color: var(--muted); }
+.stat button { all: unset; cursor: pointer; display: contents; }
+.mixbar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--surface-2); margin-top: 6px; }
+.mixbar i { display: block; height: 100%; }
+.mixkey { display: flex; gap: 10px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+.mixkey span { display: inline-flex; align-items: center; gap: 4px; }
+.mixkey i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+
+/* controls */
+.ctl { display: flex; gap: 10px 14px; flex-wrap: wrap; align-items: center; position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--mast-h, 53px)); z-index: 10;
+  background: var(--bg); padding-block: 8px; border-bottom: 1px solid var(--rule); }
+.ctl label { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.ctl input[type=search], select { padding: 6px 8px; border: 1px solid var(--rule-2); border-radius: var(--r); background: var(--surface); max-width: 100%; }
+.ctl input[type=search] { width: 200px; }
+.seg { display: inline-flex; border: 1px solid var(--rule-2); border-radius: var(--r); overflow: hidden; flex-wrap: wrap; }
+.seg button { border: 0; background: var(--surface); padding: 5px 10px; cursor: pointer; font-size: 12.5px; }
+.seg button + button { border-left: 1px solid var(--rule-2); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+.count { margin-left: auto; font-size: 12px; color: var(--muted); }
+
+/* feed */
+.day { display: flex; flex-direction: column; gap: 12px; }
+.day-h { display: flex; align-items: baseline; gap: 10px; padding-top: 6px; }
+.day-h h2 { font-size: 15px; }
+.day-h .muted { font-size: 12px; }
+.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; min-width: 0; }
+.card.split { border-color: var(--warn); box-shadow: inset 3px 0 0 var(--warn); }
+.card-h { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; padding: 12px 16px; border-bottom: 1px solid var(--rule); }
+.tk { font-family: var(--f-mono); font-weight: 600; font-size: 15px; }
+.co { font-weight: 650; font-size: 15px; font-variation-settings: "wdth" 104; }
+.card-h .meta { color: var(--muted); font-size: 12.5px; }
+.card-h .right { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cols.one { grid-template-columns: minmax(0, 1fr); }
+.col { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.col + .col { border-left: 1px solid var(--rule); }
+@media (max-width: 820px) { .cols { grid-template-columns: minmax(0, 1fr); } .col + .col { border-left: 0; border-top: 1px solid var(--rule); } }
+.col-h { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.who { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--ink-2); }
+.col-h a { margin-left: auto; font-size: 12px; color: var(--accent); text-decoration: none; white-space: nowrap; }
+.col-h a:hover { text-decoration: underline; }
+.headline { margin: 0; font-weight: 600; font-size: 14.5px; line-height: 1.4; max-width: 75ch; }
+ul.b { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; max-width: 80ch; }
+ul.b li { color: var(--ink-2); }
+.empty { color: var(--muted); font-size: 13px; font-style: italic; }
+details { border-top: 1px dashed var(--rule); padding-top: 8px; }
+summary { cursor: pointer; font-size: 12px; font-weight: 650; color: var(--ink-2); letter-spacing: .04em; text-transform: uppercase; list-style-position: inside; }
+summary::marker { color: var(--muted); }
+details > :not(summary) { margin-top: 8px; }
+
+/* chips */
+.chip { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 999px; background: var(--surface-2); color: var(--ink-2);
+  font-size: 11.5px; white-space: nowrap; font-variation-settings: "wdth" 85; font-weight: 560; }
+.s-very_positive { background: var(--vpos); color: var(--surface); }
+.s-positive { background: var(--pos-wash); color: var(--pos); }
+.s-mixed { background: var(--warn-wash); color: var(--warn); }
+.s-negative { background: var(--neg-wash); color: var(--neg); }
+.s-very_negative { background: var(--vneg); color: var(--surface); }
+.a-aligned { background: var(--accent-wash); color: var(--accent); }
+.a-split { background: var(--hl); color: var(--hl-ink); }
+.a-partial { background: var(--surface-2); color: var(--ink-2); }
+.chip.out { background: transparent; border: 1px solid var(--rule-2); color: var(--muted); }
+
+/* numbers */
+.tbl-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+th, td { padding: 4px 8px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+th { font-size: 11px; color: var(--muted); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+td.n { font-family: var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+th.n { text-align: right; }
+td.up { color: var(--pos); } td.dn { color: var(--neg); }
+td.note { color: var(--muted); }
+.mg { display: grid; gap: 12px 28px; }
+.mg > div { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.mg > div > details:first-child { border-top: 0; padding-top: 0; }
+@media (min-width: 980px) { .mg { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
+.assess { gap: 14px; border-color: var(--rule-2); }
+.astats { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.astats div { display: flex; flex-direction: column; }
+.astats .v { font-size: 20px; font-weight: 600; }
+.astats .l { font-size: 12px; color: var(--muted); }
+.agrid { display: grid; gap: 16px 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+.agrid > div { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.c-pos { color: var(--pos); } .c-neg { color: var(--neg); }
+.fr { border-top: 1px solid var(--rule); padding-top: 10px; }
+.fr > summary { font-size: 13px; text-transform: none; letter-spacing: 0; color: var(--accent); font-weight: 650; }
+.fr-body { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.fr-sec { border: 1px solid var(--rule); border-radius: 6px; padding: 6px 10px; background: var(--bg); }
+.fr-sec > summary { font-size: 12.5px; text-transform: none; letter-spacing: 0; color: var(--ink); }
+.fr-html { font-size: 13px; color: var(--ink-2); overflow-x: auto; min-width: 0; }
+.fr-html p { margin: 6px 0; max-width: 95ch; }
+.fr-html ul, .fr-html ol { margin: 4px 0; padding-left: 20px; }
+.fr-html h4, .fr-html h5, .fr-html h6 { margin: 10px 0 4px; font-size: 13px; color: var(--ink); }
+.fr-html table { width: auto; min-width: 60%; margin: 6px 0; }
+.fr-html td, .fr-html th { border: 1px solid var(--rule); padding: 3px 7px; font-size: 12px; white-space: nowrap; }
+.fr-html details { margin: 4px 0 4px 6px; }
+.fr-html details > summary { text-transform: none; letter-spacing: 0; font-size: 12.5px; color: var(--ink); }
+.fr-sub { background: var(--surface); }
+.fr-callout { background: var(--accent-wash); border-radius: 6px; padding: 6px 10px; margin: 6px 0; }
+.fr-html a { color: var(--accent); }
+.tenets { display: flex; flex-direction: column; gap: 4px; }
+.tenets div { display: flex; gap: 8px; align-items: baseline; font-size: 13px; }
+.tenets .g { font-family: var(--f-mono); width: 14px; flex: none; text-align: center; }
+.g.improved { color: var(--pos); } .g.deteriorated { color: var(--neg); } .g.nochange { color: var(--warn); } .g.new { color: var(--ink); } .g.dropped { color: var(--muted); }
+
+.method { font-size: 13px; color: var(--ink-2); }
+.method p, .method ul { margin: 0; max-width: 90ch; }
+.method ul { padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.view { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.view:not(.on) { display: none; }
+/*__EXTRA_CSS__*/
+.nores { padding: 40px 16px; text-align: center; color: var(--muted); }
+</style>
+
+<header class="mast"><div class="mast-in">
+  <div class="brand"><b>Bobby Tech Daily</b><span>SRS Tech · Bobby Ashkenazi</span></div>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#today">Today</a>
+    <a href="#outstanding">Outstanding <span id="os-count" class="sub"></span></a>
+    <a href="#x">𝕏 Feed</a>
+    <a href="#ai">AI <span id="th-count" class="sub"></span></a>
+    <a href="#mgmt">Mgmt &amp; insiders</a>
+    <a href="#daily">Daily moves</a>
+    <a href="#routines">Routines</a>
+    <a href="#stocks">Stocks</a>
+    <a href="#earnings">Earnings</a>
+    <a href="#datapoints">Datapoints</a>
+    <a href="#screens">Estimates &amp; screens</a>
+    <a href="#ideas">Pipeline, ideas &amp; themes</a>
+    <a href="#prep">Prep &amp; calendar</a>
+    <a href="#health">Skill health</a>
+    <a href="#sources">Sources</a>
+    <a href="#notes">Notes <span id="nt-count" class="sub"></span></a>
+    <a href="#method">Method</a>
+  </nav>
+  <div class="viewbar" role="group" aria-label="View options">
+    <label for="g-n">Show <select id="g-n"><option value="">Default</option><option value="10">10</option><option value="25">25</option><option value="50">50</option><option value="100">100</option><option value="100000">All</option></select></label>
+    <label for="g-d">Window <select id="g-d"><option value="">Default</option><option value="1">1 day</option><option value="7">1 week</option><option value="30">1 month</option><option value="90">3 months</option><option value="180">6 months</option><option value="270">9 months</option><option value="365">1 year</option><option value="100000">All</option></select></label>
+    <label for="g-asof" id="g-asof-l" hidden>As of <select id="g-asof"></select></label>
+  </div>
+  <div class="stamp" id="stamp"></div>
+  <div class="rf" id="rf"></div>
+</div></header>
+
+<main>
+<div class="view" data-view="today" id="v-today"></div>
+<div class="view" data-view="outstanding" id="v-outstanding"></div>
+<div class="view" data-view="x" id="v-x"></div>
+<div class="view" data-view="ai" id="v-aimode"></div>
+<div class="view" data-view="ai" id="v-ai"></div>
+<div class="view" data-view="ai" id="v-thesis"></div>
+<div class="view" data-view="mgmt" id="v-mgmt"></div>
+<div class="view" data-view="daily" id="v-daily"></div>
+<div class="view" data-view="routines" id="v-routines"></div>
+
+<div class="view" data-view="stocks" id="v-stocks"></div>
+<div class="view" data-view="notes" id="v-notes"></div>
+<div class="view" data-view="themes" id="v-themes"></div>
+<div class="view" data-view="datapoints" id="v-datapoints"></div>
+
+<div class="view" data-view="screens" id="v-screens"></div>
+<div class="view" data-view="ideas" id="v-ideas"></div>
+<div class="view" data-view="prep" id="v-prep"></div>
+<div class="view" data-view="health" id="v-health"></div>
+<div class="view" data-view="sources" id="v-sources"></div>
+<div class="view" data-view="earnings">
+  <section class="panel" style="gap:10px">
+    <span class="eyebrow">Earnings · calendar 3Q and 2Q 2026 · since <span id="since"></span></span>
+    <h1>Recent prints</h1>
+    <p class="lede">One read per print, newest first: takeaways, what's changing, numbers vs Street, thesis tenets and sources merged from every review and recap on the name. Cards are highlighted where the notes disagree.</p>
+  </section>
+
+  <section class="panel assess" id="assess" hidden></section>
+
+  <div class="summary" id="summary"></div>
+
+  <div class="ctl" role="group" aria-label="Filters">
+    <label for="q">Search <input type="search" id="q" placeholder="Ticker or company"></label>
+    <div class="seg" id="qtr" aria-label="Quarter"><button type="button" data-v="CQ3" aria-pressed="true">CQ3 2026</button><button type="button" data-v="CQ2" aria-pressed="false">CQ2 2026</button><button type="button" data-v="ALL" aria-pressed="false">All</button></div>
+    <label for="co">Company <select id="co"><option value="">All companies</option></select></label>
+    <label for="sector">Sector <select id="sector"><option value="">All</option></select></label>
+    <div class="seg" id="tone" aria-label="Tone">
+      <button type="button" data-v="all" aria-pressed="true">Any tone</button>
+      <button type="button" data-v="pos" aria-pressed="false">Positive</button>
+      <button type="button" data-v="mixed" aria-pressed="false">Mixed</button>
+      <button type="button" data-v="neg" aria-pressed="false">Negative</button>
+      <button type="button" data-v="split" aria-pressed="false">Notes disagree</button>
+    </div>
+    <label for="d-from">From <input type="date" id="d-from"></label>
+    <label for="d-to">To <input type="date" id="d-to"></label>
+    <div class="seg" id="d-quick" aria-label="Date range"><button type="button" data-v="7" aria-pressed="false">7d</button><button type="button" data-v="30" aria-pressed="false">30d</button><button type="button" data-v="" aria-pressed="true">Any date</button></div>
+    <label for="sort">Sort <select id="sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="co">Company A–Z</option><option value="pos">Most positive</option><option value="neg">Most negative</option></select></label>
+    <span class="count" id="count"></span>
+  </div>
+
+  <section class="panel" id="pending" hidden></section>
+  <div id="feed" style="display:flex;flex-direction:column;gap:18px"></div>
+</div>
+<div class="view" data-view="method">
+
+  <section class="panel method">
+    <h2>Method</h2>
+    <ul>
+      <li>Every item shows its primary source: the broker, analyst, newsletter, company document or data set the skill attributed it to. A source in grey after a bullet applies to that bullet only.</li>
+      <li>Every tab is a snapshot of what your skills have already published. Nothing on this page runs a skill or queries a source live. The page is rebuilt each weekday evening.</li>
+      <li><b>Today</b> and <b>Themes</b>: the latest pages from the morning, research-folder, tech-email, SemiAnalysis, analyst-folder, AlphaSense and sell-side digest skills in Notion (Anthropic Output).</li>
+      <li><b>Datapoints</b>: rows in Supabase <span class="mono">research_evidence</span> from the last 21 days, which every digest skill loads through the Datapoint Filter.</li>
+      <li><b>Estimates &amp; screens</b>: the latest consensus-revisions and comps-screen pages. <b>Ideas &amp; cycle</b>: idea-generator, thesis-builder, industry-cycle and operating-comps outputs. <b>Prep &amp; calendar</b>: management-prep, analyst-day, print-tables and quarterly-review outputs, plus upcoming prints for your coverage.</li>
+      <li><b>Sources</b>: the source-credibility table from Rebecca's Tech Coverage Monitor, copied at each rebuild. "On this desk" counts citations on this page whose text names the same firm (and analyst, where her entry names one).</li>
+      <li><b>Skill health</b>: the last time each skill published, counted from the outputs found above.</li>
+      <li><b>Earnings</b>: earnings review pages from the earnings-preview skill (Notion, Anthropic Output; tone from the 🟢/🔴 title markers) and earnings recap PDFs from the earnings-recap skill (SharePoint, Research › Claude › Earnings Recaps; tone from the Summary label). Notes on the same ticker within three days are merged into one read: the tone is their average, bullets and table rows that repeat are shown once, and sources are combined. <b>Notes disagree</b> marks a print where one note is positive and another negative.</li>
+      <li>Bullets and tables are condensed from the source documents. Use the links to read the full review or recap. This page is a snapshot that is rebuilt each weekday evening.</li>
+    </ul>
+    <p class="muted" id="build"></p>
+  </section>
+</div>
+</main>
+
+<script id="data" type="application/json">/*__DATA__*/</script>
+<script>
+(function () {
+  const D = JSON.parse(document.getElementById('data').textContent);
+  // full reviews ship gzip+base64 to keep the page under the size limit; unpack them, then re-render
+  if (D.full_gz && typeof DecompressionStream !== 'undefined') {
+    const bin = Uint8Array.from(atob(D.full_gz), c => c.charCodeAt(0));
+    new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
+      .then(t => { D.full = JSON.parse(t); window.__FULL = D.full; if (window.__earnRender) window.__earnRender(); if (window.__onFull) window.__onFull(); })
+      .catch(e => console.error('full reviews', e));
+  }
+  const SCORE = { very_positive: 2, positive: 1, mixed: 0, negative: -1, very_negative: -2 };
+  const LABEL = { very_positive: 'Very positive', positive: 'Positive', mixed: 'Mixed', negative: 'Negative', very_negative: 'Very negative' };
+  const COLOR = { very_positive: 'var(--vpos)', positive: 'var(--pos)', mixed: 'var(--warn)', negative: 'var(--neg)', very_negative: 'var(--vneg)' };
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const at = s => esc(s).replace(/\s*\[([^\]]{2,90})\]\s*$/, ' <span class="attr">$1</span>');
+  const fmtDay = iso => { const d = new Date(iso + 'T12:00:00'); return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); };
+  const A = x => Array.isArray(x) ? x : [];
+
+  // ---- merge every note on the same print into one read ----
+  const norm = t => String(t || '').toUpperCase().replace(/\s+(US|UW|UN|UQ)$/, '').trim();
+  const dnum = s => Date.parse(s + 'T00:00:00Z') / 864e5;
+  const notes = [].concat(A(D.bobby).map(x => Object.assign({ kind: 'review' }, x)), A(D.rebecca).map(x => Object.assign({ kind: 'recap' }, x)));
+  const groups = [];
+  notes.forEach(n => {
+    const g = groups.find(g => norm(g[0].ticker) === norm(n.ticker) && Math.abs(dnum(g[0].report_date) - dnum(n.report_date)) <= 3);
+    g ? g.push(n) : groups.push([n]);
+  });
+  const words = s => new Set(String(s).toLowerCase().replace(/\[[^\]]*\]/g, '').match(/[a-z0-9$%.+-]{3,}/g) || []);
+  const similar = (a, b) => { const A1 = words(a), B1 = words(b); if (!A1.size || !B1.size) return false; let n = 0; A1.forEach(w => B1.has(w) && n++); return n / Math.min(A1.size, B1.size) >= 0.6; };
+  const union = lists => { const out = []; lists.forEach(l => A(l).forEach(s => { if (!out.some(o => similar(o, s))) out.push(s); })); return out; };
+  const uniq = xs => xs.filter((v, i, a) => v && a.indexOf(v) === i);
+  const toneOf = v => v >= 1.5 ? 'very_positive' : v >= 0.5 ? 'positive' : v > -0.5 ? 'mixed' : v > -1.5 ? 'negative' : 'very_negative';
+
+  const items = groups.map(g => {
+    g.sort((a, b) => (a.kind === 'review' ? -1 : 1));
+    const sc = g.map(n => SCORE[n.sentiment]).filter(v => v != null);
+    const avg = sc.length ? sc.reduce((a, b) => a + b, 0) / sc.length : 0;
+    const differ = sc.some(v => v > 0) && sc.some(v => v < 0);
+    const heads = uniq(g.map(n => n.headline));
+    const nums = []; g.forEach(n => A(n.numbers).forEach(r => { if (!nums.some(o => similar(o.metric, r.metric))) nums.push(r); }));
+    return {
+      ticker: g[0].ticker, company: g.map(n => n.company).find(Boolean), quarter: uniq(g.map(n => n.quarter)).join(' / '),
+      date: g.map(n => n.report_date).sort().pop(), sector: g.map(n => n.sector).find(Boolean) || 'Other',
+      tone: toneOf(avg), score: avg, differ, labels: uniq(g.map(n => n.sentiment_label)).filter(l => l.toLowerCase() !== (LABEL[toneOf(avg)] || '').toLowerCase()),
+      headline: heads[0] || '', summary: union([heads.slice(1)].concat(g.map(n => n.summary))).slice(0, 9),
+      whats_changing: union(g.map(n => n.whats_changing)).slice(0, 7), numbers: nums.slice(0, 10),
+      tenets: [].concat(...g.map(n => A(n.tenets))), questions: union(g.map(n => n.questions)).slice(0, 4),
+      reaction: g.map(n => n.reaction).find(Boolean), sources: uniq([].concat(...g.map(n => A(n.sources)))),
+      links: g.filter(n => n.url).map(n => ({ url: n.url, label: n.kind === 'review' ? 'Notion review' : 'Recap PDF' })),
+      n: g.length
+    };
+  });
+  items.sort((x, y) => (y.date || '').localeCompare(x.date || '') || x.ticker.localeCompare(y.ticker));
+  items.forEach(it => { it.cq = it.links.some(l => /_CQ2_/.test(String(l.url))) || (it.date || '') < '2026-10-01' ? 'CQ2' : 'CQ3'; });
+  let curQ = 'CQ3';
+  window.__EARN = items;
+
+  // ---- header + summary ----
+  document.getElementById('since').textContent = new Date(D.since + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  const built = D.built_at ? new Date(D.built_at) : null;
+  const stampTxt = built ? 'Updated ' + built.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
+  document.getElementById('stamp').textContent = stampTxt;
+  document.getElementById('build').textContent = stampTxt + (stampTxt ? ' · ' : '') + items.length + ' prints from ' + notes.length + ' notes';
+  function renderSummary() {
+  const qi = items.filter(i => curQ === 'ALL' || i.cq === curQ);
+  const cnt = f => qi.filter(f).length;
+  const mix = Object.keys(SCORE).map(k => [k, cnt(i => i.tone === k)]);
+  const tot = qi.length || 1;
+  document.getElementById('summary').innerHTML =
+    stat(qi.length, 'Prints covered') + stat(cnt(i => i.score >= 0.5), 'Positive', 'var(--pos)') + stat(cnt(i => Math.abs(i.score) < 0.5), 'Mixed', 'var(--warn)') +
+    stat(cnt(i => i.score <= -0.5), 'Negative', 'var(--neg)') + stat(cnt(i => i.differ), 'Notes disagree') +
+    '<div class="stat" style="min-width:min(100%,260px)"><span class="l">Tone across prints</span><div class="mixbar">' +
+    mix.map(([k, n]) => n ? `<i style="width:${(n / tot * 100).toFixed(2)}%;background:${COLOR[k]}" title="${LABEL[k]}: ${n}"></i>` : '').join('') +
+    '</div><div class="mixkey">' + mix.filter(([, n]) => n).map(([k, n]) => `<span><i style="background:${COLOR[k]}"></i>${LABEL[k]} ${n}</span>`).join('') + '</div></div>';
+  }
+  renderSummary();
+  function stat(v, l, c) { return `<div class="stat"><span class="v"${c ? ` style="color:${c}"` : ''}>${v}</span><span class="l">${l}</span></div>`; }
+
+  // ---- combined assessment ----
+  function renderAssess() {
+    const AS = curQ === 'CQ2' ? D.earn_assess_cq2 : curQ === 'ALL' ? null : D.earn_assess;
+    const el = document.getElementById('assess');
+    if (!(AS && AS.headline)) { el.hidden = true; return; }
+    el.hidden = false;
+    const li = xs => (xs || []).map(x => typeof x === 'string' ? `<li>${at(x)}</li>` : `<li><b class="mono">${esc(x.ticker)}</b> ${at(x.text)}${window.__valLine ? window.__valLine(x.ticker, true) : ''}</li>`).join('');
+    const st2 = AS.stats || {};
+    el.innerHTML = `<div class="panel-h"><div><span class="eyebrow">Combined earnings assessment · ${esc(AS.window || '')}</span><h2 style="margin-top:4px">${esc(AS.headline)}</h2></div><span class="muted" style="font-size:12px">${esc(AS.basis || '')}</span></div>
+      ${Object.keys(st2).length ? `<div class="astats">${Object.entries(st2).map(([k, v]) => `<div><span class="v mono">${esc(v)}</span><span class="l">${esc(k)}</span></div>`).join('')}</div>` : ''}
+      ${AS.summary && AS.summary.length ? `<ul class="b">${li(AS.summary)}</ul>` : ''}
+      <div class="agrid">
+        ${AS.by_sector && AS.by_sector.length ? `<div><h3>By sector</h3><table><thead><tr><th>Sector</th><th class="n">Prints</th><th>Tone</th><th>Read</th></tr></thead><tbody>${AS.by_sector.map(r => `<tr><td>${esc(r.sector)}</td><td class="n">${esc(r.n)}</td><td>${r.tone ? `<span class="chip s-${esc(r.tone)}">${LABEL[r.tone] || esc(r.tone)}</span>` : ''}</td><td class="note">${esc(r.note)}</td></tr>`).join('')}</tbody></table></div>` : ''}
+        ${AS.positives && AS.positives.length ? `<div><h3 class="c-pos">Strongest prints</h3><ul class="b">${li(AS.positives)}</ul></div>` : ''}
+        ${AS.negatives && AS.negatives.length ? `<div><h3 class="c-neg">Weakest prints</h3><ul class="b">${li(AS.negatives)}</ul></div>` : ''}
+        ${AS.themes && AS.themes.length ? `<div><h3>Cross-cutting themes</h3><ul class="b">${li(AS.themes)}</ul></div>` : ''}
+      </div>`;
+  }
+  setTimeout(renderAssess, 0);
+
+  // ---- filters ----
+  const sectors = [...new Set(items.map(i => i.sector))].sort();
+  const sel = document.getElementById('sector');
+  sectors.forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; sel.appendChild(o); });
+  if (!window.__G) { let g = {}; try { g = JSON.parse(localStorage.getItem('td-view') || '{}') || {}; } catch (e) {} window.__G = { n: g.n || null, days: g.days || null }; }
+  const G = window.__G;
+  const st = { q: '', sector: '', tone: 'all', co: '', from: '', to: '', sort: 'new' };
+  try { const saved = JSON.parse(localStorage.getItem('em-filters2') || 'null'); if (saved) Object.assign(st, saved, { q: '' }); } catch (e) {}
+  sel.value = sectors.includes(st.sector) ? st.sector : (st.sector = '');
+  const segEl = document.getElementById('tone');
+  segEl.querySelectorAll('button').forEach(b => {
+    b.setAttribute('aria-pressed', String(b.dataset.v === st.tone));
+    b.addEventListener('click', () => { st.tone = b.dataset.v; segEl.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); render(); });
+  });
+  document.getElementById('q').addEventListener('input', e => { st.q = e.target.value.trim().toLowerCase(); render(); });
+  sel.addEventListener('change', e => { st.sector = e.target.value; render(); });
+  const coSel = document.getElementById('co');
+  items.slice().sort((a, b) => String(a.company || a.ticker).localeCompare(String(b.company || b.ticker))).forEach(it => {
+    const o = document.createElement('option'); o.value = it.ticker + '|' + it.date; o.textContent = (it.company || it.ticker) + ' (' + it.ticker + ') · ' + it.quarter; coSel.appendChild(o); });
+  coSel.addEventListener('change', e => { st.co = e.target.value; render(); if (st.co) document.getElementById('feed').scrollIntoView({ block: 'start' }); });
+  const fromEl = document.getElementById('d-from'), toEl = document.getElementById('d-to'), sortEl = document.getElementById('sort'), dq = document.getElementById('d-quick');
+  const dqSet = v => dq.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === v)));
+  fromEl.addEventListener('change', e => { st.from = e.target.value; dqSet('__'); render(); });
+  toEl.addEventListener('change', e => { st.to = e.target.value; dqSet('__'); render(); });
+  dq.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.v) { const d = new Date(Date.now() - (+b.dataset.v) * 864e5); st.from = d.toISOString().slice(0, 10); st.to = ''; }
+    else { st.from = ''; st.to = ''; }
+    fromEl.value = st.from; toEl.value = st.to; dqSet(b.dataset.v); render(); }));
+  if (st.sort) sortEl.value = st.sort;
+  sortEl.addEventListener('change', e => { st.sort = e.target.value; render(); });
+  function pass(it) {
+    if (curQ !== 'ALL' && it.cq !== curQ) return false;
+    if (st.from && (it.date || '') < st.from) return false;
+    if (!st.from && G.days && G.days < 100000 && (it.date || '') < new Date(Date.now() - G.days * 864e5).toISOString().slice(0, 10)) return false;
+    if (st.to && (it.date || '') > st.to) return false;
+    if (st.co && st.co !== it.ticker + '|' + it.date) return false;
+    if (st.q && !(it.ticker + ' ' + it.company).toLowerCase().includes(st.q)) return false;
+    if (st.sector && it.sector !== st.sector) return false;
+    if (st.tone === 'pos' && !(it.score >= 0.5)) return false;
+    if (st.tone === 'neg' && !(it.score <= -0.5)) return false;
+    if (st.tone === 'mixed' && !(Math.abs(it.score) < 0.5)) return false;
+    if (st.tone === 'split' && !it.differ) return false;
+    return true;
+  }
+
+  // ---- render ----
+  const TEN = { improved: ['▲', 'improved'], deteriorated: ['▼', 'deteriorated'], 'no change': ['▶', 'nochange'], new: ['★', 'new'], dropped: ['○', 'dropped'] };
+  const dir = v => { const s = String(v || '').trim().toLowerCase(); if (/^\+|beat|above|raise/.test(s)) return 'up'; if (/^[-−–]|miss|below|cut|lower/.test(s)) return 'dn'; return ''; };
+  function card(it) {
+    let h = `<article class="card${it.differ ? ' split' : ''}">
+      <div class="card-h"><span class="tk">${esc(it.ticker)}</span><span class="co">${esc(it.company)}</span>
+        <span class="meta"><b class="rdate">${fmtDay(it.date)}</b> · ${esc(it.quarter)}</span>
+        <span class="right">${window.__noteUI ? window.__noteUI("earn:" + String(it.ticker).toUpperCase() + "|" + it.date, it.ticker, (it.company || it.ticker) + " " + it.quarter) : ""}<span class="chip s-${it.tone}">${LABEL[it.tone]}</span>${it.labels.map(l => `<span class="chip out">${esc(l)}</span>`).join('')}${it.differ ? '<span class="chip a-split" title="One note reads positive and another negative">Notes disagree</span>' : ''}<span class="chip">${esc(it.sector)}</span></span></div>
+      <div class="col">`;
+    h += `<div class="col-h">${it.headline ? `<p class="headline" style="flex:1;min-width:0">${at(it.headline)}</p>` : ''}<span class="chips" style="margin-left:auto">${it.links.map(l => String(l.url).startsWith('http') ? `<a href="${esc(l.url)}" target="_blank" rel="noopener">${l.label} ↗</a>` : `<span class="chip out" title="Built tonight; not yet published to Notion">Not yet in Notion</span>`).join('')}</span></div>`;
+    if (window.__valLine) h += window.__valLine(it.ticker, false);
+    if (it.sources.length) h += `<div class="srcl"><span>Sources</span>${it.sources.map(esc).join(' · ')}</div>`;
+    h += `<div class="mg"><div>`;
+    if (it.summary.length) h += `<ul class="b">${it.summary.map(s => `<li>${at(s)}</li>`).join('')}</ul>`;
+    if (it.reaction) h += `<div class="muted" style="font-size:12.5px">Stock reaction: <span class="mono">${esc(it.reaction)}</span></div>`;
+    h += `</div><div>`;
+    if (it.whats_changing.length) h += `<details open><summary>What's changing</summary><ul class="b">${it.whats_changing.map(s => `<li>${at(s)}</li>`).join('')}</ul></details>`;
+    if (it.numbers.length) h += `<details><summary>Numbers vs Street</summary><div class="tbl-wrap"><table><thead><tr><th>Metric</th><th class="n">Actual</th><th class="n">Street</th><th class="n">vs St</th><th>Note</th></tr></thead><tbody>` +
+      it.numbers.map(n => `<tr><td>${esc(n.metric)}</td><td class="n">${esc(n.actual)}</td><td class="n">${esc(n.street)}</td><td class="n ${dir(n.vs_street)}">${esc(n.vs_street)}</td><td class="note">${esc(n.note)}</td></tr>`).join('') + `</tbody></table></div></details>`;
+    if (it.tenets.length) h += `<details><summary>Thesis tenets</summary><div class="tenets">${it.tenets.map(t => { const k = TEN[String(t.status || '').toLowerCase()] || ['·', '']; return `<div><span class="g ${k[1]}" title="${esc(t.status)}">${k[0]}</span><span>${esc(t.tenet)}</span></div>`; }).join('')}</div></details>`;
+    if (it.questions.length) h += `<details><summary>Key questions</summary><ul class="b">${it.questions.map(s => `<li>${esc(s)}</li>`).join('')}</ul></details>`;
+    h += `</div></div>`;
+    { const sc = window.__qrFind ? window.__qrFind(it.ticker) : null;
+      h += `<details class="fr qr-det" data-qrt="${esc(it.ticker)}"><summary>Quarterly review · live Visible Alpha${sc ? ` · <a href="#stocks/${encodeURIComponent(sc.key)}/qr" onclick="event.stopPropagation()">open on Stocks →</a>` : ''}</summary><div class="qr"></div></details>`; }
+    const FULL = D.full || {};
+    it.links.forEach(l => {
+      const f = FULL[String(l.url).split('?')[0]];
+      if (!f) return;
+      h += `<details class="fr"><summary>Full review${it.links.length > 1 ? ' (' + esc(l.label) + ')' : ''} · open sections below</summary><div class="fr-body">${f.sections.map((s, i) =>
+        `<details class="fr-sec"${i === 0 && !s.subs ? ' open' : ''}><summary>${s.title}</summary>${s.subs ? `<div class="fr-body">${s.subs.map(u => `<details class="fr-sec fr-sub"><summary>${u.title}</summary><div class="fr-html">${u.html}</div></details>`).join('')}</div>` : `<div class="fr-html">${s.html}</div>`}</details>`).join('')}</div></details>`;
+    });
+    return h + `</div></article>`;
+  }
+  function render() {
+    try { localStorage.setItem('em-filters2', JSON.stringify({ sector: st.sector, tone: st.tone, sort: st.sort })); } catch (e) {}
+    const list = items.filter(pass);
+    const cmpD = (a, b) => (b.date || '').localeCompare(a.date || '') || a.ticker.localeCompare(b.ticker);
+    if (st.sort === 'old') list.sort((a, b) => -cmpD(a, b));
+    else if (st.sort === 'co') list.sort((a, b) => String(a.company || a.ticker).localeCompare(String(b.company || b.ticker)));
+    else if (st.sort === 'pos') list.sort((a, b) => (b.score ?? -9) - (a.score ?? -9) || cmpD(a, b));
+    else if (st.sort === 'neg') list.sort((a, b) => (a.score ?? 9) - (b.score ?? 9) || cmpD(a, b));
+    else list.sort(cmpD);
+    const total = list.length; if (G.n && list.length > G.n) list.length = G.n;
+    document.getElementById('count').textContent = (total > list.length ? 'showing ' + list.length + ' of ' + total : list.length + ' of ' + items.length) + ' prints';
+    if (st.sort === 'co' || st.sort === 'pos' || st.sort === 'neg') {
+      document.getElementById('feed').innerHTML = list.length ? list.map(card).join('') : '<div class="nores">No prints match these filters. Clear the search or widen the dates.</div>';
+      return;
+    }
+    const byDay = new Map();
+    list.forEach(it => { if (!byDay.has(it.date)) byDay.set(it.date, []); byDay.get(it.date).push(it); });
+    document.getElementById('feed').innerHTML = list.length ? [...byDay].map(([d, arr]) =>
+      `<section class="day"><div class="day-h"><h2>${fmtDay(d)}</h2><span class="muted">${arr.length} print${arr.length > 1 ? 's' : ''}</span></div>${arr.map(card).join('')}</section>`).join('')
+      : '<div class="nores">No prints match these filters. Clear the search or pick another tone.</div>';
+  }
+  setTimeout(render, 0);
+  window.__earnRender = () => { renderAssess(); render(); };
+  // mount the live Quarterly Review when its toggle is first opened (same table and saved rows as the Stocks tab)
+  document.getElementById('feed').addEventListener('toggle', e => {
+    const d = e.target; if (!d.classList || !d.classList.contains('qr-det') || !d.open || !window.__qrMount) return;
+    const tkr = d.dataset.qrt, sc = window.__qrFind && window.__qrFind(tkr), it = items.find(x => x.ticker === tkr) || {};
+    window.__qrMount(d.querySelector('.qr'), sc || { t: tkr, bbg: tkr + ' US', name: it.company || tkr });
+  }, true);
+  // ---- reported per the calendar, but no earnings review stored yet ----
+  (function pending() {
+    const el = document.getElementById('pending'), up = ((D.prep || {}).upcoming) || [];
+    const today = new Date().toISOString().slice(0, 10), now = new Date();
+    const etH = +new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', hourCycle: 'h23' }).format(now);
+    const reported = u => u.date < today || (u.date === today && (String(u.time || '').toUpperCase() === 'BMO' || (String(u.time || '').toUpperCase() === 'AMC' && etH >= 17)));
+    const has = u => items.some(it => String(it.ticker).toUpperCase() === String(u.ticker).toUpperCase() && (it.date || '') >= u.date);
+    const xs = up.filter(u => u.date && reported(u) && !has(u) && (Date.parse(today) - Date.parse(u.date)) / 864e5 <= 21).sort((a, b) => b.date.localeCompare(a.date) || String(a.ticker).localeCompare(String(b.ticker)));
+    if (!xs.length) return;
+    el.hidden = false;
+    el.innerHTML = `<div class="panel-h"><h2>Reported, review not run yet</h2><span class="muted">${xs.length} · from the FactSet calendar for your coverage</span></div>
+      <p class="sub" style="margin:0 0 8px">These companies have reported but no earnings review is stored for the print. Reviews appear here once the earnings-review skill runs for them.</p>
+      <div class="chips" style="display:flex;flex-wrap:wrap;gap:6px">${xs.map(u => `<span class="chip out" title="${esc(u.company || '')} · ${esc(u.date_status || '')}"><b>${esc(u.ticker)}</b> ${esc(u.company && u.company !== u.ticker ? u.company : '')} · ${fmtDay(u.date)}${u.time ? ' ' + esc(u.time) : ''}${u.tier ? ' · T' + esc(u.tier) : ''}</span>`).join('')}</div>`;
+  })();
+  document.querySelectorAll('#qtr button').forEach(b => b.addEventListener('click', () => {
+    curQ = b.dataset.v; document.querySelectorAll('#qtr button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    st.co = ''; document.getElementById('co').value = ''; renderSummary(); renderAssess(); render(); }));
+})();
+</script>
+<script>/*__EXTRA_JS__*/</script>
