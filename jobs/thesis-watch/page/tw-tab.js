@@ -1,6 +1,6 @@
 /* Thesis watch v1 (Bobby, 2026-12-12): every thesis claim (meta_thesis tenet) tied to a number we can check, with a
    green and a red threshold, the latest reading, when it last changed state, and the kill criteria for the position.
-   Reads the database collection thesis_watch (one document per Stocks key), written by the thesis-watch skill.
+   Reads the database collection tw_claims (one document per Stocks key), written by the thesis-watch skill.
    Shows as a "Thesis watch" sub-tab on each Stocks page (#stocks/<key>/tw), with the board of all watched names below.
    Loaded by li/li-tab.js. Read-only. */
 (function () {
@@ -120,7 +120,7 @@
     if (!testDb && !(window.claude && typeof window.claude.use === 'function')) { S.ready = true; S.err = 'The database is not available here.'; paint(); return; }
     (testDb ? Promise.resolve(testDb) : window.claude.use('db')).then(db => {
       if (!db) { S.ready = true; S.err = 'The database is not available here.'; paint(); return; }
-      db.collection('thesis_watch').onSnapshot(snap => { S.docs = {}; snap.docs.forEach(d => { if (!String(d.id).startsWith('_')) S.docs[d.id] = plain(d.data()); }); S.ready = true; paint(); },
+      db.collection('tw_claims').onSnapshot(snap => { S.docs = {}; snap.docs.forEach(d => { if (!String(d.id).startsWith('_')) S.docs[d.id] = plain(d.data()); }); S.ready = true; paint(); },
         e => { S.ready = true; S.err = 'Thesis watch could not load: ' + (e && e.message || e); paint(); });
     }).catch(e => { S.ready = true; S.err = 'Thesis watch could not load: ' + (e && e.message || e); paint(); });
   }

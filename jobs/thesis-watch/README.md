@@ -12,7 +12,7 @@ Each thesis claim (the META thesis-owner tenets, plus key variables from a deep 
 | `page/tw-tab.js` | The page code, published as `li/tw-tab.js`. It is loaded by `li/li-tab.js` and adds a "Thesis watch" sub-tab on each Stocks page (`#stocks/<key>/tw`), with a board of all watched names |
 
 ## Data
-Tech Daily database collection `thesis_watch`, one document per Stocks key. The skill writes it; the page reads it live.
+Tech Daily database collection `tw_claims`, one document per Stocks key. The skill writes it; the page reads it live.
 
 ## Schedule
 The scheduled task "Thesis watch check" runs weekdays at 07:47 ET in a fresh cloud session. It:

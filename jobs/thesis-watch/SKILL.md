@@ -1,6 +1,6 @@
 ---
 name: thesis-watch
-description: Thesis watch for Bobby Ashkenazi (SRS). Ties every thesis claim (the META thesis-owner tenets, plus key variables from a deep dive) to one number we can check, with a green and a red threshold, a data source, a check cadence and kill criteria for the position; checks them, records the reading and its history in the Tech Daily thesis_watch collection (the "Thesis watch" sub-tab on each Stocks page), and messages Bobby on Slack only when a claim changes state or a kill criterion trips. Use when Bobby says thesis watch, watch my theses, set up tripwires, kill criteria, is the thesis on track, run thesis watch on X, seed thesis watch, or for the scheduled weekday check; also called by initiation-optimized and meta-thesis-owner after a thesis changes.
+description: Thesis watch for Bobby Ashkenazi (SRS). Ties every thesis claim (the META thesis-owner tenets, plus key variables from a deep dive) to one number we can check, with a green and a red threshold, a data source, a check cadence and kill criteria for the position; checks them, records the reading and its history in the Tech Daily tw_claims collection (the "Thesis watch" sub-tab on each Stocks page), and messages Bobby on Slack only when a claim changes state or a kill criterion trips. Use when Bobby says thesis watch, watch my theses, set up tripwires, kill criteria, is the thesis on track, run thesis watch on X, seed thesis watch, or for the scheduled weekday check; also called by initiation-optimized and meta-thesis-owner after a thesis changes.
 user-invocable: true
 argument-hint: "[check|seed] [tickers|portfolio]"
 ---
@@ -14,7 +14,7 @@ not only by the next document. It never changes conviction itself; it hands stat
 ## Where things live
 
 - **Store:** Tech Daily (`https://claude.ai/artifact/4WAMJK6NEWt1dqETwd2Zcc`, slug `1c5dbf57-f845-4522-a1af-9ad046ecd7b9`)
-  database collection `thesis_watch`, one document per Stocks key (`TSM`, `000660-KS`, `3037-TT`), written with the
+  database collection `tw_claims` (not `thesis_watch`, which holds another skill's datapoint items: never write there), one document per Stocks key (`TSM`, `000660-KS`, `3037-TT`), written with the
   claude-artifacts `db_get` / `db_write` tools (always pass `ifVersion` for an existing document). The page shows it as
   "Thesis watch" on each Stocks page (`#stocks/<KEY>/tw`), with a board of all watched names; page code
   `li/tw-tab.js` (repo `jobs/thesis-watch/page/`). Never republish the page to update data.
@@ -22,7 +22,7 @@ not only by the next document. It never changes conviction itself; it hands stat
   key variables (`stock_deep/<KEY>` tab `init`), and the data sources below.
 - **Universe:** the portfolio = the documents in `meta_thesis`. Other names only when Bobby asks or a deep dive seeds them.
 
-## Document shape (`thesis_watch/<KEY>`)
+## Document shape (`tw_claims/<KEY>`)
 
 ```json
 {"company": "TSMC", "bbg": "2330 TT", "stance": "Long · conviction 8/10 (META thesis owner, YYYY-MM-DD)",
@@ -39,7 +39,7 @@ not only by the next document. It never changes conviction itself; it hands stat
  "gaps": ["Tenet N (...): why no number yet, and what would be one"]}
 ```
 
-`history` keeps the last 24 readings. Keys starting `_` are reserved (`thesis_watch/_config` holds Bobby's Slack user id).
+`history` keeps the last 24 readings. Keys starting `_` are reserved (`tw_claims/_config` holds Bobby's Slack user id).
 
 ## Status rule
 
@@ -68,7 +68,7 @@ Report the seeded claims, thresholds and gaps to Bobby for confirmation; thresho
 
 ## Check (mode `check`, default; scheduled weekdays 07:40 ET)
 
-1. `db_list` `thesis_watch` (as_file) and `meta_thesis`. Skip claims whose `next_check` is in the future unless the
+1. `db_list` `tw_claims` (as_file) and `meta_thesis`. Skip claims whose `next_check` is in the future unless the
    source has published since (`latest.d` older than the source's newest period).
 2. Pull the readings (sources below), one batch per source, aggregated in SQL; save raw pulls under
    `<scratchpad>/thesis-watch/<date>/`.
@@ -76,7 +76,7 @@ Report the seeded claims, thresholds and gaps to Bobby for confirmation; thresho
    `prev_status`, `changed` (today when status changed), `next_check`, `why`. Re-test kill criteria.
 4. Write each changed document with `db_write` `set` and its `ifVersion` (re-read and retry once on a version refusal).
 5. **Alerts, only on a state change or a tripped kill criterion:**
-   - Slack DM to Bobby (`slack_send_message` to the user id in `thesis_watch/_config`; if missing, find him with
+   - Slack DM to Bobby (`slack_send_message` to the user id in `tw_claims/_config`; if missing, find him with
      `slack_search_users` and store it). One message per run, not per claim:
      `⚡ Thesis watch YYYY-MM-DD` then one line per change: `🔴 TSM · Tenet 1 (AI demand CAGR): TSMC rev 3mma y/y +12.0% (Nov-26) crossed red +15% (was 🟢 +24.0%) · source` and a link to `#stocks/<KEY>/tw`.
    - A META task for the thesis owner, through the meta-manager contracts (`references/meta-contracts.md` of
