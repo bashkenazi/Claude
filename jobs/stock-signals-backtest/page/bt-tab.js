@@ -47,6 +47,21 @@
     S.loading = false; S.hosts.forEach(h => { try { h(); } catch (e) {} });
   }
   function tip() { let t = document.getElementById('bt-tip'); if (!t) { t = document.createElement('div'); t.id = 'bt-tip'; t.className = 'bt-tip'; document.body.appendChild(t); } return t; }
+  /* click-to-sort for static tables (past trend runs): sorts rows in place by the cell's number, else its text */
+  function wireDomSort(el) {
+    el.querySelectorAll('table.bt-rs').forEach(tb => tb.querySelectorAll('thead th').forEach((th, i) => {
+      th.style.cursor = 'pointer'; th.title = 'Click to sort';
+      th.addEventListener('click', () => {
+        const d = th.dataset.dir === '-1' ? 1 : -1; tb.querySelectorAll('thead th').forEach(x => { delete x.dataset.dir; x.textContent = x.textContent.replace(/ [▲▼]$/, ''); });
+        th.dataset.dir = d; th.textContent += d > 0 ? ' ▲' : ' ▼';
+        const num = t => { const m = String(t).replace(/[−–]/g, '-').replace(/,/g, '').match(/-?\+?\d+(\.\d+)?/); return m ? parseFloat(m[0]) : null; };
+        const body = tb.tBodies[0], rows = [...body.rows];
+        rows.sort((a, b) => { const x = a.cells[i].innerText, y = b.cells[i].innerText, nx = i ? num(x) : null, ny = i ? num(y) : null;
+          if (nx != null && ny != null) return (nx - ny) * d; if (nx == null && ny != null) return 1; if (ny == null && nx != null) return -1; return x.localeCompare(y) * d; });
+        rows.forEach(r => body.appendChild(r));
+      });
+    }));
+  }
   function wireTips(el) {
     const t = tip();
     el.querySelectorAll('[data-t]').forEach(x => {
@@ -102,7 +117,7 @@
   function runTable(doc, dir) {
     const a = (doc.runs || []).filter(r => r.dir === dir).slice().reverse(); if (!a.length) return '<p class="sub">None of 13+ weeks.</p>';
     const up = dir === 'up';
-    return `<div class="bt-scroll" style="max-height:40vh"><table class="li-tbl"><thead><tr><th>Run</th><th>Weeks</th><th>${up ? 'Top' : 'Bottom'} (week)</th><th>Weeks to ${up ? 'top' : 'bottom'}</th><th>Move start → ${up ? 'top' : 'bottom'}</th><th>Stretch at ${up ? 'top' : 'bottom'} (vs 40-wk avg)</th><th>${up ? 'Max' : 'Min'} stretch</th><th>RSI at turn / ${up ? 'max' : 'min'} RSI</th><th>RSI extreme led price by (wks)</th><th>Revenue revision at turn (13 wks)</th><th>Revisions led price by (wks)</th><th>Fwd P/E z at turn</th><th>Next 26 wks after the turn</th></tr></thead><tbody>${a.map(r => `<tr class="dp" data-dp="1">
+    return `<div class="bt-scroll" style="max-height:40vh"><table class="li-tbl bt-rs"><thead><tr><th>Run</th><th>Weeks</th><th>${up ? 'Top' : 'Bottom'} (week)</th><th>Weeks to ${up ? 'top' : 'bottom'}</th><th>Move start → ${up ? 'top' : 'bottom'}</th><th>Stretch at ${up ? 'top' : 'bottom'} (vs 40-wk avg)</th><th>${up ? 'Max' : 'Min'} stretch</th><th>RSI at turn / ${up ? 'max' : 'min'} RSI</th><th>RSI extreme led price by (wks)</th><th>Revenue revision at turn (13 wks)</th><th>Revisions led price by (wks)</th><th>Fwd P/E z at turn</th><th>Next 26 wks after the turn</th></tr></thead><tbody>${a.map(r => `<tr class="dp" data-dp="1">
       <td>${dots(r.open ? 0 : up ? -1 : 1)} ${esc(r.start)} → ${r.open ? '<b>still running</b>' : esc(r.end)}</td><td class="n">${esc(r.weeks)}</td><td>${esc(r.turn)} <span class="li-meta">@ ${nf(r.px_turn)}</span></td><td class="n">${esc(r.wk_to_turn)}</td>
       <td class="n ${sg(r.move)}">${pc(r.move, 0)}</td><td class="n ${sg(r.ext_turn)}">${pc(r.ext_turn, 0)}</td><td class="n">${pc(r.ext_max, 0)}</td><td class="n">${nf(r.rsi_turn, 0)} / ${nf(r.rsi_ext, 0)}</td>
       <td class="n">${r.rsi_lead == null ? 'n/a' : esc(r.rsi_lead)}</td><td class="n ${sg(r.rr_turn)}">${pc(r.rr_turn)}</td><td class="n">${r.rr_lead == null ? 'n/a' : esc(r.rr_lead)}</td><td class="n">${nf(r.pz_turn)}</td>
@@ -157,7 +172,7 @@
       if (!doc) { el.innerHTML = `<section class="panel"><p class="sub">No stock-signal backtest for ${esc(key)} (no Visible Alpha price history mapped).</p></section>`; return; }
       el.innerHTML = stockHtml(doc);
       el.querySelectorAll('[data-bts]').forEach(th => th.addEventListener('click', () => { const k = th.dataset.bts; S.ssort = [k, S.ssort && S.ssort[0] === k ? -S.ssort[1] : -1]; paint(); }));
-      wireTips(el);
+      wireTips(el); wireDomSort(el);
     };
     S.hosts.add(paint); paint(); load();
   };
