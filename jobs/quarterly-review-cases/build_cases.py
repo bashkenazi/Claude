@@ -69,6 +69,8 @@ out['meta'] = {'analyst': meta.get('analyst', 'Poojan'), 'file': meta.get('file'
 out['price'] = {'v': meta.get('price'), 'd': meta.get('price_date', ''), 'src': meta.get('price_src', 'model')}
 out['val_default'] = meta.get('val_default') or {'base': {'m': 'pe', 'y': 'FY27', 'x': 7, 'bk': 'total'}, 'down': {'m': 'pb', 'y': 'FY27', 'x': 1.2, 'bk': 'total'}}
 out['flags'] = meta.get('flags', [])
+# optional 4th argument: a JSON file of company data the model lacks (e.g. FactSet buybacks), stored as out['ext']
+out['ext'] = json.load(open(sys.argv[4])) if len(sys.argv) > 4 else {}
 json.dump({'live': out['live'], 'summary': out['summary'], 'summary_years': out['summary_years'], 'q': out['q']}, open(sys.argv[2].replace('.json', '.check.json'), 'w'), default=str)
 for k in ('chosen', 'live', 'live_fy'): out.pop(k, None)   # page does not need the saved-case copies
 # reported quarters: the model still tags the latest reported quarter E; history columns are reported, so label them A
