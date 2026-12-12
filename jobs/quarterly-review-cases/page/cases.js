@@ -40,6 +40,9 @@ const G = k => (r, P) => gr(r[k], P.prev && P.prev[k]);
 const YY = k => (r, P) => gr(r[k], P.ya && P.ya[k]);
 const QQ = k => (r, P) => P.q ? gr(r[k], P.prev && P.prev[k]) : null;
 const F = k => r => r[k];
+// a growth driver as two rows: y/y (edit a year here) and q/q (edit a quarter here)
+const SHR = (lab, k) => ({ l: lab + ', % of revenue', v: r => dv(r[k], r.rev), u: 'p', c: 'sub' });
+const GR = (lab, k, ed) => [{ l: lab + ' y/y', v: YY(k), u: 'p', ed, edOn: 'fy', c: 'sub' }, { l: lab + ' q/q', v: QQ(k), u: 'p', ed, edOn: 'q', c: 'sub' }];
 const wavg = (qs, pk, bk) => { let n = 0, d = 0; for (const x of qs) { if (!fin(x[pk]) || !fin(x[bk])) return null; n += x[pk] * x[bk]; d += x[bk]; } return d ? n / d : null; };
 
 // ---------- company profiles ----------
@@ -49,7 +52,7 @@ const wavg = (qs, pk, bk) => { let n = 0, d = 0; for (const x of qs) { if (!fin(
 const PROF = {};
 PROF['000660_KS'] = {
   unit: 'KRW bn', cur: '₩', big: ['₩', 'tn'], ps: 1000, shM: 1000, psd: 0, valYears: ['FY27', 'FY28', 'FY29'],
-  growthNote: 'Growth rows are q/q in the quarterly table and y/y in the annual table.',
+  growthNote: 'Each growth driver has a y/y row (change a year there) and a q/q row (change a quarter there).',
   DRV: {
     hbm_bits_g: { t: 'pct', lv: 'hbm_bits', g: 1 }, hbm_px_g: { t: 'pct', lv: 'hbm_px', g: 1 }, hbm_margin: { t: 'pct', lv: 'hbm_m' },
     ddr_bits_g: { t: 'pct', lv: 'ddr_bits', g: 1 }, ddr_px_g: { t: 'pct', lv: 'ddr_px', g: 1 }, ddr_cost_g: { t: 'pct', lv: 'ddr_cpb', g: 1 },
@@ -59,30 +62,30 @@ PROF['000660_KS'] = {
   FIXED: ['hbm_bits_g', 'ddr_cost_g', 'nand_cost_g', 'fx', 'tax', 'bb_pct', 'price'],
   ROWS: [
     { g: 'Currency' }, { l: 'KRW per US$', v: F('fx'), u: 'fx', ed: 'fx' },
-    { g: 'HBM' }, { l: 'HBM bits (m Gb)', v: F('hbm_bits'), u: 'm' }, { l: 'Bits growth', v: G('hbm_bits'), u: 'p', ed: 'hbm_bits_g', c: 'sub' },
-    { l: 'HBM ASP (US$/Gb)', v: F('hbm_px'), u: 'usd' }, { l: 'ASP growth', v: G('hbm_px'), u: 'p', ed: 'hbm_px_g', c: 'sub' },
-    { l: 'HBM revenue', v: F('hbm_rev'), u: 'bn', cons: 'hbm_rev' }, { l: 'HBM operating margin', v: F('hbm_m'), u: 'p', ed: 'hbm_margin' }, { l: 'HBM operating profit', v: F('hbm_op'), u: 'bn' },
-    { g: 'Conventional DRAM' }, { l: 'Bits (m Gb)', v: F('ddr_bits'), u: 'm' }, { l: 'Bits growth', v: G('ddr_bits'), u: 'p', ed: 'ddr_bits_g', c: 'sub' },
-    { l: 'ASP (US$/Gb)', v: F('ddr_px'), u: 'usd' }, { l: 'ASP growth', v: G('ddr_px'), u: 'p', ed: 'ddr_px_g', c: 'sub' },
-    { l: 'Cost per bit (US$/Gb)', v: F('ddr_cpb'), u: 'usd' }, { l: 'Cost per bit growth', v: G('ddr_cpb'), u: 'p', ed: 'ddr_cost_g', c: 'sub' },
-    { l: 'Conventional DRAM revenue', v: F('ddr_rev'), u: 'bn' }, { l: 'Conventional DRAM operating profit', v: F('ddr_op'), u: 'bn' }, { l: 'Operating margin', v: F('ddr_m'), u: 'p', c: 'sub' },
-    { g: 'Total DRAM (HBM + conventional)' }, { l: 'Bits (m Gb)', v: F('dram_bits'), u: 'm', cons: 'dram_bits' }, { l: 'Bits growth', v: G('dram_bits'), u: 'p', c: 'sub' },
-    { l: 'ASP (US$/Gb)', v: F('dram_px'), u: 'usd', cons: 'dram_px' }, { l: 'ASP growth', v: G('dram_px'), u: 'p', c: 'sub' },
-    { l: 'DRAM revenue', v: F('dram_rev'), u: 'bn', cons: 'dram_rev', c: 'tot' }, { l: 'HBM share of DRAM revenue', v: F('hbm_sh'), u: 'p', c: 'sub' },
+    { g: 'HBM' }, { l: 'HBM bits (m Gb)', v: F('hbm_bits'), u: 'm' }, ...GR('Bits', 'hbm_bits', 'hbm_bits_g'),
+    { l: 'HBM ASP (US$/Gb)', v: F('hbm_px'), u: 'usd' }, ...GR('ASP', 'hbm_px', 'hbm_px_g'),
+    { l: 'HBM revenue', v: F('hbm_rev'), u: 'bn', cons: 'hbm_rev' }, SHR('HBM', 'hbm_rev'), { l: 'HBM operating margin', v: F('hbm_m'), u: 'p', ed: 'hbm_margin' }, { l: 'HBM operating profit', v: F('hbm_op'), u: 'bn' },
+    { g: 'Conventional DRAM' }, { l: 'Bits (m Gb)', v: F('ddr_bits'), u: 'm' }, ...GR('Bits', 'ddr_bits', 'ddr_bits_g'),
+    { l: 'ASP (US$/Gb)', v: F('ddr_px'), u: 'usd' }, ...GR('ASP', 'ddr_px', 'ddr_px_g'),
+    { l: 'Cost per bit (US$/Gb)', v: F('ddr_cpb'), u: 'usd' }, ...GR('Cost per bit', 'ddr_cpb', 'ddr_cost_g'),
+    { l: 'Conventional DRAM revenue', v: F('ddr_rev'), u: 'bn' }, SHR('Conventional DRAM', 'ddr_rev'), { l: 'Conventional DRAM operating profit', v: F('ddr_op'), u: 'bn' }, { l: 'Operating margin', v: F('ddr_m'), u: 'p', c: 'sub' },
+    { g: 'Total DRAM (HBM + conventional)' }, { l: 'Bits (m Gb)', v: F('dram_bits'), u: 'm', cons: 'dram_bits' }, { l: 'Bits y/y', v: YY('dram_bits'), u: 'p', c: 'sub' }, { l: 'Bits q/q', v: QQ('dram_bits'), u: 'p', c: 'sub' },
+    { l: 'ASP (US$/Gb)', v: F('dram_px'), u: 'usd', cons: 'dram_px' }, { l: 'ASP y/y', v: YY('dram_px'), u: 'p', c: 'sub' }, { l: 'ASP q/q', v: QQ('dram_px'), u: 'p', c: 'sub' },
+    { l: 'DRAM revenue', v: F('dram_rev'), u: 'bn', cons: 'dram_rev', c: 'tot' }, SHR('DRAM', 'dram_rev'), { l: 'HBM share of DRAM revenue', v: F('hbm_sh'), u: 'p', c: 'sub' },
     { l: 'DRAM operating profit', v: F('dram_op'), u: 'bn', c: 'tot' }, { l: 'DRAM operating margin', v: F('dram_m'), u: 'p', c: 'sub' },
-    { g: 'NAND' }, { l: 'Bits (m GB)', v: F('nand_bits'), u: 'm' }, { l: 'Bits growth', v: G('nand_bits'), u: 'p', ed: 'nand_bits_g', c: 'sub' },
-    { l: 'ASP (US$/GB)', v: F('nand_px'), u: 'usd' }, { l: 'ASP growth', v: G('nand_px'), u: 'p', ed: 'nand_px_g', c: 'sub' },
-    { l: 'Cost per bit (US$/GB)', v: F('nand_cpb'), u: 'usd' }, { l: 'Cost per bit growth', v: G('nand_cpb'), u: 'p', ed: 'nand_cost_g', c: 'sub' },
-    { l: 'NAND revenue', v: F('nand_rev'), u: 'bn', cons: 'nand_rev', c: 'tot' }, { l: 'NAND operating profit', v: F('nand_op'), u: 'bn', c: 'tot' }, { l: 'NAND operating margin', v: F('nand_m'), u: 'p', c: 'sub' },
-    { g: 'Income statement' }, { l: 'Other revenue', v: F('other_rev'), u: 'bn' }, { l: 'Total revenue', v: F('rev'), u: 'bn', cons: 'rev', c: 'tot' },
-    { l: 'y/y', v: YY('rev'), u: 'p', c: 'sub' }, { l: 'q/q', v: QQ('rev'), u: 'p', c: 'sub' },
+    { g: 'NAND' }, { l: 'Bits (m GB)', v: F('nand_bits'), u: 'm' }, ...GR('Bits', 'nand_bits', 'nand_bits_g'),
+    { l: 'ASP (US$/GB)', v: F('nand_px'), u: 'usd' }, ...GR('ASP', 'nand_px', 'nand_px_g'),
+    { l: 'Cost per bit (US$/GB)', v: F('nand_cpb'), u: 'usd' }, ...GR('Cost per bit', 'nand_cpb', 'nand_cost_g'),
+    { l: 'NAND revenue', v: F('nand_rev'), u: 'bn', cons: 'nand_rev', c: 'tot' }, SHR('NAND', 'nand_rev'), { l: 'NAND operating profit', v: F('nand_op'), u: 'bn', c: 'tot' }, { l: 'NAND operating margin', v: F('nand_m'), u: 'p', c: 'sub' },
+    { g: 'Income statement' }, { l: 'Other revenue', v: F('other_rev'), u: 'bn' }, SHR('Other', 'other_rev'), { l: 'Total revenue', v: F('rev'), u: 'bn', cons: 'rev', c: 'tot' },
+    { l: 'Revenue y/y', v: YY('rev'), u: 'p', c: 'sub' }, { l: 'Revenue q/q', v: QQ('rev'), u: 'p', c: 'sub' },
     { l: 'Gross profit', v: F('gp'), u: 'bn' }, { l: 'Gross margin', v: F('gm'), u: 'p', cons: 'gm', c: 'sub' },
-    { l: 'SG&A', v: F('sga'), u: 'bn' }, { l: 'SG&A growth', v: G('sga'), u: 'p', ed: 'sga_g', c: 'sub' }, { l: 'Other operating profit', v: F('other_op'), u: 'bn' },
+    { l: 'SG&A', v: F('sga'), u: 'bn' }, ...GR('SG&A', 'sga', 'sga_g'), { l: 'Other operating profit', v: F('other_op'), u: 'bn' },
     { l: 'Operating profit', v: F('op'), u: 'bn', cons: 'op', c: 'tot' }, { l: 'Operating margin', v: F('op_m'), u: 'p', cons: 'op_m', c: 'sub' },
     { l: 'Depreciation and amortization', v: F('da'), u: 'bn' }, { l: 'EBITDA', v: F('ebitda'), u: 'bn' },
     { l: 'Interest and other non-operating', v: F('nonop'), u: 'bn' }, { l: 'Pretax profit', v: F('ebt'), u: 'bn' },
     { l: 'Tax rate', v: F('tax_r'), u: 'p', ed: 'tax', c: 'sub' }, { l: 'Net income', v: F('ni'), u: 'bn' },
-    { l: 'Average diluted shares (m)', v: F('shares'), u: 'm1' }, { l: 'EPS (₩)', v: F('eps'), u: 'won', cons: 'eps', c: 'tot' }, { l: 'y/y', v: YY('eps'), u: 'p', c: 'sub' },
+    { l: 'Average diluted shares (m)', v: F('shares'), u: 'm1' }, { l: 'EPS (₩)', v: F('eps'), u: 'won', cons: 'eps', c: 'tot' }, { l: 'EPS y/y', v: YY('eps'), u: 'p', c: 'sub' },
     { g: 'Cash flow and capital return' }, { l: 'Operating cash flow', v: F('cfo'), u: 'bn', cons: 'cfo' }, { l: 'Operating cash flow, % of revenue', v: F('cfo_m'), u: 'p', ed: 'cfo_margin', c: 'sub' },
     { l: 'Capex', v: F('capex'), u: 'bn', cons: 'capex', c: 'tot' }, { l: 'Capex, % of revenue', v: F('capex_pct'), u: 'p', ed: 'capex_pct', c: 'sub' }, { l: 'Capex y/y', v: YY('capex'), u: 'p', c: 'sub' },
     { l: 'Free cash flow', v: F('fcf'), u: 'bn', cons: 'fcf' }, { l: 'FCF per share (₩)', v: F('fcfps'), u: 'won', cons: 'fcfps' },
@@ -138,7 +141,7 @@ PROF['000660_KS'] = {
 
 PROF.AMD = {
   unit: 'US$ m', cur: '$', big: ['$', 'bn'], ps: 1, shM: 1, psd: 2, valYears: ['FY27', 'FY28', 'FY29'],
-  growthNote: 'Segment growth rows are q/q in the quarterly table and y/y in the annual table; SG&A and R&D growth are y/y in both (the model grows them on the same quarter a year earlier).',
+  growthNote: 'Each segment growth driver has a y/y row (change a year there) and a q/q row (change a quarter there). SG&A and R&D are driven y/y.',
   DRV: {
     gpu_g: { t: 'pct', lv: 'gpu', g: 1 }, srv_g: { t: 'pct', lv: 'srv', g: 1 }, client_g: { t: 'pct', lv: 'client', g: 1 }, gaming_g: { t: 'pct', lv: 'gaming', g: 1 }, emb_g: { t: 'pct', lv: 'emb', g: 1 },
     gpu_gm: { t: 'pct', lv: 'gpu_gm' }, cpu_gm: { t: 'pct', lv: 'cpu_gm' }, client_gm: { t: 'pct', lv: 'client_gm' }, gaming_gm: { t: 'pct', lv: 'gaming_gm' }, emb_gm: { t: 'pct', lv: 'emb_gm' },
@@ -147,28 +150,28 @@ PROF.AMD = {
   FIXED: ['gpu_gm', 'cpu_gm', 'client_gm', 'gaming_gm', 'emb_gm', 'sbc_pct', 'pf_tax', 'bb_pct', 'price', 'dil'],
   ROWS: [
     { g: 'Revenue by segment' },
-    { l: 'Data center GPU (Instinct; model estimate)', v: F('gpu'), u: 'bn', cons: 'gpu' }, { l: 'Growth', v: G('gpu'), u: 'p', ed: 'gpu_g', c: 'sub' },
-    { l: 'Data center CPU and other (ex GPU)', v: F('srv'), u: 'bn', cons: 'srv' }, { l: 'Growth', v: G('srv'), u: 'p', ed: 'srv_g', c: 'sub' },
-    { l: 'Data Center', v: F('dc'), u: 'bn', cons: 'dc', c: 'tot' }, { l: 'y/y', v: YY('dc'), u: 'p', c: 'sub' },
-    { l: 'Client', v: F('client'), u: 'bn', cons: 'client' }, { l: 'Growth', v: G('client'), u: 'p', ed: 'client_g', c: 'sub' },
-    { l: 'Gaming', v: F('gaming'), u: 'bn', cons: 'gaming' }, { l: 'Growth', v: G('gaming'), u: 'p', ed: 'gaming_g', c: 'sub' },
-    { l: 'Embedded', v: F('emb'), u: 'bn', cons: 'emb' }, { l: 'Growth', v: G('emb'), u: 'p', ed: 'emb_g', c: 'sub' },
-    { l: 'Total revenue', v: F('rev'), u: 'bn', cons: 'rev', c: 'tot' }, { l: 'y/y', v: YY('rev'), u: 'p', c: 'sub' }, { l: 'q/q', v: QQ('rev'), u: 'p', c: 'sub' },
+    { l: 'Data center GPU (Instinct; model estimate)', v: F('gpu'), u: 'bn', cons: 'gpu' }, ...GR('GPU', 'gpu', 'gpu_g'), SHR('GPU', 'gpu'),
+    { l: 'Data center CPU and other (ex GPU)', v: F('srv'), u: 'bn', cons: 'srv' }, ...GR('DC CPU and other', 'srv', 'srv_g'), SHR('DC CPU and other', 'srv'),
+    { l: 'Data Center', v: F('dc'), u: 'bn', cons: 'dc', c: 'tot' }, { l: 'Data Center y/y', v: YY('dc'), u: 'p', c: 'sub' }, { l: 'Data Center q/q', v: QQ('dc'), u: 'p', c: 'sub' }, SHR('Data Center', 'dc'),
+    { l: 'Client', v: F('client'), u: 'bn', cons: 'client' }, ...GR('Client', 'client', 'client_g'), SHR('Client', 'client'),
+    { l: 'Gaming', v: F('gaming'), u: 'bn', cons: 'gaming' }, ...GR('Gaming', 'gaming', 'gaming_g'), SHR('Gaming', 'gaming'),
+    { l: 'Embedded', v: F('emb'), u: 'bn', cons: 'emb' }, ...GR('Embedded', 'emb', 'emb_g'), SHR('Embedded', 'emb'),
+    { l: 'Total revenue', v: F('rev'), u: 'bn', cons: 'rev', c: 'tot' }, { l: 'Revenue y/y', v: YY('rev'), u: 'p', c: 'sub' }, { l: 'Revenue q/q', v: QQ('rev'), u: 'p', c: 'sub' },
     { g: 'Gross margin (non-GAAP)' },
     { l: 'Data center GPU gross margin', v: F('gpu_gm'), u: 'p', ed: 'gpu_gm' }, { l: 'Data center CPU gross margin', v: F('cpu_gm'), u: 'p', ed: 'cpu_gm' },
     { l: 'Client gross margin', v: F('client_gm'), u: 'p', ed: 'client_gm' }, { l: 'Gaming gross margin', v: F('gaming_gm'), u: 'p', ed: 'gaming_gm' }, { l: 'Embedded gross margin', v: F('emb_gm'), u: 'p', ed: 'emb_gm' },
     { l: 'Gross margin from the segment mix', v: F('gm_mix'), u: 'p', c: 'sub' }, { l: 'Adjustment to the mix margin', v: F('gm_adj'), u: 'p', ed: 'gm_adj', c: 'sub' },
     { l: 'Gross profit', v: F('gp'), u: 'bn' }, { l: 'Gross margin', v: F('gm'), u: 'p', cons: 'gm', c: 'tot' },
     { g: 'Income statement (non-GAAP)' },
-    { l: 'SG&A (GAAP)', v: F('sga'), u: 'bn' }, { l: 'SG&A y/y', v: YY('sga'), u: 'p', ed: 'sga_g', c: 'sub' },
-    { l: 'R&D (GAAP)', v: F('rd'), u: 'bn' }, { l: 'R&D y/y', v: YY('rd'), u: 'p', ed: 'rd_g', c: 'sub' },
+    { l: 'SG&A (GAAP)', v: F('sga'), u: 'bn' }, { l: 'SG&A y/y (the model grows it on the same quarter a year earlier)', v: YY('sga'), u: 'p', ed: 'sga_g', c: 'sub' },
+    { l: 'R&D (GAAP)', v: F('rd'), u: 'bn' }, { l: 'R&D y/y (same basis)', v: YY('rd'), u: 'p', ed: 'rd_g', c: 'sub' },
     { l: 'Stock-based compensation', v: F('sbc'), u: 'bn' }, { l: 'SBC, % of SG&A + R&D', v: F('sbc_pct'), u: 'p', ed: 'sbc_pct', c: 'sub' },
     { l: 'Opex (non-GAAP)', v: F('opex_ng'), u: 'bn' }, { l: 'Opex, % of revenue', v: F('opex_pct'), u: 'p', c: 'sub' },
     { l: 'Operating profit (non-GAAP)', v: F('op'), u: 'bn', cons: 'op', c: 'tot' }, { l: 'Operating margin', v: F('op_m'), u: 'p', cons: 'op_m', c: 'sub' },
     { l: 'D&A (history incl. acquired-intangible amortization; forecast depreciation only, as in the model)', v: F('da'), u: 'bn' }, { l: 'EBITDA (non-GAAP op. profit + D&A)', v: F('ebitda'), u: 'bn' },
     { l: 'Interest in adj. net income (model subtracts interest income)', v: F('nonop'), u: 'bn' }, { l: 'Tax rate (non-GAAP)', v: F('pf_tax_r'), u: 'p', ed: 'pf_tax', c: 'sub' },
     { l: 'Net income (non-GAAP)', v: F('ni'), u: 'bn' }, { l: 'Average diluted shares (m)', v: F('shares'), u: 'm1' },
-    { l: 'EPS (non-GAAP, $)', v: F('eps'), u: 'ps', cons: 'eps', c: 'tot' }, { l: 'y/y', v: YY('eps'), u: 'p', c: 'sub' },
+    { l: 'EPS (non-GAAP, $)', v: F('eps'), u: 'ps', cons: 'eps', c: 'tot' }, { l: 'EPS y/y', v: YY('eps'), u: 'p', c: 'sub' },
     { l: 'Operating profit (GAAP)', v: F('op_rep'), u: 'bn' }, { l: 'Net income (GAAP)', v: F('ni_rep'), u: 'bn' }, { l: 'EPS (GAAP, $)', v: F('eps_rep'), u: 'ps' },
     { g: 'Cash flow and capital return' }, { l: 'Operating cash flow', v: F('cfo'), u: 'bn' }, { l: 'Operating cash flow, % of revenue', v: F('cfo_m'), u: 'p', c: 'sub' },
     { l: 'Gap to non-GAAP operating margin (pts)', v: F('cfo_gap'), u: 'p', ed: 'cfo_gap', c: 'sub' },
@@ -177,15 +180,16 @@ PROF.AMD = {
     { l: 'Share repurchases', v: F('buyback'), u: 'bn', c: 'tot' }, { l: 'Share repurchases, % of FCF', v: F('bb_pct'), u: 'p', ed: 'bb_pct', c: 'sub' },
     { l: 'Repurchase price ($)', v: F('bb_px'), u: 'ps', ed: 'price', c: 'sub' }, { l: 'Shares repurchased (m)', v: F('sh_bb'), u: 'm1', c: 'sub' },
     { l: 'Shares added from equity awards (m)', v: F('dil'), u: 'm1', ed: 'dil', c: 'sub' },
-    { g: 'Balance sheet and book value (period-end)' }, { l: 'Cash and short-term investments', v: F('cash'), u: 'bn' }, { l: 'Debt', v: r => fin(r.debt) ? -r.debt : null, u: 'bn' }, { l: 'Net cash', v: F('net_cash'), u: 'bn', c: 'tot' },
+    { g: 'Balance sheet (period-end)' }, { l: 'Cash and short-term investments', v: F('cash'), u: 'bn' }, { l: 'Debt', v: r => fin(r.debt) ? -r.debt : null, u: 'bn' }, { l: 'Net cash', v: F('net_cash'), u: 'bn', c: 'tot' },
     { l: 'Net PP&E', v: F('ppe'), u: 'bn' }, { l: 'Goodwill', v: F('gw'), u: 'bn' }, { l: 'Acquired intangibles', v: F('intang'), u: 'bn' }, { l: 'Net working capital', v: F('nwc'), u: 'bn' }, { l: 'Other assets less other liabilities', v: F('oth_net'), u: 'bn' },
-    { l: 'Book value, start of period', v: F('eq_open'), u: 'bn', c: 'sub' }, { l: '+ Net income (GAAP)', v: F('ni_rep'), u: 'bn', c: 'sub' }, { l: '+ Stock-based compensation', v: F('sbc'), u: 'bn', c: 'sub' },
+    { g: 'Book value' }, { l: 'Book value, start of period', v: F('eq_open'), u: 'bn', c: 'sub' }, { l: '+ Net income (GAAP)', v: F('ni_rep'), u: 'bn', c: 'sub' }, { l: '+ Stock-based compensation', v: F('sbc'), u: 'bn', c: 'sub' },
     { l: '− Share repurchases', v: r => fin(r.buyback) ? -r.buyback : null, u: 'bn', c: 'sub' }, { l: 'Other movements', v: F('bv_oth'), u: 'bn', c: 'sub' },
     { l: 'Book value (shareholders\' equity)', v: F('equity'), u: 'bn', c: 'tot' }, { l: 'Tangible book value (less goodwill and intangibles)', v: F('tbv'), u: 'bn' }, { l: 'Tangible book ex net cash', v: F('tbv_xc'), u: 'bn' },
     { l: 'Period-end diluted shares (m)', v: F('sh_ye'), u: 'm1' }, { l: 'Book value per share ($)', v: F('bvps'), u: 'ps', c: 'tot' },
     { l: 'Tangible book per share ($)', v: F('tbvps'), u: 'ps' }, { l: 'Tangible book ex net cash per share ($)', v: F('tbv_xcps'), u: 'ps' }, ROE('ni_rep')],
   SB: [['Revenue ($bn)', r => r.rev / 1000, 'rev', 1e3, 1], ['Data Center revenue ($bn)', r => r.dc / 1000, 'dc', 1e3, 1], ['Gross margin', r => r.gm, 'gm', null, 'p'], ['Operating margin (non-GAAP)', r => r.op_m, 'op_m', null, 'p'],
-    ['EPS (non-GAAP, $)', r => r.eps, 'eps', 1, 2], ['FCF per share ($)', r => r.fcfps, 'fcfps', 1, 2], ['Capex ($bn)', r => r.capex / 1000, null, 1e3, 2], ['Book value per share ($)', r => r.bvps, null, 1, 2], ['Net cash ($bn)', r => r.net_cash / 1000, null, 1e3, 1]],
+    ['EPS (non-GAAP, $)', r => r.eps, 'eps', 1, 2], ['FCF per share ($)', r => r.fcfps, 'fcfps', 1, 2], ['Capex ($bn)', r => r.capex / 1000, null, 1e3, 2], ['Net cash ($bn)', r => r.net_cash / 1000, null, 1e3, 1]],
+  hideDefault: { groups: ['Book value'], extras: /rpo|billing/i }, noPB: true,
   hist(r) { r.stub = false; },
   post: (q, D, i) => ({ dil: D.dil[i], debt: q.cur_debt + q.lt_debt }),
   derive(r) {
@@ -240,6 +244,7 @@ const CSS = `.qc{margin:0 0 14px}.qc h3{margin:14px 0 6px;font-size:14px}.qc .qc
 .qc .qc-t tr.tot td{font-weight:700}.qc .qc-t td.dr,.qc .qc-t td.dr input{color:#1d4ed8;font-weight:600}.qc .qc-t td.ch{background:var(--hl,#fff6c7)}
 .qc .qc-t td input.qc-c{width:100%;font:inherit;text-align:right;border:1px solid transparent;border-radius:3px;background:transparent;padding:0 2px;box-sizing:border-box}
 .qc .qc-t td input.qc-c:hover,.qc .qc-t td input.qc-c:focus{border-color:#1d4ed8;background:var(--surface)}
+.qc .qc-x{border:0;background:none;color:var(--muted,#888);cursor:pointer;font-size:12px;padding:0 4px;margin-left:4px;opacity:0;vertical-align:baseline}.qc .qc-t tr:hover .qc-x,.qc .qc-t tr.hid .qc-x{opacity:1}.qc .qc-t tr.hid td{opacity:.45;text-decoration:line-through}.qc .qc-t tr.hid td .qc-x{text-decoration:none}
 .qc .qc-t tr.pk td{background:var(--aim-est)}.qc .qc-t td.lt{text-align:left}
 .qc .qc-src{font-size:11.5px;color:var(--muted);margin:4px 0}.qc .qc-msg{font-size:12px;color:var(--warn)}.qc .qc-ok{font-size:12px;color:var(--pos)}
 .qc details{margin:6px 0}.qc summary{cursor:pointer;font-weight:600;font-size:13px}.qc .qc-flag{color:var(--warn)}.qc .qc-key{font-size:12px;margin:4px 0}.qc .qc-key b{color:#1d4ed8}.qc .qc-key i{background:var(--hl,#fff6c7);font-style:normal;padding:0 4px}
@@ -272,7 +277,9 @@ async function load(id) {
     if (DB) {
       try { const g = await DB.collection('qr_cases').doc(id).get(); s.doc = g && (g.exists === undefined || g.exists) && g.data ? (g.data() || null) : null; } catch (e) { s.msg = 'Saved cases did not load: ' + (e && e.message || e); }
       try { const g = await DB.collection('qr_model').doc(id).get(); s.qrDoc = g && (g.exists === undefined || g.exists) && g.data ? (g.data() || null) : null; } catch (e) { }
+      try { const g = await DB.collection('qr_view').doc(id).get(); const v = g && (g.exists === undefined || g.exists) && g.data ? g.data() : null; if (v && Array.isArray(v.hide)) s.hide = new Set(v.hide); } catch (e) { }
     }
+    if (!s.hide) s.hide = hideDefaults(s);
     s.work = normalize(s.doc, s.I);
     loadPx(s);
     return s;
@@ -416,57 +423,89 @@ function qCols(R, from, to) {
   return A.slice(i0, i1 + 1).map((r, n) => { const i = i0 + n; return { h: r.q, est: r.est, r, P: { prev: A[i - 1], ya: A[i - 4], q: true } }; });
 }
 function yCols(R, fys) { return fys.map(f => { const r = R.by[f], p = R.by[prevFy(f)]; return r ? { h: f + (r.est ? 'E' : 'A'), est: r.est, r, P: { prev: p, ya: p, q: false } } : null; }).filter(Boolean); }
+// stable keys for hiding: section + label (+ #n when a label repeats in a section)
+function rowKeys() {
+  if (PX.__keyed) return; let g = '', seen = {};
+  let par = null;   // a 'sub' row (growth, % of revenue, margin) belongs to the line above it: hiding the line hides it too
+  PX.ROWS.forEach(r => { if (r.g) { g = r.g; seen = {}; r.key = 'g|' + g; par = null; return; } const b = g + '|' + r.l; seen[b] = (seen[b] || 0) + 1; r.key = 'r|' + b + (seen[b] > 1 ? '#' + seen[b] : ''); if (r.c === 'sub') r.parent = par; else par = r.key; });
+  PX.__keyed = true;
+}
+// rows hidden by default for a company (until Bobby changes them): whole sections, and analyst-sheet lines matching a pattern
+function hideDefaults(s) {
+  rowKeys(); const d = PX.hideDefault || {}, out = new Set();
+  (d.groups || []).forEach(g => out.add('g|' + g));
+  if (d.extras && s.qrDoc) (qrExtrasList(s) || []).forEach(x => { if (d.extras.test(x.lab + ' ' + x.sec)) out.add(x.k); });
+  return out;
+}
+async function saveHide(s) {
+  if (!DB) return;
+  try { await DB.collection('qr_view').doc(s.id).set({ id: s.id, hide: [...s.hide], at: new Date().toISOString() }); } catch (e) { s.msg = 'Could not save the hidden rows: ' + (e && e.message || e); }
+}
 // the model rows for one case over the given columns; drivers are inputs (blue) when the case is one of mine
 function modelBody(s, ck, cols, tbl, extra) {
   const ed = MINE.includes(ck), ov = ed ? (s.work.ov[ck] || {}) : {}, seed = ed ? runSeed(s, ck) : null, n = cols.length + 1;
   const isCh = (k, c) => { const o = ov[k] || {}; return c.r.isFy ? s.I.q.some(q => fyOf(q) === c.r.fy && fin(o[q])) : fin(o[c.r.q]); };
-  let html = '', grp = '';
-  const flush = g => { (extra && extra[g] || []).forEach(x => { html += x; }); };
+  let html = '', grp = '', gHid = false;
+  const sh = !!s.showHid, H = s.hide;
+  const lab = (key, txt, hid) => `<td class="l">${esc(txt)}<button class="qc-x" data-hide="${esc(key)}" title="${hid ? 'Show this row again' : 'Hide this row (also left out of the PDF)'}">${hid ? '↺' : '×'}</button></td>`;
+  const flush = g => { if (gHid && !sh) return; (extra && extra[g] || []).forEach(x => { const hid = H.has(x.k) || gHid; if (hid && !sh) return;
+    html += `<tr class="qx${hid ? ' hid' : ''}">${lab(x.k, x.lab, H.has(x.k))}${x.vals.map(v => `<td class="tx">${esc(v)}</td>`).join('')}</tr>`; }); };
+  rowKeys();
   PX.ROWS.forEach(row => {
-    if (row.g) { if (grp) flush(grp); grp = row.g; html += `<tr class="g"><td class="l" colspan="${n}">${esc(row.g)}</td></tr>`; return; }
+    if (row.g) { if (grp) flush(grp); grp = row.g; gHid = H.has(row.key); if (gHid && !sh) return; html += `<tr class="g${gHid ? ' hid' : ''}"><td class="l" colspan="${n}">${esc(row.g)}<button class="qc-x" data-hide="${esc(row.key)}" title="${gHid ? 'Show this section again' : 'Hide this whole section'}">${gHid ? '↺' : '×'}</button></td></tr>`; return; }
+    const rHid = H.has(row.key) || gHid || (row.parent && H.has(row.parent)); if (rHid && !sh) return;
     const cells = cols.map(c => {
       const v = row.v(c.r, c.P);
-      if (!row.ed || !c.est || !ed || (c.r.isFy && s.I.q.filter(q => fyOf(q) === c.r.fy).length < 4)) return `<td>${fmtU(v, row.u)}</td>`;
+      if (!row.ed || !c.est || !ed || (row.edOn === 'fy' && !c.r.isFy) || (row.edOn === 'q' && c.r.isFy) || (c.r.isFy && s.I.q.filter(q => fyOf(q) === c.r.fy).length < 4)) return `<td>${fmtU(v, row.u)}</td>`;
       const D = PX.DRV[row.ed], ch = isCh(row.ed, c), sv = row.v(seedRow(seed, c), seedP(seed, c));
       return `<td class="dr${ch ? ' ch' : ''}" title="${esc('Starting value ' + fmtU(sv, row.u) + (c.r.isFy ? ' · a change here resets the year\'s quarters' : ' · Shift+click copies it to later quarters'))}"><input class="qc-c" data-k="${row.ed}" data-p="${esc(c.r.isFy ? c.r.fy : c.r.q)}" data-t="${D.t}" data-tb="${tbl}" value="${esc(inVal(v, D.t))}" aria-label="${esc(row.l + ' ' + c.h)}"></td>`;
     }).join('');
-    html += `<tr class="${row.c || ''}"><td class="l">${esc(row.l)}</td>${cells}</tr>`;
+    html += `<tr class="${row.c || ''}${rHid ? ' hid' : ''}">${lab(row.key, row.l, H.has(row.key))}${cells}</tr>`;
     if (row.cons && s.cons) {
       const cv = cols.map(c => consAt(s, row.cons, c.r));
       if (cv.some(fin)) {
-        html += `<tr class="cs"><td class="l">Consensus</td>${cv.map(v => `<td>${fmtU(v, row.u)}</td>`).join('')}</tr>`;
-        html += `<tr class="cs"><td class="l">vs consensus</td>${cols.map((c, i) => { const v = row.v(c.r, c.P), cc = cv[i]; const g = row.u === 'p' ? (fin(v) && fin(cc) ? v - cc : null) : gr(v, cc);
+        html += `<tr class="cs${rHid ? ' hid' : ''}"><td class="l">Consensus</td>${cv.map(v => `<td>${fmtU(v, row.u)}</td>`).join('')}</tr>`;
+        html += `<tr class="cs${rHid ? ' hid' : ''}"><td class="l">vs consensus</td>${cols.map((c, i) => { const v = row.v(c.r, c.P), cc = cv[i]; const g = row.u === 'p' ? (fin(v) && fin(cc) ? v - cc : null) : gr(v, cc);
           return `<td class="${cls(g)}">${row.u === 'p' ? (fin(g) ? (g >= 0 ? '+' : '') + (g * 1e4).toFixed(0) + 'bp' : '') : spf(g, 1)}</td>`; }).join('')}</tr>`;
       }
     }
   });
   if (grp) flush(grp);
-  (extra && extra._end || []).forEach(x => { html += x; });
+  if (extra && extra._end && extra._end.length) { gHid = H.has('g|_end'); if (!gHid || sh) { html += `<tr class="g${gHid ? ' hid' : ''}"><td class="l" colspan="${n}">Management commentary and other disclosures<button class="qc-x" data-hide="g|_end" title="${gHid ? 'Show this section again' : 'Hide this whole section'}">${gHid ? '↺' : '×'}</button></td></tr>`; flush('_end'); } }
   return html;
 }
 function runSeed(s, ck) { const w = s.work, o = w.ov; w.ov = Object.assign({}, o, { [ck]: {} }); try { return runCase(s, ck); } finally { w.ov = o; } }
 function seedRow(R, c) { return c.r.isFy ? R.by[c.r.fy] : R.all.find(r => r.q === c.r.q); }
 function seedP(R, c) { if (c.r.isFy) { const p = R.by[prevFy(c.r.fy)]; return { prev: p, ya: p, q: false }; } const i = R.all.findIndex(r => r.q === c.r.q); return { prev: R.all[i - 1], ya: R.all[i - 4], q: true }; }
 
-// guidance, implied and management lines from the analyst's Quarterly Review sheet, placed in the matching group
+// guidance, implied and management lines from the analyst's Quarterly Review sheet, each with a key for hiding
+function qrExtrasList(s) {
+  const d = s.qrDoc; if (!d) return null;
+  const rows = [], seen = {};
+  (d.sections || []).forEach(sec => { let main = '';
+    (sec.rows || []).forEach(r => {
+      const lab0 = r.label || '';
+      if (r.kind === 'main') main = lab0.replace(/\s*\([^)]*\)/g, '').trim();
+      if (!(r.kind === 'gd' || r.kind === 'note' || /\((filed|mgmt)\)/i.test(lab0))) return;
+      // a bare guidance/consensus line ("Consensus (VA)", "y/y growth") is named after the line it sits under
+      const bare = r.kind === 'gd' && main && /^(consensus|beat|y\/y|q\/q|low|high|% |q - )/i.test(lab0) && lab0.toLowerCase().indexOf(main.toLowerCase()) < 0;
+      rows.push({ r, sec: sec.name || '', lab: (r.kind === 'gd' ? 'Gd: ' : r.kind === 'note' ? 'Comment: ' : '') + (bare ? main + ' · ' : '') + lab0 });
+    }); });
+  (d.manual_rows || []).forEach(m => rows.push({ r: Object.assign({ manual: true }, m), sec: m.section || '', lab: m.label || '' }));
+  rows.forEach(x => { const b = 'x|' + x.sec + '|' + x.lab; seen[b] = (seen[b] || 0) + 1; x.k = b + (seen[b] > 1 ? '#' + seen[b] : ''); });
+  return rows;
+}
 function qrExtras(s, cols) {
-  const d = s.qrDoc; if (!d) return {};
-  const P = (d.periods || []).map(p => p.label), ovr = d.overrides || {}, out = {}, n = cols.length + 1;
-  const place = (lab, sec) => PX.place((lab + ' ' + sec).toLowerCase());
-  const rows = [];
-  (d.sections || []).forEach(sec => (sec.rows || []).forEach(r => { if (r.kind === 'gd' || r.kind === 'note' || /\((filed|mgmt)\)/i.test(r.label || '')) rows.push([r, sec.name]); }));
-  (d.manual_rows || []).forEach(m => rows.push([Object.assign({ manual: true }, m), m.section || '']));
-  const hid = new Set(d.hidden || []);
-  rows.forEach(([r, sec]) => {
-    if (r.rid && hid.has(r.rid)) return;
+  const d = s.qrDoc, L = qrExtrasList(s); if (!L) return {};
+  const P = (d.periods || []).map(p => p.label), ovr = d.overrides || {}, out = {}, hid = new Set(d.hidden || []);
+  L.forEach(x => {
+    const r = x.r; if (r.rid && hid.has(r.rid)) return;
     const vals = cols.map(c => { const lab = c.r.isFy ? c.r.fy : c.r.q.replace(/[AE]$/, ''); if (r.manual) return (r.v || {})[lab] || ''; const j = P.indexOf(lab); const o = (ovr[r.rid] || {})[lab]; return o != null ? o : j >= 0 ? ((r.v || [])[j] || '') : ''; });
     if (!vals.some(v => String(v).trim())) return;
     if (vals.every(v => !String(v).trim() || /^FY\d\d[AE]?$/.test(String(v).trim()))) return;   // period-label rows, not content
-    const g = place(r.label || '', sec || ''), lab = (r.kind === 'gd' ? 'Gd: ' : r.kind === 'note' ? 'Comment: ' : '') + (r.label || '');
-    (out[g] = out[g] || []).push(`<tr class="qx"><td class="l">${esc(lab)}</td>${vals.map(v => `<td class="tx">${esc(v)}</td>`).join('')}</tr>`);
-    (out.__pdf = out.__pdf || []).push({ g, lab, vals });
+    const g = PX.place((x.lab + ' ' + x.sec).toLowerCase());
+    (out[g] = out[g] || []).push({ k: x.k, lab: x.lab, vals, g });
   });
-  if (out._end) out._end.unshift(`<tr class="g"><td class="l" colspan="${n}">Management commentary and other disclosures</td></tr>`);
   return out;
 }
 
@@ -504,16 +543,17 @@ function paint(s, el, eq, co) {
   // valuation
   const L0 = s.HQ[s.HQ.length - 1], SH = L0.sh_ye, NC = L0.net_cash, tn = bigU;
   const mc0 = fin(s.px) ? s.px * SH / PX.ps : null;   // in the model's unit
-  const vcols = ['Method', 'Book', 'Year', 'Multiple', 'Driver', 'Price / target', 'vs price', 'Market cap', 'Net cash', 'EV', "Today's P/E", 'P/FCF', 'EV/Sales', 'P/B', 'P/tangible B'].map(h => ({ h }));
+  const PB = !PX.noPB || CASES.some(([k]) => W.val[k].m === 'pb');   // book-value columns only where book value matters
+  const vcols = ['Method'].concat(PB ? ['Book'] : [], ['Year', 'Multiple', 'Driver', 'Price / target', 'vs price', 'Market cap', 'Net cash', 'EV', "Today's P/E", 'P/FCF', 'EV/Sales'], PB ? ['P/B', 'P/tangible B'] : []).map(h => ({ h }));
   const vt = `<h3>Valuation by case</h3><div class="qc-bar"><label>Upside uses <select data-pick="up">${opt(CASES, W.pick.up)}</select></label><label>Downside uses <select data-pick="dn">${opt(CASES, W.pick.dn)}</select></label></div>`
-    + table(vcols, `<tr class="tot"><td class="l">Today</td><td></td><td></td><td></td><td></td><td></td><td>${money(s.px)}</td><td></td><td>${tn(mc0)}</td><td>${tn(NC)}</td><td>${tn(fin(mc0) ? mc0 - NC : null)}</td><td></td><td></td><td></td><td></td><td></td></tr>`
+    + table(vcols, `<tr class="tot"><td class="l">Today</td><td></td>${PB ? '<td></td>' : ''}<td></td><td></td><td></td><td>${money(s.px)}</td><td></td><td>${tn(mc0)}</td><td>${tn(NC)}</td><td>${tn(fin(mc0) ? mc0 - NC : null)}</td><td></td><td></td><td></td>${PB ? '<td></td><td></td>' : ''}</tr>`
       + CASES.map(([k, l]) => { const v = W.val[k], r = V[k], im = implied(s, R[k], v.y), mc = fin(r.pt) ? r.pt * SH / PX.ps : null;
-      return `<tr class="${used(k) ? 'pk' : ''}"><td class="l"><b>${esc(l)}</b><span class="muted">${used(k)}</span></td><td class="lt"><select data-v="${k}" data-f="m">${opt(METH, v.m)}</select></td>
-      <td class="lt">${v.m === 'pb' ? `<select data-v="${k}" data-f="bk">${opt([['total', 'Total'], ['tangible', 'Tangible'], ['tangible_xc', 'Tangible ex net cash']], v.bk)}</select>` : '<span class="muted">–</span>'}</td>
+      return `<tr class="${used(k) ? 'pk' : ''}"><td class="l"><b>${esc(l)}</b><span class="muted">${used(k)}</span></td><td class="lt"><select data-v="${k}" data-f="m">${opt(PB ? METH : METH.filter(m => m[0] !== 'pb'), v.m)}</select></td>
+      ${!PB ? '' : `<td class="lt">${v.m === 'pb' ? `<select data-v="${k}" data-f="bk">${opt([['total', 'Total'], ['tangible', 'Tangible'], ['tangible_xc', 'Tangible ex net cash']], v.bk)}</select>` : '<span class="muted">–</span>'}</td>`}
       <td class="lt"><select data-v="${k}" data-f="y">${opt(PX.valYears.map(y => [y, y]), v.y)}</select></td><td><input class="qc-n" data-v="${k}" data-f="x" value="${esc(v.x)}" inputmode="decimal">x</td>
       <td title="${esc(r.note || '')}">${v.m === 'evs' ? tn(r.drv) : money(r.drv)}</td><td><b>${money(r.pt, 0)}</b></td><td class="${cls(r.ret)}">${spf(r.ret)}</td>
-      <td>${tn(mc)}</td><td>${tn(NC)}</td><td>${tn(fin(mc) ? mc - NC : null)}</td><td>${nf(im.pe, 1)}x</td><td>${nf(im.pfcf, 1)}x</td><td>${nf(im.evs, 1)}x</td><td>${nf(im.pb, 2)}x</td><td>${nf(im.ptb, 2)}x</td></tr>`; }).join(''), { w: 'val', lw: 220, cw: 90, corner: 'Case' })
-    + `<p class="qc-src">Market cap = price (or target) × ${nf(SH, 1)}m diluted shares at ${esc(L0.q)} period-end. Net cash = cash less debt at ${esc(L0.q)} (${tn(NC)}). Enterprise value = market cap less net cash. Driver = the case's EPS, FCF per share, revenue or book value per share in the year chosen. Today's multiples use that case's estimates for that year. EV/Sales adds the case's net cash at the prior year-end. Book value per share = period-end equity / period-end shares, so repurchases lower it (cash and equity fall by the amount spent).</p>`;
+      <td>${tn(mc)}</td><td>${tn(NC)}</td><td>${tn(fin(mc) ? mc - NC : null)}</td><td>${nf(im.pe, 1)}x</td><td>${nf(im.pfcf, 1)}x</td><td>${nf(im.evs, 1)}x</td>${PB ? `<td>${nf(im.pb, 2)}x</td><td>${nf(im.ptb, 2)}x</td>` : ''}</tr>`; }).join(''), { w: 'val', lw: 220, cw: 90, corner: 'Case' })
+    + `<p class="qc-src">Market cap = price (or target) × ${nf(SH, 1)}m diluted shares at ${esc(L0.q)} period-end. Net cash = cash less debt at ${esc(L0.q)} (${tn(NC)}). Enterprise value = market cap less net cash. Driver = the case's EPS, FCF per share, revenue${PB ? ' or book value per share' : ''} in the year chosen. Today's multiples use that case's estimates for that year. EV/Sales adds the case's net cash at the prior year-end.${PB ? ' Book value per share = period-end equity / period-end shares, so repurchases lower it (cash and equity fall by the amount spent).' : ''}</p>`;
 
   // cases side by side
   const FYS = ['FY26', 'FY27', 'FY28', 'FY29'];
@@ -533,7 +573,7 @@ function paint(s, el, eq, co) {
   const ck = s.show, RA = R[ck], ed = MINE.includes(ck);
   const aCols = yCols(RA, ['FY24', 'FY25', 'FY26', 'FY27', 'FY28', 'FY29']);
   const qColsM = qCols(RA, '4Q25A', I.q[I.q.length - 1]);
-  const mod = `<h3>Model · ${esc(CL[ck])}</h3><div class="qc-bar">${chips('show', ck)}<label><input type="checkbox" data-a="cons" ${s.cons ? 'checked' : ''}> Show consensus</label>
+  const mod = `<h3>Model · ${esc(CL[ck])}</h3><div class="qc-bar">${chips('show', ck)}<label><input type="checkbox" data-a="cons" ${s.cons ? 'checked' : ''}> Show consensus</label><label><input type="checkbox" data-a="showhid" ${s.showHid ? 'checked' : ''}> Show hidden rows (${s.hide.size})</label>
   ${ed ? `<label>Starts from <select data-seed="${ck}">${opt(CASES.filter(c => AN[c[0]]), W.seed[ck] || SEED[ck])}</select></label><button class="qc-btn" data-a="reset" data-c="${ck}">Clear my changes</button>` : ''}</div>
   <p class="qc-key">${ed ? '<b>Blue</b> numbers are drivers you can change, by year or by quarter; <i>shaded</i> = changed. Type percentages as 5 for 5%. Change a year and its quarters are reset to an even path that hits it; change a quarter and the year re-adds. Shift+click a quarter to copy it to every later quarter.' : 'Analyst cases are read-only. Pick My base or My downside to change the blue drivers.'} ${esc(PX.growthNote)} ${esc(fyNote(I))} ${esc(PX.unit)} unless stated.</p>
   <h3>Annual</h3>${table(aCols, modelBody(s, ck, aCols, 'a'), { w: 'ann', lw: 260, cw: 92, corner: CL[ck] })}
@@ -546,8 +586,9 @@ function paint(s, el, eq, co) {
   const qk = s.qrCase, RQ = R[qk];
   const qrCols = qCols(RQ, '4Q24A', '4Q27E').concat(yCols(RQ, ['FY24', 'FY25', 'FY26', 'FY27', 'FY28', 'FY29']));
   const X = qrExtras(s, qrCols);
-  s.qrPrint = { cols: qrCols, ck: qk, extras: X.__pdf || [] };
+  s.qrPrint = { cols: qrCols, ck: qk, extras: X };
   eq.innerHTML = `<div class="qc-bar"><label>Estimates from <select data-qrcase>${opt(CASES, qk)}</select></label><label><input type="checkbox" data-a="cons" ${s.cons ? 'checked' : ''}> Show consensus</label>
+  <label><input type="checkbox" data-a="showhid" ${s.showHid ? 'checked' : ''}> Show hidden rows (${s.hide.size})</label><button class="qc-btn" data-a="hidedef">Default rows</button>
   <button class="qc-btn pri" data-a="pdf">Download PDF (one page wide)</button>${dirty ? '<button class="qc-btn" data-a="save">Save changes</button>' : ''}<span class="qc-msg" data-pdfmsg>${esc(s.pdfMsg || '')}</span></div>
   <p class="qc-key">${esc(I.hq.find(h => h.startsWith('4Q24')) ? '4Q24' : I.hq[0])}–${esc(I.hq[I.hq.length - 1].slice(0, 4))} and FY24–FY25 are reported; ${esc(I.q[0].slice(0, 4))} on and FY26–FY29 are ${esc(CL[qk])}. Italic rows come from the analyst's Quarterly Review sheet (Gd = guidance, beat or consensus line; Comment = management). ${MINE.includes(qk) ? '<b>Blue</b> drivers can be changed here too.' : ''} ${esc(PX.unit)} unless stated.</p>`
     + table(qrCols, modelBody(s, qk, qrCols, 'qr', X), { w: 'qr', lw: 210, cw: 66, corner: (SUP[s.id].name || co.t) + ' · ' + CL[qk] });
@@ -569,6 +610,9 @@ function wire(s, el, eq, co) {
   both('[data-v]').forEach(x => x.onchange = () => { const v = W.val[x.dataset.v], f = x.dataset.f; v[f] = f === 'x' ? (fin(parseFloat(x.value)) ? parseFloat(x.value) : v.x) : x.value; s.ok = ''; rp(); });
   both('[data-seed]').forEach(x => x.onchange = () => { W.seed[x.dataset.seed] = x.value; s.ok = ''; rp(); });
   both('[data-a="cons"]').forEach(c => c.onchange = () => { s.cons = c.checked; rp(); });
+  both('[data-a="showhid"]').forEach(c => c.onchange = () => { s.showHid = c.checked; rp(); });
+  both('[data-hide]').forEach(b => b.onclick = e => { e.preventDefault(); const k = b.dataset.hide; if (s.hide.has(k)) s.hide.delete(k); else s.hide.add(k); rp(); saveHide(s).then(() => { if (s.msg) rp(); }); });
+  both('[data-a="hidedef"]').forEach(b => { let armed = false; b.onclick = () => { if (!armed) { armed = true; b.textContent = 'Click again to reset'; setTimeout(() => { armed = false; b.textContent = 'Default rows'; }, 4000); return; } s.hide = hideDefaults(s); rp(); saveHide(s); }; });
   both('[data-a="reset"]').forEach(b => { let armed = false; b.onclick = () => { if (!armed) { armed = true; b.textContent = 'Click again to clear'; setTimeout(() => { armed = false; b.textContent = 'Clear my changes'; }, 4000); return; } W.ov[b.dataset.c] = {}; s.ok = ''; rp(); }; });
   both('[data-a="discard"]').forEach(b => b.onclick = () => { s.work = normalize(s.doc, s.I); s.msg = ''; s.ok = ''; rp(); });
   both('[data-a="save"]').forEach(b => b.onclick = () => doSave(s, rp));
@@ -609,18 +653,19 @@ async function doSave(s, rp) {
 const PDF_LIBS = ['https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js'];
 const latin = t => String(t == null ? '' : t).replace(/\(₩\)/g, '(KRW)').replace(/₩/g, 'KRW ').replace(/[–—−]/g, '-').replace(/≥/g, '>=').replace(/≤/g, '<=').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/…/g, '...').replace(/[^\x00-\xff]/g, '?');
 function pdfRows(s) {
-  use(s);
-  const { cols, ck, extras } = s.qrPrint, out = [], n = cols.length + 1, byG = {};
-  extras.forEach(x => { (byG[x.g] = byG[x.g] || []).push(x); });
-  const ext = g => (byG[g] || []).forEach(x => out.push({ t: 'qx', cells: [x.lab].concat(x.vals) }));
-  let grp = '';
+  use(s); rowKeys();
+  const { cols, ck, extras } = s.qrPrint, out = [], n = cols.length + 1, H = s.hide;
+  let grp = '', gHid = false;
+  const ext = g => { if (gHid) return; (extras[g] || []).forEach(x => { if (!H.has(x.k)) out.push({ t: 'qx', cells: [x.lab].concat(x.vals) }); }); };
   PX.ROWS.forEach(row => {
-    if (row.g) { if (grp) ext(grp); grp = row.g; out.push({ t: 'g', cells: [row.g] }); return; }
+    if (row.g) { if (grp) ext(grp); grp = row.g; gHid = H.has(row.key); if (!gHid) out.push({ t: 'g', cells: [row.g] }); return; }
+    if (gHid || H.has(row.key) || (row.parent && H.has(row.parent))) return;
     out.push({ t: row.c || '', cells: [row.l].concat(cols.map(c => fmtU(row.v(c.r, c.P), row.u))) });
     if (row.cons && s.cons) { const cv = cols.map(c => consAt(s, row.cons, c.r)); if (cv.some(fin)) out.push({ t: 'cs', cells: ['Consensus'].concat(cv.map(v => fmtU(v, row.u))) }); }
   });
   if (grp) ext(grp);
-  if (byG._end) { out.push({ t: 'g', cells: ['Management commentary and other disclosures'] }); ext('_end'); }
+  gHid = H.has('g|_end');
+  if ((extras._end || []).some(x => !H.has(x.k)) && !gHid) { out.push({ t: 'g', cells: ['Management commentary and other disclosures'] }); ext('_end'); }
   return { head: [[SUP[s.id].name + ' - ' + PX.unit].concat(cols.map(c => c.h))], body: out, n, ck };
 }
 async function makePdf(s, co, btn, eq) {
