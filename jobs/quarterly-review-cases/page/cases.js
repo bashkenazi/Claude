@@ -19,9 +19,13 @@ const idOf = co => { for (const k of [co && co.key, co && co.t, co && co.bbg]) {
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fin = x => x != null && x !== '' && isFinite(x);
 const clone = o => JSON.parse(JSON.stringify(o == null ? {} : o));
-const nf = (x, d) => fin(x) ? (Math.abs(x) < 0.5 && (d == null || d === 0) ? 0 : +x).toLocaleString('en-US', { maximumFractionDigits: d == null ? (Math.abs(x) >= 100 ? 0 : Math.abs(x) >= 10 ? 1 : 2) : d, minimumFractionDigits: d == null ? 0 : d }) : '–';
-const pf = (x, d) => fin(x) ? (x * 100).toFixed(d == null ? 1 : d) + '%' : '–';
-const spf = (x, d) => fin(x) ? (x >= 0 ? '+' : '') + (x * 100).toFixed(d == null ? 0 : d) + '%' : '–';
+// QR number formats: negatives in parentheses; changes carry a sign; margin gaps in points
+const paren = (t, neg) => neg && /[1-9]/.test(t) ? '(' + t + ')' : t;
+const nf = (x, d) => { if (!fin(x)) return '–'; const v = Math.abs(x) < 0.5 && (d == null || d === 0) ? 0 : +x, a = Math.abs(v);
+  return paren(a.toLocaleString('en-US', { maximumFractionDigits: d == null ? (a >= 100 ? 0 : a >= 10 ? 1 : 2) : d, minimumFractionDigits: d == null ? 0 : d }), v < 0); };
+const pf = (x, d) => fin(x) ? paren((Math.abs(x) * 100).toFixed(d == null ? 1 : d) + '%', x < 0) : '–';
+const spf = (x, d) => { if (!fin(x)) return '–'; const t = (Math.abs(x) * 100).toFixed(d == null ? 0 : d) + '%'; return x < 0 && /[1-9]/.test(t) ? '(' + t + ')' : '+' + t; };
+const ptf = (x, sign) => { if (!fin(x)) return ''; const t = (Math.abs(x) * 100).toFixed(1) + 'pts'; return x < 0 && /[1-9]/.test(t) ? '(' + t + ')' : (sign === false ? '' : '+') + t; };
 const cls = x => fin(x) ? (x > 0 ? 'c-pos' : x < 0 ? 'c-neg' : '') : '';
 const dv = (a, b) => fin(a) && fin(b) && b ? a / b : null;
 const gr = (a, b) => fin(a) && fin(b) && b ? a / b - 1 : null;
@@ -37,9 +41,10 @@ const METH = [['pe', 'P/E', 'EPS'], ['pfcf', 'P/FCF', 'FCF/share'], ['evs', 'EV/
 const ML = Object.fromEntries(METH.map(m => [m[0], m[1]]));
 
 // v(r, P): r = a period row; P.prev = the period before (quarter before, or year before), P.ya = same period a year earlier, P.q = quarterly
-const G = k => (r, P) => gr(r[k], P.prev && P.prev[k]);
-const YY = k => (r, P) => gr(r[k], P.ya && P.ya[k]);
-const QQ = k => (r, P) => P.q ? gr(r[k], P.prev && P.prev[k]) : null;
+const gnm = (a, b) => { const g = gr(a, b); return g == null ? null : b < 0 || Math.abs(g) > 2 ? 'nm' : g; };
+const G = k => (r, P) => gnm(r[k], P.prev && P.prev[k]);
+const YY = k => (r, P) => gnm(r[k], P.ya && P.ya[k]);
+const QQ = k => (r, P) => P.q ? gnm(r[k], P.prev && P.prev[k]) : null;
 const F = k => r => r[k];
 // a growth driver as two rows: y/y (edit a year here) and q/q (edit a quarter here)
 const SHR = (lab, k) => ({ l: lab + ', % of revenue', v: r => dv(r[k], r.rev), u: 'p', c: 'sub' });
@@ -222,7 +227,7 @@ PROF.AMD = {
   pdfFoot: 'consensus Visible Alpha (in the model); 3Q26 reported FactSet and the QR sheet' };
 PROF.SNOW = {
   unit: 'US$ m', cur: '$', big: ['$', 'bn'], ps: 1, shM: 1, psd: 2, valYears: ['FY27', 'FY28', 'FY29', 'FY30'],
-  yrs: { sb: ['FY27', 'FY28', 'FY29', 'FY30'], vs: ['FY27', 'FY28'], ann: ['FY25', 'FY26', 'FY27', 'FY28', 'FY29', 'FY30'], qm: '4Q26A', qr: ['4Q25A', '4Q28E'] },
+  yrs: { sb: ['FY27', 'FY28', 'FY29', 'FY30'], vs: ['FY27', 'FY28'], ann: ['FY25', 'FY26', 'FY27', 'FY28', 'FY29', 'FY30'], qm: '4Q26A' },
   growthNote: 'Product revenue = NRR x product revenue a year earlier + net new customers x revenue per new customer. Professional services and G&A grow y/y on the same quarter a year earlier: type a year there and an even rate is solved for. Net adds, buybacks and award shares are quarterly flows (a year is split evenly).',
   DRV: {
     nrr: { t: 'pct', lv: 'nrr' }, adds: { t: 'num', lv: 'adds', flow: 1 }, avg_g: { t: 'pct', lv: 'avg_g' }, ps_g: { t: 'pct', lv: 'ps', g: 1 }, ltdef: { t: 'pct', lv: 'ltdef' },
@@ -237,25 +242,33 @@ PROF.SNOW = {
     { l: 'Retained revenue (NRR x product revenue a year earlier)', v: F('retained'), u: 'bn', c: 'sub' },
     { l: 'New-customer revenue', v: F('new_rev'), u: 'bn', c: 'sub' },
     { l: 'Net new customers', v: F('adds'), u: 'n', ed: 'adds' }, { l: 'Total customers', v: F('cust'), u: 'n', cons: 'cust' },
-    { l: 'Revenue per new customer ($k)', v: F('avg_new'), u: 'n' }, { l: 'Revenue per new customer q/q', v: F('avg_g'), u: 'p', ed: 'avg_g', c: 'sub' },
+    { l: 'Revenue per new customer ($k)', v: F('avg_new'), u: 'n' }, { l: 'Revenue per new customer q/q', v: (r, P) => P.q ? gnm(r.avg_new, P.prev && P.prev.avg_new) : fin(r.avg_g) && Math.abs(r.avg_g) > 2 ? 'nm' : r.avg_g, u: 'p', ed: 'avg_g', c: 'sub' },
     { l: 'Customers > $1m TTM product revenue', v: F('cust_1m'), u: 'n', cons: 'cust_1m' }, { l: 'Forbes Global 2000 customers', v: F('g2k'), u: 'n' },
     { g: 'Revenue' },
     { l: 'Professional services and other', v: F('ps'), u: 'bn', cons: 'ps' }, { l: 'Professional services y/y', v: YY('ps'), u: 'p', ed: 'ps_g', c: 'sub' },
     { l: 'Total revenue', v: F('rev'), u: 'bn', cons: 'rev', c: 'tot' }, { l: 'Total revenue y/y', v: YY('rev'), u: 'p', c: 'sub' }, { l: 'Total revenue q/q', v: QQ('rev'), u: 'p', c: 'sub' },
+    { l: 'Americas (reported)', v: F('rev_am'), u: 'bn' }, { l: 'Americas y/y', v: YY('rev_am'), u: 'p', c: 'sub' }, SHR('Americas', 'rev_am'),
+    { l: 'EMEA (reported)', v: F('rev_emea'), u: 'bn' }, { l: 'EMEA y/y', v: YY('rev_emea'), u: 'p', c: 'sub' }, SHR('EMEA', 'rev_emea'),
+    { l: 'Asia-Pacific and Japan (reported)', v: F('rev_apj'), u: 'bn' }, { l: 'APJ y/y', v: YY('rev_apj'), u: 'p', c: 'sub' }, SHR('APJ', 'rev_apj'),
     { g: 'Bookings and billings' },
     { l: 'Remaining performance obligations', v: F('rpo'), u: 'bn', cons: 'rpo' }, { l: 'RPO y/y', v: YY('rpo'), u: 'p', c: 'sub' },
-    { l: 'Current RPO (model estimate of the current share)', v: F('crpo'), u: 'bn' }, { l: 'Current RPO y/y', v: YY('crpo'), u: 'p', c: 'sub' },
+    { l: 'RPO bookings (product revenue + change in RPO)', v: F('rpo_bk'), u: 'bn' }, { l: 'RPO bookings y/y', v: YY('rpo_bk'), u: 'p', c: 'sub' },
+    { l: 'Current RPO (reported)', v: F('crpo'), u: 'bn' }, { l: 'Current RPO y/y', v: YY('crpo'), u: 'p', c: 'sub' },
+    { l: 'Current RPO bookings (product revenue + change in cRPO)', v: F('crpo_bk'), u: 'bn' }, { l: 'Current RPO bookings y/y', v: YY('crpo_bk'), u: 'p', c: 'sub' },
     { l: 'Deferred revenue, current', v: F('st_def'), u: 'bn' }, { l: 'Deferred revenue, long-term % of current', v: F('ltdef'), u: 'p', ed: 'ltdef', c: 'sub' },
     { l: 'Total billings (revenue + change in deferred revenue)', v: F('billings'), u: 'bn', cons: 'billings' }, { l: 'Billings y/y', v: YY('billings'), u: 'p', c: 'sub' },
     { g: 'Margins and opex (non-GAAP)' },
     { l: 'Gross profit', v: F('gp'), u: 'bn' }, { l: 'Gross margin', v: F('gm'), u: 'p', ed: 'gm', cons: 'gm', c: 'tot' },
+    { l: 'Product gross margin (non-GAAP, reported)', v: F('prod_gm'), u: 'p', c: 'sub' },
     { l: 'Sales and marketing', v: F('sm'), u: 'bn', cons: 'sm' }, { l: 'S&M, % of revenue', v: F('sm_pct'), u: 'p', ed: 'sm_pct', c: 'sub' },
     { l: 'Research and development', v: F('rd'), u: 'bn', cons: 'rd' }, { l: 'R&D, % of revenue', v: F('rd_pct'), u: 'p', ed: 'rd_pct', c: 'sub' },
     { l: 'General and administrative', v: F('ga'), u: 'bn', cons: 'ga' }, { l: 'G&A y/y (on the same quarter a year earlier)', v: YY('ga'), u: 'p', ed: 'ga_g', c: 'sub' }, { l: 'G&A, % of revenue', v: F('ga_pct'), u: 'p', c: 'sub' },
     { l: 'Opex (non-GAAP)', v: F('opex_ng'), u: 'bn' }, { l: 'Opex, % of revenue', v: F('opex_pct'), u: 'p', c: 'sub' },
+    { l: 'Headcount (period-end)', v: F('hc'), u: 'n', cons: 'hc' }, { l: 'Headcount y/y', v: YY('hc'), u: 'p', c: 'sub' },
     { l: 'Operating profit (non-GAAP)', v: F('op'), u: 'bn', cons: 'op', c: 'tot' }, { l: 'Operating margin', v: F('op_m'), u: 'p', cons: 'op_m', c: 'sub' },
     { l: 'Stock-based compensation (held at the last quarter)', v: F('sbc'), u: 'bn' }, { l: 'SBC, % of revenue', v: F('sbc_pct'), u: 'p', c: 'sub' },
     { l: 'Operating profit (GAAP)', v: F('op_rep'), u: 'bn' }, { l: 'GAAP operating margin', v: F('op_rep_m'), u: 'p', c: 'sub' },
+    { l: 'Non-GAAP less GAAP operating margin', v: F('gap_m'), u: 'pt', c: 'sub' },
     { l: 'D&A', v: F('da'), u: 'bn' }, { l: 'EBITDA (non-GAAP)', v: F('ebitda'), u: 'bn' },
     { g: 'EPS' },
     { l: 'Interest and other income', v: F('nonop'), u: 'bn' }, { l: 'Tax rate (non-GAAP)', v: F('pf_tax_r'), u: 'p', ed: 'pf_tax', c: 'sub' },
@@ -269,13 +282,14 @@ PROF.SNOW = {
     { l: 'Adjusted FCF per share ($)', v: F('fcfps'), u: 'ps' }, { l: 'Adjusted FCF less SBC', v: F('fcf_sbc'), u: 'bn' }, { l: 'Adjusted FCF less SBC, margin', v: F('fcf_sbc_m'), u: 'p', c: 'sub' },
     { l: 'Share repurchases', v: F('buyback'), u: 'bn', ed: 'bb_amt' }, { l: 'Repurchase price ($)', v: F('bb_px'), u: 'ps', ed: 'bb_px', c: 'sub' },
     { l: 'Shares repurchased (m)', v: F('sh_bb'), u: 'm1', c: 'sub' }, { l: 'Shares added from equity awards (m)', v: F('eso'), u: 'm1', ed: 'eso', c: 'sub' },
+    { l: 'Net dilution: period-end diluted shares y/y', v: YY('sh_ye'), u: 'p', c: 'sub' },
     { g: 'Cash and debt (period-end)' },
     { l: 'Cash and investments (incl. long-term)', v: F('cash'), u: 'bn' }, { l: 'Debt (incl. convertible notes)', v: r => fin(r.debt) ? -r.debt : null, u: 'bn' },
     { l: 'Net cash', v: F('net_cash'), u: 'bn', c: 'tot' }, { l: 'Period-end diluted shares, non-GAAP (m)', v: F('sh_ye'), u: 'm1' }],
   SB: [['Product revenue ($bn)', r => r.prod / 1000, 'prod', 1e3, 2], ['Total revenue ($bn)', r => r.rev / 1000, 'rev', 1e3, 2], ['Gross margin (non-GAAP)', r => r.gm, 'gm', null, 'p'],
     ['Operating margin (non-GAAP)', r => r.op_m, 'op_m', null, 'p'], ['EPS (non-GAAP, $)', r => r.eps, 'eps', 1, 2], ['Adjusted FCF ($bn)', r => r.fcf / 1000, 'fcf', 1e3, 2],
     ['Adjusted FCF per share ($)', r => r.fcfps, null, 1, 2], ['Net cash ($bn)', r => r.net_cash / 1000, null, 1e3, 1]],
-  hideDefault: { groups: [], extras: /book value|equity/i }, noPB: true,
+  hideDefault: { groups: [], extras: /book value|equity/i }, noPB: true, dropQrCons: /^consensus/i,
   hist(r) { r.stub = false; },
   post: () => ({}),
   derive(r) {
@@ -285,11 +299,12 @@ PROF.SNOW = {
     r.nonop = fin(r.pre_ng) && fin(r.op) ? r.pre_ng - r.op : null; r.pf_tax_r = dv(r.pf_tax_amt, r.pre_ng);
     r.eps = fin(r.eps) && !r.isFy && !fin(r.ni) ? r.eps : dv(r.ni, r.shares); r.eps_rep = dv(r.ni_rep, r.shares); if (!r.isFy) r.fcfps = dv(r.fcf, r.shares);
     r.ltdef = dv(r.lt_def, r.st_def); r.intang_t = sum(r.gw, r.intang);
+    r.prod_gm = dv(r.gp_prod, r.prod); r.gap_m = fin(r.op_m) && fin(r.op_rep_m) ? r.op_m - r.op_rep_m : null;
     if (!fin(r.debt)) r.debt = sum(r.cur_debt, r.lt_debt);
   },
-  FLOWS: ['prod', 'ps', 'rev', 'retained', 'new_rev', 'adds', 'billings', 'gp', 'gp_rep', 'cogs', 'sm', 'ga', 'rd', 'opex_ng', 'op', 'op_rep', 'sbc', 'da', 'ebitda',
+  FLOWS: ['prod', 'ps', 'rev', 'rev_am', 'rev_emea', 'rev_apj', 'rpo_bk', 'crpo_bk', 'gp_prod', 'retained', 'new_rev', 'adds', 'billings', 'gp', 'gp_rep', 'cogs', 'sm', 'ga', 'rd', 'opex_ng', 'op', 'op_rep', 'sbc', 'da', 'ebitda',
     'int_inc', 'int_exp', 'oth_inc', 'pre_ng', 'pf_tax_amt', 'ni', 'ni_rep', 'cfo', 'capex', 'fcf', 'fcf_raw', 'buyback', 'sh_bb', 'eso'],
-  STOCKS: ['nrr', 'cust', 'avg_new', 'cust_1m', 'g2k', 'rpo', 'crpo', 'st_def', 'lt_def', 'cash', 'cash0', 'corp_inv', 'lt_inv', 'equity', 'ppe', 'gw', 'intang', 'ar', 'ap',
+  STOCKS: ['nrr', 'cust', 'avg_new', 'cust_1m', 'g2k', 'hc', 'rpo', 'crpo', 'st_def', 'lt_def', 'cash', 'cash0', 'corp_inv', 'lt_inv', 'equity', 'ppe', 'gw', 'intang', 'ar', 'ap',
     'oca', 'olta', 'ocl_c', 'oltl', 'cur_debt', 'lt_debt', 'debt', 'sh_eop', 'basic'],
   agg(r, qs) {
     r.avg_g = qs.every(x => fin(x.avg_g)) ? qs.reduce((a, x) => a + x.avg_g, 0) / 4 : null;
@@ -313,10 +328,12 @@ const use = s => { PX = PROF[s.id]; return s; };
 const DRVK = () => Object.keys(PX.DRV);
 const money = (x, d) => fin(x) ? PX.cur + nf(x, d == null ? PX.psd : d) : '–';
 // year ranges shown; a company with a different fiscal calendar sets PX.yrs
-const YR = () => Object.assign({ sb: ['FY26', 'FY27', 'FY28', 'FY29'], vs: ['FY27', 'FY28'], ann: ['FY24', 'FY25', 'FY26', 'FY27', 'FY28', 'FY29'], qm: '4Q25A', qr: ['4Q24A', '4Q27E'] }, PX.yrs || {});
+const YR = () => Object.assign({ sb: ['FY26', 'FY27', 'FY28', 'FY29'], vs: ['FY27', 'FY28'], ann: ['FY24', 'FY25', 'FY26', 'FY27', 'FY28', 'FY29'], qm: '4Q25A' }, PX.yrs || {});
 const bigU = x => fin(x) ? PX.big[0] + nf(x / 1000, 1) + PX.big[1] : '–';
 
-const fmtU = (v, u) => !fin(v) ? '–' : u === 'p' ? pf(v, 1) : u === 'usd' ? (+v).toFixed(Math.abs(v) < 1 ? 3 : 2) : u === 'ps' ? nf(v, 2) : u === 'm1' ? nf(v, 1) : nf(v, 0);
+const fmtU = (v, u) => v === 'nm' ? 'nm' : !fin(v) ? '–' : u === 'p' ? pf(v, 1) : u === 'pt' ? ptf(v, false) : u === 'usd' ? paren(Math.abs(+v).toFixed(Math.abs(v) < 1 ? 3 : 2), v < 0) : u === 'ps' ? nf(v, 2) : u === 'm1' ? nf(v, 1) : u === 'bn' && Math.abs(v) < 100 ? nf(v, 1) : nf(v, 0);
+// a driver cell shows the same format as the row; typing accepts 5 or 5% for 5%, and (3) for -3
+const inDisp = (v, u) => fin(v) ? fmtU(v, u) : '';
 const inVal = (v, t) => !fin(v) ? '' : t === 'pct' ? (v * 100).toFixed(1) : t === 'num' ? String(Math.round(v * 100) / 100) : Math.round(v).toLocaleString('en-US');
 
 const CSS = `.qc{margin:0 0 14px}.qc h3{margin:14px 0 6px;font-size:14px}.qc .qc-take{font-size:14px;line-height:1.5;margin:2px 0 8px}.qc .qc-take b{font-family:var(--f-mono)}
@@ -331,14 +348,16 @@ const CSS = `.qc{margin:0 0 14px}.qc h3{margin:14px 0 6px;font-size:14px}.qc .qc
 .qc .qc-t thead th{position:sticky;top:0;z-index:2;background:var(--bg);font-weight:600}.qc .qc-t th.l,.qc .qc-t td.l{text-align:left;position:sticky;left:0;z-index:1;white-space:normal}
 .qc .qc-t thead th.l{z-index:3}.qc .qc-t thead th.est{background:linear-gradient(var(--aim-est,transparent),var(--aim-est,transparent)),var(--bg)}.qc .qc-t tr.g td{background:var(--accent-wash);font-weight:700;text-align:left}
 .qc .qc-t tr.sub td{color:var(--muted)}.qc .qc-t tr.sub td.l{padding-left:16px}.qc .qc-t tr.cs td{color:var(--muted);font-size:11px;font-style:italic}.qc .qc-t tr.cs td.l{padding-left:16px}
-.qc .qc-t tr.tot td{font-weight:700}.qc .qc-t td.dr,.qc .qc-t td.dr input{color:#1d4ed8;font-weight:600}.qc .qc-t td.ch{background:var(--hl,#fff6c7)}
+.qc .qc-t tr.tot td{font-weight:700}.qc .qc-t td.dr,.qc .qc-t td.dr input,.qc .qc-t td.dv{color:#1d4ed8;font-weight:600}.qc table.qc-t{table-layout:fixed!important}.qc .qc-t td.ch{background:var(--hl,#fff6c7)}
 .qc .qc-t td input.qc-c{width:100%;font:inherit;text-align:right;border:1px solid transparent;border-radius:3px;background:transparent;padding:0 2px;box-sizing:border-box}
 .qc .qc-t td input.qc-c:hover,.qc .qc-t td input.qc-c:focus{border-color:#1d4ed8;background:var(--surface)}
 .qc .qc-x{border:0;background:none;color:var(--muted,#888);cursor:pointer;font-size:12px;padding:0 4px;margin-left:4px;opacity:0;vertical-align:baseline}.qc .qc-t tr:hover .qc-x,.qc .qc-t tr.hid .qc-x{opacity:1}.qc .qc-t tr.hid td{opacity:.45;text-decoration:line-through}.qc .qc-t tr.hid td .qc-x{text-decoration:none}
 .qc .qc-t tr.pk td{background:var(--aim-est)}.qc .qc-t td.lt{text-align:left}
 .qc .qc-src{font-size:11.5px;color:var(--muted);margin:4px 0}.qc .qc-msg{font-size:12px;color:var(--warn)}.qc .qc-ok{font-size:12px;color:var(--pos)}
 .qc details{margin:6px 0}.qc summary{cursor:pointer;font-weight:600;font-size:13px}.qc .qc-flag{color:var(--warn)}.qc .qc-key{font-size:12px;margin:4px 0}.qc .qc-key b{color:#1d4ed8}.qc .qc-key i{background:var(--hl,#fff6c7);font-style:normal;padding:0 4px}
-.qc-qr .qc-t{font-size:11px}.qc-qr .qc-t td.tx{white-space:normal;text-align:left;font-size:10px;line-height:1.25;overflow:visible;text-overflow:clip;word-break:break-word;vertical-align:top}
+.qc-qr .qc-t{font-size:11px}.qc-qr .qc-t td.tx{white-space:normal;text-align:left;font-size:10px;line-height:1.25;overflow:hidden;text-overflow:clip;overflow-wrap:anywhere;vertical-align:top}
+.qc-qr .qc-t td.tx .clip{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.qc-qr .qc-t td.tx.txn{text-align:right;font-size:11px;vertical-align:middle}
+.qc-qr .qc-t tr.gd td{color:#233fbf}.qc-qr .qc-t tr.gd td.l{font-style:italic}.qc-qr .qc-t tr.cm td{color:var(--muted)}.qc-qr .qc-t tr.cm td.l{font-style:italic}
 .qc-qr .qc-t tr.qx td.l{font-style:italic}.qc-old>summary{cursor:pointer;font-weight:600;font-size:13px;margin:8px 0}`;
 function css() { if (document.getElementById('qc-css')) return; const s = document.createElement('style'); s.id = 'qc-css'; s.textContent = CSS; document.head.appendChild(s); }
 
@@ -539,35 +558,46 @@ function modelBody(s, ck, cols, tbl, extra) {
   const sh = !!s.showHid, H = s.hide;
   const lab = (key, txt, hid) => `<td class="l">${esc(txt)}<button class="qc-x" data-hide="${esc(key)}" title="${hid ? 'Show this row again' : 'Hide this row (also left out of the PDF)'}">${hid ? '↺' : '×'}</button></td>`;
   const flush = g => { if (gHid && !sh) return; (extra && extra[g] || []).forEach(x => { const hid = H.has(x.k) || gHid; if (hid && !sh) return;
-    html += `<tr class="qx${hid ? ' hid' : ''}">${lab(x.k, x.lab, H.has(x.k))}${x.vals.map(v => `<td class="tx">${esc(v)}</td>`).join('')}</tr>`; }); };
+    html += `<tr class="qx ${qxKind(x.lab)}${hid ? ' hid' : ''}">${lab(x.k, x.lab, H.has(x.k))}${x.vals.map(v => isNumTxt(v) ? `<td class="tx txn">${esc(v)}</td>` : `<td class="tx" title="${esc(v)}"><div class="clip">${esc(v)}</div></td>`).join('')}</tr>`; }); };
   rowKeys();
   PX.ROWS.forEach(row => {
     if (row.g) { if (grp) flush(grp); grp = row.g; gHid = H.has(row.key); if (gHid && !sh) return; html += `<tr class="g${gHid ? ' hid' : ''}"><td class="l" colspan="${n}">${esc(row.g)}<button class="qc-x" data-hide="${esc(row.key)}" title="${gHid ? 'Show this section again' : 'Hide this whole section'}">${gHid ? '↺' : '×'}</button></td></tr>`; return; }
     const rHid = H.has(row.key) || gHid || (row.parent && H.has(row.parent)); if (rHid && !sh) return;
     const cells = cols.map(c => {
       const v = row.v(c.r, c.P);
-      if (!row.ed || !c.est || !ed || (row.edOn === 'fy' && !c.r.isFy) || (row.edOn === 'q' && c.r.isFy) || (c.r.isFy && s.I.q.filter(q => fyOf(q) === c.r.fy).length < 4)) return `<td>${fmtU(v, row.u)}</td>`;
+      const drv = isDrv(s, row, c);
+      if (!drv || !ed) return `<td${drv ? ' class="dv" title="Model driver: pick My base or My downside to change it"' : ''}>${fmtU(v, row.u)}</td>`;
       const D = PX.DRV[row.ed], ch = isCh(row.ed, c), sv = row.v(seedRow(seed, c), seedP(seed, c));
-      return `<td class="dr${ch ? ' ch' : ''}" title="${esc('Starting value ' + fmtU(sv, row.u) + (c.r.isFy ? ' · a change here resets the year\'s quarters' : ' · Shift+click copies it to later quarters'))}"><input class="qc-c" data-k="${row.ed}" data-p="${esc(c.r.isFy ? c.r.fy : c.r.q)}" data-t="${D.t}" data-tb="${tbl}" value="${esc(inVal(v, D.t))}" aria-label="${esc(row.l + ' ' + c.h)}"></td>`;
+      return `<td class="dr${ch ? ' ch' : ''}" title="${esc('Starting value ' + fmtU(sv, row.u) + (c.r.isFy ? ' · a change here resets the year\'s quarters' : ' · Shift+click copies it to later quarters'))}"><input class="qc-c" data-k="${row.ed}" data-p="${esc(c.r.isFy ? c.r.fy : c.r.q)}" data-t="${D.t}" data-tb="${tbl}" value="${esc(inDisp(v, row.u))}" aria-label="${esc(row.l + ' ' + c.h)}"></td>`;
     }).join('');
     html += `<tr class="${row.c || ''}${rHid ? ' hid' : ''}">${lab(row.key, row.l, H.has(row.key))}${cells}</tr>`;
-    if (row.cons && s.cons) {
-      const cv = cols.map(c => consAt(s, row.cons, c.r));
-      if (cv.some(fin)) {
-        html += `<tr class="cs${rHid ? ' hid' : ''}"><td class="l">Consensus</td>${cv.map(v => `<td>${fmtU(v, row.u)}</td>`).join('')}</tr>`;
-        html += `<tr class="cs${rHid ? ' hid' : ''}"><td class="l">vs consensus</td>${cols.map((c, i) => { const v = row.v(c.r, c.P), cc = cv[i]; const g = row.u === 'p' ? (fin(v) && fin(cc) ? v - cc : null) : gr(v, cc);
-          return `<td class="${cls(g)}">${row.u === 'p' ? (fin(g) ? (g >= 0 ? '+' : '') + (g * 1e4).toFixed(0) + 'bp' : '') : spf(g, 1)}</td>`; }).join('')}</tr>`;
-      }
-    }
+    if (row.cons && s.cons) consRows(s, row, cols).forEach(x => { html += `<tr class="cs${rHid ? ' hid' : ''}"><td class="l">${esc(x.l)}</td>${x.cells.map((t, i) => `<td class="${x.cl ? cls(x.g[i]) : ''}">${esc(t)}</td>`).join('')}</tr>`; });
   });
   if (grp) flush(grp);
   if (extra && extra._end && extra._end.length) { gHid = H.has('g|_end'); if (!gHid || sh) { html += `<tr class="g${gHid ? ' hid' : ''}"><td class="l" colspan="${n}">Management commentary and other disclosures<button class="qc-x" data-hide="g|_end" title="${gHid ? 'Show this section again' : 'Hide this whole section'}">${gHid ? '↺' : '×'}</button></td></tr>`; flush('_end'); } }
   return html;
 }
+// a driver cell: the estimate columns where a driver can be changed (in My base or My downside)
+function isDrv(s, row, c) { return !!row.ed && c.est && !(row.edOn === 'fy' && !c.r.isFy) && !(row.edOn === 'q' && c.r.isFy) && !(c.r.isFy && s.I.q.filter(q => fyOf(q) === c.r.fy).length < 4); }
+// consensus under a line, in the QR standard's wording: Consensus (VA); Consensus y/y on $ lines; beat (reported) or gap (estimates), % for $ lines and points for margins
+function consRows(s, row, cols) {
+  const cv = cols.map(c => consAt(s, row.cons, c.r)); if (!cv.some(fin)) return [];
+  const out = [{ l: 'Consensus (VA)', cells: cv.map(v => fmtU(v, row.u)) }];
+  if (row.u !== 'p' && row.u !== 'n') {
+    const g = cols.map((c, i) => { const ya = c.P.ya; if (!ya || !fin(cv[i])) return null; const b = !ya.est ? row.v(ya, {}) : consAt(s, row.cons, ya); return gnm(cv[i], b); });
+    if (g.some(x => fin(x))) out.push({ l: 'Consensus y/y', cells: g.map(x => fmtU(x, 'p')) });
+  }
+  // Visible Alpha replaces consensus with the reported figure after a print, so a reported period that matches it exactly shows blank, not a zero beat
+  const gap = cols.map((c, i) => { const v = row.v(c.r, c.P), cc = cv[i]; if (!fin(v) || !fin(cc)) return null; const g = row.u === 'p' ? v - cc : v < 0 || cc < 0 ? 'nm' : gr(v, cc); return !c.est && fin(g) && Math.abs(g) < 5e-4 ? null : g; });
+  out.push({ l: 'Beat (A) / gap (E) vs consensus', cl: true, g: gap, cells: gap.map(x => x === 'nm' ? 'nm' : row.u === 'p' ? ptf(x) : fin(x) ? spf(x, 1) : '') });
+  return out;
+}
 function runSeed(s, ck) { const w = s.work, o = w.ov; w.ov = Object.assign({}, o, { [ck]: {} }); try { return runCase(s, ck); } finally { w.ov = o; } }
 function seedRow(R, c) { return c.r.isFy ? R.by[c.r.fy] : R.all.find(r => r.q === c.r.q); }
 function seedP(R, c) { if (c.r.isFy) { const p = R.by[prevFy(c.r.fy)]; return { prev: p, ya: p, q: false }; } const i = R.all.findIndex(r => r.q === c.r.q); return { prev: R.all[i - 1], ya: R.all[i - 4], q: true }; }
 
+const qxKind = lab => /^Gd:/.test(lab) ? 'gd' : /^Comment:/.test(lab) ? 'cm' : '';
+const isNumTxt = v => /^\s*$|^\s*(nm|n\/a|[(+\-]?[$₩]?[\d.,]+(%|x|pts|bp)?\)?\s*(↑|↓|\(reit\.\))?)\s*$/i.test(String(v == null ? '' : v));
 // guidance, implied and management lines from the analyst's Quarterly Review sheet, each with a key for hiding
 function qrExtrasList(s) {
   const d = s.qrDoc; if (!d) return null;
@@ -577,6 +607,7 @@ function qrExtrasList(s) {
       const lab0 = r.label || '';
       if (r.kind === 'main') main = lab0.replace(/\s*\([^)]*\)/g, '').trim();
       if (!(r.kind === 'gd' || r.kind === 'note' || /\((filed|mgmt)\)/i.test(lab0))) return;
+      if (PX.dropQrCons && r.kind === 'gd' && PX.dropQrCons.test(lab0)) return;   // the page shows Visible Alpha consensus, y/y and beat under each line itself
       // a bare guidance/consensus line ("Consensus (VA)", "y/y growth") is named after the line it sits under
       const bare = r.kind === 'gd' && main && /^(consensus|beat|y\/y|q\/q|low|high|% |q - )/i.test(lab0) && lab0.toLowerCase().indexOf(main.toLowerCase()) < 0;
       rows.push({ r, sec: sec.name || '', lab: (r.kind === 'gd' ? 'Gd: ' : r.kind === 'note' ? 'Comment: ' : '') + (bare ? main + ' · ' : '') + lab0 });
@@ -627,7 +658,8 @@ function paint(s, el, eq, co) {
   const used = k => k === W.pick.up ? ' · sets the upside' : k === W.pick.dn ? ' · sets the downside' : '';
   const saveBar = `<div class="qc-bar"><button class="qc-btn pri" data-a="save" ${dirty ? '' : 'disabled'}>Save</button><button class="qc-btn" data-a="discard" ${dirty ? '' : 'disabled'}>Discard changes</button>
   <span class="${s.msg ? 'qc-msg' : 'qc-ok'}">${esc(s.msg || s.ok || (dirty ? 'Unsaved changes.' : s.doc && s.doc.saved_at ? 'Saved ' + String(s.doc.saved_at).slice(0, 16).replace('T', ' ') + ' UTC.' : ''))}</span></div>`;
-  const take = `<p class="qc-take">Upside <b>${money(up.pt, 0)}</b> <span class="${cls(up.ret)}">(${spf(up.ret)})</span> on ${esc(CL[W.pick.up])}, ${esc(vd(W.val[W.pick.up]))}. Downside <b>${money(dn.pt, 0)}</b> <span class="${cls(dn.ret)}">(${spf(dn.ret)})</span> on ${esc(CL[W.pick.dn])}, ${esc(vd(W.val[W.pick.dn]))}. Reward to risk <b>${fin(rr) ? nf(rr, 1) + 'x' : '–'}</b>. Price ${money(s.px)} (${esc([s.pxs, /^\d{4}-/.test(s.pxd || '') ? s.pxd : ''].filter(Boolean).join(', '))}).</p>`;
+  const rt = x => fin(x) && x < 0 ? spf(x) : '(' + spf(x) + ')';
+  const take = `<p class="qc-take">Upside <b>${money(up.pt, 0)}</b> <span class="${cls(up.ret)}">${rt(up.ret)}</span> on ${esc(CL[W.pick.up])}, ${esc(vd(W.val[W.pick.up]))}. Downside <b>${money(dn.pt, 0)}</b> <span class="${cls(dn.ret)}">${rt(dn.ret)}</span> on ${esc(CL[W.pick.dn])}, ${esc(vd(W.val[W.pick.dn]))}. Reward to risk <b>${fin(rr) ? nf(rr, 1) + 'x' : '–'}</b>. Price ${money(s.px)} (${esc([s.pxs, /^\d{4}-/.test(s.pxd || '') ? s.pxd : ''].filter(Boolean).join(', '))}).</p>`;
   const flags = []; MINE.forEach(k => { if (!countOv(W.ov[k])) flags.push(`${CL[k]} has no changes yet, so it equals ${CL[W.seed[k] || SEED[k]]}.`); }); (I.flags || []).forEach(f => flags.push(f));
 
   // valuation
@@ -650,7 +682,7 @@ function paint(s, el, eq, co) {
   const SB = PX.SB;
   const fm = (v, d) => d === 'p' ? pf(v) : nf(v, d);
   const cmp = (v, c, d) => d === 'p' ? (fin(v) && fin(c) ? v - c : null) : gr(v, c);
-  const cmpT = (g, d) => d === 'p' ? (fin(g) ? (g >= 0 ? '+' : '') + (g * 1e4).toFixed(0) + 'bp' : '') : spf(g, 1);
+  const cmpT = (g, d) => d === 'p' ? ptf(g) : spf(g, 1);
   const sbCols = FYS.map(f => ({ h: f + 'E' })).concat(VS.map(f => ({ h: f + ' vs cons.' })));
   const sbs = `<details open><summary>Cases side by side</summary>` + table(sbCols, SB.map(([lab, get, ck, sc, d]) => {
     const cv = f => { const c = ck && consAt(s, ck, { isFy: true, fy: f }); return fin(c) ? (sc ? c / sc : c) : null; };
@@ -665,7 +697,7 @@ function paint(s, el, eq, co) {
   const qColsM = qCols(RA, YR().qm, I.q[I.q.length - 1]);
   const mod = `<h3>Model · ${esc(CL[ck])}</h3><div class="qc-bar">${chips('show', ck)}<label><input type="checkbox" data-a="cons" ${s.cons ? 'checked' : ''}> Show consensus</label><label><input type="checkbox" data-a="showhid" ${s.showHid ? 'checked' : ''}> Show hidden rows (${s.hide.size})</label>
   ${ed ? `<label>Starts from <select data-seed="${ck}">${opt(CASES.filter(c => AN[c[0]]), W.seed[ck] || SEED[ck])}</select></label><button class="qc-btn" data-a="reset" data-c="${ck}">Clear my changes</button>` : ''}</div>
-  <p class="qc-key">${ed ? '<b>Blue</b> numbers are drivers you can change, by year or by quarter; <i>shaded</i> = changed. Type percentages as 5 for 5%. Change a year and its quarters are reset to an even path that hits it; change a quarter and the year re-adds. Shift+click a quarter to copy it to every later quarter.' : 'Analyst cases are read-only. Pick My base or My downside to change the blue drivers.'} ${esc(PX.growthNote)} ${esc(fyNote(I))} ${esc(PX.unit)} unless stated.</p>
+  <p class="qc-key">${ed ? '<b>Blue</b> numbers are drivers you can change, by year or by quarter; <i>shaded</i> = changed. Type percentages as 5 for 5%. Change a year and its quarters are reset to an even path that hits it; change a quarter and the year re-adds. Shift+click a quarter to copy it to every later quarter.' : 'Analyst cases are read-only; their drivers are still shown in blue. Pick My base or My downside to change the blue drivers.'} ${esc(PX.growthNote)} ${esc(fyNote(I))} ${esc(PX.unit)} unless stated.</p>
   <h3>Annual</h3>${table(aCols, modelBody(s, ck, aCols, 'a'), { w: 'ann', lw: 260, cw: 92, corner: CL[ck] })}
   <h3>Quarterly</h3>${table(qColsM, modelBody(s, ck, qColsM, 'q'), { w: 'qtr', lw: 260, cw: 84, corner: CL[ck] })}`;
 
@@ -674,16 +706,22 @@ function paint(s, el, eq, co) {
 
   // quarterly review
   const qk = s.qrCase, RQ = R[qk];
-  const qrCols = qCols(RQ, YR().qr[0], YR().qr[1]).concat(yCols(RQ, YR().ann));
-  const fyA = YR().ann.filter(f => RQ.by[f] && !RQ.by[f].est), fyE = YR().ann.filter(f => RQ.by[f] && RQ.by[f].est), rng = a => a.length ? a[0] + (a.length > 1 ? '–' + a[a.length - 1] : '') : '';
+  const QW = qrWin(I, RQ), qrCols = qCols(RQ, QW.from, QW.to).concat(yCols(RQ, QW.fys));
+  const fyA = QW.fys.filter(f => !RQ.by[f].est), fyE = QW.fys.filter(f => RQ.by[f].est), rng = a => a.length ? a[0] + (a.length > 1 ? '–' + a[a.length - 1] : '') : '';
   const X = qrExtras(s, qrCols);
   s.qrPrint = { cols: qrCols, ck: qk, extras: X };
   eq.innerHTML = `<div class="qc-bar"><label>Estimates from <select data-qrcase>${opt(CASES, qk)}</select></label><label><input type="checkbox" data-a="cons" ${s.cons ? 'checked' : ''}> Show consensus</label>
   <label><input type="checkbox" data-a="showhid" ${s.showHid ? 'checked' : ''}> Show hidden rows (${s.hide.size})</label><button class="qc-btn" data-a="hidedef">Default rows</button>
   <button class="qc-btn pri" data-a="pdf">Download PDF (one page wide)</button>${dirty ? '<button class="qc-btn" data-a="save">Save changes</button>' : ''}<span class="qc-msg" data-pdfmsg>${esc(s.pdfMsg || '')}</span></div>
-  <p class="qc-key">${esc(YR().qr[0].slice(0, 4))}–${esc(I.hq[I.hq.length - 1].slice(0, 4))} and ${esc(rng(fyA))} are reported; ${esc(I.q[0].slice(0, 4))} on and ${esc(rng(fyE))} are ${esc(CL[qk])}. Italic rows come from the analyst's Quarterly Review sheet (Gd = guidance, beat or consensus line; Comment = management). ${MINE.includes(qk) ? '<b>Blue</b> drivers can be changed here too.' : ''} ${esc(PX.unit)} unless stated.</p>`
+  <p class="qc-key">${esc(QW.from.slice(0, 4))}–${esc(I.hq[I.hq.length - 1].slice(0, 4))} and ${esc(rng(fyA))} are reported; ${esc(I.q[0].slice(0, 4))} on and ${esc(rng(fyE))} are ${esc(CL[qk])}. Italic rows come from the analyst's Quarterly Review sheet: Gd (blue) = guidance or beat, in the column of the call that gave it; Comment (grey) = management. Consensus is Visible Alpha; it shows the reported figure once a quarter is out, so past beats come from the Gd rows. Negatives in ( ); beats in % for $ lines and pts for margins; nm = not meaningful. ${MINE.includes(qk) ? '<b>Blue</b> drivers can be changed here too.' : ''} ${esc(PX.unit)} unless stated.</p>`
     + table(qrCols, modelBody(s, qk, qrCols, 'qr', X), { w: 'qr', lw: 210, cw: 66, corner: (SUP[s.id].name || co.t) + ' · ' + CL[qk] });
   wire(s, el, eq, co);
+}
+function qrWin(I, R) {
+  const y = PX.yrs || {}; if (y.qr && y.qrFy) return { from: y.qr[0], to: y.qr[1], fys: y.qrFy };
+  const all = R.all.map(r => r.q), ia = all.indexOf(I.hq[I.hq.length - 1]);
+  const fys = [...new Set(all.map(fyOf))].filter(f => R.by[f]), A = fys.filter(f => !R.by[f].est), E = fys.filter(f => R.by[f].est);
+  return { from: all[Math.max(0, ia - 7)], to: all[Math.min(all.length - 1, ia + 4)], fys: A.slice(-2).concat(E.slice(0, 3)) };
 }
 function fyNote(I) { const f = fyOf(I.q[0]), n = I.hq.filter(h => fyOf(h) === f).length; return n ? `${f} has ${['no', 'one', 'two', 'three'][n]} reported quarter${n > 1 ? 's' : ''}, so change it through ${I.q[0].slice(0, 4)}.` : ''; }
 function countOv(o) { let n = 0; for (const k in o || {}) for (const q in o[k]) if (fin(o[k][q])) n++; return n; }
@@ -711,8 +749,8 @@ function wire(s, el, eq, co) {
   both('input.qc-c').forEach(inp => {
     const tb = inp.dataset.tb, ck = tb === 'qr' ? s.qrCase : s.show;
     const commit = fill => {
-      const k = inp.dataset.k, p = inp.dataset.p, t = inp.dataset.t, raw = String(inp.value).replace(/[%,\s₩$]/g, '');
-      const n = raw === '' ? null : parseFloat(raw); if (raw !== '' && !fin(n)) return;
+      const k = inp.dataset.k, p = inp.dataset.p, t = inp.dataset.t, raw0 = String(inp.value).replace(/[%,\s₩$x]|pts/g, ''), ng = /^\(.*\)$/.test(raw0), raw = raw0.replace(/[()]/g, '');
+      const n = raw === '' ? null : parseFloat(raw) * (ng ? -1 : 1); if (raw !== '' && !fin(n)) return;
       const v = n == null ? null : t === 'pct' ? n / 100 : n;
       s.msg = '';
       if (/^FY/.test(p)) { if (v == null) setQuarters(s, ck, k, s.I.q.filter(q => fyOf(q) === p), null); else { const bad = setYear(s, ck, k, p, v); if (bad) s.msg = `${p} can only reach ${pf(bad.lo, 1)} to ${pf(bad.hi, 1)} y/y by changing its ${bad.n} forecast quarter${bad.n > 1 ? 's' : ''}; nothing was changed.`; } }
@@ -742,21 +780,22 @@ async function doSave(s, rp) {
 
 // ---------- PDF: the quarterly review, one page wide (landscape letter), as many pages tall as it needs ----------
 const PDF_LIBS = ['https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js'];
-const latin = t => String(t == null ? '' : t).replace(/\(₩\)/g, '(KRW)').replace(/₩/g, 'KRW ').replace(/[–—−]/g, '-').replace(/≥/g, '>=').replace(/≤/g, '<=').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/…/g, '...').replace(/[^\x00-\xff]/g, '?');
+const latin = t => String(t == null ? '' : t).replace(/↑/g, ' up').replace(/↓/g, ' dn').replace(/\(₩\)/g, '(KRW)').replace(/₩/g, 'KRW ').replace(/[–—−]/g, '-').replace(/≥/g, '>=').replace(/≤/g, '<=').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/…/g, '...').replace(/[^\x00-\xff]/g, '?');
 function pdfRows(s) {
   use(s); rowKeys();
   const { cols, ck, extras } = s.qrPrint, out = [], n = cols.length + 1, H = s.hide;
   let grp = '', gHid = false;
-  const ext = g => { if (gHid) return; (extras[g] || []).forEach(x => { if (!H.has(x.k)) out.push({ t: 'qx', cells: [x.lab].concat(x.vals) }); }); };
+  const ext = g => { if (gHid) return; (extras[g] || []).forEach(x => { if (!H.has(x.k)) out.push({ t: 'qx', k: qxKind(x.lab), cells: [x.lab].concat(x.vals), num: x.vals.map(isNumTxt) }); }); };
   PX.ROWS.forEach(row => {
     if (row.g) { if (grp) ext(grp); grp = row.g; gHid = H.has(row.key); if (!gHid) out.push({ t: 'g', cells: [row.g] }); return; }
     if (gHid || H.has(row.key) || (row.parent && H.has(row.parent))) return;
-    out.push({ t: row.c || '', cells: [row.l].concat(cols.map(c => fmtU(row.v(c.r, c.P), row.u))) });
-    if (row.cons && s.cons) { const cv = cols.map(c => consAt(s, row.cons, c.r)); if (cv.some(fin)) out.push({ t: 'cs', cells: ['Consensus'].concat(cv.map(v => fmtU(v, row.u))) }); }
+    out.push({ t: row.c || '', cells: [row.l].concat(cols.map(c => fmtU(row.v(c.r, c.P), row.u))), dr: cols.map(c => isDrv(s, row, c)) });
+    if (row.cons && s.cons) consRows(s, row, cols).forEach(x => out.push({ t: 'cs', cells: [x.l].concat(x.cells) }));
   });
   if (grp) ext(grp);
   gHid = H.has('g|_end');
   if ((extras._end || []).some(x => !H.has(x.k)) && !gHid) { out.push({ t: 'g', cells: ['Management commentary and other disclosures'] }); ext('_end'); }
+  out.forEach(r => { if (r.t === 'g') r.cells[0] = String(r.cells[0]).toUpperCase(); });
   return { head: [[SUP[s.id].name + ' - ' + PX.unit].concat(cols.map(c => c.h))], body: out, n, ck };
 }
 async function makePdf(s, co, btn, eq) {
@@ -770,17 +809,24 @@ async function makePdf(s, co, btn, eq) {
     const doc = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'pt', format: 'letter' });
     const { head, body, n, ck } = pdfRows(s), PW = doc.internal.pageSize.getWidth(), M = 18, LW = 128, CW = (PW - 2 * M - LW) / (n - 1);
     const fs = n > 20 ? 5.2 : n > 16 ? 5.8 : 6.5;
-    const title = latin(`${SUP[s.id].name} (${co.t}) - Quarterly review - estimates: ${CL[ck]} - price ${money(s.px)} (${[s.pxs, /^\d{4}-/.test(s.pxd || '') ? s.pxd : ''].filter(Boolean).join(', ')}) - printed ${new Date().toLocaleDateString('en-US')}`);
+    const title = latin(`${SUP[s.id].name} (${co.t}) - Quarterly review - estimates: ${CL[ck]} - price ${money(s.px)} (${[s.pxs, /^\d{4}-/.test(s.pxd || '') ? s.pxd : ''].filter(Boolean).join(', ')}) - printed ${new Date().toISOString().slice(0, 10)}`);
+    const legend = latin(`${PX.unit} unless stated. Grey columns = estimates (${CL[ck]}). Blue = model drivers. Gd = guidance, in the column of the call that gave it (italic blue). Comment = management (italic grey). Negatives in ( ). Beats in % for $ lines, pts for margins. nm = not meaningful.`);
+    const cols = s.qrPrint.cols, NAVY = [31, 56, 100], firstEQ = cols.findIndex(c => c.est && !c.r.isFy) + 1, firstFy = cols.findIndex(c => c.r.isFy) + 1, firstEFy = cols.findIndex(c => c.r.isFy && c.est) + 1;
     const colStyles = { 0: { cellWidth: LW, halign: 'left' } }; for (let i = 1; i < n; i++) colStyles[i] = { cellWidth: CW, halign: 'right' };
-    doc.setFontSize(9); doc.text(title, M, M + 4);
+    doc.setFontSize(9); doc.setFont('helvetica', 'bold'); doc.text(title, M, M + 4); doc.setFont('helvetica', 'normal'); doc.setFontSize(6); doc.setTextColor(90); doc.text(legend, M, M + 12); doc.setTextColor(20);
     doc.autoTable({
-      head: head.map(r => r.map(latin)), startY: M + 12, margin: { left: M, right: M, top: M + 6, bottom: M + 6 }, tableWidth: PW - 2 * M, theme: 'plain', showHead: 'everyPage',
+      head: head.map(r => r.map(latin)), startY: M + 18, margin: { left: M, right: M, top: M + 6, bottom: M + 6 }, tableWidth: PW - 2 * M, theme: 'plain', showHead: 'everyPage',
       styles: { fontSize: fs, cellPadding: { top: 1, bottom: 1, left: 1.5, right: 1.5 }, overflow: 'linebreak', lineColor: [225, 228, 235], lineWidth: 0.3, textColor: [20, 20, 20] },
-      headStyles: { fontStyle: 'bold', fillColor: [238, 241, 247], halign: 'right' }, columnStyles: colStyles,
-      body: body.map(r => r.t === 'g' ? [{ content: latin(r.cells[0]), colSpan: n, styles: { fontStyle: 'bold', fillColor: [228, 234, 248], halign: 'left' } }]
-        : r.cells.map((c, i) => ({ content: latin(c), styles: Object.assign({}, r.t === 'tot' ? { fontStyle: 'bold' } : {}, r.t === 'sub' || r.t === 'cs' ? { textColor: [100, 106, 120] } : {}, r.t === 'cs' ? { fontStyle: 'italic' } : {}, r.t === 'qx' ? (i ? { halign: 'left', fontSize: fs - 0.6 } : { fontStyle: 'italic' }) : {}, i === 0 && (r.t === 'sub' || r.t === 'cs') ? { cellPadding: { top: 1, bottom: 1, left: 6, right: 1.5 } } : {}) }))),
-      didParseCell: d => { if (d.section === 'head' && d.column.index === 0) d.cell.styles.halign = 'left'; const c = s.qrPrint.cols[d.column.index - 1]; if (d.section === 'body' && c && c.est && !d.cell.styles.fillColor) d.cell.styles.fillColor = [250, 248, 238]; },
-      didDrawPage: () => { const ph = doc.internal.pageSize.getHeight(); doc.setFontSize(6); doc.setTextColor(120); doc.text(latin(`Source: ${s.I.meta.analyst}'s model ${s.I.meta.file}; ${PX.pdfFoot}. Page ${doc.internal.getNumberOfPages()}`), M, ph - 8); doc.setTextColor(20); }
+      headStyles: { fontStyle: 'bold', fillColor: NAVY, textColor: 255, halign: 'right' }, columnStyles: colStyles,
+      body: body.map(r => r.t === 'g' ? [{ content: latin(r.cells[0]), colSpan: n, styles: { fontStyle: 'bold', fillColor: [220, 227, 238], halign: 'left' } }]
+        : r.cells.map((c, i) => ({ content: latin(c), styles: Object.assign({},
+          r.t === 'tot' ? { fontStyle: 'bold' } : {}, r.t === 'sub' || r.t === 'cs' ? { textColor: [100, 106, 120] } : {}, r.t === 'cs' ? { fontStyle: 'italic' } : {},
+          r.t === 'qx' ? Object.assign({ fontStyle: 'italic', textColor: r.k === 'gd' ? [35, 63, 191] : r.k === 'cm' ? [102, 102, 102] : [20, 20, 20] }, i ? { halign: r.num[i - 1] ? 'right' : 'left', fontSize: r.num[i - 1] ? fs : fs - 0.6 } : {}) : {},
+          i && r.dr && r.dr[i - 1] ? { textColor: [29, 78, 216], fontStyle: 'bold' } : {},
+          i === 0 && (r.t === 'sub' || r.t === 'cs') ? { cellPadding: { top: 1, bottom: 1, left: 6, right: 1.5 } } : {}) }))),
+      didParseCell: d => { if (d.section === 'head' && d.column.index === 0) d.cell.styles.halign = 'left'; const c = cols[d.column.index - 1]; if (d.section === 'body' && c && c.est && !d.cell.styles.fillColor) d.cell.styles.fillColor = [242, 242, 242]; },
+      didDrawCell: d => { const i = d.column.index; if (i && (i === firstEQ || i === firstFy || i === firstEFy)) { doc.setDrawColor(...NAVY); doc.setLineWidth(i === firstFy ? 1.1 : 0.6); doc.line(d.cell.x, d.cell.y, d.cell.x, d.cell.y + d.cell.height); doc.setDrawColor(225, 228, 235); doc.setLineWidth(0.3); } },
+      didDrawPage: () => { const ph = doc.internal.pageSize.getHeight(); doc.setFontSize(6); doc.setTextColor(120); doc.text(latin(`SRS · Quarterly Reviews · Internal. Source: ${s.I.meta.analyst}'s model ${s.I.meta.file}; ${PX.pdfFoot}. Page ${doc.internal.getNumberOfPages()}`), M, ph - 8); doc.setTextColor(20); }
     });
     const blob = doc.output('blob'), name = `${SUP[s.id].name.replace(/\s+/g, '_')}_Quarterly_Review_${new Date().toISOString().slice(0, 10)}.pdf`;
     if (window.__qcTestDl) window.__qcTestDl(blob, name); else await DL.save({ filename: name, data: blob });

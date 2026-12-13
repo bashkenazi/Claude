@@ -77,7 +77,9 @@ H = {'prod': (R, 10), 'ps': (R, 75), 'rev': (M, 21), 'nrr': (R, 120), 'nrr_q': (
      'da': (M, 372), 'ebitda': (M, 171), 'int_inc': (M, 175), 'int_exp': (M, 176), 'oth_inc': (M, 174), 'pre_ng': (M, 181), 'pf_tax_amt': (M, 188), 'ni': (M, 196),
      'ni_rep': (M, 191), 'shares': (M, 202), 'eps': (M, 214), 'eps_rep': (M, 210), 'cfo': (M, 382), 'capex': (M, 492), 'fcf_raw': (M, 419), 'fcf': (M, 425),
      'cash0': (M, 330), 'corp_inv': (M, 331), 'lt_inv': (M, 345), 'ar': (M, 332), 'ap': (M, 350), 'ppe': (M, 340), 'intang': (M, 341), 'gw': (M, 342),
-     'cur_debt': (M, 354), 'lt_debt': (M, 359), 'equity': (M, 366), 'basic': (M, 200)}
+     'cur_debt': (M, 354), 'lt_debt': (M, 359), 'equity': (M, 366), 'basic': (M, 200),
+     # reported only (no forecast in the model): revenue by region, RPO and cRPO bookings, headcount, non-GAAP product gross profit
+     'rev_am': (R, 290), 'rev_emea': (R, 295), 'rev_apj': (R, 301), 'rpo_bk': (R, 164), 'crpo_bk': (R, 170), 'hc': (R, 201), 'gp_prod': (M, 267)}
 hist = {k: ser(ws, r, HC) for k, (ws, r) in H.items()}
 hist['cash'] = [(a or 0) + (b or 0) + (c or 0) for a, b, c in zip(hist['cash0'], hist['corp_inv'], hist['lt_inv'])]
 hist['buyback'] = [-(x or 0) for x in ser(M, 406, HC)]
@@ -100,7 +102,7 @@ vcol = {str(V.cell(7, c).value): gl(c) for c in range(4, V.max_column + 1) if V.
 vq = lambda L: vcol.get(f'{L[0]}Q-{L[2:4]}')
 vf = lambda L: vcol.get(f'FY-{L[2:4]}')
 CONS = {'rev': 38, 'ps': 41, 'prod': 43, 'gp': 46, 'op': 49, 'sm': 52, 'rd': 54, 'ga': 57, 'eps': 60, 'shares': 63, 'capex': 68, 'cfo': 71, 'fcf': 78,
-        'billings': 23, 'nrr': 11, 'cust': 17, 'cust_1m': 20, 'rpo': 14}
+        'billings': 23, 'nrr': 11, 'cust': 17, 'cust_1m': 20, 'rpo': 14, 'hc': 29}
 out['cons_q_labels'] = out['hq'] + out['q']
 cv = lambda col, r: num(V[f'{col}{r}'].value) if col else None
 out['cons_q'] = {k: [cv(vq(L), r) for L in out['cons_q_labels']] for k, r in CONS.items()}

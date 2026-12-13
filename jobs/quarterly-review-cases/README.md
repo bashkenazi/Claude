@@ -90,3 +90,9 @@ python3 -I build_cases_snow.py "<SNOW nNN.xlsx>" out/SNOW.json '{"analyst":"Pooj
 ```bash
 node check_engine_snow.js out/SNOW.json out/SNOW.check.json
 ```
+
+## Formatting standard (2026-12-13)
+
+Shared by every company in `page/cases.js`: blue drivers in every case, fixed column widths with wrapped and clipped text, negatives in parentheses, beats in % for $ lines and points for margins, nm for meaningless growth, Consensus (VA) / Consensus y/y / Beat (A) or gap (E) rows, a QR window of 8+4 quarters and 2+3 years, and a PDF in the QR style (navy header, grey estimate columns, navy rules, blue guidance, grey comments, legend and footer). Rules and code pointers: `skill/references/format.md` (copy of the SRS skill `qr-cases-valuation`). `qr_check.js` renders the QR with its guidance doc and writes the PDF.
+
+SNOW additions: revenue by region, RPO and cRPO bookings, headcount, product gross margin, non-GAAP less GAAP margin, net dilution; FY product GM and adj. FCF margin guides by call; six management lines from the 3Q27 call (`data/SNOW.qr_model.json`, page db `qr_model/SNOW` version 3).
