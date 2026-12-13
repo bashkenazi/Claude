@@ -25,7 +25,7 @@ function run(I, drv) {
     // cash flow
     q.cfo = d('cfo_m') * q.rev; q.capex = d('capex_pct') * q.rev; q.fcf = q.cfo - q.capex; q.fcfps = q.fcf / q.shares;
     // cash and debt (debt held flat; option proceeds and other flows ignored)
-    q.debt = p.debt; q.cash = p.cash + q.fcf - q.buyback;
+    q.debt = p.debt; q.cur_debt = 0; q.lt_debt = q.debt; q.cash = p.cash + q.fcf - q.buyback;
     q.equity = p.equity;   // book value is not modelled (P/B is off for TENB)
     lag.push(q.rev);
     p = { shares: q.shares, cash: q.cash, debt: q.debt, equity: q.equity };

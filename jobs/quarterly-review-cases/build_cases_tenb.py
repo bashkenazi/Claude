@@ -84,6 +84,7 @@ hist = {'rev': rev_rep, 'gp': H['gp'], 'sm': H['sm'], 'rd': H['rd'], 'ga': H['ga
         'ni': H['ni'], 'shares': H['sh'], 'eps': H['eps'], 'cfo': H['cfo'], 'capex': H['capex'], 'fcf': H['fcf'], 'buyback': H['bb'],
         'ccb': H['ccb'], 'st_def': H['cdr'], 'nrr': [x / 100 for x in H['nrr']], 'cust_100k': H['c100k'], 'epc_new': H['epc_na'],
         'cash': [a + b for a, b in zip(H['cash'], H['sti'])], 'debt': H['debt']}
+hist['cur_debt'] = [0] * NH; hist['lt_debt'] = list(H['debt'])   # the page sets debt = cur_debt + lt_debt in history
 hist['sh_eop'] = list(H['sh']); hist['equity'] = [0] * NH
 hist['op_rep'] = [a - b for a, b in zip(H['op'], H['sbc'])]
 hist['nonop'] = [a - b for a, b in zip(H['pre'], H['op'])]
