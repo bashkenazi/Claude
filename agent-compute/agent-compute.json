@@ -1,0 +1,760 @@
+{
+ "as_of": "2026-12-21",
+ "version": 1,
+ "title": "Agent compute: CPU, DRAM, GPU and HBM per AI agent (Meta Muse anchor)",
+ "refresh": "No scheduled task yet — proposed: weekly 'Agent compute refresh' (Mondays) re-checks Muse disclosures, broker notes and expert calls; Bobby approves scheduled tasks.",
+ "takeaway": {
+  "r": 2,
+  "text": "Each Muse user gets a CPU-only Linux VM (2 vCPU / ~8 GB / ~100 GB); all model work runs on GPUs elsewhere. Agents add a CPU + DRAM + context-storage layer beside the GPU fleet. The swing variables are cores per live agent (0.1–1.0, ~10x) and Meta's >10x cost-efficiency target."
+ },
+ "callouts": [
+  {
+   "r": 2,
+   "inf": 1,
+   "text": "CPU:GPU moving from 1:8 toward 1:1+: Arm 30M → 120M CPU cores per GW; Intel server CPU units >30% in 2026 and 2027, supply-constrained into 2028",
+   "src": "Arm / Intel calls",
+   "url": null,
+   "date": "2026-11-04"
+  },
+  {
+   "r": 2,
+   "inf": 1,
+   "text": "Agentic is ~80% of tokens (Nvidia); OpenRouter 79% in Nov-26 ▲ from 19% in Dec-25",
+   "src": "OpenRouter",
+   "url": "https://openrouter.ai/state-of-ai/2026",
+   "date": "2026-12-08"
+  },
+  {
+   "r": 2,
+   "inf": 0,
+   "text": "~98% of Muse actions run through a browser or computer use — Muse is a computer-use workload",
+   "src": "Tegus, former Meta SWE",
+   "url": "https://research.alpha-sense.com?docid=EC-1000000-261843&scope=ANYWHERE&stmt=fse14025&hl=fse14025,fse13968,fse14073&page=2",
+   "date": "2026-10-28"
+  },
+  {
+   "r": 2,
+   "inf": 0,
+   "text": "Memory gates CPU growth: unconstrained 2030 CPU demand needs 282 EB of DRAM vs ~77 EB available",
+   "src": "UBS",
+   "url": "https://research.alpha-sense.com?docid=ASR-UBSR-651046f053d62ae09ddfb1675a933993&scope=ANYWHERE&stmt=fse19497&hl=fse19497,fse20034,fse20793&page=7",
+   "date": "2026-10-26"
+  },
+  {
+   "r": -1,
+   "inf": 0,
+   "text": "Meta targets >10x better Muse cost efficiency within a year (off-peak use, better models, inference optimisation)",
+   "src": "Meta Q3'26",
+   "url": "https://s21.q4cdn.com/399680738/files/content_files/META-Q3-2026-Prepared-Remarks.pdf",
+   "date": "2026-10-21"
+  }
+ ],
+ "timeline": [
+  [
+   "Plan / reason",
+   "idle",
+   "held",
+   "busy (prefill + decode)",
+   "KV live in HBM"
+  ],
+  [
+   "Tool call, code run, page load",
+   "busy (burst)",
+   "held",
+   "idle",
+   "KV parked in DRAM / NAND or evicted"
+  ],
+  [
+   "Wait on web, user or schedule",
+   "idle",
+   "held",
+   "idle",
+   "parked"
+  ],
+  [
+   "Subagent fan-out",
+   "× N",
+   "× N",
+   "× N",
+   "× N"
+  ]
+ ],
+ "cu": [
+  {
+   "l": "Tokens per screenshot (1024×768)",
+   "v": "~1,036",
+   "u": "input tokens",
+   "s": "Anthropic docs"
+  },
+  {
+   "l": "Steps per task",
+   "v": "~50 typical; ~95–103 on OSWorld 2.0",
+   "u": "steps",
+   "s": "OSWorld 2.0"
+  },
+  {
+   "l": "Screenshots kept in context",
+   "v": "last 3 (default)",
+   "u": "images",
+   "s": "Anthropic docs"
+  },
+  {
+   "l": "Tokens per task",
+   "v": "~270K (96% context); 0.6–4M per agentic task",
+   "u": "tokens",
+   "s": "OS-Symphony; Evercore"
+  },
+  {
+   "l": "Latency split",
+   "v": "76–96% planning/reflection",
+   "u": "% of wall-clock",
+   "s": "OSWorld-Human"
+  },
+  {
+   "l": "Sandbox",
+   "v": "2 vCPU / 8 GB (Muse) to 8 vCPU / 32 GB (AI Cloud PC)",
+   "u": "per session",
+   "s": "xenospectrum; Microsoft community"
+  },
+  {
+   "l": "Browser",
+   "v": "~250–300 MB per active page; 60–120% vCPU bursts",
+   "u": "per page",
+   "s": "industry rule of thumb (estimate)"
+  }
+ ],
+ "assumptions": [
+  {
+   "id": "dau",
+   "grp": "Usage",
+   "l": "Daily active users of the agent",
+   "u": "m DAU",
+   "bear": 2.5,
+   "base": 100,
+   "bull": 1000,
+   "st": "D",
+   "dp": "Meta: >10M people set up Muse in ~6 weeks; ~25% use it on any given day (≈2.5M DAU, SRS calc). Building capacity to serve >1B people over the next few years.",
+   "src": "Meta Q3'26 prepared remarks",
+   "url": "https://s21.q4cdn.com/399680738/files/content_files/META-Q3-2026-Prepared-Remarks.pdf",
+   "date": "2026-10-21"
+  },
+  {
+   "id": "hrs",
+   "grp": "Usage",
+   "l": "Agent-hours per DAU per day (main agent + subagents)",
+   "u": "h/day",
+   "bear": 1,
+   "base": 2,
+   "bull": 4,
+   "st": "E",
+   "dp": "FD base case 2 agent-hours per DAU per day, high-use 4 h; a reader case uses 60 min/day. Subagents (FD: 4–8 per task long term; Anthropic: 3–5, >10 for complex work) multiply this.",
+   "src": "FD / Robonomics",
+   "url": "https://robonomics.substack.com/p/agent-muse-compute-demand",
+   "date": "2026-09-26"
+  },
+  {
+   "id": "peak",
+   "grp": "Usage",
+   "l": "Peak-to-average concurrency",
+   "u": "x",
+   "bear": 2,
+   "base": 2.5,
+   "bull": 2.5,
+   "st": "E",
+   "dp": "FD uses 2.5x peak-to-average (8.3M average → 20.8M peak live VMs at 100M DAU); reader case 2x. Overnight agent runs (Nebius: load runs at night too) push this down.",
+   "src": "FD / Robonomics",
+   "url": "https://robonomics.substack.com/p/agent-muse-compute-demand",
+   "date": "2026-09-26"
+  },
+  {
+   "id": "head",
+   "grp": "Usage",
+   "l": "Spare capacity on top of peak",
+   "u": "%",
+   "bear": 20,
+   "base": 20,
+   "bull": 20,
+   "st": "E",
+   "dp": "FD adds ~20% headroom → 25M provisioned live VMs at 100M DAU (25% of DAU live).",
+   "src": "FD / Robonomics",
+   "url": "https://robonomics.substack.com/p/agent-muse-compute-demand",
+   "date": "2026-09-26"
+  },
+  {
+   "id": "cores",
+   "grp": "CPU",
+   "l": "Physical cores per live agent (after oversubscription)",
+   "u": "cores",
+   "bear": 0.1,
+   "base": 0.5,
+   "bull": 1.0,
+   "st": "E",
+   "dp": "DSec (DeepSeek): ~0.08 cores per sandbox at peak, ~90% of sandboxes use ≤5% of requested CPU. FD: 0.5 (range 0.3–0.75). Arm CEO: a Muse agent 'runs as a virtual machine on one CPU core'; Vera rack ~1 core per sandbox. BofA future case 8–16 vCPU at 150% = 7.6x more CPUs per user.",
+   "src": "FD; Arm FQ2'27 call; BofA",
+   "url": "https://research.alpha-sense.com?docid=SSRFS-00-9e0c046a3f8176a8ba90f9d0bf4b1ec6&scope=ANYWHERE&stmt=fse24640&hl=fse24640,fse24064,fse24521,fse24461,fse24402,fse23806&page=10",
+   "date": "2026-11-12"
+  },
+  {
+   "id": "cpuCores",
+   "grp": "CPU",
+   "l": "Cores per server CPU",
+   "u": "cores",
+   "bear": 256,
+   "base": 256,
+   "bull": 256,
+   "st": "D",
+   "dp": "AMD Venice 256 cores; Intel Clearwater Forest 288; Graviton5 192; Vera 88. Muse VMs observed on a custom 126-core AMD EPYC 9D25.",
+   "src": "AMD; xenospectrum (observed)",
+   "url": "https://xenospectrum.com/en/meta-muse-cloud-runtime-observed-resources/",
+   "date": "2026-09"
+  },
+  {
+   "id": "cpuPrice",
+   "grp": "CPU",
+   "l": "Price per 256-core server CPU",
+   "u": "$ per CPU",
+   "bear": 16000,
+   "base": 16000,
+   "bull": 16000,
+   "st": "C",
+   "dp": "SRS calc from FD: ~$800M for ~50K 256-core CPUs ≈ $16K each. For scale: BofA blended server CPU ASP ~$1,600 (2026E) → $2,600–2,787 (2030E); Cleveland hears +10–20% AMD and +20% Intel price hikes for CY27.",
+   "src": "FD / Robonomics (SRS calc)",
+   "url": "https://robonomics.substack.com/p/agent-muse-compute-demand",
+   "date": "2026-09-26"
+  },
+  {
+   "id": "wCore",
+   "grp": "CPU",
+   "l": "CPU-layer IT power per physical core",
+   "u": "W/core",
+   "bear": 8,
+   "base": 8,
+   "bull": 8,
+   "st": "C",
+   "dp": "SRS calc from FD: ~0.1 GW sandbox layer ÷ 12.5M cores ≈ 8 W per core (FD's Oct 7 update raises the sandbox layer to 0.2–0.3 GW).",
+   "src": "FD / Robonomics (SRS calc)",
+   "url": "https://robonomics.substack.com/p/agent-muse-compute-demand",
+   "date": "2026-10-07"
+  },
+  {
+   "id": "gb",
+   "grp": "DRAM",
+   "l": "Resident DRAM per live agent",
+   "u": "GB",
+   "bear": 3,
+   "base": 4,
+   "bull": 8,
+   "st": "E",
+   "dp": "Muse allocates ~7.7 GiB but one instance used ~3 GB (FD). Evercore: ~4 GB per personal-agent VM, 4–8 GB per enterprise sandbox. DSec runs ~0.66 GB per sandbox; Nvidia's Vera rack ~17 GB per sandbox (SRS calc).",
+   "src": "Evercore ISI",
+   "url": "https://research.alpha-sense.com?docid=ASR-ECOR-697449b88991e4b16b8d461d312de691&scope=ANYWHERE&stmt=fse14929&hl=fse14929,fse14929&page=9",
+   "date": "2026-09-29"
+  },
+  {
+   "id": "dramPrice",
+   "grp": "DRAM",
+   "l": "DRAM price",
+   "u": "$/GB",
+   "bear": 26.7,
+   "base": 26.7,
+   "bull": 26.7,
+   "st": "C",
+   "dp": "SRS calc from FD: ~$2B for 75 PB ≈ $26.7/GB at current public pricing. Cirrascale: memory is ~5x the CPU price, ~80% of the BOM on CPU-only machines.",
+   "src": "FD / Robonomics (SRS calc)",
+   "url": "https://robonomics.substack.com/p/agent-muse-compute-demand",
+   "date": "2026-09-26"
+  },
+  {
+   "id": "ctxTok",
+   "grp": "Context (KV)",
+   "l": "Warm context per live agent",
+   "u": "tokens",
+   "bear": 30000,
+   "base": 30000,
+   "bull": 128000,
+   "st": "E",
+   "dp": "Evercore: a personal agent at ~30K tokens needs ~10 GB of KV cache; 128K context needs 43 GB; 1M needs 344 GB (Llama-3.1-70B class).",
+   "src": "Evercore ISI",
+   "url": "https://research.alpha-sense.com?docid=ASR-ECOR-697449b88991e4b16b8d461d312de691&scope=ANYWHERE&stmt=fse14929&hl=fse14929,fse14929&page=9",
+   "date": "2026-09-29"
+  },
+  {
+   "id": "kvKB",
+   "grp": "Context (KV)",
+   "l": "KV cache per token",
+   "u": "KB/token",
+   "bear": 70,
+   "base": 320,
+   "bull": 320,
+   "st": "D",
+   "dp": "DeepSeek-V3 (MLA) ~68.6 KiB per token; Llama-3 70B (GQA) 320 KiB per token in bf16. Evercore's ~10 GB at 30K tokens implies ~330 KB per token.",
+   "src": "Raschka KV-cache calculations",
+   "url": "https://sebastianraschka.com/llm-architecture-gallery/kv-cache-calculations/",
+   "date": "2026-12-17 (accessed)"
+  },
+  {
+   "id": "ctxDram",
+   "grp": "Context (KV)",
+   "l": "Share of warm context held in DRAM (rest on NAND)",
+   "u": "%",
+   "bear": 10,
+   "base": 20,
+   "bull": 30,
+   "st": "A",
+   "dp": "SRS assumption (no source sizes it). Evercore: when an agent pauses for a tool call its KV moves from HBM to CPU DRAM; suspended sessions go to NAND (BlueField-4 CMX). Citi: Vera Rubin CMX needs 16 TB of SSD per GPU.",
+   "src": "SRS assumption; Evercore; Citi",
+   "url": "https://research.alpha-sense.com?docid=ASR-ECOR-697449b88991e4b16b8d461d312de691&scope=ANYWHERE&stmt=fse18057&hl=fse18057&page=12",
+   "date": "2026-09-29"
+  },
+  {
+   "id": "dauPerGpu",
+   "grp": "GPU / XPU",
+   "l": "DAU served per GPU (GB200-class)",
+   "u": "DAU/GPU",
+   "bear": 5000,
+   "base": 500,
+   "bull": 220,
+   "st": "E",
+   "dp": "Citi: 0.0020 GB200-class GPUs per user (~500 users per GPU). Bull = FD's ~1.04 GW inference ÷ 2.3 kW per GPU (≈220 DAU/GPU, SRS calc). Bear = Meta's >10x cost-efficiency target applied to Citi.",
+   "src": "Citi",
+   "url": "https://research.alpha-sense.com?docid=ASR-CITI-5f35e13963ab2ffed7513c4545d17215&scope=ANYWHERE&stmt=fse4741&hl=fse4741,fse5845,fse6006,fse6095,fse6622,fse6828,fse7978,fse11912,fse19182",
+   "date": "2026-10-06"
+  },
+  {
+   "id": "kwGpu",
+   "grp": "GPU / XPU",
+   "l": "IT power per GPU (incl. host CPU and network share)",
+   "u": "kW/GPU",
+   "bear": 2.3,
+   "base": 2.3,
+   "bull": 2.3,
+   "st": "A",
+   "dp": "Rubin GPU draws up to 1,800 W (Morgan Stanley via Tom's Hardware); SRS adds ~25% for host CPU, NIC and switch inside critical IT load.",
+   "src": "Morgan Stanley via Tom's Hardware; SRS assumption",
+   "url": "https://www.tomshardware.com/pc-components/cooling/cooling-system-for-a-single-nvidia-blackwell-ultra-nvl72-rack-costs-a-staggering-usd50-000-set-to-increase-to-usd56-000-with-next-generation-nvl144-racks",
+   "date": "n/a (no date on page)"
+  },
+  {
+   "id": "hbmGb",
+   "grp": "HBM",
+   "l": "HBM per GPU",
+   "u": "GB",
+   "bear": 288,
+   "base": 288,
+   "bull": 432,
+   "st": "D",
+   "dp": "Rubin 288 GB HBM4 (B300 288 GB HBM3E); AMD MI400X 432 GB HBM4 (BWG); Rubin Ultra 1 TB per 4-die package (2027).",
+   "src": "Nvidia GTC; BWG (MI400X)",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-launches-vera-cpu-purpose-built-for-agentic-ai",
+   "date": "2026-11-03"
+  },
+  {
+   "id": "events",
+   "grp": "GPU / XPU",
+   "l": "FD cross-check: reasoning-equivalent model events per DAU per day",
+   "u": "events/day",
+   "bear": 50,
+   "base": 50,
+   "bull": 50,
+   "st": "E",
+   "dp": "FD: 50 heavy reasoning-equivalent events per DAU per day (readers: 5–10 tasks/day with dozens to 50+ model steps per task).",
+   "src": "FD / Robonomics",
+   "url": "https://robonomics.substack.com/p/agent-muse-compute-demand",
+   "date": "2026-09-26"
+  },
+  {
+   "id": "wh",
+   "grp": "GPU / XPU",
+   "l": "FD cross-check: energy per reasoning event",
+   "u": "Wh",
+   "bear": 5,
+   "base": 5,
+   "bull": 10,
+   "st": "E",
+   "dp": "FD: 5 Wh base (5–10 Wh). Microsoft: ~0.31 Wh per normal query, ~4 Wh per long reasoning query. 100M DAU × 50 × 5 Wh = 25 GWh/day ≈ 1 GW.",
+   "src": "FD / Robonomics",
+   "url": "https://robonomics.substack.com/p/agent-muse-compute-demand",
+   "date": "2026-09-26"
+  }
+ ],
+ "datapoints": [
+  {
+   "res": "CPU",
+   "r": 2,
+   "date": "2026-12-04",
+   "src": "Cleveland Research checks",
+   "url": null,
+   "text": "CPU lead times up to 40 weeks on some Intel parts, AMD >30 weeks; AMD +10–20% price increases for CY27, Intel +20% on Granite Rapids; CPU units could grow 30–50% y/y in CY27.",
+   "id": "agx-dp-00"
+  },
+  {
+   "res": "Tokens",
+   "r": 2,
+   "date": "2026-12-08",
+   "src": "OpenRouter State of AI 2026",
+   "url": "https://openrouter.ai/state-of-ai/2026",
+   "text": "Agentic keys were 79% of OpenRouter tokens in Nov-26, up from 19% in Dec-25 (54% of spend); weekly tokens 5.4T → 250T.",
+   "id": "agx-dp-01"
+  },
+  {
+   "res": "CPU",
+   "r": 2,
+   "date": "2026-11-17",
+   "src": "Nvidia Q3 FY27 call (SRS documents · Quartr; no permanent link)",
+   "url": null,
+   "text": "Kress: 'demand for approximately $20 billion in total server CPUs'; agentic AI is 'far outstripping supply'; CPU revenue to more than double in FY28; agentic ~80% of tokens; Muse launched on Nvidia infrastructure.",
+   "id": "agx-dp-02"
+  },
+  {
+   "res": "CPU",
+   "r": 2,
+   "date": "2026-11-12",
+   "src": "BofA Global Research, Core Wars",
+   "url": "https://research.alpha-sense.com?docid=SSRFS-00-9e0c046a3f8176a8ba90f9d0bf4b1ec6&scope=ANYWHERE&stmt=fse16029&hl=fse16029,fse15924&page=8",
+   "text": "Server CPU TAM $35B (2025) → $240.2B (2030E), of which agentic AI nodes $105B (~44%). Muse today: 2 vCPU at 25% utilisation ≈ 2,700 CPUs per 1M users; future case 8–16 vCPU at 150% ≈ 20,600 CPUs per 1M users (7.6x).",
+   "id": "agx-dp-03"
+  },
+  {
+   "res": "GPU",
+   "r": 1,
+   "date": "2026-11-09",
+   "src": "Jefferies, Deep Dive on Personal Agents",
+   "url": "https://research.alpha-sense.com?docid=ASR-JFR-3fe6c9e8ffb5e87d8b487a4ee81db9b4&scope=ANYWHERE&stmt=fse130686&hl=fse130686,fse131104,fse132568&page=76",
+   "text": "2030 serving cost $3.33 per user per month: $2.22 inference vs $0.78 'cloud computer' (2 vCPU / 8 GB, ~30 h per user per month at $0.037/h) — GPU ≈ 3x the CPU VM cost per user.",
+   "id": "agx-dp-04"
+  },
+  {
+   "res": "Tokens",
+   "r": 2,
+   "date": "2026-11-09",
+   "src": "Jefferies, Deep Dive on Personal Agents",
+   "url": "https://research.alpha-sense.com?docid=ASR-JFR-3fe6c9e8ffb5e87d8b487a4ee81db9b4&scope=ANYWHERE&stmt=fse50567&hl=fse50567,fse127660,fse53291,fse127416,fse54079,fse127304,fse126176,fse53096,fse126317&page=28",
+   "text": "111M tokens per Muse user per month by 2030; at 500M users that is 55 quadrillion tokens a month, ~17x Google's total.",
+   "id": "agx-dp-05"
+  },
+  {
+   "res": "CPU",
+   "r": 2,
+   "date": "2026-11-04",
+   "src": "Arm FQ2'27 call (SRS documents · Quartr; no permanent link)",
+   "url": null,
+   "text": "Haas: a Muse agent 'typically runs as a virtual machine on one CPU core'; CPUs per GW grow from 30M cores to 120M cores (4x) in the agent era; Meta is 'chief customer' for the Arm AGI CPU.",
+   "id": "agx-dp-06"
+  },
+  {
+   "res": "DRAM",
+   "r": 2,
+   "date": "2026-11-04",
+   "src": "Cirrascale CEO (BWG)",
+   "url": null,
+   "text": "Meta is 'dedicating a core to every agent on Muse'; on CPU-only machines memory is ~5x the price of the CPU, ~80% of the BOM; CPU:GPU moving from 1:2 toward 1:1.",
+   "id": "agx-dp-07"
+  },
+  {
+   "res": "CPU",
+   "r": 2,
+   "date": "2026-11-03",
+   "src": "AMD Q3'26 call (SRS documents · Quartr; no permanent link)",
+   "url": null,
+   "text": "Su cites Muse; 'cloud providers also added significant EPYC capacity in the quarter for personal and enterprise agents'; server CPU TAM ~$220B by 2030; agentic sandboxes 'the largest piece of the TAM… fastest-growing'.",
+   "id": "agx-dp-08"
+  },
+  {
+   "res": "Computer use",
+   "r": 2,
+   "date": "2026-10-28",
+   "src": "Tegus expert call, former Meta SWE",
+   "url": "https://research.alpha-sense.com?docid=EC-1000000-261843&scope=ANYWHERE&stmt=fse14025&hl=fse14025,fse13968,fse14073&page=2",
+   "text": "~98% of Muse actions run through the browser or computer use, only 1–2% through APIs — Muse is a computer-use workload.",
+   "id": "agx-dp-09"
+  },
+  {
+   "res": "DRAM",
+   "r": 2,
+   "date": "2026-10-26",
+   "src": "UBS Research",
+   "url": "https://research.alpha-sense.com?docid=ASR-UBSR-651046f053d62ae09ddfb1675a933993&scope=ANYWHERE&stmt=fse19497&hl=fse19497,fse20034,fse20793&page=7",
+   "text": "Unconstrained 2030 CPU demand needs 282 EB of DRAM vs ~77 EB available (incl. 7 EB CXL reuse); DRAM per standalone agentic CPU 2.0–3.0 TB in 2030 vs ~1.0 TB traditional.",
+   "id": "agx-dp-10"
+  },
+  {
+   "res": "CPU",
+   "r": 1,
+   "date": "2026-10-26",
+   "src": "UBS Research",
+   "url": "https://research.alpha-sense.com?docid=ASR-UBSR-651046f053d62ae09ddfb1675a933993&scope=ANYWHERE&stmt=fse12646&hl=fse12646,fse12646,fse14734,fse14734&page=4",
+   "text": "Muse at 3M DAU, 25% peak concurrency, 2 vCPU, 4x oversubscription ≈ 3,000 CPUs; high-engagement case ≈ 4,012 CPUs. Server CPU TAM $208B (2030E, supply-constrained) vs $548B unconstrained.",
+   "id": "agx-dp-11"
+  },
+  {
+   "res": "CPU",
+   "r": -1,
+   "date": "2026-10-21",
+   "src": "Meta Q3'26 prepared remarks",
+   "url": "https://s21.q4cdn.com/399680738/files/content_files/META-Q3-2026-Prepared-Remarks.pdf",
+   "text": "Muse is 'very compute-intensive to run' but Meta expects to improve cost efficiency by more than 10x in the next year (off-peak utilisation, more efficient models, inference optimisation).",
+   "id": "agx-dp-12"
+  },
+  {
+   "res": "CPU",
+   "r": 2,
+   "date": "2026-10-21",
+   "src": "Meta Q3'26 prepared remarks",
+   "url": "https://s21.q4cdn.com/399680738/files/content_files/META-Q3-2026-Prepared-Remarks.pdf",
+   "text": ">10M people in the US and Canada set up Muse in ~6 weeks; ~25% use it on any given day; building capacity to serve >1B people; 2026 capex $135–145B.",
+   "id": "agx-dp-13"
+  },
+  {
+   "res": "GPU",
+   "r": 2,
+   "date": "2026-10-06",
+   "src": "Citi, Meta Muse Personal Agent Implications",
+   "url": "https://research.alpha-sense.com?docid=ASR-CITI-5f35e13963ab2ffed7513c4545d17215&scope=ANYWHERE&stmt=fse4741&hl=fse4741,fse5845,fse6006,fse6095,fse6622,fse6828,fse7978,fse11912,fse19182",
+   "text": "0.0020 GB200-class GPUs per user (~500 users per GPU); CPU:GPU 1:8 training, 1:4 inference, 1:1 or higher for agentic; CPU TAM $29B (2025) → $300B (2030).",
+   "id": "agx-dp-14"
+  },
+  {
+   "res": "DRAM",
+   "r": 2,
+   "date": "2026-09-30",
+   "src": "Micron (SRS documents · Quartr; no permanent link)",
+   "url": null,
+   "text": "Bhatia: agentic workloads carry a 'large attach rate of both LP as well as DDR memory and SSD' and make 'DRAM… the principal constraint versus logic or power'; data-center SSD ~$10B, >10x y/y on KV-cache offload.",
+   "id": "agx-dp-15"
+  },
+  {
+   "res": "HBM",
+   "r": 2,
+   "date": "2026-09-29",
+   "src": "Evercore ISI, Deep Dive On Agentic AI",
+   "url": "https://research.alpha-sense.com?docid=ASR-ECOR-697449b88991e4b16b8d461d312de691&scope=ANYWHERE&stmt=fse14929&hl=fse14929,fse14929&page=9",
+   "text": "KV cache 1.34 GB at 4K, 43 GB at 128K, 344 GB at 1M tokens; personal agent ~30K tokens ≈ 10 GB; a 1 PB NVMe tier lifts concurrent 128K sessions from 410 to ~25,000.",
+   "id": "agx-dp-16"
+  },
+  {
+   "res": "Tokens",
+   "r": 2,
+   "date": "2026-09-29",
+   "src": "Evercore ISI, Deep Dive On Agentic AI",
+   "url": "https://research.alpha-sense.com?docid=ASR-ECOR-697449b88991e4b16b8d461d312de691&scope=ANYWHERE&stmt=fse14929&hl=fse14929,fse14929&page=9",
+   "text": "An agentic task uses 0.6–4M tokens vs ~2.6K for a chat query (230–1,540x); 10 to 150+ model calls per task; ~4 GB DRAM per personal-agent VM.",
+   "id": "agx-dp-17"
+  },
+  {
+   "res": "CPU",
+   "r": 2,
+   "date": "2026-09-28",
+   "src": "TrendForce via Wccftech",
+   "url": "https://wccftech.com/the-run-on-cpus-begins-with-lead-times-exploding-to-25-30-weeks-even-as-analysts-debate-the-quantum-of-demand-that-meta-muse-will-generate/",
+   "text": "Server CPU lead times 25–30 weeks vs 16–20 weeks in a balanced market, 'nearly doubled', linked to Muse demand.",
+   "id": "agx-dp-18"
+  },
+  {
+   "res": "CPU",
+   "r": 1,
+   "date": "2026-09-26",
+   "src": "FD / Robonomics",
+   "url": "https://robonomics.substack.com/p/agent-muse-compute-demand",
+   "text": "100M DAU → 25M live VMs → 12.5M cores (~50K 256-core CPUs, ~$800M) and 75–100 PB DRAM (~$2B); sandbox ~0.1 GW (later 0.2–0.3 GW) vs ~1 GW inference.",
+   "id": "agx-dp-19"
+  },
+  {
+   "res": "CPU",
+   "r": 0,
+   "date": "2026-09",
+   "src": "DeepSeek DSec paper (arXiv 2609.22978)",
+   "url": null,
+   "text": "~380K peak concurrent sandboxes on ~160 nodes (~30K cores, 250 TB DRAM); up to 800 microVMs per node; ~90% of sandboxes average ≤5% of requested CPU; median life 15–17 min, p99 >3 h.",
+   "id": "agx-dp-20"
+  },
+  {
+   "res": "CPU",
+   "r": 1,
+   "date": "2026-09",
+   "src": "xenospectrum (observed)",
+   "url": "https://xenospectrum.com/en/meta-muse-cloud-runtime-observed-resources/",
+   "text": "Muse VM observed at 2 vCPU (nproc=2), ~7.7 GiB RAM, ~100 GB persistent volume, Cloud Hypervisor, no GPU device; host reported as AMD EPYC 9D25 (custom 126-core).",
+   "id": "agx-dp-21"
+  },
+  {
+   "res": "Computer use",
+   "r": 1,
+   "date": "2026-09-08",
+   "src": "Meta Muse security blog",
+   "url": "https://muse.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse",
+   "text": "Each user gets a dedicated cloud VM ('an isolated linux box with a browser'), real Chromium, subagent swarms and a browser sub-agent; inference runs off-VM.",
+   "id": "agx-dp-22"
+  },
+  {
+   "res": "GPU",
+   "r": 2,
+   "date": "2026-08",
+   "src": "Nvidia Q2 FY27 call (SRS documents · Quartr; no permanent link)",
+   "url": null,
+   "text": "Huang: 'compute necessary for an agent versus a human… is probably 15–100 times'; Buck: one agent query forms 'hundreds, if not thousands, of inference calls'.",
+   "id": "agx-dp-23"
+  },
+  {
+   "res": "CPU",
+   "r": 2,
+   "date": "2026-07-23",
+   "src": "AMD and Intel Q2'26 calls (SRS documents · Quartr; no permanent link)",
+   "url": null,
+   "text": "Su: head node ~4 GPUs per CPU, agents push CPU ratio above 1, 'maybe two CPUs for one GPU'. Zinsner: CPU:GPU 'almost in parity'; agentic is a 4–6x increase in CPU requirements vs a training data center.",
+   "id": "agx-dp-24"
+  },
+  {
+   "res": "HBM",
+   "r": 1,
+   "date": "2026-07-24",
+   "src": "Citi",
+   "url": "https://research.alpha-sense.com?docid=ASR-CITI-d429ca3688705c4648e81b1bdeabee48&scope=ANYWHERE&stmt=fse2390&hl=fse2390",
+   "text": "Vera Rubin CMX context tier needs 16 TB of SSD per GPU (1,152 TB per system); agents drive QLC demand.",
+   "id": "agx-dp-25"
+  },
+  {
+   "res": "CPU",
+   "r": 1,
+   "date": "2026-10-16",
+   "src": "Tegus expert call, former Intel VP",
+   "url": "https://research.alpha-sense.com?docid=EC-1000000-261527&scope=ANYWHERE&stmt=fse25041&hl=fse25041&page=2",
+   "text": "Server builds moved from 8 GPU / 2 CPU to 4 GPU / 4 CPU over 12–18 months; Intel and AMD have sold most of their 2027 capacity.",
+   "id": "agx-dp-26"
+  },
+  {
+   "res": "Computer use",
+   "r": 1,
+   "date": "2026-07",
+   "src": "OSWorld 2.0 paper",
+   "url": "https://www.alphaxiv.org/abs/2606.29537",
+   "text": "~95–103 steps and ~318 tool calls per computer-use task; 37K–224K output tokens per task; median human time ~1.6 hours.",
+   "id": "agx-dp-27"
+  },
+  {
+   "res": "Computer use",
+   "r": 0,
+   "date": "2026-12-17 (accessed)",
+   "src": "Anthropic computer-use docs",
+   "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool",
+   "text": "Screenshot cost ⌈w/28⌉×⌈h/28⌉ tokens: 1024×768 ≈ 1,036 tokens (range ~1,000–1,800, max 4,784); default keeps the last 3 screenshots in context.",
+   "id": "agx-dp-28"
+  },
+  {
+   "res": "Computer use",
+   "r": 0,
+   "date": "2026-12-17 (accessed)",
+   "src": "OSWorld-Human paper",
+   "url": "https://arxiv.org/pdf/2506.16042",
+   "text": "~$2.43 average cost per task; agents take trajectories 2.7–4.3x longer than needed; planning and reflection are 76–96% of latency (model-bound, not tool-bound).",
+   "id": "agx-dp-29"
+  },
+  {
+   "res": "Computer use",
+   "r": 0,
+   "date": "2026-12-17 (accessed)",
+   "src": "Microsoft Windows 365 for Agents",
+   "url": "https://learn.microsoft.com/en-us/windows-365/agents/pricing-paygo-always-available",
+   "text": "Cloud PCs for agents at $0.40 per Cloud PC hour pay-as-you-go (+$5/month always-available); provisioned per task or kept always-ready.",
+   "id": "agx-dp-30"
+  },
+  {
+   "res": "Computer use",
+   "r": 0,
+   "date": "2026-12-17 (accessed)",
+   "src": "Claude Code cloud docs; E2B pricing",
+   "url": "https://code.claude.com/docs/en/cloud-environments",
+   "text": "Claude Code cloud VM ~4 vCPU / 16 GB / 30 GB; E2B default sandbox 2 vCPU / 512 MiB at $0.000014 per vCPU-second and $0.0000045 per GiB-second (2 vCPU + 8 GB ≈ $0.23/h, SRS calc).",
+   "id": "agx-dp-31"
+  },
+  {
+   "res": "Tokens",
+   "r": 1,
+   "date": "2026-12-17 (accessed)",
+   "src": "Anthropic engineering",
+   "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+   "text": "Agents use ~4x more tokens than chat; multi-agent systems ~15x; 3–5 subagents, >10 for complex research.",
+   "id": "agx-dp-32"
+  },
+  {
+   "res": "CPU",
+   "r": 2,
+   "date": "2026-04",
+   "src": "TrendForce",
+   "url": "https://insights.trendforce.com/p/agentic-ai-cpu-gpu",
+   "text": "Arm: 30M CPU cores per GW for traditional AI data centers vs 120M per GW in the agent era; tool processing up to 90.6% of agent latency; CPU up to 44% of dynamic energy.",
+   "id": "agx-dp-33"
+  },
+  {
+   "res": "DRAM",
+   "r": 2,
+   "date": "2026-12-17 (accessed)",
+   "src": "Nvidia Vera CPU launch",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-launches-vera-cpu-purpose-built-for-agentic-ai",
+   "text": "Vera: 88 cores, up to 1.5 TB LPDDR5X; Vera CPU rack 256 CPUs / 22,528 cores, >22.5K sandboxes per rack (~1 core and ~17 GB per sandbox, SRS calc).",
+   "id": "agx-dp-34"
+  }
+ ],
+ "rebecca_fallback": {
+  "as_of": "2026-12-14",
+  "years": [
+   2023,
+   2024,
+   2025,
+   2026,
+   2027,
+   2028,
+   2029,
+   2030
+  ],
+  "k_cpg": [
+   40,
+   42.5,
+   45,
+   45.5,
+   46,
+   46.5,
+   47,
+   47.5
+  ],
+  "k_gw": [
+   2.5,
+   4.5,
+   9.6,
+   20,
+   35.19,
+   43,
+   50,
+   55
+  ],
+  "k_dc": [
+   36.25,
+   65.7,
+   141.12,
+   296.2,
+   526.0905,
+   649.3,
+   762.5,
+   847
+  ],
+  "hyp_meta_capex": [
+   28.1,
+   39.23,
+   72.22,
+   139.2,
+   250.9,
+   337.2,
+   431.6,
+   581.4
+  ],
+  "mem_hbm_demand": [
+   3146,
+   12730,
+   21780,
+   37000,
+   49870,
+   63630,
+   62220,
+   76580
+  ]
+ }
+}
