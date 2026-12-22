@@ -24,12 +24,12 @@ numbers or datapoints change first and finds the theme afterwards.
    | Trigger | v1 rule (as built 2026-12-22; strength 1/2/3) | Source |
    |---|---|---|
    | Evidence change | rubric-scored tone (tier 1-3, weighted by `eff_weight`) over the last 30 days vs the 90 before moves >= 0.4 / 0.8 / 1.2 with 2+ sources on that side; or 2+ / 4+ size-2 tier 1-2 datapoints in 14 days | `evidence_triggers.sql` |
-   | Earnings change | latest two sales guides (quarter or year, 120 days) vs consensus >= +8 / 15 / 25% or <= -3 / -6 / -12%; last sales surprise (100 days) >= +10 / 20% or <= -2 / -5%; moves over 100% ignored as data breaks | `build_triggers.py` |
+   | Earnings change | latest two sales guides (quarter or year, 120 days) vs consensus >= +8 / 15 / 25% or <= -3 / -6 / -12%; last sales surprise (100 days) >= +10 / 20% or <= -2 / -5%; moves over 50% capped at 1 and marked 'check data' (M&A or definition change), over 100% ignored | `build_triggers.py` |
    | Estimate revisions | mean percentile of 4- and 12-week EPS and sales revisions (same fiscal year) in the top or bottom 10 / 5 / 2%; or EPS +-10% in 12 weeks while the stock lags or leads peers by 15 points | `build_triggers.py` |
-   | Numbers gap | META `numbers` callouts in 30 days, by direction: 1 / 2-3 / 4+ (v1 proxy; mostly book names) | `evidence_triggers.sql` |
+   | Numbers gap | META `numbers` callouts in 30 days, netted across sides in `combine.py`: net 1 / 2-3 / 4+ (v1 proxy; mostly book names) | `evidence_triggers.sql` |
    | Business change | size-2 datapoints labelled pricing, business model, new product or market, customer won or lost, share gain or loss in 30 days, net of the other side (longs need one from tier 1-2): net 1 / 2-3 / 4+ | `evidence_triggers.sql` |
    | Technical (weekly) | count of: 52-week high or low in the last 2 weeks; cross of the 40-week line on 1.3x volume; top or bottom decile 13-week return vs peers | `build_triggers.py` |
-   | Insider buying | open-market buys in 90 days: CEO/CFO >= $100k (2) or >= $1m (3); 3+ / 5+ buyers; >= $1m in total | `build_triggers.py` |
+   | Insider buying | open-market buys in 90 days: CEO/CFO >= $250k (1), >= $1m (2), >= $10m or >= $1m with 3+ buyers (3); 3+ / 5+ buyers (1 / 2); >= $1m in total (1) | `build_triggers.py` |
    | Insider selling | CEO/CFO sales outside 10b5-1 plans in 90 days >= $1m / $5m; +1 when both sell | `build_triggers.py` |
    | Cheap | universe percentile of (discount to own 5-year median NTM P/E + P/E vs peers) in the bottom 10 / 5 / 2%, and in the bottom quarter of its own history | `build_triggers.py` |
    | Expensive | the same in the top 10 / 5 / 2%, and in the top quarter of its own history | `build_triggers.py` |
@@ -39,9 +39,11 @@ numbers or datapoints change first and finds the theme afterwards.
    (NVDA $222 to $141 in 13 weeks, 9x NTM P/E), 74 names sat in the bottom decile of their own history.
 
 2. **Score** = strength of the strongest trigger + 0.5 for each other trigger pointing the same way. Triggers pointing
-   the other way are shown as "against" chips. They do not block a name or lower its score.
+   the other way are shown as "against" chips. They do not block a name or lower its score. A name with triggers on
+   both sides shows on its stronger side only (both when tied).
 3. **Tiers:**
-   - **A:** score >= 3: one extreme trigger, or a strong one with two others agreeing.
+   - **A:** score >= 3 with at least two non-theme triggers agreeing. One extreme trigger alone stops at B and still
+     leads its trigger's list.
    - **B:** score >= 2.
    - **C:** score >= 1.
    The board also lists the top names under each trigger, so every criterion gets airtime even when nothing else agrees.
@@ -71,7 +73,12 @@ numbers or datapoints change first and finds the theme afterwards.
 3. **Evidence triggers**: `combine.py evidence-sql --out OUT --as-of D [--inline]` renders `evidence_triggers.sql`
    (read-only); save its rows as `OUT/evidence.json`.
 4. **Board**: `combine.py board --out OUT --as-of D --book book.json --exclude-long exclude_long.json` writes
-   `40_evidence_triggers.sql`, `50_board.sql` (`idea_board`) and `board.md`.
+   `40_evidence_triggers.sql`, `50_board.sql` (`idea_board`), `board.md` and `rows_<table>.json`.
+5. **Load**: `load_rest.py --out OUT --as-of D` (SUPABASE_URL and SUPABASE_KEY, the publishable key, from the
+   environment) replaces the date's rows in `idea_triggers` and `idea_board` and checks the counts. Add
+   `idea_universe` to `--tables` once that table exists. The SQL files do the same through `execute_sql`.
+
+First run: `runs/2026-12-22_board.md` (259 names, 421 triggers, 223 board rows: A 19 long / 14 short).
 
 ## Before it can run well
 

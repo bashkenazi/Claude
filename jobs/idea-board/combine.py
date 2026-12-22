@@ -15,7 +15,9 @@ Two steps:
         OUT/board.json, OUT/board.md  for review
 
 Rules (README): each trigger is an OR. Score = strongest agreeing trigger + 0.5 per other agreeing trigger.
-Tier A >= 3, B >= 2, C >= 1. Triggers on the other side are listed as 'against' with no penalty.
+Tier A >= 3 with 2+ non-theme triggers agreeing, B >= 2, C >= 1. Triggers on the other side are listed as 'against'
+with no penalty; a name with triggers on both sides shows on its stronger side only (both when tied).
+numbers_gap is netted across sides (META callouts often hit a book name both ways).
 A theme on its own puts a name on the board at tier C at most: the data has to say something is changing.
 Names in exclude_long are dropped as longs only. book.json lists META thesis tickers ('000660-KS', 'TSM').
 """
@@ -82,25 +84,42 @@ def board(a):
                      'value': None if r['value'] is None else float(r['value']), 'detail': d,
                      'source': 'evidence_triggers.sql'})
 
+    # numbers_gap: META callouts often hit a book name from both sides; keep only the net side
+    ng = {(r['fs'], r['direction']): r for r in rows if r['trigger'] == 'numbers_gap'}
+    for (fs, side), r in list(ng.items()):
+        other = ng.get((fs, 'short' if side == 'long' else 'long'))
+        net = int(r['value'] or 0) - int((other or {}).get('value') or 0)
+        r['strength'] = 3 if net >= 4 else 2 if net >= 2 else 1 if net >= 1 else 0
+        if other:
+            r['detail'] = {**r['detail'], 'net': net, 'why': r['detail'].get('why', '') + f", {net} net of the other side"}
+    rows = [r for r in rows if r['strength'] > 0]
+
     T = defaultdict(list)
     for r in rows:
         T[(r['fs'], r['direction'])].append(r)
+    # Board chips carry the reason only; the datapoints behind each evidence trigger stay in idea_triggers.detail.
     chip = lambda r: {'trigger': r['trigger'], 'label': LABEL.get(r['trigger'], r['trigger']), 'strength': r['strength'],
-                      'why': r['detail'].get('why', ''), **({'items': r['detail']['items']} if r['detail'].get('items') else {})}
+                      'why': r['detail'].get('why', ''),
+                      **({'top': (r['detail']['items'][0].get('text') or '')[:160]} if r['detail'].get('items') else {})}
+    def side_score(ts):
+        ts = sorted(ts, key=lambda r: (-r['strength'], r['trigger'] == 'theme'))
+        score = ts[0]['strength'] + 0.5 * (len(ts) - 1)
+        return ts, (score if any(r['trigger'] != 'theme' for r in ts) else min(score, 1))
+
     out = []
     for (fs, side), ts in T.items():
         if side == 'long' and fs in excl:
             continue
-        ts = sorted(ts, key=lambda r: (-r['strength'], r['trigger'] == 'theme'))
-        non_theme = [r for r in ts if r['trigger'] != 'theme']
-        score = ts[0]['strength'] + 0.5 * (len(ts) - 1)
-        if not non_theme:
-            score = min(score, 1)
-        tier = 'A' if score >= 3 else 'B' if score >= 2 else 'C' if score >= 1 else None
+        other = 'short' if side == 'long' else 'long'
+        ts, score = side_score(ts)
+        if T.get((fs, other)) and side_score(T[(fs, other)])[1] > score:
+            continue                      # a name shows on its stronger side; the weaker side's triggers are 'against'
+        n_non_theme = sum(1 for r in ts if r['trigger'] != 'theme')
+        # A needs agreement: one extreme trigger alone stops at B (it still leads its trigger's list)
+        tier = 'A' if score >= 3 and n_non_theme >= 2 else 'B' if score >= 2 else 'C' if score >= 1 else None
         if not tier:
             continue
         x = uni[fs]
-        other = 'short' if side == 'long' else 'long'
         out.append({'fs': fs, 'ticker': x['t'], 'company': x.get('name'), 'direction': side, 'tier': tier,
                     'score': score, 'triggers': [chip(r) for r in ts],
                     'against': [chip(r) for r in sorted(T.get((fs, other), []), key=lambda r: -r['strength'])],
@@ -127,6 +146,22 @@ def board(a):
             f"{q('{' + ','.join(r['themes']) + '}')}::text[],{'true' if r['in_book'] else 'false'})" for r in out) + ';\n')
     json.dump(out, open(os.path.join(a.out, 'board.json'), 'w'), default=float, indent=1)
 
+    # Row files for load_rest.py (same content as the SQL files).
+    rid = lambda fs: (uni[fs].get('rids') or [None])[0]
+    json.dump([{'as_of': a.as_of, 'ticker': uni[r['fs']]['t'], 'fs_id': r['fs'], 'research_id': rid(r['fs']),
+                'trigger': r['trigger'], 'direction': r['direction'], 'strength': r['strength'], 'value': r['value'],
+                'detail': r['detail'], 'source': r['source']} for r in rows],
+              open(os.path.join(a.out, 'rows_idea_triggers.json'), 'w'), default=float)
+    json.dump([{'as_of': a.as_of, 'ticker': r['ticker'], 'direction': r['direction'], 'fs_id': r['fs'],
+                'research_id': r['research_id'], 'company': r['company'], 'tier': r['tier'], 'score': r['score'],
+                'triggers': r['triggers'], 'against': r['against'], 'flags': r['flags'], 'themes': r['themes'],
+                'in_book': r['in_book']} for r in out],
+              open(os.path.join(a.out, 'rows_idea_board.json'), 'w'), default=float)
+    json.dump([{'as_of': a.as_of, 'fs_id': fs, 'ticker': x['t'], 'company': x.get('name'), 'research_ids': x.get('rids') or [],
+                'peer_group': x.get('group'), 'tier': None if x.get('tier') is None else str(x['tier']), 'src': x.get('src'),
+                'themes': x.get('themes', []), 'flags': x.get('flags', [])} for fs, x in sorted(uni.items())],
+              open(os.path.join(a.out, 'rows_idea_universe.json'), 'w'), default=float)
+
     md = [f"# Idea board {a.as_of}", '']
     for tier in 'AB':
         for side in ('long', 'short'):
@@ -139,7 +174,7 @@ def board(a):
                 md.append(f"- **{r['ticker']}** {r['company'] or ''}{' (book)' if r['in_book'] else ''}: {r['score']:g} = {tr}{ag}{fl}")
                 for c in r['triggers']:
                     if c['why']:
-                        md.append(f"  - {c['label']}: {c['why'][:200]}")
+                        md.append(f"  - {c['label']}: {c['why'][:200]}" + (f" ({c['top']})" if c.get('top') else ''))
             md.append('')
     cnt = defaultdict(int)
     for r in out:

@@ -234,17 +234,20 @@ def main():
         parts = {'long': [], 'short': []}
         for gd, key, fy, fp, g in sorted(G.get(fs, []), reverse=True)[:2]:
             lbl = f"{'Q' + str(fp) if key == 'guide_qtr' else 'FY'}{fy} sales guide {g:+.1f}% vs consensus ({gd})"
+            big = abs(g) > 50          # usually M&A or a definition change (e.g. a merger in the guide, not in consensus)
+            lbl += ' (check data: >50%)' if big else ''
             if g >= 8:
-                parts['long'].append((3 if g >= 25 else 2 if g >= 15 else 1, lbl))
+                parts['long'].append((1 if big else 3 if g >= 25 else 2 if g >= 15 else 1, lbl))
             elif g <= -3:
-                parts['short'].append((3 if g <= -12 else 2 if g <= -6 else 1, lbl))
+                parts['short'].append((1 if big else 3 if g <= -12 else 2 if g <= -6 else 1, lbl))
         if fs in SU:
             sd, sp, fy, fp = SU[fs]
-            lbl = f"sales {sp:+.1f}% vs consensus (reported {sd})"
+            big = abs(sp) > 50
+            lbl = f"sales {sp:+.1f}% vs consensus (reported {sd})" + (' (check data: >50%)' if big else '')
             if sp >= 10:
-                parts['long'].append((2 if sp >= 20 else 1, lbl))
+                parts['long'].append((1 if big else 2 if sp >= 20 else 1, lbl))
             elif sp <= -2:
-                parts['short'].append((2 if sp <= -5 else 1, lbl))
+                parts['short'].append((1 if big else 2 if sp <= -5 else 1, lbl))
         for side, ps in parts.items():
             if ps:
                 fire(fs, 'earnings_change', side, max(s for s, _ in ps), None, {'why': '; '.join(w for _, w in ps)})
@@ -317,8 +320,9 @@ def main():
         if pos in ('CEO', 'CFO'):
             x['csuite'] += v
     for t, x in tb.items():
-        s = max(3 if x['csuite'] >= 1e6 else 2 if x['csuite'] >= 1e5 else 0, 2 if x['n'] >= 5 else 1 if x['n'] >= 3 else 0,
-                1 if x['total'] >= 1e6 else 0)
+        # C-suite: >= $250k = 1, >= $1m = 2, >= $10m (or >= $1m with 3+ buyers) = 3; breadth: 3+ buyers = 1, 5+ = 2
+        cs = 3 if (x['csuite'] >= 1e7 or (x['csuite'] >= 1e6 and x['n'] >= 3)) else 2 if x['csuite'] >= 1e6 else 1 if x['csuite'] >= 2.5e5 else 0
+        s = max(cs, 2 if x['n'] >= 5 else 1 if x['n'] >= 3 else 0, 1 if x['total'] >= 1e6 else 0)
         fire(f'{t}-US', 'insider_buy', 'long', s, round(x['total']),
              {'buyers': x['n'], 'csuite_usd': round(x['csuite']), 'why': '; '.join(sorted(x['who'], key=len)[:4]) + ' (open market, 90 days)'})
     sells = rows(I['ins_sells_nonplan'])
