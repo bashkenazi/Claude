@@ -1,7 +1,8 @@
 # Idea board (Stocks filter v2)
 
 Replaces the Stocks-tab Signal score as the way ideas surface in Bobby Tech Daily (Bobby, 2026-12-21/22). The Signal
-score stays as a context column. Status: **spec and theme registry draft; nothing built or written to Supabase yet.**
+score stays as a context column. Status (2026-12-22): **v1 built.** 7,087 Nov-Dec datapoints scored, all market and
+evidence triggers built, first board run. Daily scheduling and the Tech Daily Ideas view are not built yet.
 
 ## Why the Signal score misses (2026-12-21 review)
 
@@ -20,19 +21,22 @@ numbers or datapoints change first and finds the theme afterwards.
 1. **Triggers.** Each one runs on the whole universe by itself, ranks names within its own distribution and gives a
    direction (long or short lean) and a strength: 1 = notable, 2 = strong, 3 = extreme (about the top or bottom 2-3%).
 
-   | Trigger | Fires when (starting thresholds, tuned on verdicts) |
-   |---|---|
-   | Evidence change (Supabase) | hard-source tone, last 30 days vs prior 90, moves >= 0.4 with 2+ sources; or one top-decile-magnitude datapoint from a hard source |
-   | Earnings change | guide vs consensus >= +/-5%; KPI accelerating or decelerating two quarters running; surprise far from the company's own history |
-   | Estimate revisions | 4- or 12-week NTM EPS or sales revisions in the top or bottom decile; or revisions and price moving opposite ways |
-   | Numbers gap | flexing the 1-2 drivers a datapoint moves puts revenue or EPS >= +/-10% from Street |
-   | Business-model or narrative change | a datapoint classed as pricing-model, new market, customer won or lost, or share shift |
-   | Technical | break of the 50/200-day lines on volume, new 52-week high or low, RSI extreme, relative strength vs subsector turning |
-   | Insider buying | open-market buys by the CEO or CFO, or 3+ insiders buying in 90 days |
-   | Insider selling | C-suite selling outside 10b5-1 plans, large share of holdings sold, plan adoptions or changes |
-   | Cheap | bottom decile vs its own 5-year history and its subsector |
-   | Expensive | top decile vs its own 5-year history and its subsector |
-   | Theme | name sits in a registry theme with a stance (`themes.json`) |
+   | Trigger | v1 rule (as built 2026-12-22; strength 1/2/3) | Source |
+   |---|---|---|
+   | Evidence change | rubric-scored tone (tier 1-3, weighted by `eff_weight`) over the last 30 days vs the 90 before moves >= 0.4 / 0.8 / 1.2 with 2+ sources on that side; or 2+ / 4+ size-2 tier 1-2 datapoints in 14 days | `evidence_triggers.sql` |
+   | Earnings change | latest two sales guides (quarter or year, 120 days) vs consensus >= +8 / 15 / 25% or <= -3 / -6 / -12%; last sales surprise (100 days) >= +10 / 20% or <= -2 / -5%; moves over 100% ignored as data breaks | `build_triggers.py` |
+   | Estimate revisions | mean percentile of 4- and 12-week EPS and sales revisions (same fiscal year) in the top or bottom 10 / 5 / 2%; or EPS +-10% in 12 weeks while the stock lags or leads peers by 15 points | `build_triggers.py` |
+   | Numbers gap | META `numbers` callouts in 30 days, by direction: 1 / 2-3 / 4+ (v1 proxy; mostly book names) | `evidence_triggers.sql` |
+   | Business change | size-2 datapoints labelled pricing, business model, new product or market, customer won or lost, share gain or loss in 30 days, net of the other side (longs need one from tier 1-2): net 1 / 2-3 / 4+ | `evidence_triggers.sql` |
+   | Technical (weekly) | count of: 52-week high or low in the last 2 weeks; cross of the 40-week line on 1.3x volume; top or bottom decile 13-week return vs peers | `build_triggers.py` |
+   | Insider buying | open-market buys in 90 days: CEO/CFO >= $100k (2) or >= $1m (3); 3+ / 5+ buyers; >= $1m in total | `build_triggers.py` |
+   | Insider selling | CEO/CFO sales outside 10b5-1 plans in 90 days >= $1m / $5m; +1 when both sell | `build_triggers.py` |
+   | Cheap | universe percentile of (discount to own 5-year median NTM P/E + P/E vs peers) in the bottom 10 / 5 / 2%, and in the bottom quarter of its own history | `build_triggers.py` |
+   | Expensive | the same in the top 10 / 5 / 2%, and in the top quarter of its own history | `build_triggers.py` |
+   | Theme | in a confirmed or open theme in `themes.json` (proposed themes are labels only); alone it gives tier C at most | `build_triggers.py` |
+
+   Valuation and divergence are ranked against the universe and peers, not in absolute terms: after the Q4 de-rating
+   (NVDA $222 to $141 in 13 weeks, 9x NTM P/E), 74 names sat in the bottom decile of their own history.
 
 2. **Score** = strength of the strongest trigger + 0.5 for each other trigger pointing the same way. Triggers pointing
    the other way are shown as "against" chips. They do not block a name or lower its score.
@@ -55,11 +59,28 @@ numbers or datapoints change first and finds the theme afterwards.
 6. **Calibration:** thresholds and weights refit on Bobby's verdicts (pursue / watch / pass plus a reason chip: late,
    too small, too levered, overlaps book, no catalyst, no gap), not only on forward returns.
 
+## How it runs (v1)
+
+1. **Score new datapoints** (`SCORING.md`): scorers insert into `evidence_scores_staging`; `load_scores.sql` validates
+   and loads into `evidence_scores` as `idea-board-scorer` / `rubric-v2+change-v1`. `evidence_scores` allows one score
+   per datapoint, so rows another scorer owns (META thesis owner) stay in staging and the triggers read them there.
+2. **Market triggers**: `build_triggers.py inputs.json --as-of D --out OUT` reads FactSet consensus, guidance,
+   surprises, NTM EPS history, quarterly and weekly prices, Insider Score files, `themes.json` and `exclude_long.json`.
+   Writes `10_universe.sql` (`idea_universe`), `20_market_triggers.sql` (`idea_triggers`), `triggers.json`,
+   `universe_out.json`.
+3. **Evidence triggers**: `combine.py evidence-sql --out OUT --as-of D [--inline]` renders `evidence_triggers.sql`
+   (read-only); save its rows as `OUT/evidence.json`.
+4. **Board**: `combine.py board --out OUT --as-of D --book book.json --exclude-long exclude_long.json` writes
+   `40_evidence_triggers.sql`, `50_board.sql` (`idea_board`) and `board.md`.
+
 ## Before it can run well
 
 | Gap | Evidence (2026-12-21) | Fix |
 |---|---|---|
-| Magnitude scoring stopped | `evidence_scores`: last bulk run 2026-11-02 (external daily job, gpt-6-astra, ~10:30 UTC, not in Supabase); 28 of 4,216 Nov and 48 of 1,949 Dec datapoints scored | Score inside this job (magnitude + controlled theme tag in one pass); backfill ~6,100 |
+| Magnitude scoring stopped | `evidence_scores`: last bulk run 2026-11-02 (external daily job, gpt-6-astra) | Done 2026-12-22: 7,087 datapoints (ids 65536-72632) scored; needs a daily scorer |
+| No market-cap or earnings-date inputs | not pulled in v1 | Squeeze-prone and no-catalyst flags; KPI acceleration needs Visible Alpha |
+| Numbers gap is a proxy | META numbers callouts cover book names only | Quick driver flex from FactSet consensus for tier A/B names |
+| 10b5-1 plan adoptions | not in the insider pull | Add Insider Score plan filings |
 | No theme layer | `research.general_theme` empty for 794 of 1,010; `theme_tag` on ~4% of scored rows, free text | `themes.json` -> Supabase registry + company map |
 | No fresh "our numbers" | SRS bull/base/bear last loaded 2026-05-11 (94 names); VA consensus snapshots end 2026-10-31 | Quick flex for Tier A/B names from FactSet consensus |
 | Theme names untracked | RKLB, ASTS, PL, IRDM, KRMN, RDW, MDA, APPN, PEGA, TEP, TTEC, HO FP not in `research` | FactSet screen, 75mm USD ADV gate, then add |

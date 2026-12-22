@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+"""Idea board: merge market triggers (build_triggers.py) and evidence triggers (evidence_triggers.sql) into tiers.
+
+Two steps:
+
+  combine.py evidence-sql --out OUT --as-of 2026-12-22 [--inline]
+      Writes OUT/30_evidence_query.sql from evidence_triggers.sql. With --inline the universe mapping is written
+      as VALUES from OUT/universe_out.json, so the query runs before idea_universe is loaded.
+      Run it (read-only) and save the rows as OUT/evidence.json: [{fs, trigger, direction, strength, value, detail}].
+
+  combine.py board --out OUT --as-of 2026-12-22 --book book.json [--exclude-long exclude_long.json]
+      Reads OUT/triggers.json, OUT/evidence.json and OUT/universe_out.json and writes:
+        OUT/40_evidence_triggers.sql  evidence triggers into idea_triggers (source 'evidence_triggers.sql')
+        OUT/50_board.sql              idea_board for the date
+        OUT/board.json, OUT/board.md  for review
+
+Rules (README): each trigger is an OR. Score = strongest agreeing trigger + 0.5 per other agreeing trigger.
+Tier A >= 3, B >= 2, C >= 1. Triggers on the other side are listed as 'against' with no penalty.
+A theme on its own puts a name on the board at tier C at most: the data has to say something is changing.
+Names in exclude_long are dropped as longs only. book.json lists META thesis tickers ('000660-KS', 'TSM').
+"""
+import argparse
+import json
+import os
+import re
+from collections import defaultdict
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+LABEL = {'evidence_change': 'Evidence', 'earnings_change': 'Earnings', 'revisions': 'Revisions',
+         'numbers_gap': 'Numbers gap', 'business_model': 'Business change', 'technical': 'Technical',
+         'insider_buy': 'Insider buying', 'insider_sell': 'Insider selling', 'cheap': 'Cheap',
+         'expensive': 'Expensive', 'theme': 'Theme'}
+
+
+def q(s):
+    return 'null' if s is None else "'" + str(s).replace("'", "''") + "'"
+
+
+def j(o):
+    return q(json.dumps(o, separators=(',', ':'), default=float)) + '::jsonb'
+
+
+def evidence_sql(a):
+    sql = open(os.path.join(HERE, 'evidence_triggers.sql')).read().replace('{{AS_OF}}', a.as_of)
+    if a.inline:
+        uni = json.load(open(os.path.join(a.out, 'universe_out.json')))
+        vals = []
+        for x in uni:
+            for r in (x['rids'] or [None]):
+                vals.append(f"({q(x['fs'])},{q(x['t'])},{r if r is not None else 'null::bigint'})")
+        body = '  select * from (values\n    ' + ',\n    '.join(vals) + '\n  ) v(fs, t, rid)\n'
+        sql = re.sub(r'  -- umap:begin\n.*?  -- umap:end\n', body, sql, flags=re.S)
+    with open(os.path.join(a.out, '30_evidence_query.sql'), 'w') as f:
+        f.write(sql)
+    print(os.path.join(a.out, '30_evidence_query.sql'), len(sql), 'chars')
+
+
+def board(a):
+    uni = {x['fs']: x for x in json.load(open(os.path.join(a.out, 'universe_out.json')))}
+    mkt = json.load(open(os.path.join(a.out, 'triggers.json')))
+    evd = json.load(open(os.path.join(a.out, 'evidence.json')))
+    by_t = {x['t']: fs for fs, x in uni.items()}
+    book = set()
+    for t in json.load(open(a.book)):
+        fs = by_t.get(t.replace('-', ' ')) or by_t.get(t)
+        if fs:
+            book.add(fs)
+    excl = set()
+    if a.exclude_long:
+        ex = json.load(open(a.exclude_long))
+        excl = set(ex.get('names', {}) if isinstance(ex, dict) else ex)
+
+    rows = []
+    for r in mkt:
+        rows.append({'fs': r['fs'], 'trigger': r['trigger'], 'direction': r['direction'], 'strength': int(r['strength']),
+                     'value': r['value'], 'detail': r['detail'], 'source': 'build_triggers.py'})
+    for r in evd:
+        d = r['detail'] if isinstance(r['detail'], dict) else json.loads(r['detail'])
+        if r['fs'] not in uni:
+            continue
+        rows.append({'fs': r['fs'], 'trigger': r['trigger'], 'direction': r['direction'], 'strength': int(r['strength']),
+                     'value': None if r['value'] is None else float(r['value']), 'detail': d,
+                     'source': 'evidence_triggers.sql'})
+
+    T = defaultdict(list)
+    for r in rows:
+        T[(r['fs'], r['direction'])].append(r)
+    chip = lambda r: {'trigger': r['trigger'], 'label': LABEL.get(r['trigger'], r['trigger']), 'strength': r['strength'],
+                      'why': r['detail'].get('why', ''), **({'items': r['detail']['items']} if r['detail'].get('items') else {})}
+    out = []
+    for (fs, side), ts in T.items():
+        if side == 'long' and fs in excl:
+            continue
+        ts = sorted(ts, key=lambda r: (-r['strength'], r['trigger'] == 'theme'))
+        non_theme = [r for r in ts if r['trigger'] != 'theme']
+        score = ts[0]['strength'] + 0.5 * (len(ts) - 1)
+        if not non_theme:
+            score = min(score, 1)
+        tier = 'A' if score >= 3 else 'B' if score >= 2 else 'C' if score >= 1 else None
+        if not tier:
+            continue
+        x = uni[fs]
+        other = 'short' if side == 'long' else 'long'
+        out.append({'fs': fs, 'ticker': x['t'], 'company': x.get('name'), 'direction': side, 'tier': tier,
+                    'score': score, 'triggers': [chip(r) for r in ts],
+                    'against': [chip(r) for r in sorted(T.get((fs, other), []), key=lambda r: -r['strength'])],
+                    'flags': [f for f in x.get('flags', []) if f.get('side') in (side, 'both')],
+                    'themes': x.get('themes', []), 'in_book': fs in book, 'group': x.get('group'),
+                    'research_id': (x.get('rids') or [None])[0]})
+    out.sort(key=lambda r: (r['tier'], -r['score'], r['ticker']))
+
+    with open(os.path.join(a.out, '40_evidence_triggers.sql'), 'w') as f:
+        f.write(f"delete from public.idea_triggers where as_of = {q(a.as_of)} and source = 'evidence_triggers.sql';\n")
+        ev_rows = [r for r in rows if r['source'] == 'evidence_triggers.sql']
+        if ev_rows:
+            f.write('insert into public.idea_triggers (as_of, ticker, fs_id, research_id, trigger, direction, strength, value, detail, source) values\n')
+            f.write(',\n'.join(
+                f"({q(a.as_of)},{q(uni[r['fs']]['t'])},{q(r['fs'])},{(uni[r['fs']].get('rids') or ['null'])[0]},{q(r['trigger'])},"
+                f"{q(r['direction'])},{r['strength']},{'null' if r['value'] is None else r['value']},{j(r['detail'])},'evidence_triggers.sql')"
+                for r in ev_rows) + ';\n')
+    with open(os.path.join(a.out, '50_board.sql'), 'w') as f:
+        f.write(f"delete from public.idea_board where as_of = {q(a.as_of)};\n")
+        f.write('insert into public.idea_board (as_of, ticker, direction, fs_id, research_id, company, tier, score, triggers, against, flags, themes, in_book) values\n')
+        f.write(',\n'.join(
+            f"({q(a.as_of)},{q(r['ticker'])},{q(r['direction'])},{q(r['fs'])},{r['research_id'] or 'null'},{q(r['company'])},"
+            f"{q(r['tier'])},{r['score']},{j(r['triggers'])},{j(r['against'])},{j(r['flags'])},"
+            f"{q('{' + ','.join(r['themes']) + '}')}::text[],{'true' if r['in_book'] else 'false'})" for r in out) + ';\n')
+    json.dump(out, open(os.path.join(a.out, 'board.json'), 'w'), default=float, indent=1)
+
+    md = [f"# Idea board {a.as_of}", '']
+    for tier in 'AB':
+        for side in ('long', 'short'):
+            rs = [r for r in out if r['tier'] == tier and r['direction'] == side]
+            md.append(f"## Tier {tier} {side}s ({len(rs)})")
+            for r in rs:
+                tr = ' · '.join(f"{c['label']} {c['strength']}" for c in r['triggers'])
+                ag = (' | against: ' + ', '.join(f"{c['label']} {c['strength']}" for c in r['against'])) if r['against'] else ''
+                fl = (' | flags: ' + ', '.join(f['flag'] for f in r['flags'])) if r['flags'] else ''
+                md.append(f"- **{r['ticker']}** {r['company'] or ''}{' (book)' if r['in_book'] else ''}: {r['score']:g} = {tr}{ag}{fl}")
+                for c in r['triggers']:
+                    if c['why']:
+                        md.append(f"  - {c['label']}: {c['why'][:200]}")
+            md.append('')
+    cnt = defaultdict(int)
+    for r in out:
+        cnt[(r['tier'], r['direction'])] += 1
+    md.append('Tier C: ' + ', '.join(f"{s} {cnt[('C', s)]}" for s in ('long', 'short')))
+    open(os.path.join(a.out, 'board.md'), 'w').write('\n'.join(md) + '\n')
+    print({f'{t}:{s}': n for (t, s), n in sorted(cnt.items())}, 'evidence triggers', sum(1 for r in rows if r['source'] != 'build_triggers.py'))
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest='cmd', required=True)
+    e = sub.add_parser('evidence-sql'); e.add_argument('--out', required=True); e.add_argument('--as-of', required=True)
+    e.add_argument('--inline', action='store_true')
+    b = sub.add_parser('board'); b.add_argument('--out', required=True); b.add_argument('--as-of', required=True)
+    b.add_argument('--book', required=True); b.add_argument('--exclude-long')
+    a = ap.parse_args()
+    evidence_sql(a) if a.cmd == 'evidence-sql' else board(a)
