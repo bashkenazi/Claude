@@ -12,34 +12,48 @@ score stays as a context column. Status: **spec and theme registry draft; nothin
 - META callouts are good but look inward: 29 of the top 30 since 2026-12-10 were book names; `meta_universe` and
   `meta_links` are empty.
 
-## How ideas are ranked
+## How ideas are ranked: Bobby's criteria are ORs, not ANDs (2026-12-22)
 
-1. **Gate: is something changing now?** Any of:
-   - hard-source evidence tone (management, filings, channel checks, independent research), last 30 days vs the prior
-     90, weighted by magnitude, from 2+ independent sources;
-   - guidance or KPI acceleration at the latest print (`guidance_history`, `earnings_metrics`);
-   - a business-model change (pricing, share shift, customer won or lost).
-   No change = not an idea.
-2. **Lenses** (each -2..+2, signed for the idea's direction):
-   proof from earnings · theme fit (`themes.json`, Bobby's stance) · numbers gap vs Street (flex the 1-2 drivers the
-   datapoint moves, `research.growth_driver_*`) · priced in? (move since the change began, revisions already made,
-   rating skew, crowding; explicit **late** flag) · valuation on our EPS vs Street EPS · technicals (50/200d, RS vs
-   subsector, RSI, 52w, crowding, short interest) · insiders (open-market and C-suite buys +, non-plan selling and
-   10b5-1 changes -).
-3. **Bobby's filters** (from his triage, `idea_feedback` and `meta_pitches`):
-   - no ~$1bn squeeze-prone shorts (SMR);
-   - care shorting crushed, cheap names with upside options (CRDO);
-   - no binary, highly levered longs (CRWV);
-   - red-flag list (`store/ideas/exclude_long.json`);
-   - flag overlap with the book (HPQ vs memory longs);
-   - catalyst within 2 quarters (SNDK).
-4. **Tiers:**
-   - **A, work it now:** change, >=10% gap vs Street, not priced, catalyst, passes filters.
-   - **B, building:** change confirmed, gap not sized.
-   - **C, watch:** one source, or already priced.
-   - **Late:** shown, not chased.
-5. **Calibration:** weights refit on Bobby's verdicts (pursue / watch / pass plus a reason chip: late, too small,
-   too levered, overlaps book, no catalyst, no gap), not only on forward returns.
+Any one criterion can surface a name on its own. No criterion, theme included, is required. Bobby often sees the
+numbers or datapoints change first and finds the theme afterwards.
+
+1. **Triggers.** Each one runs on the whole universe by itself, ranks names within its own distribution and gives a
+   direction (long or short lean) and a strength: 1 = notable, 2 = strong, 3 = extreme (about the top or bottom 2-3%).
+
+   | Trigger | Fires when (starting thresholds, tuned on verdicts) |
+   |---|---|
+   | Evidence change (Supabase) | hard-source tone, last 30 days vs prior 90, moves >= 0.4 with 2+ sources; or one top-decile-magnitude datapoint from a hard source |
+   | Earnings change | guide vs consensus >= +/-5%; KPI accelerating or decelerating two quarters running; surprise far from the company's own history |
+   | Estimate revisions | 4- or 12-week NTM EPS or sales revisions in the top or bottom decile; or revisions and price moving opposite ways |
+   | Numbers gap | flexing the 1-2 drivers a datapoint moves puts revenue or EPS >= +/-10% from Street |
+   | Business-model or narrative change | a datapoint classed as pricing-model, new market, customer won or lost, or share shift |
+   | Technical | break of the 50/200-day lines on volume, new 52-week high or low, RSI extreme, relative strength vs subsector turning |
+   | Insider buying | open-market buys by the CEO or CFO, or 3+ insiders buying in 90 days |
+   | Insider selling | C-suite selling outside 10b5-1 plans, large share of holdings sold, plan adoptions or changes |
+   | Cheap | bottom decile vs its own 5-year history and its subsector |
+   | Expensive | top decile vs its own 5-year history and its subsector |
+   | Theme | name sits in a registry theme with a stance (`themes.json`) |
+
+2. **Score** = strength of the strongest trigger + 0.5 for each other trigger pointing the same way. Triggers pointing
+   the other way are shown as "against" chips. They do not block a name or lower its score.
+3. **Tiers:**
+   - **A:** score >= 3: one extreme trigger, or a strong one with two others agreeing.
+   - **B:** score >= 2.
+   - **C:** score >= 1.
+   The board also lists the top names under each trigger, so every criterion gets airtime even when nothing else agrees.
+4. **Flags, not filters** (from Bobby's triage, `idea_feedback` and `meta_pitches`). Each is shown on the idea card:
+   - squeeze-prone short around $1bn market cap (SMR);
+   - crushed, cheap short with upside options (CRDO);
+   - binary, highly levered long (CRWV);
+   - overlaps the book (HPQ vs memory longs);
+   - no catalyst within 2 quarters (SNDK);
+   - late: the move or revisions already happened.
+   Only `store/ideas/exclude_long.json` (Bobby's explicit stay-away longs) removes a name, and only on the long side.
+5. **Theme discovery.** Names that surface with no theme are grouped weekly by shared drivers, customers, suppliers
+   and datapoint text. Any group of 3+ names showing the same change is proposed as a new theme for Bobby to accept
+   or reject.
+6. **Calibration:** thresholds and weights refit on Bobby's verdicts (pursue / watch / pass plus a reason chip: late,
+   too small, too levered, overlaps book, no catalyst, no gap), not only on forward returns.
 
 ## Before it can run well
 
@@ -53,9 +67,11 @@ score stays as a context column. Status: **spec and theme registry draft; nothin
 
 ## Build order
 
-1. Theme registry and company map to Supabase; screen and add untracked theme names.
-2. Scoring pass and Nov-Dec backfill.
-3. Daily gate + weekly lenses -> `idea_board` table; Tech Daily Ideas view grouped by theme, with reason chips on
-   "Your take".
-4. Per-theme tracker: key-variable readings, evidence flow, basket performance (is it priced).
+1. Scoring pass and Nov-Dec backfill: magnitude, theme tag and business-model class in one pass. This feeds two triggers.
+2. One feed per trigger over the whole universe: evidence (Supabase), earnings and revisions, valuation and technicals
+   (FactSet), insiders (Insider Score). Each writes its own rows, so one feed failing does not stop the others.
+3. Combine -> `idea_board` table; Tech Daily Ideas view sorted by score, with trigger chips, "against" chips, flags
+   and a per-trigger section; reason chips on "Your take".
+4. Theme registry and company map to Supabase (a label and a trigger); weekly theme-discovery proposals; screen and
+   add untracked theme names.
 5. Refit on verdicts after ~4 weeks.

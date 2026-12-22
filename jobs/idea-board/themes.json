@@ -1,6 +1,7 @@
 {
   "version": "v0 draft, 2026-12-22",
   "owner": "Bobby sets status and stance. Agents may add evidence and names, never change a stance.",
+  "role": "A theme is one trigger among many and a label on the idea card. It is never required for a name to surface (Bobby, 2026-12-22: criteria are ORs, not ANDs). New themes are proposed from names that surfaced without one.",
   "status_values": {
     "confirmed": "Bobby agreed (2026-12-22)",
     "proposed": "Suggested by Claude from the system's own evidence; awaiting Bobby",
