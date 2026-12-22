@@ -1,0 +1,1268 @@
+{
+"48150": {
+"d": "2026-08-31",
+"t": "NVDA",
+"x": "SPCX/xAI is targeting 5-10GW of AI data-center capacity in 2027E, implying $250-500B+ capex spend; at a conservative 7GW, Mizuho estimates $243B NVDA revenue, rising to $348B at 10GW.",
+"s": "Mizuho"
+},
+"56393": {
+"d": "2026-09-22",
+"t": "OpenAI",
+"x": "[fundamental] OpenAI Project Camellia, Effingham County GA: $20B campus, ~3.2GW grid load secured under 25-yr Georgia Power contract (~2.7GW IT capacity). Five phases; first construction start by 12/31/2028, all phases by 12/31/2034; SA est first ops late 2029",
+"s": "Effingham County DRI / ECIDA records + Georgia PSC (relayed "
+},
+"56787": {
+"d": "2026-09-22",
+"t": "CRWV",
+"x": "Nscale emerging as AI-infra competitor: Norway 2GW, Portugal, West Virginia 8GW full-scale slated 1H28, Texas. S-1: 1H26 revenue $141M ($282M annualized), TCV $103B, 86% from Microsoft/Anthropic, 25k active GPUs. Anthropic signed 6-year $45B West Virginia capa",
+"s": "Nscale S-1 and company announcements relayed by UBS Research"
+},
+"56791": {
+"d": "2026-09-22",
+"t": "CRWV",
+"x": "Crusoe moved beyond energy-first developer into vertically integrated AI infra via Crusoe Cloud; contracted AI infra capacity 6GW across data-center and cloud segments, 1GW delivered; Abilene site ~1.2GW. Developed Stargate 1 for Oracle/OpenAI/Microsoft; Micro",
+"s": "UBS Research"
+},
+"56803": {
+"d": "2026-09-22",
+"t": "CRWV",
+"x": "OpenAI/SB Energy Pike County: up to 8GW AI data-center capacity, first 800MW targeted 2028; first 4.25GW for OpenAI under 20-year lease. UBS says OpenAI bypassed incumbent GPU data-center operators Microsoft/Oracle/CoreWeave; Nvidia to invest $1.5B and provide",
+"s": "OpenAI and SB Energy announcement; UBS Research analysis"
+},
+"59222": {
+"d": "2026-10-01",
+"t": "CVX",
+"x": "~3GW gas-powered Microsoft campus: final investment decision may move from end-2026 to 2027 amid Texas permitting delays. Chevron executive still targets first power in 2028; preliminary earthworks started. 20-year Microsoft offtake; timing risk, not a cancele",
+"s": "Semafor — interview with Chevron power-solutions VP Daniel D"
+},
+"61077": {
+"d": "2026-10-19",
+"t": "MSFT",
+"x": "MS's capacity tracker estimates Microsoft adds ~3.25GW in FY26 and ~4.25GW in FY27.",
+"s": "MS capacity tracker; buyside polling"
+},
+"61119": {
+"d": "2026-10-19",
+"t": "GOOGL",
+"x": "Checks put Google TPU infrastructure at ~1GW in 2026, ~3GW in 2027 and ~10GW in 2028.",
+"s": "Mizuho checks"
+},
+"61130": {
+"d": "2026-10-19",
+"t": "MSFT",
+"x": "Microsoft signs a 20-year NiSource power arrangement for ~1.1GW plus ~600MW of batteries, targeting 2028.",
+"s": "DCD"
+},
+"61325": {
+"d": "2026-10-19",
+"t": "AMZN",
+"x": "Morgan Stanley raises AWS growth forecasts for 2027/28 to 47%/42% from 41%/37%, supported by higher NVIDIA GPU purchases (3M chips across 2026–28) and ~2GW/~1GW extra compute in 2027/28. Its company capex forecasts rise to $355B/$365B, up $30B/$15B. These are ",
+"s": "MS analyst (Brian Nowak); attributed in the supplied digest;"
+},
+"62035": {
+"d": "2026-10-27",
+"t": "AMZN",
+"x": "Jassy: AWS 2026 capacity is fully committed and 2027 'largely' sold out, with a good chunk of 2028 capacity (ex-EC2) pre-sold, against ~$220B of 2026 capex; memory and other component shortages expected to persist for several years, beyond 2027. Event date is ",
+"s": "Andy Jassy, a16z podcast (via Data Center Dynamics)"
+},
+"62447": {
+"d": "2026-10-28",
+"t": "MSFT",
+"x": "Microsoft CFO Amy Hood said the company will access additional sources of funding when attractive, citing flexibility, use of leasing, and access to debt markets it has not yet tapped, while reiterating positive FCF in FY27. Desks read this as debt-first rathe",
+"s": "Microsoft CFO, FQ1 FY27 earnings call"
+},
+"62456": {
+"d": "2026-10-28",
+"t": "MSFT",
+"x": "Microsoft FQ1 (Sep-Q) capex was $45.2B versus its prior ~$50B guide because some expected third-party capacity deliveries slipped into 2H. It guides FQ2 capex above $50B and calendar-2026 spend of ~$170B (revised down from $175B because of the delays). Roughly",
+"s": "Microsoft CFO, FQ1 FY27 earnings call"
+},
+"62460": {
+"d": "2026-10-28",
+"t": "GOOGL",
+"x": "Alphabet said third-party TPU system sales (hardware, networking, storage and software, not just chips) were a meaningful contributor to 3Q26 Cloud revenue of $30.7B (+103% y/y). Signed TPU agreements enter backlog first; Google then builds inventory before de",
+"s": "Alphabet CFO, 3Q26 earnings call"
+},
+"63451": {
+"d": "2026-10-28",
+"t": "ORCL",
+"x": "Oracle reaffirmed FY30 targets of $225B+ revenue and $21+ EPS and added a 40%+ non-GAAP operating margin target (consensus 39%). Capacity goes from ~3GW exiting FY26 to ~10GW by end-FY28, but four of five large sites do not start service until CY27. RPO $664B,",
+"s": "Oracle Investor Day, 2026-10-28"
+},
+"63479": {
+"d": "2026-10-28",
+"t": "GOOGL",
+"x": "Alphabet Q3 actual: capex $51.4B (+$6.4B q/q), ~65% servers/networking; FCF -$9.1B on capex, TPU inventory build and EC fine; FY26 capex guide $195-205B unchanged vs $91B in 2025; 2027 'increase significantly'. Op income $40.6B vs $43.4B Street; buyside 2027 c",
+"s": "Alphabet Q3 2026 earnings call, 2026-10-28"
+},
+"64059": {
+"d": "2026-10-29",
+"t": "MSFT",
+"x": "~$170B capex is the calendar-2026 outlook, not FY2027 as the tweet says. Q1 FY27 spending was $45.2B; Q2 is expected above $50B. Delayed third-party capacity shifts into fiscal H2, limiting near-term delivery despite demand.",
+"s": "Microsoft management October 28 earnings call; transcript di"
+},
+"64142": {
+"d": "2026-10-29",
+"t": "AMZN",
+"x": "2026 cash capex still ~$220B (mostly AWS) after $75.9B in 3Q; mgmt expects to spend 'meaningfully more' in 2027 with a clear line of sight to returns.",
+"s": "Amazon management, 3Q26 earnings call (2026-10-29)"
+},
+"64183": {
+"d": "2026-10-30",
+"t": "SPCX",
+"x": "SpaceX guides $35-40B of 4Q capex and targets 2.5-3GW of compute by YE26 and +10GW in 2027 (potentially >20GW).",
+"s": "SpaceX guidance (relayed by RBC)"
+},
+"64207": {
+"d": "2026-10-30",
+"t": "AMD",
+"x": "AMD total CoWoS allocation across TSM, AMKR and ASE est. ~350k. AMD targets 6M Venice CPUs vs supply allocation projecting <5M; AI GPU support ~1.5M vs AMD target of 1.6M+. MI400-series builds still ~10% above original estimates (Edgewater estimates).",
+"s": "Edgewater Research supply-chain estimates"
+},
+"64236": {
+"d": "2026-10-30",
+"t": "GOOGL",
+"x": "SemiAnalysis forecast: $119B of direct TPU system-sales revenue in 2027 inside Google Cloud; SA says the Street is severely under-modeling it (SA's estimate is >3x higher than a year ago). Customer payments also pull forward capital recovery and ease Google's ",
+"s": "SemiAnalysis — Hyperscaler Round-Up … TPU Externalization (C"
+},
+"64401": {
+"d": "2026-10-20",
+"t": "CRWV",
+"x": "Nebius solutions architect: CRWV active capacity ~1.8GW; expects only 2-3GW, not the ~8GW targeted, given permits/energy, with capital the main bottleneck; sees ~20% risk to backlog delivery from contractor delays, undeliverable power and local politics.",
+"s": "Third Bridge – Partner & Staff Solutions Architect, Nebius G"
+},
+"65541": {
+"d": "2026-10-30",
+"t": "META",
+"x": "S&P affirmed AA- but cut Meta's outlook to negative: S&P forecasts capex $140B (2026), >$225B (2027), $252B (2028); free operating cash flow deficits of $22B/$71B/$39B; leases could push leverage >1x in 2027; excludes the planned $60B at-the-market equity prog",
+"s": "S&P Global Ratings"
+},
+"65661": {
+"d": "2026-10-19",
+"t": "INDUSTRY_AI_CAPEX",
+"x": "Nomura est.: ~29GW global installed AI capacity at end-2026, of which ~5GW allocated to OpenAI/Anthropic.",
+"s": "Nomura, Global Memory: AI market concerns and the memory out"
+},
+"65801": {
+"d": "2026-10-30",
+"t": "INDUSTRY_DATACENTER",
+"x": "Banks shelved a bond sale that was part of takeout financing for a $15B bridge loan for the Google-backed Nexus campus for Anthropic in Hubbard, TX, amid Texas' datacenter permit moratorium (extended to onsite power 2026-09-21). Bridge funded and site work con",
+"s": "SemiAnalysis — Hyperscaler Round-Up … Hubbard Bond Sale Shel"
+},
+"65832": {
+"d": "2026-11-02",
+"t": "SPCX",
+"x": "SemiAnalysis tracks sites supporting ~9.3GW of SpaceX IT by end-2027 (~8.7GW of power identified); two months ago it judged the 10GW-in-2027 plan feasible, and SpaceX has since raised its own target to ~13GW. ~3.6GW is under construction, more than Microsoft. ",
+"s": "SemiAnalysis — SpaceX Now Has 3.6GW Under Construction, 9GW "
+},
+"65835": {
+"d": "2026-11-02",
+"t": "SPCX",
+"x": "Colossus 2 is limited to 1.24GW of permanent nameplate generation by July 2027 (binding requirement signed 30 Jul 2026) against ~1.3GW IT left after ~1.2GW of TVA grid power (500kV substation due 31 Dec 2026; modeled online 1H27). SemiAnalysis math shows a ~30",
+"s": "SemiAnalysis — SpaceX Now Has 3.6GW Under Construction, 9GW "
+},
+"65948": {
+"d": "2026-10-20",
+"t": "SPCX",
+"x": "SA sizes SpaceX's 2028 funding gap at $143-190B; Oracle + SpaceX need ~$319B of outside money in 2027 (2.3x OCF). DC surplus up to 11GW in 4Q28.",
+"s": "SemiAnalysis — SpaceX: No Buyers at Scale for $50B per GW"
+},
+"66334": {
+"d": "2026-11-06",
+"t": "ORCL",
+"x": "TrendForce now forecasts 310MW of capacity in 2027 at Vantage's $15B Lighthouse campus (Port Washington, WI) for Oracle/OpenAI, down from 650MW, while keeping 1.3GW for 2028. Constraint is power approval: Wisconsin regulators closed the ATC transmission applic",
+"s": "TrendForce"
+},
+"66611": {
+"d": "2026-11-08",
+"t": "ORCL",
+"x": "All of the 7GW Oracle plans to bring online through May 2028 is for projects contracted and under construction.",
+"s": "Oracle management (CEO, CFO, SVP IR) investor meetings 2026-"
+},
+"66639": {
+"d": "2026-11-06",
+"t": "CORZ",
+"x": "CoreWeave billing ~485MW of ~590MW leased (395MW prior quarter); remaining ~100MW at Dalton expected early 2027. Full delivery: ~$850mm avg annualized GAAP revenue at 80-85% margin; capex credits offset up to 50% of monthly fees.",
+"s": "Core Scientific management (3Q26 update and CoreWeave contra"
+},
+"67051": {
+"d": "2026-11-10",
+"t": "9984 JP",
+"x": "NVIDIA committed $3.0B to SB Energy ($1.5B funded) and gave credit support for 4.25 GW at PORTS-Pike (Ohio), where SB Energy signed a 20-year OpenAI lease for the full 8.0 GW-IT on 2026-08-17; Milam County 753 MW-IT under construction on a 15-year OpenAI contr",
+"s": "SoftBank Group 2Q FY3/27 earnings presentation and call (CFO"
+},
+"67198": {
+"d": "2026-11-10",
+"t": "CRWV",
+"x": "SemiAnalysis est.: CoreWeave active power ~1.96GW at YE2026 and ~3.07GW at YE2027 (Aug call of 1.9GW/3.1GW unchanged); all YE2027 sites under construction (1.4GW) and nearly all funded. Capacity SA saw available for 2027 is down to ~360MW from ~1GW (ex multi-t",
+"s": "SemiAnalysis — CRWV YE2026 Active Power ~2GW, NBIS IREN and "
+},
+"67200": {
+"d": "2026-11-10",
+"t": "NBIS",
+"x": "SemiAnalysis est.: Nebius ~573MW by 4Q26, missing end-2026 power guidance; end-2027 trimmed to 1.2GW from 1.7GW. 2027 add of 670MW IT (870MW-1GW gross) vs >1GW guided, matching only at a high PUE. Delays at New Jersey, Béthune, Independence (3Q27 vs 1Q27 impli",
+"s": "SemiAnalysis — CRWV YE2026 Active Power ~2GW, NBIS IREN and "
+},
+"67348": {
+"d": "2026-11-04",
+"t": "ORCL",
+"x": "FCF guided positive in 2H FY28 (Feb/May 2028 quarters) and $30+B in FY29, when capex is expected to begin declining; guide counts vendor financing payments as outflows. Oracle expects to fully fund future capex with no incremental external debt/equity.",
+"s": "Oracle Investor Day management disclosures"
+},
+"67692": {
+"d": "2026-11-06",
+"t": "IREN",
+"x": "FY27 capex outlook cut to ~$20B from $25-30B on tighter capital markets, not weaker demand. ~$9B of remaining ~$15B covered by cash and committed funding, ~$6B to be financed; $12-15B indicative funding identified, excluding convertibles or equity.",
+"s": "IREN F1Q27 results and management commentary"
+},
+"67765": {
+"d": "2026-11-10",
+"t": "CRWV",
+"x": "Funding plan: no parent-level unsecured debt at current yields; DDTLs, customer prepayments and OEM financing to fund the significant majority of needs through 2027, with <$5B raised at parent level. Next DDTL expected in coming weeks at 7-7.5% yield (high IG)",
+"s": "CoreWeave 3Q26 earnings call (Quartr), 2026-11-10"
+},
+"68122": {
+"d": "2026-11-12",
+"t": "NBIS",
+"x": "Capex raised to ~$27B for FY26 (from $20-25B) and guided to $40-45B for FY27 (>1GW, mostly owned sites). Prepayments now cover >100% of capex (>90% of Q3 contract value prepaid); $10B committed for 2026 and $17-20B expected in 2027 (\"not a ceiling\"); 75-85% of",
+"s": "Nebius 3Q26 earnings call, 2026-11-12"
+},
+"68174": {
+"d": "2026-11-12",
+"t": "CRWV",
+"x": "SemiAnalysis est.: meeting consensus revenue requires ~5.6GW active power by end-2029 (2.8GW beyond the 2.5GW signed book; 0.9GW above SA's Datacenter Model), implying ~$174B cash capex 3Q26-2029 ($22B to complete signed book, $152B growth). SA expects CoreWea",
+"s": "SemiAnalysis — CoreWeave: A Credit Lens on the Business"
+},
+"68183": {
+"d": "2026-11-12",
+"t": "NVDA",
+"x": "Jefferies est. (Asia supply-chain checks): 4Q26 Rubin units cut to 500-600k from 700-800k on a spec change (power back up to 2,300W from 1,800W), not related to the CEO news; 1Q27 Rubin 1.0-1.1M; 4Q26 Blackwell 1.4M units offsets, so revenue impact seen as min",
+"s": "Jefferies Asia hardware analyst (Sherman) supply-chain check"
+},
+"68417": {
+"d": "2026-11-13",
+"t": "IREN",
+"x": "SemiAnalysis lengthened IREN's Sweetwater ramp on uncertainty and dropped ERCOT studied-load sites from 2028 in its Datacenter Model; Texas 2028 additions cut from 20.4GW to 15.4GW. SA cites Microsoft signing no neocloud contracts in 2026 (five in 2025) after ",
+"s": "SemiAnalysis — 2028 Datacenter Cut – 24GW Delayed to 2029-20"
+},
+"68448": {
+"d": "2026-11-13",
+"t": "nscale",
+"x": "An updated Nscale IPO prospectus says the company now has 50,000 active GPUs, double the 25,000 in the 2026-08-31 prospectus, after bringing two more data centers and 25,000 GPUs online since Aug 31, toward a planned 461,000. TCV under long-term take-or-pay co",
+"s": "Nscale IPO prospectus (update vs 2026-08-31 prospectus)"
+},
+"68482": {
+"d": "2026-11-13",
+"t": "HUAWEI",
+"x": "UBS est.: China domestic AI accelerator shipments reach 10m units, Rmb2.0trn (US$290bn) revenue TAM by 2030E; Chinese vendors' China share 83%/88% in 2027/28E, up 40+ppts from 2025 at overseas incumbents' expense. HBM and component constraints could weigh on 2",
+"s": "UBS (Jimmy Yu) APAC Focus: China AI accelerators: Picking wi"
+},
+"68497": {
+"d": "2026-11-10",
+"t": "IREN",
+"x": "IR: non-IG GPU financing amortizes over 30 months vs 60 months for the MSFT-backed facility; ~$6B of FY27 capex still to be funded via GPU, DC-backed, convert or corporate debt.",
+"s": "IREN IR (Christopher Sailer, Ben Herrmann) call"
+},
+"68538": {
+"d": "2026-10-27",
+"t": "CRWV",
+"x": "MS est.: CoreWeave can reach 1.5-1.85GW by end-2026 on facilities in hand, but its ~3.3GW EOY27 build needs $24-37bn of incremental debt not yet in place; contract-backed financing could fund ~$10bn, leaving ~$20bn shortfall at the ~$30bn midpoint as unsecured",
+"s": "Morgan Stanley tech call (neocloud credit)"
+},
+"68636": {
+"d": "2026-11-15",
+"t": "2454 TT",
+"x": "Kuo est.: Google TPU shipments 8–9M (2027), 14–15M (2028) and 16–18M (2029); of 2028–29 units, ~12M go to OpenAI (TPU 8t via MediaTek, bought outright) and ~14M to Anthropic (8i via Broadcom, leased plus bought). MediaTek won TPU v10 ('Quillfish'), mass produc",
+"s": "Ming-Chi Kuo, X post 2026-11-15, https://x.com/mingchikuo/st"
+},
+"68651": {
+"d": "2026-11-16",
+"t": "NVDA",
+"x": "Tier-1 ODMs have 60k confirmed VR200 rack orders for CY27 from tier-1 customers alone, plus ~10k+ via OEMs (NBIS, SPCX, CRWV add more) and ~10k Blackwell racks. Edgewater est. CY27: ~87k rack sell-in, ~1M CoWoS capacity, ~7.1M NVL/HGX GPUs.",
+"s": "Edgewater Research ODM channel checks"
+},
+"68697": {
+"d": "2026-11-16",
+"t": "IREN",
+"x": "Some delays in Microsoft delivery; majority of CY27e capacity not yet contracted (direct spot GPU price exposure); 5.8GW power portfolio >90% uncontracted.",
+"s": "Bernstein analysis (investor concerns per Bernstein)"
+},
+"68779": {
+"d": "2026-11-16",
+"t": "TSM",
+"x": "UBS est.: industry CoWoS capacity ~**270k wpm** by YE27; TSMC ~130k wpm by YE26 (maintained). Industry ~1.59MM wafers C2026 (unchanged), ~**2.8MM** C2027 (+7% vs prior).",
+"s": "UBS Global supply-chain team CoWoS and HBM capacity estimate"
+},
+"68840": {
+"d": "2026-11-16",
+"t": "AMD",
+"x": "SemiAnalysis forecast: AMD 2028 accelerator spend −29% to $51B, but 2026 rises as MI400/MI450 units are pulled into 4Q26. Custom silicon holds up better than Nvidia (−39%).",
+"s": "SemiAnalysis — Capex After the Cuts: Accelerators, Datacente"
+},
+"68841": {
+"d": "2026-11-16",
+"t": "NVDA",
+"x": "SemiAnalysis industry forecast: AI IT + datacenter capex $1.38T 2026 / $2.43T 2027 / $2.89T 2028 vs $1.44T / $2.93T / $3.55T prior (−4% / −17% / −19%); 2026-28 cumulative −$1.22T (−15%) to $6.70T. 2028 cut $661B: accelerator units/mix $447B (incl. servers, net",
+"s": "SemiAnalysis — Capex After the Cuts: Accelerators, Datacente"
+},
+"68914": {
+"d": "2026-11-16",
+"t": "OpenAI",
+"x": "WSJ (Cleanview data): all of OpenAI's ~14GW of planned US data-center capacity is in states whose governors back a pause, vs ~45% for Microsoft, ~42% for Amazon and ~20s% for Anthropic and Google. ~10GW is SB Energy's PORTS-Pike campus in Ohio, where the gover",
+"s": "Wall Street Journal report (Cleanview data), 2026-11-16"
+},
+"68917": {
+"d": "2026-11-17",
+"t": "NBIS",
+"x": "SemiAnalysis: Chinese GB300 5-yr contracts signed at $3.60–4.20/GPU-hr vs $5.00–5.50 on SA GPU Price Index; well-built freed clusters may reprice higher with US labs, but lower-quality clusters go to spot. Spot was only 1–2% of the GPU market, so a small share",
+"s": "SemiAnalysis — BIS Shuts the Remote Access Door Without Wait"
+},
+"69102": {
+"d": "2026-11-18",
+"t": "NVDA",
+"x": "SemiAnalysis revises BIS remote-access impact: Chinese AI capacity installed outside the US could be as high as ~3GW, mostly ByteDance, but ByteDance likely stays served under the recommender-system exception (it owns 19% of TikTok US), leaving ~1GW freed that",
+"s": "SemiAnalysis — Nvidia: Playing Chicken with the Guide"
+},
+"69133": {
+"d": "2026-11-18",
+"t": "NVDA",
+"x": "UBS est.: NVDA share of CoWoS wafer demand falls from 65% (2025) to 59% (2026) and 49% (2027E) as ASICs proliferate (Google TPU v8, Trainium 3, AMD MI450); industry CoWoS capacity 160kwpm end-2026 to 270kwpm end-2027 (TSMC 130k to 180k, OSATs 30k to 90k). Supp",
+"s": "UBS Research supply-chain est. (Sunny Lin, Jerry Su)"
+},
+"69178": {
+"d": "2026-11-18",
+"t": "NVDA",
+"x": "UBS est.: 2027 AI-GPU production 8.8mn units, incl. 5.8mn Rubin and 2.2mn Rubin Ultra (forecast)",
+"s": "UBS"
+},
+"69232": {
+"d": "2026-11-18",
+"t": "SPCX",
+"x": "Elon Musk: SpaceX is bringing on ~0.5 GW/month of terrestrial AI compute (~220k GB300-equiv.), targets >1 GW/month by end-2027 and ~10 GW added during 2027, vs 1.7 GW installed at 9/30 (+0.6 GW y/y per 10-Q). Mgmt targets; Anthropic's possible ~10 GW more is u",
+"s": "Elon Musk (SpaceX CEO), DealBook / TomorrowX remarks, 2026-1"
+},
+"69290": {
+"d": "2026-11-19",
+"t": "HPQ",
+"x": "Industry PC unit shipments tracking **-20% y/y** in C3Q26 with HP ceding share; forecasts point to **-30% y/y** in C4Q26; early visibility suggests CY27 PC market could decline high-single digits or more.",
+"s": "J.P. Morgan — \"Hardware C3Q26 EPS Preview: Sell-Off Lowers t"
+},
+"69407": {
+"d": "2026-11-19",
+"t": "2317 TT",
+"x": "JPM est.: industry-wide NVL72 rack shipments could reach ~70K in 2026 and ~90K in 2027.",
+"s": "J.P. Morgan estimate based on Hon Hai management comments"
+},
+"69493": {
+"d": "2026-11-19",
+"t": "CRDO",
+"x": "Customer targets, not confirmed orders: SpaceX targets ~13GW compute exiting CY27E (~10GW incremental). Guided Dec Q capex $35-40bn, ~2x Sep Q $19.6bn.",
+"s": "SpaceX (SPCX) management targets and capex guide; Stifel est"
+},
+"69526": {
+"d": "2026-11-20",
+"t": "2454 TT",
+"x": "Kuo industry survey: Google plans more MediaTek-designed TPU 8t units in 2027 (size not final) after cutting Broadcom TPU 8i shipments by ~1M units (~20% of 8i); Kuo cites supply and DC power limits. Channel check, not Google guidance.",
+"s": "Ming-Chi Kuo, X post 2026-11-20, https://x.com/mingchikuo/st"
+},
+"69527": {
+"d": "2026-11-20",
+"t": "AVGO",
+"x": "Kuo industry survey: Google cut 2027 Broadcom TPU 8i shipments by ~1M units (~20% of 8i), mostly the higher-priced 8i Max/Whalefish, and plans more MediaTek-designed TPU 8t units (size not final). Kuo ties the shift to supply and DC power limits, with frontier",
+"s": "Ming-Chi Kuo, X post 2026-11-20, https://x.com/mingchikuo/st"
+},
+"69539": {
+"d": "2026-11-20",
+"t": "SPCX",
+"x": "SemiAnalysis Datacenter Model forecast: adds two SpaceX sites worth ~1.6GW IT in 2027, both conditional on permits. Cochise County, AZ: ~1.1GW IT online by 4Q28 (580MW buildings operating 4Q27 and 2Q28), full 5.2GW IT by 3Q32; nothing approved, no generation c",
+"s": "SemiAnalysis — An Incremental 1.6GW in 2027 – SpaceX Update"
+},
+"69553": {
+"d": "2026-11-13",
+"t": "AVGO",
+"x": "Wolfe: AVGO 2027 shipments ~10GW incl. 5GW for Anthropic; 3.5GW of that financed ($68bn SPV covers 2GW at ~$30bn/GW all-in, ~$10bn AVGO content; 1.5GW directly via Google); remaining 1.5GW unfinanced; AVGO backstops residual value. Note also cites the AVGO fin",
+"s": "Wolfe Research semis weekly webcast"
+},
+"69661": {
+"d": "2026-11-22",
+"t": "000660 KS",
+"x": "GS est. HBM undersupply 6.0%/7.0% in 2026E/27E (prior 5.4%/6.0%), 2.3% in 2028E (prior 4.3%); industry HBM capacity ~700K/month end-2027 (prior 615K), 810K/month end-2028 (prior 695K).",
+"s": "Goldman Sachs"
+},
+"69700": {
+"d": "2026-11-22",
+"t": "SNDK",
+"x": "GS est. industry NAND undersupply 3.3%/2.2%/0.3% in 2026E/27E/28E (prior 4.4%/4.6%/3.0%); eSSD demand 819EB/1,021EB in 2027E/28E (+48%/+25% YoY).",
+"s": "Goldman Sachs"
+},
+"69745": {
+"d": "2026-11-23",
+"t": "ORCL",
+"x": "Mgmt: **~50% of ~$220B** capex for remaining GW buildout through FY28 covered by prepayments, vendor financing and other levers; $20B raise is \"one and done\"; vendor financing is in receivables form.",
+"s": "Oracle management catch-up with J.P. Morgan"
+},
+"69976": {
+"d": "2026-11-24",
+"t": "AMD",
+"x": "Edgewater checks: AMD CY27 AI GPU demand estimates still rising M/M with upside to 1.7M (prior 1.5M, SB #64207); AMD still seen needing more production capacity and external components to exceed 1.5M. MI400 series expected at 80%+ of CY27 AI GPU shipments, wit",
+"s": "Edgewater Research channel checks"
+},
+"70047": {
+"d": "2026-11-24",
+"t": "GOOGL",
+"x": "Wolfe est.: Google total capacity 8GW 2025, 13GW 2026, **21GW 2027**, 35GW by 2030; rented GCP capacity for Anthropic **5.0GW in 2028** vs 0.8GW in 2026.",
+"s": "Wolfe Research capacity build"
+},
+"70051": {
+"d": "2026-11-24",
+"t": "AMZN",
+"x": "Wolfe est.: Amazon total capacity 13GW 2025, 19GW 2026, **27GW 2027**, 35GW 2028; AWS adds 8GW each in 2027 and 2028, more than doubling capacity by 2027 vs CEO Jassy's earlier 2x comment.",
+"s": "Wolfe Research capacity build"
+},
+"70066": {
+"d": "2026-11-24",
+"t": "NVDA",
+"x": "Mizuho est.: 2027/2028 AI industry capex cut to $1.4T/$1.8T from $1.5T/$2.0T for a possible ~5GW of AIDC postponements and cancellations over the next two years (construction slowdown, BIS controls, neocloud funding deleveraging). Base-case component supply/de",
+"s": "Mizuho Research AI capex forecast (Dale Gai, Asia team)"
+},
+"70069": {
+"d": "2026-11-24",
+"t": "3661 TT",
+"x": "Fubon est.: Alchip handles 2.0mn of 2.8mn AWS Trainium3 units in 2027 (+66% y/y); 2028 Trainium4 2.5-3.0mn units with AWS ~0.4mn in-house and Alchip ~2.0mn. UBS (Jerry Su) independently estimates Trn3 ~2.8mn units in 2027 vs ~1.8mn in 2026, on track (units +5-",
+"s": "Fubon Research IP/design-service outlook 2027 (Rita Tung)"
+},
+"70070": {
+"d": "2026-11-24",
+"t": "NVDA",
+"x": "Fubon est.: 2027 NVDA rack shipments 101k (+31% y/y): 28k GB300 / 70k VR200 / 3k VR Ultra; SPCX largest customer at 24k racks, followed by MSFT and META, with neocloud demand still growing. Fubon checks: standalone Vera CPU rack demand 10k+ for 2027 (1 Vera ra",
+"s": "Fubon Research 2027 server outlook (Titan Chung)"
+},
+"70134": {
+"d": "2026-11-25",
+"t": "INDUSTRY_NEOCLOUD",
+"x": "SemiAnalysis: new sub-3-yr GPU supply in 2027 is easing short-tenor rental prices. First Nvidia AICP programs (Firmus, Zankore, SharonAI, GMI and, SA believes, ChronoScale) bring 600MW+ online, end offtake mostly 1–3 yrs; a few more AICP deals may still come, ",
+"s": "SemiAnalysis — A Functioning Market Returns: GPU Rental Pric"
+},
+"70135": {
+"d": "2026-11-25",
+"t": "CRWV",
+"x": "SemiAnalysis November GPU rental quotes (AI Cloud and TCO Model): B300 2-yr contracts $4.95–5.35/hr vs $5.50–6.00 last month; B300 1-yr $5.55–6.05 vs $6.10–6.70 (updates SB #68419); 5-yr GB300 $4.50–5.00 vs >$5.00 Aug–Oct, ending a climb from $2.90–3.30 at the",
+"s": "SemiAnalysis — A Functioning Market Returns: GPU Rental Pric"
+},
+"70323": {
+"d": "2026-11-28",
+"t": "NVDA",
+"x": "Nomura est. (supply-chain build): 2026 Rubin/Rubin Ultra GPU shipments cut to 1.63M from 2.02M (-19%) on HBM4, thermal and PCB component issues; 2026 NVL72 rack shipments 60k vs 62k prior (-3%), 2027 raised to 75k vs 66k (+14%), with SpaceX put at 20-40% of 20",
+"s": "Nomura est. (supply-chain note, via TechNews 2026-11-28)"
+},
+"70373": {
+"d": "2026-11-30",
+"t": "AAPL",
+"x": "Jiemian News: Apple recently lowered its 2027 iPhone shipment target to ~220M units (-5.6% y/y) from a 2026 target of ~233M, due to continued high upstream memory costs; also reports a slight iPhone Duo production cut, though a source has not seen the Duo ship",
+"s": "Jiemian News (supply-chain report)"
+},
+"70397": {
+"d": "2026-11-30",
+"t": "BE",
+"x": "SpaceX permit filing shows ~4.3GW of Bloom fuel cells for its Starbase TX data center, ~2x BE's >2GW YE26 capacity (filing; no order announced)",
+"s": "Bloomberg"
+},
+"70446": {
+"d": "2026-12-01",
+"t": "CRWV",
+"x": "SemiAnalysis November survey: VR NVL72 4-yr range lowered to $8.10–8.60/hr (from $8.40–8.70) and 5-yr to $7.60–8.00 (from $8.00–8.40, mainly non-IG offtake); 1-yr $12.00–13.00, 3-yr $8.50–9.00 and 6-yr $6.80–8.00 held. Some AI labs rent 5-yr VR at sub-$7.00. R",
+"s": "SemiAnalysis — AI Cloud and TCO Pricing Update: Blackwell Co"
+},
+"70447": {
+"d": "2026-12-01",
+"t": "CRWV",
+"x": "SemiAnalysis November survey: on-demand pricing still rising — B300 $8.50–10.00/hr (one provider >$10.00 at full utilization), B200 $7.90–8.50/hr (one sold out at $9.00+), Blackwell on-demand utilization near 100%. Hopper effectively sold out: H100 short-tenor",
+"s": "SemiAnalysis — AI Cloud and TCO Pricing Update: Blackwell Co"
+},
+"70448": {
+"d": "2026-12-01",
+"t": "CRWV",
+"x": "SemiAnalysis November GPU rental survey (40+ buyers and sellers): B200 1-yr contracts $4.50–5.00/hr vs $4.70–5.20 prior survey; B200 3-yr widened to $3.65–4.40 vs $4.30–4.70; GB300 3-yr $5.30–5.65 vs $5.60–6.00 and 5-yr $4.70–5.10 vs $5.00+; B300 1-yr+ down ~$",
+"s": "SemiAnalysis — AI Cloud and TCO Pricing Update: Blackwell Co"
+},
+"70479": {
+"d": "2026-12-01",
+"t": "005930 KS",
+"x": "KB est.: memory inventories at record low of <10 days; demand fulfillment 50-60% DRAM, 60-70% NAND, unlikely to improve in 2027. 2027 industry DRAM bit supply growth no more than **20%** vs projected demand growth **26%** (basis not specified).",
+"s": "KB Securities supply-chain/industry analysis — \"Samsung Elec"
+},
+"70508": {
+"d": "2026-12-01",
+"t": "AMZN",
+"x": "Jassy: AMZN will spend meaningfully more capex in both 2027 and 2028 and still leave demand on the table. Extends the 'meaningfully more' 2027 direction (SB #64142) to 2028; no figure given vs ~$220B 2026 cash capex. Says 2027/28 capacity largely sold out, mea",
+"s": "Andy Jassy (Amazon CEO), Economic Club of New York"
+},
+"70692": {
+"d": "2026-12-02",
+"t": "AMZN",
+"x": "SemiAnalysis Datacenter Model: AWS adds ~9GW of capacity in 2027 on a ~20GW base at end-2026 (40%+), plus monetization gains. Incremental compute priority: Bedrock first, then internal (training, Alexa, retail), then external IaaS. SA est. internal AI capacity",
+"s": "SemiAnalysis — AWS AI Incremental Compute Strategy: Our Conv"
+},
+"70703": {
+"d": "2026-12-02",
+"t": "AVGO",
+"x": "Oppenheimer est.: Broadcom could ship 10GW of custom ASICs in CY27 and 30GW in CY28, subject to land, power and shell availability, across six programs including Google, Meta, Anthropic and OpenAI, plus Tomahawk 6. Analyst estimate; independent of Wolfe's ~10G",
+"s": "Oppenheimer analysis"
+},
+"70739": {
+"d": "2026-12-02",
+"t": "AVGO",
+"x": "Partners suggest CY27 TPU units **~8M**, high end of prior 7-8M feedback and up over last 45+ days; AVGO capturing **75%+**, TPU v7/8i 6-7M of the ~8M.",
+"s": "Cleveland Research partner checks"
+},
+"70834": {
+"d": "2026-12-03",
+"t": "MU",
+"x": "GS est. (DRAM industry): HBM bits ~**13%** of DRAM bits in CY27 vs ~**9%** in CY26, at a 3:1 trade ratio.",
+"s": "Goldman Sachs — \"Americas Technology: Memory & HDD Update: E"
+},
+"70839": {
+"d": "2026-12-02",
+"t": "3661 TT",
+"x": "Morgan Stanley est.: **2.0mn** Trainium3 units can be supplied in 2027, constrained by TSMC 3nm competition from other custom AI silicon; Alchip can help produce **670k**, 2x 330k in 2026.",
+"s": "Morgan Stanley (TSMC analysts) supply estimate, \"Alchip Tech"
+},
+"70847": {
+"d": "2026-12-03",
+"t": "META",
+"x": "Barclays est.: META adding upwards of **~8GW** capacity in 2027 and **~10GW** in 2028, over half dedicated to MSL.",
+"s": "Barclays — \"Meta Platforms, Inc.: Unpacking New AI Revenue S"
+},
+"70893": {
+"d": "2026-12-02",
+"t": "NBIS",
+"x": "Nebius at UBS: 2027 capex $40–45B (~$10B for post-2027 foundation); $17–20B of customer prepayments (a 'baseline, not a ceiling') plus $10–15B of IG asset-backed financing from the MSFT/META deals expected to cover ~75–85%; 50% of the 1GW 2027 capacity from ow",
+"s": "Nebius mgmt at UBS Global Tech & AI conference, 2026-12-02 ("
+},
+"71010": {
+"d": "2026-12-03",
+"t": "TSM",
+"x": "Nomura Taiwan research team est.: TSMC CoWoS capacity to grow c.**80%/30%** y-y in 2027F/28F to 2mn/2.6mn wafers.",
+"s": "Nomura Taiwan research team (CoWoS capacity estimate)"
+},
+"71045": {
+"d": "2026-12-04",
+"t": "CXMT",
+"x": "CXMT began HBM3E mass production in Nov at ~40% yield (vs 20-30% yields reported in late Oct, SB #64101); 2027 output expected to support ~800k China AI accelerators (~17% of projected China-made shipments), pushing ~half of domestic GPUs to LPDDR5 designs. Sh",
+"s": "Economy Tribune (China press) report on CXMT HBM3E and Shang"
+},
+"71064": {
+"d": "2026-12-02",
+"t": "NBIS",
+"x": "Nebius IR (UBS): not signing any 2028 contracts yet and has no timeline ('take that as an indication on where we think pricing will go'); outside Meta and Microsoft it is sticking to 1-year deals and taking prepayments without ASP concessions. Capex cited at ~",
+"s": "Nebius IR, UBS Global Technology conference meeting"
+},
+"71122": {
+"d": "2026-12-04",
+"t": "AMD",
+"x": "Cleveland est.: PC units **-10-15% Y/Y in CY26**, CY27 similar or worse (-10-20% cited elsewhere); channels hear higher component costs driving demand destruction and worsening DRAM/NAND bit allocation to PC OEMs.",
+"s": "Cleveland Research channel checks"
+},
+"71127": {
+"d": "2026-12-07",
+"t": "AMZN",
+"x": "TD Cowen est.: AWS adds ~**7GW in 2027** at ~**$42bn per net GW** (+35% y/y on data center supply-chain cost inflation); capacity 12.1GW (2025) to 24.5GW (2027).",
+"s": "TD Cowen est. (Blackledge, Kerr, Kopelman)"
+},
+"71136": {
+"d": "2026-12-04",
+"t": "AMD",
+"x": "MI450/455 channel checks: CY26 units 700k-1m; CY27 likely **1.8-2.0m**, supply chain able to build 1.5m. ASPs **$50-60k** (higher memory and foundry costs) vs prior $40k range.",
+"s": "Cleveland Research channel checks"
+},
+"71178": {
+"d": "2026-12-07",
+"t": "META",
+"x": "SemiAnalysis (industry chatter): Meta is lowering 2028 capacity across the board vs its prior plan; SA now models Meta 2028 net new GWs 35% below its 2027 level of 7GW (~4.5GW). Contrasts with Barclays est. of ~10GW added in 2028.",
+"s": "SemiAnalysis — 2028 Net New GWs Below 2027: Capabilities vs "
+},
+"71192": {
+"d": "2026-12-04",
+"t": "NVDA",
+"x": "SemiAnalysis: new GPU rental supply arriving in 2027 is softening Blackwell pricing: SpaceX on track for ~9GW critical IT by YE27 with >=3GW built without a tenant for short-term compute; Nvidia's AI Cloud Partner program (rental-income guarantees) brings 600M",
+"s": "SemiAnalysis — Defending ALAB, CRDO Mixing to Optics, 2027 G"
+},
+"71201": {
+"d": "2026-12-04",
+"t": "AVGO",
+"x": "SemiAnalysis: SB Energy's PORTS-Pike (Ohio) campus first gas plant slipped to April 2029, leaving only 800MW of AEP grid power secured for a planned ~8GW IT (17 x 472MW) campus; Milam County, TX has 753MW IT leased to OpenAI across two buildings due 2027-28; S",
+"s": "SemiAnalysis — Inside SB Energy’s Buildout: PORTS-Pike, Mila"
+},
+"71217": {
+"d": "2026-12-07",
+"t": "CRWV",
+"x": "Bloomberg Intelligence est.: aggregate 2027-30 neocloud capex forecast cut to $754.8B from $1.27T (~40%), citing financing, permitting and construction challenges; NBIS, CRWV and IREN face ~40% reductions. Forecast, not company guidance.",
+"s": "Bloomberg Intelligence neocloud capex forecast"
+},
+"71253": {
+"d": "2026-12-08",
+"t": "005930 KS",
+"x": "Samsung MX reportedly cut its 2027 smartphone build plan to 230M units from the 256M set in October (-26M, -10%), all in mid/low-end Galaxy A (193M to 167M) as memory costs make those units unprofitable; flagships held at 63M, tablets 20M. An industry source s",
+"s": "ZDNet Korea report (industry sources), 2026-12-08"
+},
+"71260": {
+"d": "2026-12-08",
+"t": "CRWV",
+"x": "CoreWeave CFO (Nasdaq London, 2026-12-08): some older-generation renewals now run into a 7th year, beyond the 6-year depreciable life, with customers prepaying on recontracted deployed capacity and no incremental capex; ~300k GPUs come off contract in 2027-28 ",
+"s": "CoreWeave CFO Nitin Agrawal, 55th Annual Nasdaq London Inves"
+},
+"71308": {
+"d": "2026-12-07",
+"t": "TSM",
+"x": "GF est.: industry CoWoS capacity 170/290/360 KPM by 4Q26/27/28 (net additions 120/70 KPM in 2027/28); GF expects TSMC to accelerate AP8 Phase 2, lifting capacity to 220 KPM or above by end-2027.",
+"s": "GF Securities (Hong Kong) — \"WFE: Late-Cycle with Demand Unc"
+},
+"71347": {
+"d": "2026-12-08",
+"t": "CRWV",
+"x": "BofA: 4-5 year GPU contracts now price at $20-25M/MW vs $10-14M previously; short-duration contracts at $40M+/MW. BofA est.: recontracting ~130K GPUs coming off contract in 2027 at current rates could add ~$4B of ARR by YE27 without extra capex.",
+"s": "BofA research (CoreWeave note)"
+},
+"71373": {
+"d": "2026-12-08",
+"t": "CRWV",
+"x": "Mgmt: re-contracting existing GPUs would give ~30% average price uplift (more in some places, less in others) at current 1-year rates with a little conservatism, not spot; incremental cash margins 75%+ with no added capex, all incremental to backlog. Adds marg",
+"s": "CoreWeave IR (Nick Robbins), Evercore-hosted webcast"
+},
+"71405": {
+"d": "2026-12-01",
+"t": "AVGO",
+"x": "Mizuho est.: total AI ASIC shipments **15.5M units in 2027E** (+77% y/y) and **23.7M in 2028E** (+52%), cut ~7%/9% vs prior on LPS and CoWoS bottlenecks; AVGO ~**10.3M** in 2027E (+66% y/y).",
+"s": "Mizuho Securities supply-chain analysis (AI ASIC shipment mo"
+},
+"71445": {
+"d": "2026-12-08",
+"t": "CRWV",
+"x": "CoreWeave CFO Nitin Agrawal: Ampere and Hopper pricing 'went up quarter on quarter by 30%-50%'; ~300,000 GPUs rolling off contract in 2027-28 worth ~$4B and ~$6B of ARR at one-year pricing. Updates SB #71314 (~$4B 2027 renewal ARR) and #71373 (~30% average upl",
+"s": "CoreWeave CFO Nitin Agrawal, Nasdaq London conference, 2026-"
+},
+"71474": {
+"d": "2026-12-09",
+"t": "AVGO",
+"x": "SemiAnalysis est. (Accelerator Model, TSMC/OSAT package-output plans): Broadcom CY27 total CoWoS raised by 79k to 544k wafers (from 465k). OpenAI Jalapeno allocation triples to 94k wafers; CY27 Jalapeno package output +848k to 1.3mn units (~1.5GW all-in IT at ",
+"s": "SemiAnalysis — Broadcom 2027 Supply Update: OAI Jalapeno Tri"
+},
+"71519": {
+"d": "2026-12-09",
+"t": "000660 KS",
+"x": "UBS est.: 2027 NAND bit demand +21% vs supply +24%; contract prices peak 1Q27, flat 2Q27, then decline through 2029 (forecast)",
+"s": "UBS"
+},
+"71571": {
+"d": "2026-12-09",
+"t": "SPCX",
+"x": "Cochise County, Arizona planning and zoning commission approved SpaceX's $50B+, 6GW Arizona data center (Colossus 3): nine supercomputing buildings, 24GWh of batteries and $3.6B of grid upgrades. Land-use/zoning approval only; not operating capacity, timing no",
+"s": "Bloomberg (Cochise County, AZ planning and zoning commission"
+},
+"71658": {
+"d": "2026-12-11",
+"t": "005930 KS",
+"x": "Mgmt expects 2027 HBM bit growth to significantly exceed 50% y/y (management)",
+"s": "Samsung Electronics"
+},
+"71670": {
+"d": "2026-12-11",
+"t": "AVGO",
+"x": "SemiAnalysis est.: CY2028 deployments across three Broadcom platforms cut from 11.4GW to 8.0GW (~70% of prior), with OpenAI+Meta custom ASIC deployments cut from 4.6GW to 2.2GW (their share ~40% to ~28%) and Google/Anthropic unchanged; 2027 MTIA 400 wafers cut",
+"s": "SemiAnalysis — Accelerator Demand Cuts, Yield Curve Inversio"
+},
+"71671": {
+"d": "2026-12-10",
+"t": "CRWV",
+"x": "SemiAnalysis: CoreWeave's 2027 DCs are funded, but it needs ~$35B of GPU debt for 2027 and over half of the backlog SA can map still needs unraised project loans; if GPU funding fails, the contract breaks and capacity goes to a hyperscaler. SA models neocloud ",
+"s": "SemiAnalysis — Nscale’s Monarch Pause Signals the End of the"
+},
+"71678": {
+"d": "2026-12-07",
+"t": "NVDA",
+"x": "SemiAnalysis est.: 2028 ex-China compute deployed cut by 12.5GW to 38GW, taking 2028 accelerator spend to $590B from $758B (~-20% y/y). Cut by customer: OpenAI 6GW, Meta 2GW, Google 1GW, all others 3.5GW. SA would revisit if lab NNARR returns toward $50B/qtr o",
+"s": "SemiAnalysis — Further Demand Estimate Cuts on Continued Lab"
+},
+"71682": {
+"d": "2026-12-07",
+"t": "6669 TT",
+"x": "SemiAnalysis checks: 2028 Meta server order cancellations at Wiwynn, with a partial shift to Quanta (net lower), part of SA's ~2GW cut to Meta's 2028 deployments (Meta 2028 net new ~35% below its 7GW 2027 level, SB #71178). SA expects most shells still get bui",
+"s": "SemiAnalysis — Further Demand Estimate Cuts on Continued Lab"
+},
+"71705": {
+"d": "2026-12-11",
+"t": "INDUSTRY_NEOCLOUD",
+"x": "Neocloud contact: B200 pricing still rising on both on-demand and contracted deals; closing B200 contracts at $4.50-5.50/hr with on-demand much higher, vs Azure/AWS B200 contract pricing heard at $10-11/hr; spread driven by customer creditworthiness (weaker cr",
+"s": "Cleveland Research neocloud and DC operator channel checks"
+},
+"71809": {
+"d": "2026-12-12",
+"t": "HUAWEI",
+"x": "Huawei rotating chairman Eric Xu: Ascend AI chip shipments exceeded 1 million units in 2026, beating the initial forecast; expects ~10x growth over the next five years, with roughly one generation per year doubling compute, and supply shortages the main constr",
+"s": "Eric Xu (Huawei rotating chairman) remarks, 2026-12-12"
+},
+"71828": {
+"d": "2026-12-08",
+"t": "MU",
+"x": "HSBC est.: custom accelerators 57% of HBM demand in 2028 vs 31% in 2025 (47% in 2027); HBM market $202B in 2027 and $391B in 2028.",
+"s": "HSBC (via DigiTimes)"
+},
+"71965": {
+"d": "2026-12-14",
+"t": "ORCL",
+"x": "About $110B of upfront cash deferred from Q2 FY27 through H2 FY28: ~$40B customer prepayments, ~$45B customer-provided hardware, ~$25B vendor financing; mgmt says ~half of upfront capital for 7 GW across FY27-28 is reduced, eliminated or shifted, with prepayme",
+"s": "Oracle mgmt (CFO), Q2 FY27 earnings call, 2026-12-14"
+},
+"71976": {
+"d": "2026-12-14",
+"t": "ORCL",
+"x": "Q2 FY27 capex $31B, pulled forward from Q3; FY27 capex still expected $90-95B with about $70B net cash outlay, Q3-Q4 \"lighter\".",
+"s": "Oracle mgmt (CFO), Q2 FY27 earnings call, 2026-12-14"
+},
+"71995": {
+"d": "2026-12-15",
+"t": "SNDK",
+"x": "SpaceX targeting 7-8GW of compute in CY27, each GW needing 2.5-3EB of NAND, i.e. low-20s EB (4-5x CY26), plus 30-40EB of QLC storage, per Edgewater checks. Customer target; Edgewater views SPCX forecasts as less reliable than other hyperscalers.",
+"s": "Edgewater Research channel checks"
+},
+"71996": {
+"d": "2026-12-15",
+"t": "SNDK",
+"x": "Edgewater est.: CY27 NAND demand cut to ~+25% Y/Y (prior +28-30%), production +22-24% (unchanged); cut blamed on China, PC, CE and mobile with no change to US hyperscale. CY27 eSSD demand projected +60-65%, eSSD shipments up ~330EB Y/Y vs ~55-60% NAND supply g",
+"s": "Edgewater Research estimates"
+},
+"72001": {
+"d": "2026-12-15",
+"t": "YMTC",
+"x": "Edgewater est.: YMTC to lead CY27 NAND bit supply growth at +35-40% Y/Y to >250EB (industry ~1,500EB). Channel: YMTC NAND priced 10%+ below international suppliers, China channel ~20% lower.",
+"s": "Edgewater Research estimates"
+},
+"72002": {
+"d": "2026-12-15",
+"t": "MU",
+"x": "Edgewater est.: CY27 DRAM demand cut to +24-26% Y/Y (prior up to 30%) while production raised to +22-24% (prior 20-22%); demand still expected to narrowly exceed supply. Datacenter DRAM demand still projected +70%+ in CY26 and CY27. Updates SB 68117.",
+"s": "Edgewater Research estimates"
+},
+"72009": {
+"d": "2026-12-15",
+"t": "SNDK",
+"x": "US hyperscaler CY27 NAND demand per Edgewater checks: total ~450EB vs allocation ~400EB, 10-15% short. MSFT ~150EB (CY26 >100EB); META baseline ~120EB, asking ~150EB with 60-70EB QLC; AMZN raised to 90-100EB from 70-80EB; GOOGL ~80EB; DELL up ~3x to as much as",
+"s": "Edgewater Research channel checks"
+},
+"72022": {
+"d": "2026-12-15",
+"t": "INDUSTRY_MEMORY",
+"x": "Omdia est. (M.S. Song, Seoul forum): commodity DRAM prices fall 12% in 2028 and another 30% in 2029, after +322% in 2026 and +30% in 2027, as DRAM bit output growth rises from 22% (2027) to 23% (2028) and 27% (2029) while neocloud and hyperscaler capex slows o",
+"s": "Omdia (M.S. Song, senior principal analyst), 2026-12-15"
+},
+"72028": {
+"d": "2026-12-14",
+"t": "3661 TT",
+"x": "FundaAI checks: AWS cut Trainium3 lifetime volume 25% (4M to 3M units); Trainium4 systems early 3Q27. Negative for Trainium3 ASIC partners such as Alchip.",
+"s": "FundaAI supply-chain checks"
+},
+"72046": {
+"d": "2026-12-15",
+"t": "SMHN GR",
+"x": "UBS est.: industry CoWoS capacity c150kwpm end-2026 to c250kwpm end-2027 (c100kwpm added vs c70kwpm in 2026); custom ASIC customers and AMD c50% of 2027 CoWoS demand vs 39% in 2026.",
+"s": "UBS — \"SUSS MicroTec: Execution risk and 2028 slowdown price"
+},
+"72099": {
+"d": "2026-12-15",
+"t": "INDUSTRY_MEMORY",
+"x": "Counterpoint est.: smartphones shipping with refurbished memory rise from 20M in 2026 to 50M+ in 2027 (1.9% to 4.9% of shipments), as recycled DRAM costs 40-60% less; high memory prices are pushing mobile bit demand to secondary supply.",
+"s": "Counterpoint Research: Refurbished memory to power over 50 m"
+},
+"72117": {
+"d": "2026-12-15",
+"t": "SNDK",
+"x": "Wolfe (Caso): Samsung and SK hynix, citing equipment suppliers, say YMTC is cutting 2027 NAND capacity adds by ~30%; unclear whether on demand caution or inability to secure tools.",
+"s": "Wolfe Research (Chris Caso), citing Samsung and SK hynix via"
+},
+"72118": {
+"d": "2026-12-15",
+"t": "000660 KS",
+"x": "TrendForce est.: Samsung's ~100K wpm of 2027 DRAM wafer adds are all HBM, with no commodity wafer increase; other suppliers split adds ~60/40 HBM/commodity. HBM production +65% y/y while total DRAM supply won't increase much in 2027; with ~6-month HBM cycle ti",
+"s": "TrendForce memory analyst call"
+},
+"72121": {
+"d": "2026-12-16",
+"t": "META",
+"x": "WIRED (sources): Meta is expected to miss its internal goal of 2.1GW of new compute capacity in 2026; a mid-October review had it at risk of falling short by 847MW (~40%), with 659MW held up by blockers (late design/equipment-spec changes and late POs, some su",
+"s": "WIRED, 'Meta is struggling to meet its own data center targe"
+},
+"72141": {
+"d": "2026-12-16",
+"t": "AMZN",
+"x": "Edgewater checks: supply constraints potentially limit AWS CY27 Trainium ASIC supply to ~2M units or less; AWS CY27 VRM forecast noted as cut by 200K units, which Edgewater views as modest vs the potential ASIC downside.",
+"s": "Edgewater Research datacenter power channel checks"
+},
+"72179": {
+"d": "2026-12-16",
+"t": "TSM",
+"x": "Fubon est.: TSMC CoWoS expansion plan reaches 220kwpm by end-2028; at full utilization its compute dies could support 31.2M accelerators (incl. 3.6M packaged by INTC). Fubon calculates this implies at least $1.91T of 2028 cloud capex (~$472B more than 2027) at",
+"s": "Fubon (Sherman) '27 Semis outlook"
+},
+"72224": {
+"d": "2026-12-17",
+"t": "NVDA",
+"x": "SemiAnalysis Compute Capital and Markets Model: 2028 AI hardware capex falls 16% y/y to $1.28T from $1.53T in 2027, $207B below SA's prior 2028 forecast; capacity entering service falls only 5% (46.4GW to 44.1GW) because the mix shifts away from Nvidia: Nvidia",
+"s": "SemiAnalysis — State of the Markets – Green, Red, Orange Cap"
+},
+"72226": {
+"d": "2026-12-17",
+"t": "SPCX",
+"x": "SemiAnalysis: SpaceX has sold >1GW of short-term compute at $40-50M per MW per year with 90-day cancellation rights, roughly 2x the ~$22M five-year market rate, but 65% of its projected 9.6GW end-2027 capacity has no named customer, making it the Orange-tier n",
+"s": "SemiAnalysis — State of the Markets – Green, Red, Orange Cap"
+},
+"72247": {
+"d": "2026-12-17",
+"t": "CRWV",
+"x": "Provider list prices (47 model/provider pairs, 9 providers): none cut since mid-Nov, 9 raised, all at CRWV/Crusoe; big-4 cloud prices flat. CRWV H200 $6.30→$8.14/hr since end-Jan; 17 of 19 pairs above end-Jan.",
+"s": "Taipei Ledger GPU rate tracker (provider list prices)"
+},
+"72248": {
+"d": "2026-12-16",
+"t": "AMZN",
+"x": "AWS Ohio 8x H100 rental rate up ~52% in under a year; AWS Capacity Blocks 8x Rubin priced at $206.67/hr, per GPU-rental database (paywalled; preview only).",
+"s": "The Diligence Stack GPU rental database"
+},
+"72264": {
+"d": "2026-12-17",
+"t": "META",
+"x": "MS est.: META year-end compute capacity (1P owned plus 3P rented) **7.8 GW YE26**, **15.2 GW YE27**, 22.5 GW YE28; training/internal/future products 63.5%/77.5%/76.3% of total.",
+"s": "Morgan Stanley — \"How Much Compute Are Labs Allocating to Tr"
+},
+"72277": {
+"d": "2026-12-17",
+"t": "285A JP",
+"x": "Citi est. 2027 NAND bit supply +22% YoY vs demand +24% (**3.3% shortfall**), driven by enterprise SSD demand +52%; 2028 demand +22%, supply +27%, roughly balanced.",
+"s": "Citi Research NAND supply/demand model — \"Kioxia Holdings (2"
+},
+"72290": {
+"d": "2026-12-17",
+"t": "GOOGL",
+"x": "MS est.: Alphabet year-end compute capacity **11.1 GW YE26**, **20.2 GW YE27**, 31.6 GW YE28, with 50% allocated to Google Cloud; training plus internal use 4.5/8.8/14.2 GW.",
+"s": "Morgan Stanley — \"How Much Compute Are Labs Allocating to Tr"
+},
+"72299": {
+"d": "2026-12-17",
+"t": "TSM",
+"x": "BlueFin est.: 2026/27 CoWoS forecasts by customer unchanged (highly allocated); 2027 allocation NVDA 53%, AVGO 21%, AMD 9%, MediaTek 8%. TSM projected to reach 200K wpm CoWoS by YE27 and plans 270K wpm exiting 2028; OSATs ~80K wpm by YE27 and slightly above 10",
+"s": "BlueFin Research CoWoS estimates"
+},
+"72332": {
+"d": "2026-12-17",
+"t": "MU",
+"x": "Mgmt industry bit-growth outlook: DRAM CY26 high 20s % (above prior), low 20s % in CY27 and CY28, MU DRAM bits approximately in line with industry in CY27; NAND CY26 low 20s %, CY27-28 low to mid-20s %, MU NAND bits below industry.",
+"s": "Micron mgmt (CEO), Q1 FY27 earnings call, 2026-12-17"
+},
+"72349": {
+"d": "2026-12-17",
+"t": "TSM",
+"x": "JPM est.: CoWoS capacity ~195k wfpm by end-27, 220k by end-28; CoWoS consumption est. cut 4% for 2026 and 6% for 2028 (forecast)",
+"s": "J.P. Morgan"
+},
+"72352": {
+"d": "2026-12-17",
+"t": "ORCL",
+"x": "Oracle IR: external commitments allow any one data center to slip ~6 months and still meet guidance; sites already expected to run into 1H FY29 are excluded from the ~10GW FY28 capacity target.",
+"s": "Oracle IR (Bill, head of IR), post-earnings investor group c"
+},
+"72354": {
+"d": "2026-12-17",
+"t": "MU",
+"x": "Mgmt: DRAM supply/demand tighter in CY27 and CY28 than CY26, but NAND now only 'as tight' as CY26 (prior: both 'much tighter'); DC DRAM demand projection raised for CY27-28, NAND projection ~unchanged; customer demand above available supply for both in CY27-28",
+"s": "Micron mgmt, FQ1 FY27 earnings call"
+},
+"72355": {
+"d": "2026-12-17",
+"t": "MU",
+"x": "BlueFin checks: DRAM industry supply grows 25-26% in 2027 (above MU mgmt's low-20s % bit growth view, SB #72332, and Edgewater's +22-24%, SB #72002); HBM ramps sharply in 1H27, rising to 33% of total capacity from 23%.",
+"s": "BlueFin Research channel checks"
+},
+"72373": {
+"d": "2026-12-17",
+"t": "INDUSTRY_NEOCLOUD",
+"x": "Official 2026-12-17 neocloud rental settles vs 12-16: Silicon Data on-demand H100/H200/B200/B300 $3.19/$3.70/$7.55/$9.06, unchanged d/d; B300 +21.3% over 4 weeks. Ornn transacted $2.52/$4.95/$8.35/$10.21 (vs $2.64/$5.04/$8.46/$10.18; -4.5%/-1.8%/-1.3%/+0.3% d/",
+"s": "Silicon Data, Ornn and Compute Desk official index settles, "
+},
+"72375": {
+"d": "2026-12-18",
+"t": "NVDA",
+"x": "Reuters (2026-12-18, three sources; reported): Huawei gave suppliers 2027 planning guidance of >2M Ascend AI chips (~2x 2026's >1M, planning guidance not a delivery forecast), but an HBM shortage threatens the goal: domestic CXMT HBM3E yield is reportedly ~40%",
+"s": "Reuters, 2026-12-18 (three sources)"
+},
+"72395": {
+"d": "2026-12-18",
+"t": "AMZN",
+"x": "SemiAnalysis Accelerator Model cuts 2027 Trainium3 shipments by 1.1mn to 2.0mn chips (from 3.1mn) on ODM-level system demand revisions; foundry still plans 2.5mn upstream in 2027, which SA expects to be reduced (AWS may hold it to secure CoWoS-R for Trainium4)",
+"s": "SemiAnalysis — 2027 Trainium3 Cut, Trainium3SR"
+},
+"72405": {
+"d": "2026-12-17",
+"t": "000660 KS",
+"x": "Competitor Micron says CY27 HBM supply sold out, pricing and volumes finalized; pricing resets Jan 1, 2027, significantly above CY26. Industry HBM TAM to triple to ~$200bn.",
+"s": "Micron Technology 1QFY27 earnings call"
+},
+"72412": {
+"d": "2026-12-17",
+"t": "285A JP",
+"x": "Competitor Micron Sep-Nov NAND revenue $16.6bn (+18% q/q): volume down single digits, prices up 20-25%. Micron trimmed CY27-28 bit growth outlook to 20-25% from mid-20%.",
+"s": "Micron Technology 1QFY27 earnings (competitor NAND results a"
+},
+"72433": {
+"d": "2026-12-17",
+"t": "NVDA",
+"x": "JPM est.: NVIDIA CoWoS consumption cut 5%/4%/11% for CY26/27/28 on Rubin delays persisting into 1Q27 and BIS/sales-model uncertainty; JPM has not seen NVIDIA decommit any CoWoS or front-end capacity at TSMC. Industry-level cut stored in SB #72349 (forecast).",
+"s": "J.P. Morgan (Gokul Hariharan) CoWoS model update"
+},
+"72452": {
+"d": "2026-12-18",
+"t": "META",
+"x": "Meta (VP Comms Andy Stone, 2026-12-18) says it has already met its 2026 goal of 2.1GW of new data-center capacity before year-end and is building 2027 capacity, disputing WIRED's report (SB #72121) that it risked missing by 847MW (later narrowed to ~300MW); St",
+"s": "Meta statement (Andy Stone), reported by Data Center Dynamic"
+},
+"72459": {
+"d": "2026-12-17",
+"t": "ORCL",
+"x": "UBS industry checks: on-site VoltaGrid power at Project Frontier (Shackelford, TX, ~1.4GW) still lacks a Title V permit, with ~250-300 days to permanent approval. Oracle says the last permit is received and Vera Rubin capacity delivers from January. Contrasts ",
+"s": "UBS industry checks (Project Frontier, Shackelford TX)"
+},
+"72472": {
+"d": "2026-12-20",
+"t": "INDUSTRY_NEOCLOUD",
+"x": "Neocloud rental settles vs 2026-12-17 (SB #72373): Ornn transacted (Dec 20) H100/H200/B200/B300 $2.63/$5.21/$7.87/$10.36 (+4.4%/+5.3%/-5.7%/+1.5%), B200 a new 30-day low (-13.5% 1M). Silicon Data on-demand (Dec 20) $3.19/$3.69/$7.54/$8.97 (0.0%/-0.3%/-0.1%/-1.",
+"s": "Silicon Data (2026-12-20), Ornn OCPI (2026-12-20) and Comput"
+},
+"72480": {
+"d": "2026-12-21",
+"t": "AMZN",
+"x": "Amazon signed a 20-year PPA with Vistra for ~1,872 MW of existing Beaver Valley nuclear capacity (PA, PJM grid), deliveries from 2027-01-01 and fully ramped by 2029-01-01, and is funding development of a potential 12-unit, up to 960 MW X-energy Xe-100 SMR plan",
+"s": "Amazon / Vistra / X-energy joint release, 2026-12-21"
+},
+"72483": {
+"d": "2026-12-18",
+"t": "ORCL",
+"x": "In a 2026-12-18 filing (Bloomberg), Energy Transfer moved the in-service target for the 17.8-mile Green Chile gas pipeline serving Oracle/OpenAI Project Jupiter (NM; up to 2.45 GW of Bloom fuel cells) to 2027-05-17 from 2027-02-01, its second slip (from 2026-0",
+"s": "Energy Transfer filing, 2026-12-18 (reported by Bloomberg)"
+},
+"72498": {
+"d": "2026-12-21",
+"t": "AMZN",
+"x": "Barclays Asia supply-chain checks: Trainium units for Jul-26 to Jul-27 expected at 2.5M vs last check of 3M+ in CY26, as the liquid-cooled version ramps slower than expected; liquid-cooled ASPs more than double air-cooled. A supply-chain partner confirmed UALi",
+"s": "Barclays (Tom O'Malley) Asia supply-chain trip checks"
+},
+"38626": {
+"d": "2026-07-22",
+"t": "GOOGL",
+"x": "Alphabet raised FY26 capex guide to $195-205B (from $180-190B), primarily accelerated capacity delivery to meet demand; expects capex to increase significantly in 2027. Q2 capex $44.9B (~60% servers, 40% datacenters/networking). Still supply-constrained; expan",
+"s": "Alphabet Q2 2026 earnings call transcript"
+},
+"43290": {
+"d": "2026-08-20",
+"t": "ANTH",
+"x": "[fundamental] Anthropic booked 470 MW of Enchanted Rock engines - its first behind-the-meter equipment order. AWS announced GW Ranch (Pecos County) at 7.65 GW permitted, incl. 1,176 MW of Siemens SGT-800s. Google Project Roman permit lists 640 gas engines + 25",
+"s": "SemiAnalysis Energy Model (Behind-the-Meter Power Update), 2"
+},
+"53677": {
+"d": "2026-09-14",
+"t": "SPCX",
+"x": "SA identifies ~2.4GW of SpaceX/xAI datacenter capacity now underway (groundworks->vertical): Mississippi/Stanton 1GW IT (642k sqft, 1Q2027 start, TVA >100MW curtailable grid load), Starbase/Boca Chica ~1.4GW IT (440-acre Brownsville plot, DC MEP job posting + ",
+"s": "SemiAnalysis Datacenter Industry Model (local filings, satel"
+},
+"54706": {
+"d": "2026-09-17",
+"t": "CORZ",
+"x": "+1.1 GW gross Texas power received favorable ERCOT treatment as conditionally Batch Zero or not subject to Batch Zero, clearing delivery path for ~295 MW leased to AMD and ~192 MW under reservation at Hunt.",
+"s": "Wells Fargo Securities - Eric Luebchow, Caleb Stein, Amy Hon"
+},
+"57545": {
+"d": "2026-09-24",
+"t": "EQT US",
+"x": "~800MMcf/day Marcellus/Utica gas for Shippingport Power Station, sufficient for 3–5GW; plan is 2+GW co-located datacenter and 1+GW PJM. EQT expects gas flow before end-2026; project uses Bloom fuel cells. [fundamental; weight=1; publicity=semi_public]",
+"s": "EQT representatives at Gastech 2026, interviewed by SemiAnal"
+},
+"61543": {
+"d": "2026-10-21",
+"t": "GEV US",
+"x": "Wells Fargo found ~19GW of GE Vernova’s expected ~24GW Q3 direct-to-data-center backlog across 10 sites, including PORTS-Pike, Hubbard, Homer City, Schahfer, Kilby, Jewett, Miller, Prairie Energy, Port of Victoria and Wolf Bone.",
+"s": "Wells Fargo GEV backlog tracker, Praneeth Satish, 2026-10-21"
+},
+"62854": {
+"d": "2026-10-09",
+"t": "APLD US",
+"x": "250MW critical IT ready for service across first two Polaris Forge 1 buildings, third on schedule; 300MW online in North Dakota expected by end-CY2026.",
+"s": "Applied Digital management commentary on 1Q27 earnings"
+},
+"65530": {
+"d": "2026-11-02",
+"t": "ORCL",
+"x": "FY27-FY28 peak capex followed by a decline in FY29 is Oracle's guidance as relayed by FundaAI. Lower spending after the investment peak would support free-cash-flow conversion; the roundup supplies no capex dollar amounts or evidence that the decline has begun",
+"s": "Oracle management capex guidance, relayed by FundaAI's Novem"
+},
+"65812": {
+"d": "2026-10-19",
+"t": "NVDA",
+"x": "Meta's Prometheus supercluster phase one is complete with hundreds of thousands of GPUs operating across connected buildings; full-scale target is ~1M GPUs. GB200/GB300 are deployed and Vera Rubin is planned next; one 32,768-active-GPU training run was provisi",
+"s": "Meta Engineering, 'Inside Prometheus, Meta's gigawatt-scale "
+},
+"66246": {
+"d": "2026-11-04",
+"t": "GOOGL",
+"x": "SemiAnalysis est.: Nexus Hubbard (800MW TPU for Anthropic) is permitted for only ~470MW IT, remainder subject to the TCEQ pause. Google/Crusoe Goodnight (800MW TPU for Anthropic) may have ~275MW delayed outward from 4Q27 (525MW grid connection; 275MW depends o",
+"s": "SemiAnalysis — Elections Post-Mortem Possibilities: SpaceX I"
+},
+"66249": {
+"d": "2026-11-04",
+"t": "MSFT",
+"x": "SemiAnalysis est.: Crusoe Stargate Abilene Buildings 9/10 (672MW, Microsoft GPU) likely delayed outward from 3Q27; the expansion's onsite-generation air permit is pending under the TCEQ pause.",
+"s": "SemiAnalysis — Elections Post-Mortem Possibilities: SpaceX I"
+},
+"66438": {
+"d": "2026-11-09",
+"t": "ORCL",
+"x": "SemiAnalysis est.: Lighthouse (Port Washington WI, ~900MW IT) first commercial AI ops slip to 3Q28, ~3-4 quarters behind Oracle's 2H27 guidance; full load 1Q29. Gated by PSC review (completeness ruling expected early Dec; 180-day order ~Jun 2027) and the 600MW",
+"s": "SemiAnalysis — Oracle Projects Update – Lights Off at Oracle"
+},
+"67103": {
+"d": "2026-11-04",
+"t": "CAT US",
+"x": "WFS est.: at least ~1.1 GW / ~$1.2bn of CAT turbine content sits on Texas projects awaiting state action (Microsoft/Chevron Kilby, Stargate Ludicrous); floors, some tracker entries undisclosed.",
+"s": "Wells Fargo Securities — \"Texas Policy Reset Adds Timing Ris"
+},
+"67203": {
+"d": "2026-11-10",
+"t": "nscale",
+"x": "SemiAnalysis: Microsoft is 388MW of Nscale's 4Q27 capacity (Texas 200MW, Kvandal 150MW, Sines 38MW) but has exited Loughton (SA now models first MW 3Q33 on UKPN grid limits), let its Point Pleasant LOI lapse, capped Texas exposure and, SA believes, paused all ",
+"s": "SemiAnalysis — CRWV YE2026 Active Power ~2GW, NBIS IREN and "
+},
+"67418": {
+"d": "2026-11-05",
+"t": "BE",
+"x": "Texas data-center approvals frozen since Sep 21 (all TCEQ permits); ERCOT paused Batch Zero (loads ≥75MW), no new study date; governor-elect pledges statewide moratorium. Freeze has no force of law, relies on agency compliance.",
+"s": "Jefferies — \"Bloom's Texas Hedge? Can the TCEQ Provide a Nov"
+},
+"67762": {
+"d": "2026-11-10",
+"t": "CRWV",
+"x": "2027 framework (mgmt targets): capex to stay in line with 2026 (committed backlog only); EBITDA less interest expected to more than double; adj. net loss to reduce meaningfully, adj. net income positive in 1H28 and FY28.",
+"s": "CoreWeave 3Q26 earnings call (Quartr), 2026-11-10"
+},
+"67773": {
+"d": "2026-11-05",
+"t": "RIOT",
+"x": "Corsicana financing fallback: if project debt is unavailable, Anthropic funds module reimbursements, recovered via rent credits at 12% a year; RIOT targets 80-90% project debt. The 10-Q names Anthropic as the tenant.",
+"s": "Riot 10-Q"
+},
+"68129": {
+"d": "2026-11-12",
+"t": "FRMI US",
+"x": "Undisclosed investment-grade hyperscaler reserved initial 600MW of 2027 power capacity at Matador (Powered Land+, customer builds its own data centers): $200M prepayment (bullet wire due 2026-11-13), $15M early construction/site development agreement, $90M mat",
+"s": "Fermi 3Q26 earnings release and call, 2026-11-12"
+},
+"68460": {
+"d": "2026-11-13",
+"t": "FRMI US",
+"x": "FT (people familiar): Amazon is the investment-grade hyperscaler that reserved Fermi's initial ~600MW of 2027 Matador power ($200M prepayment, $15M early works, $90M materials proposed; customer builds its own DCs). The 10-Q still calls it a non-binding LOI an",
+"s": "Financial Times (people familiar)"
+},
+"68719": {
+"d": "2026-11-16",
+"t": "RIOT",
+"x": "RIOT **$38bn** colo contracts: financing for ongoing data center development not yet secured; funding details and potential IG credit backstop awaited (Rockdale AI lab tranche shown as finalizing IG backstop).",
+"s": "Bernstein analysis of company filings"
+},
+"69213": {
+"d": "2026-11-17",
+"t": "SPCX",
+"x": "Cameron County commissioners voted 3-2 against a hearing on SpaceX's requested 10-year, 100% tax abatement for the $24B Starbase data center, rejecting the tax break; the TCEQ air permit for the 750MW gas plant was issued (SB #68919) and ERCOT's large-load ene",
+"s": "Cameron County, TX Commissioners Court vote, 2026-11-17 (MyR"
+},
+"69215": {
+"d": "2026-11-17",
+"t": "OpenAI",
+"x": "Effingham County, GA approved 5-0 (chair recused) the site plan for OpenAI's 3.2GW Project Camellia (~1,400 acres, 6 buildings) and tabled its county moratorium to January. Army Corps 404 permit for ~72 acres of wetlands still pending (comments to 12-03).",
+"s": "Effingham County, GA Board of Commissioners vote, 2026-11-17"
+},
+"69538": {
+"d": "2026-11-20",
+"t": "SPCX",
+"x": "SemiAnalysis Datacenter Model forecast: Starbase 2027 adds lowered to 700MW because the current permit allows only 780MW of onsite generation; ~1.3GW remainder pushed into 2028 (SA still sees the site reaching upwards of 2GW; a new larger permit soon would be ",
+"s": "SemiAnalysis — An Incremental 1.6GW in 2027 – SpaceX Update"
+},
+"69766": {
+"d": "2026-11-23",
+"t": "APLD US",
+"x": "Closed a $300M senior secured delayed-draw bridge (unnamed leading global FI) to fund Delta Forge 1 construction (backed by a long-term IG hyperscaler lease): 364-day maturity, SOFR + 300 bps, prepayable without premium, secured by project assets. Draws subjec",
+"s": "Applied Digital press release, 2026-11-23, \"Applied Digital "
+},
+"70188": {
+"d": "2026-11-25",
+"t": "TLN",
+"x": "Competitor PPL's proposed JV generation build near Susquehanna: first project 2GW+ in Salem Township, PA supplying QTS data center, 20-year supply agreement; electric services agreement not finalized.",
+"s": "Jefferies — \"In the Middle of AI: Capacity Fears Alleviated "
+},
+"70327": {
+"d": "2026-11-29",
+"t": "SPCX",
+"x": "Musk: Colossus 2 (Memphis) is being connected to TVA at 500kV, adding almost 1GW of power; TVA then confirmed Colossus 2 is connected but gave no MW figure. The ~1GW is the company's figure, not confirmed operating capacity; the site previously relied largely ",
+"s": "Elon Musk (CEO, SpaceX) X post, 2026-11-29; TVA X post, 2026"
+},
+"70357": {
+"d": "2026-11-25",
+"t": "TLN",
+"x": "PJM board (11/25) kept forecast large-load demand in the 2029/30 capacity auction: large-load adjustments total 22.3 GW by 2029 (~13% of peak), +6,048 MW since July. The IMM sees the auction clearing at its cap ($337.83/MW-day), adding $5–10B of costs; July's ",
+"s": "PJM Board decision on 2029/30 BRA load forecast, 2026-11-25"
+},
+"70695": {
+"d": "2026-12-02",
+"t": "SPCX",
+"x": "SemiAnalysis Datacenter Model: on the filed 4.3GW Bloom permit SA allocates ~2.2GW of Bloom fuel cells to Starbase in 2027 and ~2.1GW in 2028 on top of ~750MW of permitted turbines (vs SA's 11-20 cut of Starbase 2027 adds to 700MW on the 780MW permit, SB #6953",
+"s": "SemiAnalysis — Elon’s 4.3GW Bloom Bonanza Has Ignited Bloom’"
+},
+"71106": {
+"d": "2026-12-05",
+"t": "SPCX",
+"x": "Epoch AI est.: SpaceX Colossus 2 (Memphis) at 1,246MW of IT power, the largest AI data center, ahead of Amazon-Anthropic New Carlisle (1,037MW) and Stargate Abilene (824MW); Epoch projects 1,776MW by 1Q27, while Musk claims ~2x within ~30 days (2026-12-06, cla",
+"s": "Epoch AI data-center database, 2026-12-05, https://epoch.ai/"
+},
+"71350": {
+"d": "2026-12-03",
+"t": "VST",
+"x": "ERCOT GC told PUCT (2026-12-03) it wants to resume energization approvals for 9 Batch Zero base-load data centers, ~5GW combined peak demand (not all online at once), once they pass verification expected 12-10; commissioners supportive; other large loads could",
+"s": "ERCOT General Counsel Chad Seely remarks to PUCT open meetin"
+},
+"71386": {
+"d": "2026-12-08",
+"t": "APLD US",
+"x": "Applied Digital priced $1.49B of 8.500% senior secured notes due 2031 at 95.607 (~9.6% yield to maturity, calc) to fund a 150MW Meta-leased building at Delta Forge 1 (Louisiana), refinancing the 11-20 bridge; closing expected ~12-11.",
+"s": "Applied Digital 8-K, 2026-12-08"
+},
+"71539": {
+"d": "2026-12-10",
+"t": "GEV",
+"x": "SemiAnalysis Energy Model: ERCOT has enough supply through 2027, falls short of its 13.75% reserve margin in 2028 and is ~27GW short by 2030 (ERCOT's own forecast ~40GW short). ERCOT gas interconnection queue 95GW at end-Oct vs 48GW a year earlier; ERCOT assum",
+"s": "SemiAnalysis — Not Enough Generation in Texas: Our View on B"
+},
+"71659": {
+"d": "2026-12-11",
+"t": "VST",
+"x": "ERCOT data: recently energized large loads used 44-54% of approved transmission capacity vs 90% expected (actual)",
+"s": "ERCOT"
+},
+"71807": {
+"d": "2026-12-11",
+"t": "VST",
+"x": "Texas PUCT approved (2026-12-11 open meeting, Docket 59399) Amazon Data Services' net-metering arrangement with Comanche Peak Power Company for a ~1,200 MW co-located data-center load, conditioned on Amazon fully curtailing within 30 minutes of an ERCOT emerge",
+"s": "Public Utility Commission of Texas, open meeting 2026-12-11,"
+},
+"71808": {
+"d": "2026-12-10",
+"t": "VST",
+"x": "ERCOT Data Center State and Community Impact Report (2026-12-10): 286 of 429 data-center facilities seeking ERCOT connection (67%), representing 61% of 177.4 GW requested, have no end-use customer under contract, vs an ERCOT all-time peak of ~91 GW. Batch Zero",
+"s": "ERCOT, Data Center State and Community Impact Report and Bat"
+},
+"71912": {
+"d": "2026-12-10",
+"t": "NRG",
+"x": "ERCOT Batch Zero audit: **180.1GW** (344 projects) qualified, 11.2GW (18) disqualified; Citi calc **48.3GW** incremental base load advancing after excluding ~24.5GW from pathways outside the audit. 107.3GW studied load still needs ERCOT review.",
+"s": "ERCOT Batch Zero audit report (published after close 2026-12"
+},
+"71970": {
+"d": "2026-12-14",
+"t": "ORCL",
+"x": "Abilene fully delivered (455,000 GB200s, 832 MW); Shackelford Vera Rubin deliveries begin January 2027; Saline, MI delivery expected to begin summer 2027.",
+"s": "Oracle mgmt (CEO Magouyrk), Q2 FY27 earnings call, 2026-12-1"
+},
+"72178": {
+"d": "2026-12-16",
+"t": "WULF",
+"x": "TeraWulf delivered CB-4, a 168MW AI data center at Lake Mariner (all four halls operational, supporting Anthropic), taking Lake Mariner revenue-generating critical IT to 270MW; CB-4 carries ~$320M average annual contracted rent over the initial term and makes ",
+"s": "TeraWulf press release"
+},
+"72218": {
+"d": "2026-12-16",
+"t": "META",
+"x": "Louisiana PSC voted 4-1 on 2026-12-16 to approve Entergy Louisiana's plan for seven combined-cycle gas units totaling 5,278 MW (turbines projected at >$13B plus ~$3B of transmission) to serve Meta's Hyperion campus in Richland Parish, on top of 2,262 MW approv",
+"s": "Louisiana Public Service Commission vote (Entergy Louisiana "
+},
+"72311": {
+"d": "2026-12-17",
+"t": "CIFR",
+"x": "Cipher Mining said ERCOT granted final Base Load status for its 1GW Colchis site (initial power targeted 2028) and its 100MW Stingray site (2026-12-17), placing both outside ERCOT's Batch Zero studied-load queue, whose report slipped to 2027-10-08.",
+"s": "Cipher Mining release, 2026-12-17"
+},
+"72312": {
+"d": "2026-12-17",
+"t": "GLXY US",
+"x": "Galaxy said ERCOT confirmed 1.63GW of Base Load capacity at its Helios campus (Helios I 800MW, Helios II 830MW; 2026-12-17), ~30% of its 5.7GW+ pipeline, exempting it from the Batch Zero studied-load process now delayed to an Oct-2027 report; Helios III is stu",
+"s": "Galaxy Digital release, 2026-12-17"
+},
+"72319": {
+"d": "2026-12-17",
+"t": "HUT",
+"x": "Hut 8's Beacon Point campus (Nueces County, TX) was confirmed as Base Load under ERCOT's Batch Zero process (2026-12-17), vs a conditional classification in Sep-2026: 1,000MW AEP Texas interconnection, no on-site generation; 704MW of IT load leased for $19.6B ",
+"s": "Hut 8 Corp. announcement, 2026-12-17"
+},
+"72361": {
+"d": "2026-12-17",
+"t": "CIFR",
+"x": "SemiAnalysis Energy Model: ERCOT Batch Zero moves studied-load MW allocations six months later, to 2027-10-08 (missing the April 2027 deadline), with final transmission approvals in April 2028; capacity, energization timing and transmission costs for studied l",
+"s": "SemiAnalysis — ERCOT Batch Zero Results: More Base Load, Six"
+},
+"72367": {
+"d": "2026-12-17",
+"t": "GLXY US",
+"x": "SemiAnalysis Energy Model: ERCOT Batch Zero moves studied-load MW allocations six months later, to 2027-10-08 (missing the April 2027 deadline), with final transmission approvals in April 2028; capacity, energization timing and transmission costs for studied l",
+"s": "SemiAnalysis — ERCOT Batch Zero Results: More Base Load, Six"
+},
+"72387": {
+"d": "2026-12-18",
+"t": "META",
+"x": "SemiAnalysis Energy Model: Hyperion grid and generation buildout ~$22B ($18.74B Entergy budgets + $3.21B MISO projects). Phase 2 (Meta's Evest, 4.5GW) supply cost est. ~$81/MWh at 85% utilization (~$2.71B/yr), $92/MWh at 70% and $98/MWh with a 20% overrun plus",
+"s": "SemiAnalysis — Meta and Entergy’s $22B Buildout"
+},
+"72426": {
+"d": "2026-12-17",
+"t": "WULF",
+"x": "Hawesville expanded scope (incl. third building) pushed delivery later: first building still targeted late 2027, completion mid-2028. Lake Mariner CB-4 online, CB-5 on track for 1Q27.",
+"s": "TeraWulf management (investor update 2026-12-17)"
+},
+"72437": {
+"d": "2026-12-18",
+"t": "IREN",
+"x": "Utility partners confirmed 3.2GW across four Texas projects as ERCOT Batch Zero Base Load: Sweetwater 1.4GW and 0.6GW, Childress 0.6GW and a new 0.6GW Roscoe project; another 0.15GW at Childress was excluded on an apparent administrative matter and IREN is wor",
+"s": "IREN press release"
+},
+"72447": {
+"d": "2026-12-17",
+"t": "CLSK",
+"x": "ERCOT granted final Batch Zero Base Load classifications for 585 MW of gross power capacity across CleanSpark's Texas data center campuses — Sealy (285 MW, anticipated initial energization mid-2027) and Brazoria (300 MW, year-end 2027) — with an additional 300",
+"s": "CleanSpark, Inc. press release (PR Newswire), 2026-12-17"
+},
+"72477": {
+"d": "2026-12-21",
+"t": "nscale",
+"x": "FT (2026-12-21, people familiar; relayed by Reuters): Nscale's $45B flagship Monarch data center in West Virginia for Anthropic (460MW initial critical IT) suffered a previously undisclosed partial structural collapse in early December, days before the 2026-12",
+"s": "Financial Times, 2026-12-21 (people familiar), Nscale Monarc"
+},
+"72504": {
+"d": "2026-12-08",
+"t": "ORCL",
+"x": "SemiAnalysis (Compute Capital and Markets Model): $79.4B of signed debt sits on the five Oracle-tenant OpenAI campuses with no hyperscaler wrap (Vantage Frontier/Lighthouse $38B, STACK Dona Ana $18B, Related Saline $14B, Crusoe/Blue Owl Abilene $9.4B), 77% of ",
+"s": "SemiAnalysis — OpenAI: The Gambit of the Century"
+},
+"72547": {
+"d": "2026-12-21",
+"t": "BE",
+"x": "UBS: air-quality permit for BE's fuel cells at Oracle's Jupiter still outstanding, approval potentially into **Mar/Apr 2027**; FERC Dec 3 date was missed; BE indicated **no Oracle sales** recorded in 2026.",
+"s": "UBS AI & Software research (Jupiter site checks and permit t"
+},
+"72554": {
+"d": "2026-12-18",
+"t": "WULF",
+"x": "Muskie (planned 1GW Kentucky): **500MW** approved; amended power contract for the other 500MW and new substation await approval, hearings shifted to **late April 2027**.",
+"s": "Jefferies analysis of Muskie regulatory process"
+}
+}

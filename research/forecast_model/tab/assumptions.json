@@ -1,0 +1,1420 @@
+{
+ "as_of": "2026-12-22",
+ "watermark_sb": 72503,
+ "periods": [
+  "2026",
+  "4Q26",
+  "2027",
+  "2028",
+  "2029"
+ ],
+ "operators": [
+  "Amazon",
+  "Microsoft",
+  "Google",
+  "Meta",
+  "Oracle",
+  "Stargate",
+  "SpaceX",
+  "CoreWeave",
+  "Nebius",
+  "Crusoe",
+  "Lambda",
+  "IREN",
+  "Nscale",
+  "Rest"
+ ],
+ "capex": {
+  "Amazon": {
+   "v": {
+    "2026": 222,
+    "4Q26": 80,
+    "2027": 320,
+    "2028": 370,
+    "2029": 385
+   },
+   "src": [
+    70508,
+    62035,
+    71127,
+    64142,
+    72498,
+    72395,
+    61325
+   ],
+   "why": "Bottom-up: ~6.4 GW of AI IT adds in 2027 and ~7.2 GW in 2028 at $41-43bn/GW (TD Cowen ~$42bn/GW, memory inflation) plus ~$58-60bn of non-AI capex. Key datapoint: Jassy will spend 'meaningfully more' in both 2027 and 2028, with 2027 capacity 'largely' sold out. Trainium unit cuts (2.0-2.5M in 2027) keep me from going higher. Funded by AA bonds.",
+   "conf": "med"
+  },
+  "Microsoft": {
+   "v": {
+    "2026": 153,
+    "4Q26": 47,
+    "2027": 190,
+    "2028": 234,
+    "2029": 250
+   },
+   "src": [
+    64059,
+    62456,
+    67203,
+    61077,
+    62447
+   ],
+   "why": "Bottom-up: ~4.0 / 4.5 GW of AI adds at $46-48bn/GW (NVIDIA-heavy) plus ~$41-44bn other = $225bn / $260bn including finance leases; on FactSet's cash basis that is ~$190bn / $234bn (same gap to consensus). Key datapoint: calendar-2026 capex cut to ~$170bn as third-party capacity slipped into 2H, and Microsoft has capped neocloud contracting. Self-funded.",
+   "conf": "med"
+  },
+  "Google": {
+   "v": {
+    "2026": 200,
+    "4Q26": 63,
+    "2027": 320,
+    "2028": 385,
+    "2029": 395
+   },
+   "src": [
+    38626,
+    72290,
+    70047,
+    63479,
+    69527,
+    64236
+   ],
+   "why": "Bottom-up: ~5.4 / 6.5 GW at $43-45bn/GW (TPU-heavy) plus ~$88-92bn other (servers for Search and YouTube, TPU systems sold to third parties). Key datapoint: Alphabet 'expects capex to increase significantly in 2027'; Morgan Stanley has compute 11.1 -> 20.2 -> 31.6 GW at YE26-28. Kuo's ~1M-unit TPU 8i cut trims 2027. Funded by AA+ bonds.",
+   "conf": "med"
+  },
+  "Meta": {
+   "v": {
+    "2026": 140,
+    "4Q26": 45,
+    "2027": 230,
+    "2028": 255,
+    "2029": 275
+   },
+   "src": [
+    72452,
+    65541,
+    70847,
+    71178,
+    71682,
+    72218
+   ],
+   "why": "Bottom-up: ~4.6 / 4.9 GW at $42-44bn/GW plus ~$42-44bn other, less ~1% for finance-lease principal (FactSet cash basis). Key datapoint: Meta says it met its 2026 goal of 2.1 GW and is building 2027 capacity; Hyperion only adds from 2028, so Prometheus, El Paso, Tulsa, Becker and Delta Forge carry 2027. Risk: SemiAnalysis cut Meta's 2028 net-new GW 35%. IG bonds plus off-balance-sheet JVs.",
+   "conf": "med"
+  },
+  "Oracle": {
+   "v": {
+    "2026": 77,
+    "4Q26": 22,
+    "2027": 94,
+    "2028": 80,
+    "2029": 60
+   },
+   "src": [
+    71976,
+    65530,
+    69745,
+    71965,
+    67348,
+    72352
+   ],
+   "why": "Fiscal guidance calendarized (CY = 5/12 FY(t) + 7/12 FY(t+1)): FY27 $92.5bn, FY28 ~$95bn peak, FY29 ~$70bn -> $94bn / $80bn. Key datapoint: FY27 capex $90-95bn reaffirmed Dec 14 (~$70bn net cash) and peak capex in FY27-28, stepping down in FY29. Customer-provided hardware sits under Stargate. IG/BBB bonds, prepayments, vendor finance.",
+   "conf": "med"
+  },
+  "Stargate": {
+   "v": {
+    "2026": 10,
+    "4Q26": 6,
+    "2027": 45,
+    "2028": 62,
+    "2029": 78
+   },
+   "src": [
+    71965,
+    71201,
+    56393,
+    68914,
+    71678,
+    67051
+   ],
+   "why": "OpenAI/SoftBank-controlled sites (PORTS-Pike, Milam, Camellia GA) plus OpenAI hardware placed at Oracle sites (~$45B BYO hardware through FY28); SA cut OpenAI 2028 deployments by 6GW",
+   "conf": "low"
+  },
+  "SpaceX": {
+   "v": {
+    "2026": 85,
+    "4Q26": 37,
+    "2027": 220,
+    "2028": 215,
+    "2029": 225
+   },
+   "src": [
+    69232,
+    65832,
+    69538,
+    64183,
+    65948,
+    72226,
+    48150
+   ],
+   "why": "Bottom-up: ~4.5 GW of AI compute bought in 2027 at ~$43bn/GW plus ~$26bn of SpaceX non-AI capex; 2028 ~4.0 GW at $45bn plus $35bn. Key datapoint: Musk targets +10 GW in 2027, but that needs ~8 GW at sites not yet permitted; SemiAnalysis cut Starbase 2027 to 700 MW on its 780 MW permit. Street $256bn. Funded by IPO equity and GPU-backed vehicles; widest range of any operator ($180-280bn).",
+   "conf": "low"
+  },
+  "CoreWeave": {
+   "v": {
+    "2026": 35,
+    "4Q26": 13,
+    "2027": 45,
+    "2028": 46,
+    "2029": 48
+   },
+   "src": [
+    67762,
+    71671,
+    67198,
+    68538,
+    67765,
+    71217
+   ],
+   "why": "Committed backlog keeps 2027 capex in line with 2026 (~$35bn), plus ~$7-10bn of new wins: ~1.2 GW a year at $37.5-38.5bn/GW. Key datapoint: management's 2027 framework, capex in line with 2026 on committed backlog only; all YE27 sites are funded but ~$35bn of GPU debt is still to raise. Customer-backed term loans, high yield and GPU ABS.",
+   "conf": "med"
+  },
+  "Nebius": {
+   "v": {
+    "2026": 27,
+    "4Q26": 11,
+    "2027": 40,
+    "2028": 30,
+    "2029": 28
+   },
+   "src": [
+    68122,
+    70893,
+    71064,
+    67200
+   ],
+   "why": "Guide $40-45bn for 2027, 'sized for more than a gigawatt' at mostly owned sites (~$10bn for post-2027 sites); I take the low end. 2028 falls to $30bn because Nebius is not signing 2028 contracts yet. Key datapoint: prepayments ($17-20bn) plus IG asset-backed debt ($10-15bn) fund 75-85% of 2027.",
+   "conf": "med"
+  },
+  "Crusoe": {
+   "v": {
+    "2026": 8,
+    "4Q26": 3,
+    "2027": 18,
+    "2028": 20,
+    "2029": 22
+   },
+   "src": [
+    56791
+   ],
+   "why": "Private. 6GW contracted, 1GW delivered; Abilene shells sit under Oracle as operator, so this is Crusoe Cloud and own-account shells only",
+   "conf": "low"
+  },
+  "Lambda": {
+   "v": {
+    "2026": 3,
+    "4Q26": 1.5,
+    "2027": 8,
+    "2028": 10,
+    "2029": 12
+   },
+   "src": [],
+   "why": "Private. Red Clay AL 1.5GW still pending with lawsuits; scale from GPU fleet growth; no hard capex datapoint in the window",
+   "conf": "low"
+  },
+  "IREN": {
+   "v": {
+    "2026": 10,
+    "4Q26": 5,
+    "2027": 18,
+    "2028": 15,
+    "2029": 15
+   },
+   "src": [
+    67692,
+    68497,
+    68697
+   ],
+   "why": "FY27 (Jun-Y) capex cut to ~$20B from $25-30B on capital markets; ~$6B still to finance; 5.8GW portfolio >90% uncontracted",
+   "conf": "med"
+  },
+  "Nscale": {
+   "v": {
+    "2026": 5,
+    "4Q26": 2,
+    "2027": 12,
+    "2028": 14,
+    "2029": 15
+   },
+   "src": [
+    68448,
+    56787
+   ],
+   "why": "50k active GPUs (doubled since Aug); WV Monarch paused Dec 9; TCV $103B, 86% Microsoft/Anthropic",
+   "conf": "low"
+  },
+  "Rest": {
+   "v": {
+    "2026": 260,
+    "4Q26": 75,
+    "2027": 300,
+    "2028": 330,
+    "2029": 360
+   },
+   "src": [
+    70066,
+    68841,
+    72224,
+    71809,
+    72375
+   ],
+   "why": "China big four, sovereigns, tier-2 clouds, enterprise and colocation own-account builds; set so the global total sits between Mizuho ($1.4T/$1.8T) and SA AI IT+DC ($2.4T/$2.9T)",
+   "conf": "low"
+  }
+ },
+ "ai_share": {
+  "Amazon": 0.85,
+  "Microsoft": 0.9,
+  "Google": 0.88,
+  "Meta": 0.9,
+  "Oracle": 0.95,
+  "Stargate": 1.0,
+  "SpaceX": 0.85,
+  "CoreWeave": 1.0,
+  "Nebius": 1.0,
+  "Crusoe": 1.0,
+  "Lambda": 1.0,
+  "IREN": 0.97,
+  "Nscale": 1.0,
+  "Rest": 0.75,
+  "_src": [],
+  "_why": "Hyperscalers 85-90% AI (Rebecca's model 87-91%); SpaceX non-AI capex ~$15B (Starlink, launch); neoclouds ~100%"
+ },
+ "accel": {
+  "NVIDIA": {
+   "label": "NVIDIA data-center revenue",
+   "v": {
+    "2026": 373,
+    "4Q26": 111,
+    "2027": 615,
+    "2028": 700,
+    "2029": 765
+   },
+   "src": [
+    72433,
+    68183,
+    71678,
+    72224,
+    70070,
+    68651,
+    69407,
+    70323,
+    69178
+   ],
+   "why": "Street $664B/$869B/$941B. Rubin delays into 1Q27 and NVDA CoWoS consumption cut 4-11% (JPM); 2027 racks 75-101k across checks (we use ~88k); SA cut 2028 ex-China compute 12.5GW and accelerator spend to $590B",
+   "conf": "med",
+   "accel_share": {
+    "2026": 0.86,
+    "4Q26": 0.85,
+    "2027": 0.84,
+    "2028": 0.84,
+    "2029": 0.84
+   },
+   "asp_k": {
+    "2026": 45,
+    "4Q26": 50,
+    "2027": 60,
+    "2028": 68,
+    "2029": 72
+   },
+   "kw": {
+    "2026": 1.9,
+    "4Q26": 2.1,
+    "2027": 2.75,
+    "2028": 3.3,
+    "2029": 3.9
+   },
+   "hbm_gb": {
+    "2026": 240,
+    "4Q26": 270,
+    "2027": 300,
+    "2028": 380,
+    "2029": 480
+   },
+   "ddr_gb": {
+    "2026": 250,
+    "4Q26": 300,
+    "2027": 600,
+    "2028": 700,
+    "2029": 800
+   }
+  },
+  "AMD": {
+   "label": "AMD data-center GPU revenue",
+   "v": {
+    "2026": 16,
+    "4Q26": 9,
+    "2027": 58,
+    "2028": 75,
+    "2029": 90
+   },
+   "src": [
+    71136,
+    69976,
+    64207,
+    68840
+   ],
+   "why": "Street $43B. MI450 channel checks: 2027 demand 1.8-2.0M, supply ~1.5M, ASP $50-60k; we take ~1.3M blended units incl. MI355",
+   "conf": "med",
+   "accel_share": {
+    "2026": 1,
+    "4Q26": 1,
+    "2027": 1,
+    "2028": 1,
+    "2029": 1
+   },
+   "asp_k": {
+    "2026": 28,
+    "4Q26": 35,
+    "2027": 45,
+    "2028": 50,
+    "2029": 52
+   },
+   "kw": {
+    "2026": 1.8,
+    "4Q26": 2.2,
+    "2027": 2.8,
+    "2028": 3.2,
+    "2029": 3.6
+   },
+   "hbm_gb": {
+    "2026": 288,
+    "4Q26": 330,
+    "2027": 400,
+    "2028": 432,
+    "2029": 500
+   },
+   "ddr_gb": {
+    "2026": 150,
+    "4Q26": 150,
+    "2027": 200,
+    "2028": 220,
+    "2029": 250
+   }
+  },
+  "Broadcom": {
+   "label": "Broadcom custom accelerators (TPU, MTIA, OpenAI, Anthropic)",
+   "v": {
+    "2026": 49,
+    "4Q26": 16,
+    "2027": 100,
+    "2028": 135,
+    "2029": 165
+   },
+   "src": [
+    70739,
+    71405,
+    71474,
+    69527,
+    71670,
+    70703,
+    69553
+   ],
+   "why": "Street $95B/$170B/$236B. ~$10B of Broadcom content per GW (Wolfe). ~8M 2027 TPUs with AVGO 75%+, Mizuho ~10.3M AVGO units, CY27 CoWoS 544k wafers; SA cut 2028 AVGO deployments 11.4 -> 8.0GW (OpenAI + Meta ASICs halved)",
+   "conf": "med",
+   "accel_share": {
+    "2026": 1,
+    "4Q26": 1,
+    "2027": 1,
+    "2028": 1,
+    "2029": 1
+   },
+   "asp_k": {
+    "2026": 9,
+    "4Q26": 9,
+    "2027": 10,
+    "2028": 12,
+    "2029": 13
+   },
+   "kw": {
+    "2026": 1.1,
+    "4Q26": 1.1,
+    "2027": 1.15,
+    "2028": 1.2,
+    "2029": 1.3
+   },
+   "hbm_gb": {
+    "2026": 180,
+    "4Q26": 192,
+    "2027": 200,
+    "2028": 240,
+    "2029": 280
+   },
+   "ddr_gb": {
+    "2026": 100,
+    "4Q26": 100,
+    "2027": 120,
+    "2028": 140,
+    "2029": 160
+   }
+  },
+  "Other ASIC": {
+   "label": "Other custom chips (Trainium, MediaTek TPU, Maia)",
+   "v": {
+    "2026": 18,
+    "4Q26": 6,
+    "2027": 35,
+    "2028": 55,
+    "2029": 75
+   },
+   "src": [
+    72498,
+    72395,
+    72141,
+    70839,
+    72028,
+    70069,
+    68636,
+    69526
+   ],
+   "why": "Trainium 2027 cut to ~2.0M units (SA, Edgewater, MS) from 2.8-3.1M; Trainium4 2.5-3M in 2028; MediaTek TPU 8t ramps with OpenAI (Kuo ~12M TPUs to OpenAI over 2028-29)",
+   "conf": "low",
+   "accel_share": {
+    "2026": 1,
+    "4Q26": 1,
+    "2027": 1,
+    "2028": 1,
+    "2029": 1
+   },
+   "asp_k": {
+    "2026": 8,
+    "4Q26": 8,
+    "2027": 9,
+    "2028": 10,
+    "2029": 11
+   },
+   "kw": {
+    "2026": 1.0,
+    "4Q26": 1.0,
+    "2027": 1.1,
+    "2028": 1.2,
+    "2029": 1.35
+   },
+   "hbm_gb": {
+    "2026": 96,
+    "4Q26": 120,
+    "2027": 150,
+    "2028": 200,
+    "2029": 240
+   },
+   "ddr_gb": {
+    "2026": 100,
+    "4Q26": 100,
+    "2027": 120,
+    "2028": 140,
+    "2029": 160
+   }
+  },
+  "China domestic": {
+   "label": "China domestic accelerators (Huawei Ascend and others)",
+   "v": {
+    "2026": 15,
+    "4Q26": 5,
+    "2027": 30,
+    "2028": 42,
+    "2029": 55
+   },
+   "src": [
+    71809,
+    72375,
+    71045,
+    68482
+   ],
+   "why": "Ascend >1M units in 2026, >2M planning for 2027 but HBM-limited (CXMT HBM3E ~800k accelerators in 2027); UBS 10M China units by 2030",
+   "conf": "low",
+   "accel_share": {
+    "2026": 1,
+    "4Q26": 1,
+    "2027": 1,
+    "2028": 1,
+    "2029": 1
+   },
+   "asp_k": {
+    "2026": 15,
+    "4Q26": 15,
+    "2027": 15,
+    "2028": 15,
+    "2029": 15
+   },
+   "kw": {
+    "2026": 1.1,
+    "4Q26": 1.1,
+    "2027": 1.2,
+    "2028": 1.3,
+    "2029": 1.4
+   },
+   "hbm_gb": {
+    "2026": 64,
+    "4Q26": 80,
+    "2027": 96,
+    "2028": 128,
+    "2029": 160
+   },
+   "ddr_gb": {
+    "2026": 100,
+    "4Q26": 100,
+    "2027": 100,
+    "2028": 120,
+    "2029": 140
+   }
+  }
+ },
+ "hbm_overhead": {
+  "v": 1.35,
+  "src": [
+   70834,
+   72405,
+   71828
+  ],
+  "why": "Yield loss, inventory and networking/other HBM on top of accelerator content; calibrates chip-level HBM to GS's HBM ~13% of DRAM bits in 2027 (~8bn GB) and the ~$200B 2027 HBM TAM"
+ },
+ "cowos": {
+  "wafers_k": {
+   "2026": 1590,
+   "4Q26": 470,
+   "2027": 2700,
+   "2028": 3300,
+   "2029": 3900
+  },
+  "src": [
+   72299,
+   72349,
+   72046,
+   71308,
+   71010,
+   68779,
+   69133,
+   72179
+  ],
+  "why": "Industry CoWoS (TSMC + OSAT) wafers: ~1.59M in 2026 (UBS), ~2.6M 2027 (UBS 2.8M, Nomura TSMC 2.0M + OSAT ~0.5M), ~3.3M 2028 (TSMC 220-270k wpm exit), 2029 adds CoPoS/EMIB-T",
+  "accel_per_wafer": {
+   "2026": 11.0,
+   "4Q26": 11.0,
+   "2027": 10.5,
+   "2028": 10.0,
+   "2029": 9.5
+  },
+  "accel_per_wafer_why": "Blended packaged accelerators per CoWoS wafer (large Rubin/MI450 interposers ~4-6, TPU/Trainium ~12-16); Fubon: 220k wpm supports 31.2M accelerators",
+  "other_use": {
+   "2026": 0.1,
+   "4Q26": 0.1,
+   "2027": 0.1,
+   "2028": 0.1,
+   "2029": 0.1
+  },
+  "other_use_why": "Share of CoWoS used by switches, networking and non-accelerator parts (Tomahawk 6, etc.)"
+ },
+ "lps": {
+  "Amazon": {
+   "v": {
+    "2026": 6.0,
+    "4Q26": 2.0,
+    "2027": 5.685,
+    "2028": 6.785,
+    "2029": 6.785
+   },
+   "us": 0.74,
+   "src": [
+    61543,
+    72480,
+    43290,
+    71127,
+    70692,
+    70051
+   ],
+   "why": "US 4.1 / 5.2 GW in 2027 / 2028 from the site schedule: 1.76 / 2.76 GW at tracked sites plus 2.30 / 2.40 GW at existing campuses. GW Ranch phase 1, Comanche Peak, Homer City, Matador and NIPSCO; Beaver Valley nuclear PPA from Jan 2027. Rest of world is unchanged from the Dec 21 baseline.",
+   "us_v": {
+    "2026": 4.5,
+    "4Q26": 1.5,
+    "2027": 4.06,
+    "2028": 5.16,
+    "2029": 5.16
+   }
+  },
+  "Microsoft": {
+   "v": {
+    "2026": 3.5,
+    "4Q26": 1.0,
+    "2027": 3.625,
+    "2028": 4.375,
+    "2029": 4.861
+   },
+   "us": 0.63,
+   "src": [
+    57545,
+    67103,
+    61077,
+    62456,
+    61130,
+    59222
+   ],
+   "why": "US 2.2 / 2.8 GW in 2027 / 2028 from the site schedule: 0.33 / 1.30 GW at tracked sites plus 1.90 / 1.50 GW at existing campuses. Self-build is light in 2027 (Fairwater 2 and Kilby are 2028 sites); capacity rented from neoclouds sits under the neocloud. Rest of world is unchanged from the Dec 21 baseline.",
+   "us_v": {
+    "2026": 2.275,
+    "4Q26": 0.65,
+    "2027": 2.225,
+    "2028": 2.8,
+    "2029": 3.111
+   }
+  },
+  "Google": {
+   "v": {
+    "2026": 5.0,
+    "4Q26": 1.5,
+    "2027": 5.41,
+    "2028": 7.151,
+    "2029": 7.628
+   },
+   "us": 0.67,
+   "src": [
+    72319,
+    66246,
+    72290,
+    70047,
+    61119,
+    65801
+   ],
+   "why": "US 3.5 / 4.9 GW in 2027 / 2028 from the site schedule: 2.06 / 3.60 GW at tracked sites plus 1.40 / 1.30 GW at existing campuses. Includes Anthropic TPU capacity: Beacon Point, Goodnight, Nexus, Corsicana and the Fluidstack sites. Rest of world is unchanged from the Dec 21 baseline.",
+   "us_v": {
+    "2026": 3.5,
+    "4Q26": 1.05,
+    "2027": 3.46,
+    "2028": 4.901,
+    "2029": 5.228
+   }
+  },
+  "Meta": {
+   "v": {
+    "2026": 2.1,
+    "4Q26": 0.8,
+    "2027": 3.775,
+    "2028": 4.043,
+    "2029": 4.788
+   },
+   "us": 0.84,
+   "src": [
+    65812,
+    72452,
+    72121,
+    71178,
+    72264,
+    70847
+   ],
+   "why": "US 3.1 / 3.5 GW in 2027 / 2028 from the site schedule: 1.60 / 1.67 GW at tracked sites plus 1.50 / 1.80 GW at existing campuses. Prometheus, El Paso, Tulsa, Becker and Delta Forge carry 2027; Hyperion only adds from 2028. Rest of world is unchanged from the Dec 21 baseline.",
+   "us_v": {
+    "2026": 1.785,
+    "4Q26": 0.68,
+    "2027": 3.1,
+    "2028": 3.473,
+    "2029": 4.113
+   }
+  },
+  "Oracle": {
+   "v": {
+    "2026": 2.0,
+    "4Q26": 0.8,
+    "2027": 1.79,
+    "2028": 2.21,
+    "2029": 1.381
+   },
+   "us": 0.81,
+   "src": [
+    71970,
+    72459,
+    72504,
+    66438,
+    63451,
+    66611,
+    72352
+   ],
+   "why": "US 1.4 / 1.9 GW in 2027 / 2028 from the site schedule: 0.80 / 1.35 GW at tracked sites plus 0.60 / 0.50 GW at existing campuses. Abilene is fully delivered; Frontier and Saline ramp in 2027; Lighthouse slips to 3Q28; Jupiter waits on its air permit and gas pipeline. Rest of world is unchanged from the Dec 21 baseline.",
+   "us_v": {
+    "2026": 1.7,
+    "4Q26": 0.68,
+    "2027": 1.4,
+    "2028": 1.85,
+    "2029": 1.156
+   }
+  },
+  "Stargate": {
+   "v": {
+    "2026": 0.0,
+    "4Q26": 0.0,
+    "2027": 0.465,
+    "2028": 1.085,
+    "2029": 1.899
+   },
+   "us": 0.87,
+   "src": [
+    71201,
+    56393,
+    56803,
+    68914
+   ],
+   "why": "US 0.4 / 0.9 GW in 2027 / 2028 from the site schedule: 0.42 / 0.72 GW at tracked sites plus 0.00 / 0.20 GW at existing campuses. Milam County and PORTS-Pike (only 800 MW of grid power secured, gas plant slipped to Apr 2029). Rest of world is unchanged from the Dec 21 baseline.",
+   "us_v": {
+    "2026": 0.0,
+    "4Q26": 0.0,
+    "2027": 0.425,
+    "2028": 0.925,
+    "2029": 1.619
+   }
+  },
+  "SpaceX": {
+   "v": {
+    "2026": 1.5,
+    "4Q26": 0.9,
+    "2027": 2.48,
+    "2028": 2.35,
+    "2029": 2.474
+   },
+   "us": 1.0,
+   "src": [
+    69538,
+    70695,
+    69213,
+    71571,
+    71106,
+    70327,
+    65832
+   ],
+   "why": "US 2.5 / 2.4 GW in 2027 / 2028 from the site schedule: 1.88 / 1.85 GW at tracked sites plus 0.60 / 0.50 GW at existing campuses. Colossus 2, Starbase (700 MW on its turbine permit), Southaven and Cochise. Musk's +10 GW needs ~8 GW at sites not yet permitted, so most 2027 chips wait for homes. Rest of world is unchanged from the Dec 21 baseline.",
+   "us_v": {
+    "2026": 1.5,
+    "4Q26": 0.9,
+    "2027": 2.48,
+    "2028": 2.35,
+    "2029": 2.474
+   }
+  },
+  "CoreWeave": {
+   "v": {
+    "2026": 0.7,
+    "4Q26": 0.35,
+    "2027": 1.2,
+    "2028": 1.253,
+    "2029": 1.128
+   },
+   "us": 0.87,
+   "src": [
+    72312,
+    54706,
+    62854,
+    69766,
+    67198,
+    64401,
+    68174
+   ],
+   "why": "US 1.0 / 1.1 GW in 2027 / 2028 from the site schedule: 0.79 / 0.80 GW at tracked sites plus 0.25 / 0.30 GW at existing campuses. Helios and Core Scientific are ERCOT base load; Lancaster, Polaris Forge and Growler add in 2028. Rest of world is unchanged from the Dec 21 baseline.",
+   "us_v": {
+    "2026": 0.595,
+    "4Q26": 0.297,
+    "2027": 1.035,
+    "2028": 1.103,
+    "2029": 0.993
+   }
+  },
+  "Nebius": {
+   "v": {
+    "2026": 0.4,
+    "4Q26": 0.2,
+    "2027": 0.625,
+    "2028": 0.74,
+    "2029": 0.634
+   },
+   "us": 0.51,
+   "src": [
+    67200,
+    70893
+   ],
+   "why": "US 0.3 / 0.4 GW in 2027 / 2028 from the site schedule: 0.05 / 0.14 GW at tracked sites plus 0.25 / 0.25 GW at existing campuses. Kansas City, New Jersey and Alabama; most Nebius capacity is outside the US. Rest of world is unchanged from the Dec 21 baseline.",
+   "us_v": {
+    "2026": 0.2,
+    "4Q26": 0.1,
+    "2027": 0.3,
+    "2028": 0.39,
+    "2029": 0.334
+   }
+  },
+  "Crusoe": {
+   "v": {
+    "2026": 0.3,
+    "4Q26": 0.1,
+    "2027": 0.375,
+    "2028": 0.69,
+    "2029": 0.69
+   },
+   "us": 0.85,
+   "src": [
+    66249,
+    56791
+   ],
+   "why": "US 0.3 / 0.6 GW in 2027 / 2028 from the site schedule: 0.15 / 0.40 GW at tracked sites plus 0.15 / 0.20 GW at existing campuses. Abilene expansion for Microsoft is well behind its mid-2027 target (air permit under the TCEQ pause). Rest of world is unchanged from the Dec 21 baseline.",
+   "us_v": {
+    "2026": 0.255,
+    "4Q26": 0.085,
+    "2027": 0.3,
+    "2028": 0.6,
+    "2029": 0.6
+   }
+  },
+  "Lambda": {
+   "v": {
+    "2026": 0.15,
+    "4Q26": 0.05,
+    "2027": 0.25,
+    "2028": 0.35,
+    "2029": 0.437
+   },
+   "us": 1.0,
+   "src": [],
+   "why": "US 0.2 / 0.3 GW in 2027 / 2028 from the site schedule: 0.00 / 0.00 GW at tracked sites plus 0.25 / 0.35 GW at existing campuses. No tracked site energizes in 2027-28; Kansas City and leased capacity only. Rest of world is unchanged from the Dec 21 baseline.",
+   "us_v": {
+    "2026": 0.15,
+    "4Q26": 0.05,
+    "2027": 0.25,
+    "2028": 0.35,
+    "2029": 0.437
+   }
+  },
+  "IREN": {
+   "v": {
+    "2026": 0.3,
+    "4Q26": 0.1,
+    "2027": 0.4,
+    "2028": 0.61,
+    "2029": 0.61
+   },
+   "us": 0.89,
+   "src": [
+    72437,
+    68697,
+    68417
+   ],
+   "why": "US 0.3 / 0.6 GW in 2027 / 2028 from the site schedule: 0.35 / 0.45 GW at tracked sites plus 0.00 / 0.10 GW at existing campuses. 3.2 GW of Sweetwater, Childress and Roscoe confirmed as ERCOT base load on Dec 18. Rest of world is unchanged from the Dec 21 baseline.",
+   "us_v": {
+    "2026": 0.27,
+    "4Q26": 0.09,
+    "2027": 0.35,
+    "2028": 0.55,
+    "2029": 0.55
+   }
+  },
+  "Nscale": {
+   "v": {
+    "2026": 0.15,
+    "4Q26": 0.05,
+    "2027": 0.4,
+    "2028": 0.45,
+    "2029": 0.54
+   },
+   "us": 0.2,
+   "src": [
+    67203,
+    68448,
+    56787
+   ],
+   "why": "US 0.1 / 0.1 GW in 2027 / 2028 from the site schedule: 0.12 / 0.00 GW at tracked sites plus 0.00 / 0.05 GW at existing campuses. Texas (Microsoft) in 2027; Monarch (WV) halted after a partial structural collapse. Rest of world is unchanged from the Dec 21 baseline.",
+   "us_v": {
+    "2026": 0.03,
+    "4Q26": 0.01,
+    "2027": 0.12,
+    "2028": 0.05,
+    "2029": 0.06
+   }
+  },
+  "Rest": {
+   "v": {
+    "2026": 5.0,
+    "4Q26": 3.0,
+    "2027": 10.76,
+    "2028": 12.492,
+    "2029": 13.087
+   },
+   "us": 0.35,
+   "src": [
+    72447,
+    68719,
+    65661,
+    69102
+   ],
+   "why": "US 3.6 / 4.6 GW in 2027 / 2028 from the site schedule: 1.64 / 3.27 GW at tracked sites plus 2.00 / 1.35 GW at existing campuses. Developer shells without a named tenant (CleanSpark, Rockdale, Colchis, Thad Hill, Switch, QTS): in 2028 the homes exist, but in the wrong hands. Rest of world is unchanged from the Dec 21 baseline.",
+   "us_v": {
+    "2026": 1.25,
+    "4Q26": 0.75,
+    "2027": 3.635,
+    "2028": 4.617,
+    "2029": 4.837
+   }
+  }
+ },
+ "lps_ai_share": {
+  "v": {
+   "2026": 0.8,
+   "4Q26": 0.87,
+   "2027": 0.88,
+   "2028": 0.9,
+   "2029": 0.9
+  },
+  "why": "Share of new capacity that hosts accelerators (rest is general compute and storage)"
+ },
+ "replace_in_place": {
+  "v": {
+   "2026": 0.3,
+   "4Q26": 0.1,
+   "2027": 0.6,
+   "2028": 2.0,
+   "2029": 4.0
+  },
+  "why": "GW of new chips that go into existing halls by retiring old GPUs (A100/H100 retire from 2028); CoreWeave says renewals now run into year 7, so retirements are slow",
+  "src": [
+   71260
+  ]
+ },
+ "house_tol": {
+  "v": 0.15,
+  "why": "Chips bought beyond homes: up to 15% of a year's shipments can sit in staging or inventory (racks waiting for halls); beyond that, buyers defer orders, so shipments and vendor revenue are cut to fit"
+ },
+ "street_lps": {
+  "SRS base (US, dc_outlook)": {
+   "2026": 16,
+   "4Q26": null,
+   "2027": 26,
+   "2028": 31,
+   "2029": 33
+  },
+  "Morgan Stanley (US)": {
+   "2026": null,
+   "4Q26": null,
+   "2027": null,
+   "2028": 19.9,
+   "2029": 27.6
+  },
+  "Goldman (US)": {
+   "2026": null,
+   "4Q26": null,
+   "2027": 20,
+   "2028": 24,
+   "2029": 23
+  },
+  "Jefferies (US)": {
+   "2026": null,
+   "4Q26": null,
+   "2027": 18.3,
+   "2028": 26.7,
+   "2029": null
+  },
+  "SemiAnalysis (US, pre-cut)": {
+   "2026": null,
+   "4Q26": null,
+   "2027": 33.8,
+   "2028": 62.2,
+   "2029": null
+  }
+ },
+ "status_prob": {
+  "progressing": 0.92,
+  "approved": 0.7,
+  "pending": 0.35,
+  "delayed": 0.3,
+  "shut": 0.0,
+  "why": "Chance a tracked site is energized at all; timing comes from its stated start year and a 300MW-or-40%-a-year ramp"
+ },
+ "rental": {
+  "H100": {
+   "now": 3.02,
+   "v": {
+    "2026": 3.0,
+    "4Q26": 3.0,
+    "2027": 2.7,
+    "2028": 2.25,
+    "2029": 1.85
+   },
+   "src": [
+    72373,
+    71445,
+    71373,
+    71347,
+    70447
+   ],
+   "why": "1-yr reserved $3.02 (Compute Desk, Dec 17); ~300k CoreWeave Hopper/Ampere GPUs roll off in 2027-28 but recontract ~30% higher; falls ~15%/yr once Rubin ramps"
+  },
+  "H200": {
+   "now": 3.69,
+   "v": {
+    "2026": 3.6,
+    "4Q26": 3.7,
+    "2027": 3.3,
+    "2028": 2.75,
+    "2029": 2.25
+   },
+   "src": [
+    72373,
+    72247,
+    72472
+   ],
+   "why": "1-yr $3.69; Ornn transacted fell 24% in a week in mid-Dec; same decay as H100 with a 12-month lag"
+  },
+  "B200": {
+   "now": 6.62,
+   "v": {
+    "2026": 6.0,
+    "4Q26": 6.6,
+    "2027": 6.0,
+    "2028": 5.1,
+    "2029": 4.3
+   },
+   "src": [
+    72373,
+    72472,
+    71705,
+    70448,
+    70134,
+    71192
+   ],
+   "why": "1-yr $6.62 (+32% in 90 days) but Ornn B200 at 30-day low and SA expects new 2027 supply (SpaceX ~3GW untenanted, Nvidia AICP) to soften Blackwell short tenors"
+  },
+  "B300/GB300": {
+   "now": 8.0,
+   "v": {
+    "2026": 7.5,
+    "4Q26": 8.0,
+    "2027": 7.2,
+    "2028": 6.2,
+    "2029": 5.2
+   },
+   "src": [
+    72373,
+    70135,
+    70448,
+    68917
+   ],
+   "why": "1-yr index $8.00; contracts lower (SA 1-yr $5.55-6.05, GB300 5-yr $4.70-5.10); index falls ~10%/yr as Rubin takes the top slot"
+  },
+  "Rubin (VR200)": {
+   "now": 12.5,
+   "v": {
+    "2026": null,
+    "4Q26": 12.5,
+    "2027": 11.5,
+    "2028": 10.0,
+    "2029": 8.6
+   },
+   "src": [
+    70446,
+    72248,
+    72375
+   ],
+   "why": "SA VR NVL72 1-yr $12-13, 3-yr $8.50-9.00, 5-yr $7.60-8.00; first deliveries 1Q27; Nvidia proposes revenue-share (first ~$5/hr to Nvidia)"
+  }
+ },
+ "rental_tight": {
+  "why": "Tightness adjustment: when chips outrun homes (gap > 10% of shipments) installed capacity is scarce, so prices hold up (+5%); when homes outrun chips, -8%",
+  "up": 0.05,
+  "down": -0.08
+ },
+ "nv_units_hist": {
+  "H100": {
+   "2023": 1.3,
+   "2024": 2.6,
+   "2025": 0.6,
+   "2026": 0.1,
+   "4Q26": 0.0
+  },
+  "H200": {
+   "2023": 0.0,
+   "2024": 0.9,
+   "2025": 1.2,
+   "2026": 0.3,
+   "4Q26": 0.0
+  },
+  "B200": {
+   "2024": 0.1,
+   "2025": 2.2,
+   "2026": 2.5,
+   "4Q26": 0.3
+  },
+  "B300/GB300": {
+   "2025": 0.3,
+   "2026": 4.0,
+   "4Q26": 1.3
+  },
+  "Rubin (VR200)": {
+   "2026": 0.55,
+   "4Q26": 0.55
+  }
+ },
+ "nv_mix_fwd": {
+  "2027": {
+   "B200": 0.03,
+   "B300/GB300": 0.25,
+   "Rubin (VR200)": 0.72
+  },
+  "2028": {
+   "B300/GB300": 0.05,
+   "Rubin (VR200)": 0.95
+  },
+  "2029": {
+   "Rubin (VR200)": 1.0
+  }
+ },
+ "dram": {
+  "base2026": {
+   "gp_server": 20.1,
+   "pc": 2.9,
+   "mobile": 10.5,
+   "other": 10.2
+  },
+  "src_base": "Nomura DRAM model (Tech Daily sd/data/dram.json, Aug-26)",
+  "growth": {
+   "gp_server": {
+    "2026": null,
+    "4Q26": null,
+    "2027": 0.3,
+    "2028": 0.25,
+    "2029": 0.2
+   },
+   "pc": {
+    "2026": null,
+    "4Q26": null,
+    "2027": -0.1,
+    "2028": 0.0,
+    "2029": 0.07
+   },
+   "mobile": {
+    "2026": null,
+    "4Q26": null,
+    "2027": -0.05,
+    "2028": 0.05,
+    "2029": 0.07
+   },
+   "other": {
+    "2026": null,
+    "4Q26": null,
+    "2027": 0.05,
+    "2028": 0.05,
+    "2029": 0.05
+   }
+  },
+  "growth_src": [
+   72354,
+   72002,
+   71122,
+   71253,
+   70373,
+   72099,
+   69290
+  ],
+  "growth_why": "GP servers +30% (agentic CPU servers; Micron raised DC DRAM demand for CY27-28); PC units -10-20% and phones -5-10% on memory costs (Samsung, Apple builds cut; refurbished DRAM)",
+  "supply_ratio2026": 1.08,
+  "supply_growth": {
+   "2026": null,
+   "4Q26": null,
+   "2027": 0.23,
+   "2028": 0.22,
+   "2029": 0.26
+  },
+  "supply_src": [
+   72332,
+   72355,
+   70479,
+   72022,
+   72118
+  ],
+  "supply_why": "Industry DRAM bit supply low-20s% in CY27-28 (Micron), 25-26% (BlueFin), <=20% (KB); Omdia 27% in 2029 as fabs come on; Samsung 2027 adds all HBM"
+ },
+ "hbm_supply": {
+  "growth": {
+   "2026": null,
+   "4Q26": null,
+   "2027": 0.65,
+   "2028": 0.45,
+   "2029": 0.32
+  },
+  "src": [
+   71658,
+   72118,
+   69661,
+   72405
+  ],
+  "why": "Samsung 2027 HBM bits >+50%, TrendForce HBM production +65%; GS capacity ~700k wpm end-27, 810k end-28 (+16%) with stack heights rising"
+ },
+ "nand": {
+  "base2026": {
+   "non_ai_server": 345,
+   "pc": 238.4,
+   "phone": 236.6,
+   "other": 173.2
+  },
+  "server2026": 685.5,
+  "src_base": "Bernstein NAND model (Tech Daily sd/data/nand.json, Nov-26)",
+  "eb_rel": {
+   "2026": 1.0,
+   "4Q26": null,
+   "2027": 0.8,
+   "2028": 0.68,
+   "2029": 0.6
+  },
+  "installed_ai_gw_ye2025": 18.0,
+  "eb_src": [
+   71995,
+   72009,
+   71996,
+   69700,
+   65661
+  ],
+  "eb_why": "AI storage per GW of installed AI capacity (inference KV cache, data lakes); the 2026 factor is calibrated so server SSD = 685EB (Bernstein), then eases to 80% / 68% / 60% of it as compute per GW and QLC density rise, which lands eSSD near +50% in 2027 and +25-30% in 2028. Checks: US hyperscalers ~450EB 2027, eSSD +48-65% 2027",
+  "growth": {
+   "non_ai_server": {
+    "2026": null,
+    "4Q26": null,
+    "2027": 0.08,
+    "2028": 0.08,
+    "2029": 0.08
+   },
+   "pc": {
+    "2026": null,
+    "4Q26": null,
+    "2027": -0.08,
+    "2028": 0.07,
+    "2029": 0.08
+   },
+   "phone": {
+    "2026": null,
+    "4Q26": null,
+    "2027": -0.04,
+    "2028": 0.08,
+    "2029": 0.08
+   },
+   "other": {
+    "2026": null,
+    "4Q26": null,
+    "2027": 0.01,
+    "2028": 0.06,
+    "2029": 0.05
+   }
+  },
+  "supply2026": 1326.0,
+  "supply_growth": {
+   "2026": null,
+   "4Q26": null,
+   "2027": 0.22,
+   "2028": 0.24,
+   "2029": 0.24
+  },
+  "supply_src": [
+   72332,
+   72412,
+   72277,
+   71519,
+   72001,
+   72117
+  ],
+  "supply_why": "Micron industry 20-25% for CY27-28; Citi +22% / +27%; UBS +24%; YMTC +35-40% but cutting 2027 adds ~30%"
+ },
+ "price_rule": {
+  "up": 1.03,
+  "down": 0.97,
+  "why": "Demand/supply above 103% = prices up; below 97% = prices down; in between = flat"
+ },
+ "lps_plan_us": {
+  "v": {
+   "2027": 26.5,
+   "2028": 28.4
+  },
+  "why": "US AI capacity the capex above pays for: each operator's AI GW (capex \u00f7 $/GW) times its US share, plus the rest of the market. 2027 is short of energizable shells by ~3-4 GW (mostly SpaceX, Oracle and Meta); 2028 roughly balances, but the spare shells sit with developers that have no tenant.",
+  "src": [
+   69232,
+   65832,
+   71350,
+   72361,
+   71808
+  ]
+ },
+ "funding": {
+  "Amazon": {
+   "cfo": {
+    "2027": 257.9,
+    "2028": 338.4
+   },
+   "mkt": "IG",
+   "mk": "IG bonds (AA)"
+  },
+  "Microsoft": {
+   "cfo": {
+    "2027": 244.0,
+    "2028": 302.8
+   },
+   "mkt": "IG",
+   "mk": "Self-funded; finance leases"
+  },
+  "Google": {
+   "cfo": {
+    "2027": 276.2,
+    "2028": 354.2
+   },
+   "mkt": "IG",
+   "mk": "IG bonds (AA+)"
+  },
+  "Meta": {
+   "cfo": {
+    "2027": 170.3,
+    "2028": 215.0
+   },
+   "mkt": "IG",
+   "mk": "IG bonds plus off-balance-sheet JVs and private credit (Hyperion, El Paso)"
+  },
+  "Oracle": {
+   "cfo": {
+    "2027": 66.4,
+    "2028": 86.8
+   },
+   "mkt": "IG",
+   "mk": "IG/BBB bonds, customer prepayments, vendor finance; landlords carry ~$79bn of campus debt"
+  },
+  "SpaceX": {
+   "cfo": {
+    "2027": 113.2,
+    "2028": 193.5
+   },
+   "mkt": "EQ",
+   "mk": "IPO equity plus GPU-backed vehicles"
+  },
+  "CoreWeave": {
+   "cfo": {
+    "2027": 19.4,
+    "2028": 33.2
+   },
+   "mkt": "HY",
+   "mk": "Customer-backed delayed-draw term loans, high yield, GPU ABS"
+  },
+  "Nebius": {
+   "cfo": {
+    "2027": 18.1,
+    "2028": 26.8
+   },
+   "mkt": "HY",
+   "mk": "Customer prepayments plus IG-rated asset-backed debt"
+  }
+ },
+ "funding_src": [
+  69745,
+  71965,
+  72504,
+  71671,
+  67765,
+  70893,
+  65948,
+  62447
+ ],
+ "funding_note": "CFO is FactSet consensus (FCF + capex). Developers and lessors (Stargate sites, Crusoe, Vantage, Applied Digital, Galaxy, Hyperion-style JVs) are funded off these balance sheets through project finance and private credit and are not in these gaps."
+}

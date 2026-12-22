@@ -1,0 +1,678 @@
+"""ai-forecast engine. python3 -I build_forecast.py <assumptions.json> <ai_docs.json> <out.json> [prev_forecast.json]
+Chain: capex by operator -> accelerator spend by vendor -> units -> GW of chip demand -> CoWoS ceiling ->
+land/power/shell (LPS) GW by operator, US/RoW and US state -> gap (chips without a home) -> GPU rental prices by family
+and install-base blend -> HBM / DRAM / NAND demand vs supply. Three scenarios (bear, base, bull). Strict JSON out."""
+import json, re, sys, copy, math, datetime, os
+
+AS, DOCS, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
+PREV = sys.argv[4] if len(sys.argv) > 4 else None
+A0 = json.load(open(AS)); D = json.load(open(DOCS))
+FP = ['4Q26', '2027', '2028', '2029']          # forecast periods shown
+YP = ['2026', '4Q26', '2027', '2028', '2029']   # with reference year
+OPS = A0['operators']
+VEN = list(A0['accel'].keys())
+r1 = lambda x, d=1: None if x is None else round(x, d)
+
+SCEN = {  # multipliers by period on the main drivers
+    'bear': dict(capex={'4Q26': 0.97, '2027': 0.9, '2028': 0.82, '2029': 0.78}, lps={'4Q26': 0.9, '2027': 0.82, '2028': 0.75, '2029': 0.75},
+                 asp={'4Q26': 1.0, '2027': 0.97, '2028': 0.95, '2029': 0.92}, rent={'4Q26': 0.97, '2027': 0.88, '2028': 0.8, '2029': 0.75},
+                 mem_dem={'2027': 0.95, '2028': 0.9, '2029': 0.88}),
+    'base': dict(capex={}, lps={}, asp={}, rent={}, mem_dem={}),
+    'bull': dict(capex={'4Q26': 1.02, '2027': 1.08, '2028': 1.15, '2029': 1.18}, lps={'4Q26': 1.05, '2027': 1.12, '2028': 1.18, '2029': 1.2},
+                 asp={'4Q26': 1.0, '2027': 1.03, '2028': 1.05, '2029': 1.05}, rent={'4Q26': 1.02, '2027': 1.08, '2028': 1.1, '2029': 1.1},
+                 mem_dem={'2027': 1.05, '2028': 1.1, '2029': 1.12}),
+}
+
+
+def run(sc):
+    A = A0; m = SCEN[sc]; out = {}
+    g = lambda d, p: d.get(p, 1.0)
+    # 1 capex
+    cap = {o: {p: A['capex'][o]['v'][p] * (g(m['capex'], p) if o != 'Rest' else g(m['capex'], p)) for p in YP} for o in OPS}
+    ai = {o: {p: cap[o][p] * A['ai_share'][o] for p in YP} for o in OPS}
+    out['capex'] = cap; out['ai_capex'] = ai
+    out['capex_tot'] = {p: sum(cap[o][p] for o in OPS) for p in YP}
+    out['ai_capex_tot'] = {p: sum(ai[o][p] for o in OPS) for p in YP}
+    # 2 accelerator spend -> units -> GW (spend scales with AI capex vs base)
+    acc = {}
+    for vname, x in A['accel'].items():
+        acc[vname] = {}
+        for p in YP:
+            spend = x['v'][p] * g(m['capex'], p)
+            asp = x['asp_k'][p] * g(m['asp'], p)
+            units = spend * x['accel_share'][p] / asp  # $bn / $k = m units
+            acc[vname][p] = dict(spend=spend, units=units, gw=units * x['kw'][p], hbm=units * x['hbm_gb'][p] / 1000.0, ddr=units * x['ddr_gb'][p] / 1000.0)
+    # 3 CoWoS ceiling on CoWoS-packaged accelerators (all but China domestic)
+    cw = A['cowos']; ceil = {}
+    for p in YP:
+        cap_units = cw['wafers_k'][p] / 1000.0 * (1 - cw['other_use'][p]) * cw['accel_per_wafer'][p]
+        dem_units = sum(acc[v][p]['units'] for v in VEN if v != 'China domestic')
+        ratio = dem_units / cap_units if cap_units else None
+        ceil[p] = dict(cap_units=cap_units, dem_units=dem_units, util=ratio, binding=bool(ratio and ratio > 1.0))
+        if ratio and ratio > 1.0:  # supply chain binds: scale units and GW down
+            for v in VEN:
+                if v == 'China domestic': continue
+                for k in ('units', 'gw', 'hbm', 'ddr'): acc[v][p][k] /= ratio
+    out['accel'] = acc; out['cowos'] = ceil
+    out['chip_gw'] = {p: sum(acc[v][p]['gw'] for v in VEN) for p in YP}
+    out['chip_units'] = {p: sum(acc[v][p]['units'] for v in VEN) for p in YP}
+    # 4 LPS
+    lps = {o: {p: A['lps'][o]['v'][p] * g(m['lps'], p) for p in YP} for o in OPS}
+    us = {o: {p: (A['lps'][o]['us_v'][p] * g(m['lps'], p) if 'us_v' in A['lps'][o] else lps[o][p] * A['lps'][o]['us']) for p in YP} for o in OPS}
+    out['lps'] = lps; out['lps_us'] = us
+    out['lps_tot'] = {p: sum(lps[o][p] for o in OPS) for p in YP}
+    out['lps_us_tot'] = {p: sum(us[o][p] for o in OPS) for p in YP}
+    out['lps_row_tot'] = {p: out['lps_tot'][p] - out['lps_us_tot'][p] for p in YP}
+    # 5 gap, then reconcile: shipments beyond homes x (1 + tolerance) are deferred (units, GW and vendor spend cut)
+    gap = {}; tol = A['house_tol']['v']
+    out['chip_gw_unc'] = dict(out['chip_gw']); out['spend_unc'] = {v: {p: acc[v][p]['spend'] for p in YP} for v in VEN}
+    for p in YP:
+        homes = out['lps_tot'][p] * A['lps_ai_share']['v'][p] + A['replace_in_place']['v'][p]
+        unc = out['chip_gw'][p]; cap_ship = homes * (1 + tol)
+        scale = min(1.0, cap_ship / unc) if unc else 1.0
+        if scale < 1.0:
+            for v in VEN:
+                for k in ('spend', 'units', 'gw', 'hbm', 'ddr'): acc[v][p][k] *= scale
+        ship = unc * scale
+        gap[p] = dict(homes=homes, unc=unc, ship=ship, scale=scale, gap_unc=unc - homes, gap=ship - homes,
+                      pct_unc=(unc - homes) / unc if unc else None, pct=(ship - homes) / ship if ship else None)
+    out['chip_gw'] = {p: sum(acc[v][p]['gw'] for v in VEN) for p in YP}
+    out['chip_units'] = {p: sum(acc[v][p]['units'] for v in VEN) for p in YP}
+    out['gap'] = gap
+    # 6 rental prices
+    tight = A['rental_tight']; rent = {}
+    for f, x in A['rental'].items():
+        rent[f] = {}
+        for p in YP:
+            base = x['v'][p]
+            if base is None: rent[f][p] = None; continue
+            adj = 1.0
+            if p in ('2027', '2028', '2029'):
+                pc = gap[p]['pct_unc'] or 0
+                adj = 1 + (tight['up'] if pc > 0.10 else tight['down'] if pc < 0 else 0.0)
+            rent[f][p] = base * adj * g(m['rent'], p)
+    out['rent'] = rent
+    # install base of NVIDIA GPUs by family (m units, cumulative, no retirements before 2029 except 10% of 2023 H100s)
+    hist = A['nv_units_hist']; fam = list(A['rental'].keys()); ib = {}
+    cum = {f: sum(vv for k, vv in hist.get(f, {}).items() if k in ('2023', '2024', '2025')) for f in fam}
+    # 2026 full-year shipments (excluding 4Q26 double count) to get YE2026
+    ye = {}
+    ye['2026'] = {f: cum[f] + hist.get(f, {}).get('2026', 0) for f in fam}
+    ye['4Q26'] = ye['2026']
+    prev = ye['2026']
+    for p in ('2027', '2028', '2029'):
+        nvu = acc['NVIDIA'][p]['units']; mix = A['nv_mix_fwd'][p]
+        cur = {f: prev[f] + nvu * mix.get(f, 0) for f in fam}
+        if p == '2029': cur['H100'] *= 0.9
+        ye[p] = cur; prev = cur
+    blend = {}; lfl = {}
+    for p in YP:
+        # period-average install base: average of prior year-end and this year-end
+        pr = {'2026': None, '4Q26': None, '2027': '2026', '2028': '2027', '2029': '2028'}[p]
+        avg = {f: ((ye[pr][f] if pr else ye[p][f] - hist.get(f, {}).get('2026', 0) / 2) + ye[p][f]) / 2 for f in fam}
+        num = sum(avg[f] * rent[f][p] for f in fam if rent[f][p] is not None and avg[f] > 0)
+        den = sum(avg[f] for f in fam if rent[f][p] is not None and avg[f] > 0)
+        blend[p] = num / den if den else None
+        ib[p] = {f: avg[f] for f in fam}
+    # like-for-like: fixed YE2026 mix
+    w0 = ye['2026']
+    for p in YP:
+        num = sum(w0[f] * rent[f][p] for f in fam if rent[f][p] is not None and w0[f] > 0)
+        den = sum(w0[f] for f in fam if rent[f][p] is not None and w0[f] > 0)
+        lfl[p] = num / den if den else None
+    out['rent_blend'] = blend; out['rent_lfl'] = lfl; out['install_base'] = ib; out['install_ye'] = ye
+    # 7 memory
+    hbm_d = {p: sum(acc[v][p]['hbm'] for v in VEN) * A['hbm_overhead']['v'] for p in YP}
+    ai_ddr = {p: sum(acc[v][p]['ddr'] for v in VEN) for p in YP}
+    dr = A['dram']; b = dr['base2026']; seg = {}
+    for k in b:
+        seg[k] = {'2026': b[k]}
+        for i, p in enumerate(('2027', '2028', '2029')):
+            prv = '2026' if i == 0 else ('2027', '2028')[i - 1]
+            seg[k][p] = seg[k][prv] * (1 + dr['growth'][k][p])
+        seg[k]['4Q26'] = b[k] / 4
+    md = m['mem_dem']
+    dram_dem = {p: (sum(seg[k][p] for k in seg) + ai_ddr[p] + hbm_d[p]) * md.get(p, 1.0) for p in YP}
+    base_dem26 = sum(seg[k]['2026'] for k in seg) + ai_ddr['2026'] + hbm_d['2026']
+    dram_sup = {'2026': base_dem26 / dr['supply_ratio2026'], '4Q26': base_dem26 / dr['supply_ratio2026'] / 4}
+    for i, p in enumerate(('2027', '2028', '2029')):
+        prv = '2026' if i == 0 else ('2027', '2028')[i - 1]
+        dram_sup[p] = dram_sup[prv] * (1 + dr['supply_growth'][p])
+    hbm_s = {'2026': hbm_d['2026'] * 1.0, '4Q26': hbm_d['4Q26']}
+    for i, p in enumerate(('2027', '2028', '2029')):
+        prv = '2026' if i == 0 else ('2027', '2028')[i - 1]
+        hbm_s[p] = hbm_s[prv] * (1 + A['hbm_supply']['growth'][p])
+    nd = A['nand']; nb = nd['base2026']
+    # installed AI GW (global, AI-usable LPS) year-ends
+    inst = {'2025': nd['installed_ai_gw_ye2025']}
+    inst['2026'] = inst['2025'] + out['lps_tot']['2026'] * A['lps_ai_share']['v']['2026']
+    for i, p in enumerate(('2027', '2028', '2029')):
+        prv = '2026' if i == 0 else ('2027', '2028')[i - 1]
+        inst[p] = inst[prv] + out['lps_tot'][p] * A['lps_ai_share']['v'][p]
+    ai_ssd = {}
+    f26 = (nd['server2026'] - nb['non_ai_server']) / ((inst['2025'] + inst['2026']) / 2)
+    for p, prv in (('2026', '2025'), ('2027', '2026'), ('2028', '2027'), ('2029', '2028')):
+        ai_ssd[p] = (inst[prv] + inst[p]) / 2 * f26 * nd['eb_rel'][p] * (md.get(p, 1.0) if False else 1.0)
+    ai_ssd['4Q26'] = ai_ssd['2026'] / 4
+    nseg = {}
+    for k in nb:
+        nseg[k] = {'2026': nb[k]}
+        for i, p in enumerate(('2027', '2028', '2029')):
+            prv = '2026' if i == 0 else ('2027', '2028')[i - 1]
+            nseg[k][p] = nseg[k][prv] * (1 + nd['growth'][k][p])
+        nseg[k]['4Q26'] = nb[k] / 4
+    nand_dem = {p: (sum(nseg[k][p] for k in nseg) + ai_ssd[p]) * md.get(p, 1.0) for p in YP}
+    nand_sup = {'2026': nd['supply2026'], '4Q26': nd['supply2026'] / 4}
+    for i, p in enumerate(('2027', '2028', '2029')):
+        prv = '2026' if i == 0 else ('2027', '2028')[i - 1]
+        nand_sup[p] = nand_sup[prv] * (1 + nd['supply_growth'][p])
+    pr = A['price_rule']
+    def call(r):
+        return 'up' if r > pr['up'] else 'down' if r < pr['down'] else 'flat'
+    out['mem'] = dict(hbm_dem=hbm_d, hbm_sup=hbm_s, ai_ddr=ai_ddr, dram_seg=seg, dram_dem=dram_dem, dram_sup=dram_sup,
+                      dram_ratio={p: dram_dem[p] / dram_sup[p] for p in YP}, hbm_ratio={p: hbm_d[p] / hbm_s[p] for p in YP},
+                      nand_seg=nseg, ai_ssd=ai_ssd, nand_dem=nand_dem, nand_sup=nand_sup, nand_ratio={p: nand_dem[p] / nand_sup[p] for p in YP},
+                      inst_ai_gw=inst)
+    out['mem']['dram_call'] = {p: call(out['mem']['dram_ratio'][p]) for p in FP}
+    out['mem']['hbm_call'] = {p: call(out['mem']['hbm_ratio'][p]) for p in FP}
+    out['mem']['nand_call'] = {p: call(out['mem']['nand_ratio'][p]) for p in FP}
+    return out
+
+
+R = {s: run(s) for s in SCEN}
+B = R['base']
+
+# ---------------------------------------------------------------- US state x operator from the DC capacity tracker
+def site_op(owner, tenant, name):
+    t = ' '.join([tenant or '', owner or '', name or '']).lower()
+    rules = [('OpenAI via Oracle', 'Oracle'), ('oracle', 'Oracle'), ('openai', 'Stargate'), ('stargate', 'Stargate'), ('sb energy', 'Stargate'),
+             ('spacex', 'SpaceX'), ('xai', 'SpaceX'), ('colossus', 'SpaceX'), ('meta', 'Meta'), ('microsoft', 'Microsoft'), ('google', 'Google'),
+             ('anthropic', 'Google'), ('aws', 'Amazon'), ('amazon', 'Amazon'), ('coreweave', 'CoreWeave'), ('nebius', 'Nebius'), ('crusoe', 'Crusoe'),
+             ('lambda', 'Lambda'), ('iren', 'IREN'), ('nscale', 'Nscale')]
+    for k, o in rules:
+        if k.lower() in t: return o
+    return 'Rest'
+
+ST = A0['status_prob']
+def start_year(status, note):
+    yrs = [int(y) for y in re.findall(r'20(2[6-9]|3[0-2])', note or '')]
+    yrs = [2000 + y for y in yrs]
+    if 'operat' in (note or '').lower() or 'energiz' in (note or '').lower(): return 2026
+    if yrs: return min(yrs)
+    return {'progressing': 2027, 'approved': 2027, 'pending': 2028, 'delayed': 2028}.get(status, 2029)
+
+site_adds = {}  # (op, state) -> {year: IT GW added, prob-weighted}
+for r in D['dc_capacity']['rows']:
+    sid, name, owner, tenant, state, county, mw, basis, status, note = r[:10]
+    if not mw or status == 'shut': continue
+    it = mw / 1.3 if basis == 'gross' else mw / 1.15 if basis == 'unknown' else mw
+    pr = ST.get(status, 0)
+    y0 = start_year(status, note); rem = it; adds = {}
+    for y in range(2026, 2030):
+        if y < y0 or rem <= 0: continue
+        a = min(rem, max(300, 0.4 * it), 1500); adds[str(y)] = a * pr / 1000.0; rem -= a
+    op = site_op(owner, tenant, name)
+    k = (op, state); site_adds.setdefault(k, {})
+    for y, a in adds.items(): site_adds[k][y] = site_adds[k].get(y, 0) + a
+
+def state_matrix(res):
+    mat = {}  # period -> op -> state -> GW
+    allmix = {}
+    for p in FP:
+        y = '2026' if p == '4Q26' else p
+        tot_by_state = {}
+        for (op, st), ys in site_adds.items():
+            tot_by_state[st] = tot_by_state.get(st, 0) + ys.get(y, 0)
+        s_all = sum(tot_by_state.values()) or 1
+        allmix[p] = {s: v / s_all for s, v in tot_by_state.items()}
+        mat[p] = {}
+        for op in OPS:
+            mine = {st: ys.get(y, 0) for (o, st), ys in site_adds.items() if o == op and ys.get(y, 0) > 0}
+            tot = sum(mine.values())
+            usgw = res['lps_us'][op][p]
+            if tot >= 0.15 * usgw and tot > 0:   # own tracked sites explain enough: use their mix, blended 70/30 with all-site mix
+                mix = {s: 0.7 * mine.get(s, 0) / tot + 0.3 * allmix[p].get(s, 0) for s in set(mine) | set(allmix[p])}
+            else:
+                mix = allmix[p]
+            mat[p][op] = {s: usgw * w for s, w in mix.items() if usgw * w > 0.0005}
+    return mat
+
+MAT = state_matrix(B)
+# ---------------------------------------------------------------- site-by-site schedule (fc/tools/sites.json) for the periods it covers
+SJ = None
+_sjf = os.path.join(os.path.dirname(os.path.abspath(AS)), 'sites.json')
+if os.path.exists(_sjf): SJ = json.load(open(_sjf))
+SITE_TRK = {}
+def site_matrix(res, old):
+    """US state x operator for the schedule's periods: tracked sites as scheduled, plus the existing-campus allowance spread by
+    iterative proportional fitting (rows = each operator's US GW beyond its tracked sites, columns = the state allowance, 'Other'
+    spread over the remaining states by the old pipeline mix; the old operator x state split is the starting pattern)."""
+    out = {}
+    named = [k for k in SJ['allowance']['by_state'] if k != 'Other']
+    for p in SJ['periods']:
+        trk = {o: {} for o in OPS}
+        for x in SJ['sites']:
+            a = x['add'][p] / 1000.0
+            if a <= 0: continue
+            for o, w in x['ops'].items(): trk[o][x['st']] = trk[o].get(x['st'], 0) + a * w
+        SITE_TRK[p] = {o: sum(trk[o].values()) for o in OPS}
+        rows = {o: max(0.0, res['lps_us'][o][p] - SITE_TRK[p][o]) for o in OPS}
+        oth = {}
+        for o in OPS:
+            for st, v in old[p][o].items():
+                if st not in named: oth[st] = oth.get(st, 0) + v
+        so = sum(oth.values()) or 1
+        cols = {st: SJ['allowance']['by_state'][st][p] for st in named}
+        for st, v in oth.items(): cols[st] = SJ['allowance']['by_state']['Other'][p] * v / so
+        k = sum(rows.values()) / (sum(cols.values()) or 1)
+        cols = {st: v * k for st, v in cols.items()}
+        tot_old = {}
+        for o in OPS:
+            for st, v in old[p][o].items(): tot_old[st] = tot_old.get(st, 0) + v
+        to = sum(tot_old.values()) or 1
+        M = {o: {st: old[p][o].get(st, 0) + 0.02 * tot_old.get(st, 0) / to + 1e-6 for st in cols} for o in OPS}
+        for _ in range(60):
+            for o in OPS:
+                rs = sum(M[o].values())
+                if rs > 0: M[o] = {st: v * rows[o] / rs for st, v in M[o].items()}
+            for st in cols:
+                cs = sum(M[o][st] for o in OPS)
+                if cs > 0:
+                    for o in OPS: M[o][st] *= cols[st] / cs
+        for o in OPS:
+            rs = sum(M[o].values())
+            if rs > 0: M[o] = {st: v * rows[o] / rs for st, v in M[o].items()}
+        out[p] = {o: {st: trk[o].get(st, 0) + M[o].get(st, 0) for st in set(trk[o]) | set(M[o]) if trk[o].get(st, 0) + M[o].get(st, 0) > 0.0005} for o in OPS}
+    last = SJ['periods'][-1]
+    nxt = FP[FP.index(last) + 1] if last in FP and FP.index(last) + 1 < len(FP) else None
+    if nxt:  # the year after the schedule: half the last scheduled year's state mix, half the tracker pipeline split
+        out[nxt] = {}
+        for o in OPS:
+            lt = sum(out[last][o].values()); u = res['lps_us'][o][nxt]
+            mix = {st: v / lt for st, v in out[last][o].items()} if lt > 0 else {}
+            d = {}
+            for st, v in mix.items(): d[st] = d.get(st, 0) + 0.5 * u * v
+            ow = old[nxt][o]; f = 0.5 if mix else 1.0
+            for st, v in ow.items(): d[st] = d.get(st, 0) + f * v
+            out[nxt][o] = {st: v for st, v in d.items() if v > 0.0005}
+    return out
+if SJ:
+    for _p, _d in site_matrix(B, MAT).items(): MAT[_p] = _d
+states_tot = {p: {} for p in FP}
+for p in FP:
+    for op, d in MAT[p].items():
+        for s, v in d.items(): states_tot[p][s] = states_tot[p].get(s, 0) + v
+top_states = sorted(states_tot['2028'], key=lambda s: -(states_tot['2027'].get(s, 0) + states_tot['2028'].get(s, 0) + states_tot['2029'].get(s, 0)))
+
+# ---------------------------------------------------------------- comparisons (Street, Rebecca, SemiAnalysis)
+OP = D['one_page']; YRS = OP['years']
+def yv(arr, y):
+    try: return arr[YRS.index(int(y))]
+    except Exception: return None
+SC = OP['street_capex']; RC = OP.get('srs_capex_co', {})
+tick = {'Amazon': 'AMZN', 'Microsoft': 'MSFT', 'Google': 'GOOGL', 'Meta': 'META', 'Oracle': 'ORCL', 'SpaceX': 'SPCX', 'CoreWeave': 'CRWV', 'Nebius': 'NBIS', 'IREN': 'IREN'}
+cs = OP['chip_street']
+street_acc = {'NVIDIA': cs['nvda_dc'], 'AMD': cs['amd_gpu'], 'Broadcom': cs['avgo_xpu']}
+reb_acc = {'NVIDIA': OP['accel']['NVDA']['rev'], 'AMD': OP['accel']['AMD']['rev'], 'Broadcom': None}
+reb_gw = OP['gw_srs'][0]['v']; reb_chip = OP['gw_srs'][1]['v']
+sa_gw = next((x['v'] for x in OP['gw_srs'] if x['l'].startswith('SemiAnalysis')), None)
+
+def S(o, k):
+    return {p: r1(R[s][k][o][p] if o is not None else R[s][k][p], 1) for s in R for p in [p]}
+
+def rowv(get, d=1):
+    """values per FP for base, plus bear/bull ranges"""
+    return dict(v=[r1(get(B, p), d) for p in FP], lo=[r1(get(R['bear'], p), d) for p in FP], hi=[r1(get(R['bull'], p), d) for p in FP])
+
+def dp(ids):
+    return [int(i) for i in ids]
+
+sections = []
+# capex
+rows = []
+for o in OPS:
+    x = A0['capex'][o]
+    st = [yv(SC[tick[o]], p) if o in tick and p != '4Q26' else None for p in FP]
+    rows.append(dict(id='cx_' + o, l=o, u='$bn', **rowv(lambda R_, p, o=o: R_['capex'][o][p]), street=st,
+                     reb=[yv(RC[tick[o]], p) if o in tick and tick[o] in RC and p != '4Q26' else None for p in FP],
+                     ref2026=x['v']['2026'], why=x['why'], src=dp(x['src']), conf=x['conf']))
+rows.append(dict(id='cx_tot', l='Total, 14 operators + rest', u='$bn', k='tot', **rowv(lambda R_, p: R_['capex_tot'][p]), ref2026=r1(B['capex_tot']['2026'])))
+rows.append(dict(id='cx_ai', l='of which AI data-center capex', u='$bn', k='sub', **rowv(lambda R_, p: R_['ai_capex_tot'][p]), ref2026=r1(B['ai_capex_tot']['2026']),
+                 street=[None] + [yv(OP['rc']['capex_st'], p) for p in FP[1:]], street_l='Street avg global AI capex (11 brokers, scopes differ)'))
+sections.append(dict(id='capex', t='Capex by operator', u='$bn, calendar; 4Q26 is one quarter', rows=rows))
+
+# accelerators
+rows = []
+for v_ in VEN:
+    x = A0['accel'][v_]
+    rows.append(dict(id='ac_' + v_, l=x['label'], u='$bn', **rowv(lambda R_, p, v_=v_: R_['accel'][v_][p]['spend']),
+                     street=[yv(street_acc[v_], p) if v_ in street_acc and p != '4Q26' else None for p in FP],
+                     reb=[yv(reb_acc.get(v_), p) if reb_acc.get(v_) and p != '4Q26' else None for p in FP],
+                     ref2026=x['v']['2026'], why=x['why'], src=dp(x['src']), conf=x['conf']))
+rows.append(dict(id='ac_tot', l='Total accelerator spend', u='$bn', k='tot', **rowv(lambda R_, p: sum(R_['accel'][v][p]['spend'] for v in VEN))))
+rows.append(dict(id='ac_unc', l='Total before the homes check (what spend plans imply)', u='$bn', k='memo', **rowv(lambda R_, p: sum(R_['spend_unc'][v][p] for v in VEN))))
+sections.append(dict(id='accel', t='Dollars spent on accelerators', u='$bn, calendar (vendor revenue basis)', rows=rows))
+
+rows = []
+for v_ in VEN:
+    x = A0['accel'][v_]
+    rows.append(dict(id='un_' + v_, l=v_ + ' units', u='m', **rowv(lambda R_, p, v_=v_: R_['accel'][v_][p]['units'], 2),
+                     note=f"ASP ${x['asp_k']['2027']}k (2027), {x['kw']['2027']} kW all-in IT per unit"))
+    rows.append(dict(id='gw_' + v_, l=v_ + ' GW', u='GW IT', k='sub', **rowv(lambda R_, p, v_=v_: R_['accel'][v_][p]['gw'])))
+rows.append(dict(id='gw_tot', l='GW of chip demand (all accelerators)', u='GW IT', k='tot', **rowv(lambda R_, p: R_['chip_gw'][p]),
+                 reb=[None] + [yv(reb_chip, p) for p in FP[1:]], reb_l="Rebecca chips shipped"))
+rows.append(dict(id='cw_util', l='CoWoS utilization implied (demand ÷ capacity)', u='%', k='chk', pct=1, **rowv(lambda R_, p: R_['cowos'][p]['util'], 3),
+                 note='Above 100% = packaging binds and units are cut to capacity', src=dp(A0['cowos']['src'])))
+sections.append(dict(id='units', t='Units and GW of chip demand', u='m units; GW critical IT', rows=rows))
+
+# LPS
+rows = []
+for o in OPS:
+    x = A0['lps'][o]
+    rows.append(dict(id='lp_' + o, l=o, u='GW IT', **rowv(lambda R_, p, o=o: R_['lps'][o][p], 2), us_share=x['us'],
+                     reb=[None] + [None if o not in tick else None for p in FP[1:]], ref2026=x['v']['2026'], why=x['why'], src=dp(x['src'])))
+rows.append(dict(id='lp_tot', l='Global GW added', u='GW IT', k='tot', **rowv(lambda R_, p: R_['lps_tot'][p]), ref2026=r1(B['lps_tot']['2026'])))
+rows.append(dict(id='lp_us', l='US', u='GW IT', k='sub', **rowv(lambda R_, p: R_['lps_us_tot'][p]), ref2026=r1(B['lps_us_tot']['2026']),
+                 street=[None] + [A0['street_lps']['SRS base (US, dc_outlook)'][p] for p in FP[1:]], street_l='SRS 2028 build outlook base (US)'))
+rows.append(dict(id='lp_row', l='Rest of world', u='GW IT', k='sub', **rowv(lambda R_, p: R_['lps_row_tot'][p]), ref2026=r1(B['lps_row_tot']['2026'])))
+if SJ:
+    _tk = [None] + [r1(sum(SITE_TRK[p].values()), 2) if p in SITE_TRK else None for p in FP[1:]]
+    rows.append(dict(id='lp_trk', l='US: tracked sites in the site schedule', u='GW IT', k='memo', v=_tk, why=SJ['note'], src=dp(SJ['gating']['src'])))
+    rows.append(dict(id='lp_alw', l='US: existing-campus allowance', u='GW IT', k='memo', v=[None] + [r1(B['lps_us_tot'][p] - sum(SITE_TRK[p].values()), 2) if p in SITE_TRK else None for p in FP[1:]],
+                     why=SJ['allowance']['why'], src=dp(SJ['allowance']['src'])))
+if A0.get('lps_plan_us'):
+    _pl = A0['lps_plan_us']
+    rows.append(dict(id='lp_plan', l='US capacity the capex pays for (company plans)', u='GW IT', k='memo', v=[None] + [_pl['v'].get(p) for p in FP[1:]], why=_pl['why'], src=dp(_pl['src'])))
+    rows.append(dict(id='lp_short', l='Plans short of energizable US shells (plans minus US homes)', u='GW IT', k='chk', v=[None] + [r1(_pl['v'][p] - B['lps_us_tot'][p], 1) if p in _pl['v'] else None for p in FP[1:]],
+                     note='Positive = capex buys capacity that has no energizable US shell that year; it waits (see Chips vs homes) or goes abroad'))
+rows.append(dict(id='lp_reb', l="Rebecca GW deployed (global)", u='GW IT', k='memo', v=[None] + [yv(reb_gw, p) for p in FP[1:]]))
+if sa_gw: rows.append(dict(id='lp_sa', l='SemiAnalysis global adds (as carried in AI Economics)', u='GW IT', k='memo', v=[None] + [yv(sa_gw, p) for p in FP[1:]]))
+sections.append(dict(id='lps', t='Land, power and shell added, by operator', u='GW critical IT energized in the period', rows=rows,
+                     street_lps=A0['street_lps']))
+
+# funding gap (capex minus consensus CFO) and the markets that fund it
+FUND = A0.get('funding') or {}
+MKT = {'IG': 'Investment-grade bonds (incl. Meta JVs and private credit)', 'EQ': 'Equity and GPU-backed vehicles (SpaceX)', 'HY': 'High yield, asset-backed and customer-backed loans (neoclouds)'}
+def fgap(R_, o, p):
+    c = FUND[o]['cfo'].get(p)
+    return None if c is None else R_['capex'][o][p] - c
+if FUND:
+    rows = []
+    for o in FUND:
+        x = FUND[o]
+        rows.append(dict(id='fd_' + o, l=o, u='$bn', d=1, **rowv(lambda R_, p, o=o: fgap(R_, o, p)),
+                         reb=[None] + [r1(yv(SC[tick[o]], p) - x['cfo'][p]) if (o in tick and p in x['cfo'] and yv(SC[tick[o]], p) is not None) else None for p in FP[1:]], reb_l='Street capex minus CFO',
+                         why=f"Capex minus consensus CFO ({x['cfo']['2027']:.0f} / {x['cfo']['2028']:.0f} in 2027 / 2028). Market: {x['mk']}.", src=dp(A0['capex'][o]['src'][:3])))
+    def pos(R_, p, mk=None):
+        vals = [fgap(R_, o, p) for o in FUND if (mk is None or FUND[o]['mkt'] == mk)]
+        vals = [v for v in vals if v is not None]
+        return sum(max(v, 0) for v in vals) if vals else None
+    rows.append(dict(id='fd_tot', l='Sum of positive gaps (needs outside money)', u='$bn', k='tot', d=0, **rowv(lambda R_, p: pos(R_, p)),
+                     note=A0.get('funding_note', ''), src=dp(A0.get('funding_src', []))))
+    for mk, lab in MKT.items():
+        rows.append(dict(id='fd_m_' + mk, l=lab, u='$bn', k='sub', d=0, **rowv(lambda R_, p, mk=mk: pos(R_, p, mk))))
+    def st_pos(p):
+        vals = [yv(SC[tick[o]], p) - FUND[o]['cfo'][p] for o in FUND if o in tick and p in FUND[o]['cfo'] and yv(SC[tick[o]], p) is not None]
+        return sum(max(v, 0) for v in vals) if vals else None
+    rows.append(dict(id='fd_st', l='Street-implied sum of positive gaps', u='$bn', k='memo', d=0, v=[None] + [r1(st_pos(p)) for p in FP[1:]]))
+    sections.append(dict(id='fund', t='Funding gap: capex minus cash from operations', u='$bn; 2027 and 2028 (consensus CFO)', rows=rows))
+
+# gap
+rows = [dict(id='gp_unc', l='GW of chips buyers want (from spend plans)', u='GW', **rowv(lambda R_, p: R_['gap'][p]['unc'])),
+        dict(id='gp_home', l='GW of homes (AI share of new LPS + chips replacing old GPUs in place)', u='GW', **rowv(lambda R_, p: R_['gap'][p]['homes'])),
+        dict(id='gp_gapu', l='Chips without a home, before cuts', u='GW', k='sub', **rowv(lambda R_, p: R_['gap'][p]['gap_unc'])),
+        dict(id='gp_pctu', l='as % of chips wanted', u='%', k='chk', pct=1, **rowv(lambda R_, p: R_['gap'][p]['pct_unc'], 3)),
+        dict(id='gp_scale', l='Shipments kept after the homes check', u='%', k='chk', pct=1, **rowv(lambda R_, p: R_['gap'][p]['scale'], 3),
+             note='Up to 15% of a year can wait in staging; the rest is deferred'),
+        dict(id='gp_ship', l='GW of chips shipped (our forecast)', u='GW', k='tot', **rowv(lambda R_, p: R_['gap'][p]['ship'])),
+        dict(id='gp_gap', l='Chips waiting for homes at year-end', u='GW', k='sub', **rowv(lambda R_, p: R_['gap'][p]['gap']))]
+rows += [dict(id='ck_accpct', l='Check: accelerator $ as % of AI capex', u='%', k='chk', pct=1, **rowv(lambda R_, p: sum(R_['accel'][v][p]['spend'] for v in VEN) / R_['ai_capex_tot'][p], 3),
+              note='Before the homes check 2029 would be ~64%, above the 45-55% that servers, networking, memory and shells leave room for'),
+         dict(id='ck_pergw', l='Check: AI capex per GW of new homes', u='$bn/GW', k='chk', **rowv(lambda R_, p: R_['ai_capex_tot'][p] / R_['gap'][p]['homes'])),
+         ]
+sections.append(dict(id='gap', t='Chips vs homes', u='GW critical IT', rows=rows))
+
+# rental
+rows = []
+for f, x in A0['rental'].items():
+    rows.append(dict(id='rt_' + f, l=f, u='$/GPU-hr', d=2, now=x['now'], **rowv(lambda R_, p, f=f: R_['rent'][f][p], 2), why=x['why'], src=dp(x['src'])))
+rows.append(dict(id='rt_blend', l='Blended, weighted by the installed base', u='$/GPU-hr', d=2, k='tot', **rowv(lambda R_, p: R_['rent_blend'][p], 2),
+                 note='Rises with mix as Rubin enters the fleet even while every family gets cheaper'))
+rows.append(dict(id='rt_lfl', l='Like-for-like (fixed end-2026 fleet mix)', u='$/GPU-hr', d=2, k='sub', **rowv(lambda R_, p: R_['rent_lfl'][p], 2)))
+ibrows = [dict(id='ib_' + f, l=f, u='m GPUs', k='memo', v=[r1(B['install_base'][p][f], 2) for p in FP]) for f in A0['rental']]
+sections.append(dict(id='rent', t='GPU rental prices', u='$/GPU-hr, 1-yr reserved, period average', rows=rows + ibrows))
+
+# memory
+M = B['mem']
+def mrow(id_, l, key, sub=None, k=None, d=1):
+    return dict(id=id_, l=l, u='bn GB' if 'nand' not in key else 'EB', k=k, d=d,
+                **rowv(lambda R_, p: (R_['mem'][key][p] if sub is None else R_['mem'][key][sub][p]), d))
+rows = [mrow('hb_d', 'HBM demand (from accelerator units x GB per chip)', 'hbm_dem', d=2),
+        mrow('hb_s', 'HBM supply', 'hbm_sup', d=2),
+        dict(id='hb_r', l='HBM demand ÷ supply', u='%', k='chk', pct=1, **rowv(lambda R_, p: R_['mem']['hbm_ratio'][p], 3)),
+        mrow('dr_ai', 'AI-server DDR/LPDDR', 'ai_ddr', d=2),
+        mrow('dr_gp', 'General-purpose server', 'dram_seg', 'gp_server'), mrow('dr_mo', 'Mobile', 'dram_seg', 'mobile'),
+        mrow('dr_pc', 'PC', 'dram_seg', 'pc'), mrow('dr_ot', 'Other', 'dram_seg', 'other'),
+        mrow('dr_d', 'DRAM demand incl. HBM', 'dram_dem', k='tot'), mrow('dr_s', 'DRAM bit supply', 'dram_sup', k='sub'),
+        dict(id='dr_r', l='DRAM demand ÷ supply', u='%', k='chk', pct=1, **rowv(lambda R_, p: R_['mem']['dram_ratio'][p], 3))]
+sections.append(dict(id='dram', t='DRAM and HBM demand', u='bn GB (= EB)', rows=rows, calls=dict(dram=M['dram_call'], hbm=M['hbm_call'])))
+rows = [dict(id='nd_ai', l='AI data-center SSD', u='EB', **rowv(lambda R_, p: R_['mem']['ai_ssd'][p])),
+        dict(id='nd_sv', l='Other server and storage SSD', u='EB', **rowv(lambda R_, p: R_['mem']['nand_seg']['non_ai_server'][p])),
+        dict(id='nd_pc', l='PC SSD', u='EB', **rowv(lambda R_, p: R_['mem']['nand_seg']['pc'][p])),
+        dict(id='nd_ph', l='Smartphone', u='EB', **rowv(lambda R_, p: R_['mem']['nand_seg']['phone'][p])),
+        dict(id='nd_ot', l='Other (embedded, tablet, cards, industrial)', u='EB', **rowv(lambda R_, p: R_['mem']['nand_seg']['other'][p])),
+        dict(id='nd_d', l='NAND demand', u='EB', k='tot', **rowv(lambda R_, p: R_['mem']['nand_dem'][p])),
+        dict(id='nd_s', l='NAND bit supply', u='EB', k='sub', **rowv(lambda R_, p: R_['mem']['nand_sup'][p])),
+        dict(id='nd_r', l='NAND demand ÷ supply', u='%', k='chk', pct=1, **rowv(lambda R_, p: R_['mem']['nand_ratio'][p], 3))]
+sections.append(dict(id='nand', t='NAND demand', u='EB', rows=rows, calls=dict(nand=M['nand_call'])))
+
+# states
+st_rows = []
+for s in top_states:
+    st_rows.append(dict(s=s, v=[r1(states_tot[p].get(s, 0), 2) for p in FP],
+                        ops={p: {o: r1(MAT[p][o].get(s, 0), 2) for o in OPS if MAT[p][o].get(s, 0) >= 0.005} for p in FP}))
+
+# ---------------------------------------------------------------- summary bullets and change log
+def f1(x): return f"{x:,.0f}" if abs(x) >= 100 else f"{x:,.1f}"
+cx = B['capex_tot']; aic = B['ai_capex_tot']; cg = B['chip_gw']; lp = B['lps_tot']; us = B['lps_us_tot']; gp = B['gap']
+nvs = B['accel']['NVIDIA']; st_nv = street_acc['NVIDIA']
+G = B['gap']; sp_unc = {p: sum(B['spend_unc'][v][p] for v in VEN) for p in YP}; sp = {p: sum(B['accel'][v][p]['spend'] for v in VEN) for p in YP}
+bul = [
+    dict(id='s_gap', r=-2, t=f"**Homes, not chips, set the ceiling from 2027.** Spend plans want **{f1(G['2027']['unc'])} / {f1(G['2028']['unc'])} / {f1(G['2029']['unc'])} GW** of accelerators (2027/28/29) but only **{f1(G['2027']['homes'])} / {f1(G['2028']['homes'])} / {f1(G['2029']['homes'])} GW** of new AI homes come online. Allowing 15% to wait in staging, we ship **{f1(G['2027']['ship'])} / {f1(G['2028']['ship'])} / {f1(G['2029']['ship'])} GW** and defer **{(1-G['2027']['scale'])*100:.0f}% / {(1-G['2028']['scale'])*100:.0f}% / {(1-G['2029']['scale'])*100:.0f}%** of planned chip spend (${f1(sp_unc['2029']-sp['2029'])}B in 2029)."),
+    dict(id='s_lps', r=-1, t=f"**Land, power and shell: {f1(lp['2027'])} / {f1(lp['2028'])} / {f1(lp['2029'])} GW added globally**, US **{f1(us['2027'])} / {f1(us['2028'])} / {f1(us['2029'])} GW** from a site-by-site schedule (SRS US base {A0['street_lps']['SRS base (US, dc_outlook)']['2027']}/{A0['street_lps']['SRS base (US, dc_outlook)']['2028']}/{A0['street_lps']['SRS base (US, dc_outlook)']['2029']}; Goldman 20/24/23). **Texas adds only {f1(states_tot['2027'].get('TX', 0))} / {f1(states_tot['2028'].get('TX', 0))} GW**: ERCOT has paused energizing new loads of 75 MW or more since Aug 3, base-load sites are only now cleared, and studied-load sites wait until Oct 2027. " + (f"Company plans pay for ~{A0['lps_plan_us']['v']['2027']:.0f} GW of US capacity in 2027, ~{A0['lps_plan_us']['v']['2027'] - us['2027']:.0f} GW more than the shells that can be energized (mostly SpaceX, Oracle and Meta); 2028 roughly balances, but spare shells sit with developers that have no tenant." if A0.get('lps_plan_us') else '')),
+    dict(id='s_cap', r=1, t=f"**Capex: ${f1(cx['2027'])}B in 2027 (+{(cx['2027']/cx['2026']-1)*100:.0f}%), ${f1(cx['2028'])}B in 2028 (+{(cx['2028']/cx['2027']-1)*100:.0f}%), ${f1(cx['2029'])}B in 2029** across the 14 operators and the rest (AI share ${f1(aic['2027'])}B / ${f1(aic['2028'])}B / ${f1(aic['2029'])}B), built bottom-up as AI GW x all-in $ per GW plus non-AI capex. Above the Street on Amazon and Meta, in line to above on Google, below on Microsoft and SpaceX. Oracle, SpaceX and the neoclouds flatten or fall in 2028."),
+    *([dict(id='s_fund', r=-1, t=f"**Funding gap: ${f1(sum(max(B['capex'][o]['2027'] - FUND[o]['cfo']['2027'], 0) for o in FUND))}B in 2027 and ${f1(sum(max(B['capex'][o]['2028'] - FUND[o]['cfo']['2028'], 0) for o in FUND))}B in 2028** for the eight operators with consensus cash flow (capex minus CFO, positive gaps only). Investment grade carries ${f1(sum(max(B['capex'][o]['2027'] - FUND[o]['cfo']['2027'], 0) for o in FUND if FUND[o]['mkt'] == 'IG'))}B of 2027, SpaceX equity and GPU-backed vehicles ${f1(sum(max(B['capex'][o]['2027'] - FUND[o]['cfo']['2027'], 0) for o in FUND if FUND[o]['mkt'] == 'EQ'))}B, neocloud high yield and asset-backed ${sum(max(B['capex'][o]['2027'] - FUND[o]['cfo']['2027'], 0) for o in FUND if FUND[o]['mkt'] == 'HY'):,.0f}B. The gap shrinks in 2028 as cash flow grows faster than capex; developer shells are financed separately.")] if FUND else []),
+    dict(id='s_nv', r=-2, t=f"**NVIDIA well below the Street after the homes check:** data-center revenue **${f1(nvs['2027']['spend'])}B / ${f1(nvs['2028']['spend'])}B / ${f1(nvs['2029']['spend'])}B** vs Street ${f1(yv(st_nv,'2027'))}B / ${f1(yv(st_nv,'2028'))}B / ${f1(yv(st_nv,'2029'))}B ({(nvs['2027']['spend']/yv(st_nv,'2027')-1)*100:.0f}% / {(nvs['2028']['spend']/yv(st_nv,'2028')-1)*100:.0f}% / {(nvs['2029']['spend']/yv(st_nv,'2029')-1)*100:.0f}%). Broadcom ${f1(B['accel']['Broadcom']['2028']['spend'])}B in 2028 vs Street ${f1(yv(street_acc['Broadcom'],'2028'))}B; AMD in line to above the Street on MI450."),
+    dict(id='s_rent', r=0, t=f"**GPU rental prices:** each family gets cheaper (H100 ${B['rent']['H100']['2027']:.2f} → ${B['rent']['H100']['2029']:.2f}, B200 ${B['rent']['B200']['2027']:.2f} → ${B['rent']['B200']['2029']:.2f}, Rubin ${B['rent']['Rubin (VR200)']['2027']:.2f} → ${B['rent']['Rubin (VR200)']['2029']:.2f} per GPU-hr, 1-yr), but the install-base blend **rises to ${B['rent_blend']['2028']:.2f} in 2028** from ${B['rent_blend']['4Q26']:.2f} in 4Q26 as Rubin enters the fleet. Like-for-like prices fall {(1-B['rent_lfl']['2029']/B['rent_lfl']['4Q26'])*100:.0f}% by 2029. Scarce homes keep installed capacity firm in 2027."),
+    dict(id='s_mem', r=1, t=f"**Memory:** DRAM demand runs at **{M['dram_ratio']['2027']*100:.0f}% / {M['dram_ratio']['2028']*100:.0f}% / {M['dram_ratio']['2029']*100:.0f}% of supply**: prices {M['dram_call']['2027']} in 2027, {M['dram_call']['2028']} in 2028, {M['dram_call']['2029']} in 2029 (the Street has 2028 down 9-19%). HBM is tight in 2027 ({M['hbm_ratio']['2027']*100:.0f}%) and loose from 2028 ({M['hbm_ratio']['2028']*100:.0f}%) once chip shipments are cut to homes. NAND {M['nand_ratio']['2027']*100:.0f}% / {M['nand_ratio']['2028']*100:.0f}% / {M['nand_ratio']['2029']*100:.0f}%: {M['nand_call']['2027']} / {M['nand_call']['2028']} / {M['nand_call']['2029']}."),
+]
+# ---------------------------------------------------------------- how we got here (bridges, per section)
+def pct(x): return f"{x*100:+.0f}%"
+HOW = {}
+def cap_bridge(p):
+    ops_st = [o for o in OPS if o in tick and yv(SC[tick[o]], p) is not None]
+    st_tot = sum(yv(SC[tick[o]], p) for o in ops_st)
+    steps = [dict(t=f"Start: Street (FactSet) capex for the {len(ops_st)} covered operators", v=st_tot)]
+    deltas = sorted([(o, B['capex'][o][p] - yv(SC[tick[o]], p)) for o in ops_st], key=lambda x: -abs(x[1]))
+    for o, dlt in deltas:
+        if abs(dlt) < 2: continue
+        steps.append(dict(t=f"{o}: {'+' if dlt > 0 else ''}{dlt:,.0f}. {A0['capex'][o]['why']}", v=dlt, d=1, src=A0['capex'][o]['src'][:4]))
+    small = sum(dlt for o, dlt in deltas if abs(dlt) < 2)
+    if abs(small) >= 0.5: steps.append(dict(t="Smaller differences on the other covered names", v=small, d=1))
+    for o in [o for o in OPS if o not in ops_st]:
+        steps.append(dict(t=f"Add {o} (no Street line): {A0['capex'][o]['why']}", v=B['capex'][o][p], d=1, src=A0['capex'][o]['src'][:3]))
+    steps.append(dict(t="= Claude total capex", v=B['capex_tot'][p], end=1))
+    return steps
+HOW['capex'] = dict(p='2028', intro="We start from the Street where it exists and move each operator only where a datapoint says so; operators without a Street line are added from their own guidance and sites.", steps=cap_bridge('2028'), alt=dict(p='2027', steps=cap_bridge('2027')))
+
+def acc_bridge(p):
+    st = {v: yv(street_acc[v], p) for v in street_acc}
+    steps = [dict(t="Start: Street revenue for NVIDIA DC, AMD DC GPU and Broadcom custom accelerators (Visible Alpha)", v=sum(st.values()))]
+    for v in street_acc:
+        dlt = B['spend_unc'][v][p] - st[v]
+        steps.append(dict(t=f"{v} before the homes check: {'+' if dlt > 0 else ''}{dlt:,.0f}. {A0['accel'][v]['why']}", v=dlt, d=1, src=A0['accel'][v]['src'][:4]))
+    for v in ('Other ASIC', 'China domestic'):
+        steps.append(dict(t=f"Add {A0['accel'][v]['label']} (no Street line): {A0['accel'][v]['why']}", v=B['spend_unc'][v][p], d=1, src=A0['accel'][v]['src'][:3]))
+    unc = sum(B['spend_unc'][v][p] for v in VEN); fin = sum(B['accel'][v][p]['spend'] for v in VEN)
+    steps.append(dict(t="= What spend plans imply", v=unc, sub=1))
+    steps.append(dict(t=f"Homes check: only {B['gap'][p]['homes']:.1f} GW of new AI homes vs {B['gap'][p]['unc']:.1f} GW of chips wanted, so {(1-B['gap'][p]['scale'])*100:.0f}% of chip spend is deferred (15% may wait in staging)", v=fin - unc, d=1))
+    steps.append(dict(t="= Claude accelerator spend", v=fin, end=1))
+    return steps
+HOW['accel'] = dict(p='2028', intro="We start from the Street, adjust each vendor for unit and price evidence, add the chips the Street doesn't carry, then cut whatever has no home to go to.", steps=acc_bridge('2028'), alt=dict(p='2027', steps=acc_bridge('2027')))
+
+def unit_steps(p):
+    out = []
+    for v in VEN:
+        x = A0['accel'][v]; a = B['accel'][v][p]
+        out.append(dict(t=f"{v}: ${a['spend']:,.0f}B × {x['accel_share'][p]:.0%} accelerator share ÷ ${x['asp_k'][p]}k ASP = {a['units']:.2f}m units × {x['kw'][p]} kW all-in = {a['gw']:.1f} GW", v=a['gw'], d=1, src=x['src'][:2]))
+    out.append(dict(t="= GW of chips shipped", v=B['chip_gw'][p], end=1))
+    return out
+HOW['units'] = dict(p='2027', intro="Dollars become units at our blended price per chip, and units become GW at all-in IT power per chip (chip, CPU, memory, networking share; SemiAnalysis power figures). CoWoS capacity is checked so units never exceed what can be packaged.", steps=unit_steps('2027'), alt=dict(p='2028', steps=unit_steps('2028')))
+
+def lps_steps(p):
+    st = A0['street_lps']['SRS base (US, dc_outlook)'][p]
+    steps = [dict(t="Reference: SRS 2028 build outlook base, US critical IT added", v=st, ref=1)]
+    for o in sorted(OPS, key=lambda o: -B['lps_us'][o][p]):
+        if B['lps_us'][o][p] < 0.2: continue
+        steps.append(dict(t=f"{o}: {B['lps'][o][p]:.1f} GW global, {A0['lps'][o]['us']:.0%} in the US. {A0['lps'][o]['why']}", v=B['lps_us'][o][p], d=0, src=A0['lps'][o]['src'][:3]))
+    small = sum(B['lps_us'][o][p] for o in OPS if B['lps_us'][o][p] < 0.2)
+    steps.append(dict(t="Smaller operators", v=small, d=0))
+    steps.append(dict(t="= Claude US GW added", v=B['lps_us_tot'][p], sub=1))
+    steps.append(dict(t="+ rest of world", v=B['lps_row_tot'][p], d=0))
+    steps.append(dict(t="= Claude global GW added", v=B['lps_tot'][p], end=1))
+    return steps
+HOW['lps'] = dict(p='2027', intro="US 2027-28 is built site by site: every tracked site gets an IT-MW add from its permits, power and financing (ERCOT gating in Texas), plus an allowance for expansions at operating campuses. Each operator's US GW is its own sites plus its share of that allowance; rest of world is carried from operator targets. 4Q26 uses the probability-weighted tracker split; 2029 blends the 2028 mix with it.", steps=lps_steps('2027'), alt=dict(p='2028', steps=lps_steps('2028')))
+HOW['states'] = HOW['lps']
+def fund_steps(p):
+    st = [dict(t=f"Capex minus consensus CFO, {p}, by operator", ref=1)]
+    for o in sorted(FUND, key=lambda o: -(B['capex'][o][p] - FUND[o]['cfo'][p])):
+        g_ = B['capex'][o][p] - FUND[o]['cfo'][p]
+        st.append(dict(t=f"{o}: capex {B['capex'][o][p]:,.0f} - CFO {FUND[o]['cfo'][p]:,.0f}. {FUND[o]['mk']}", v=g_, d=1, src=A0['capex'][o]['src'][:2]))
+    st.append(dict(t="= Sum of positive gaps (outside money needed)", v=sum(max(B['capex'][o][p] - FUND[o]['cfo'][p], 0) for o in FUND), end=1))
+    return st
+if FUND:
+    HOW['fund'] = dict(p='2027', intro="How much of each operator's capex its own operating cash flow cannot cover, and which market fills the hole. " + A0.get('funding_note', ''), steps=fund_steps('2027'), alt=dict(p='2028', steps=fund_steps('2028')))
+
+def gap_steps(p):
+    g = B['gap'][p]
+    return [dict(t="GW of chips buyers want (from the spend plans above)", v=g['unc']),
+            dict(t=f"GW of new AI homes: {B['lps_tot'][p]:.1f} GW added × {A0['lps_ai_share']['v'][p]:.0%} AI share + {A0['replace_in_place']['v'][p]} GW of old GPUs replaced in place", v=g['homes']),
+            dict(t="Chips without a home before cuts", v=g['gap_unc'], sub=1),
+            dict(t=f"Up to 15% of shipments can wait in staging ({g['homes']*0.15:.1f} GW); the rest is deferred", v=g['ship'] - g['unc'], d=1),
+            dict(t="= GW of chips shipped (our forecast)", v=g['ship'], end=1)]
+HOW['gap'] = dict(p='2028', intro="Chips need a home: if buyers plan more accelerators than there are halls with power, the extra can wait a while, but not indefinitely. That is where our numbers part from the Street.", steps=gap_steps('2028'), alt=dict(p='2029', steps=gap_steps('2029')))
+
+def rent_steps():
+    s = []
+    for f, x in A0['rental'].items():
+        r = B['rent'][f]
+        path = ' → '.join(f"{p} ${r[p]:.2f}" for p in FP if r[p] is not None)
+        s.append(dict(t=f"{f}: now ${x['now']:.2f} → {path}. {x['why']}", src=x['src'][:3]))
+    a, b_ = B['rent_blend']['4Q26'], B['rent_blend']['2028']; la, lb = B['rent_lfl']['4Q26'], B['rent_lfl']['2028']
+    price = (lb / la - 1); total = (b_ / a - 1)
+    s.append(dict(t=f"Blend 4Q26 → 2028: {pct(total)} = price effect {pct(price)} (every family cheaper) + mix effect {pct((1+total)/(1+price)-1)} (Rubin's share of the installed fleet rises to {B['install_base']['2028']['Rubin (VR200)']/sum(v for v in B['install_base']['2028'].values()):.0%})"))
+    s.append(dict(t=f"Tightness: chips outrun homes by {B['gap']['2027']['pct_unc']*100:.0f}% in 2027, so installed capacity stays scarce and we add {A0['rental_tight']['up']*100:.0f}% to each family that year"))
+    return s
+HOW['rent'] = dict(p='', intro="Each family starts from today's 1-yr reserved index and falls as the next generation takes the top slot, faster when new supply arrives untenanted. The blend weights each family by how many of its GPUs are installed.", steps=rent_steps())
+
+def mem_steps(kind):
+    M_ = B['mem']; s = []
+    if kind == 'dram':
+        d26 = M_['dram_dem']['2026']; d27 = M_['dram_dem']['2027']
+        parts = [('HBM', M_['hbm_dem']), ('AI-server DDR', M_['ai_ddr'])] + [(k.replace('_', ' '), M_['dram_seg'][k]) for k in M_['dram_seg']]
+        s.append(dict(t="DRAM demand 2026 (bn GB, incl. HBM)", v=d26))
+        for n, ser in parts:
+            s.append(dict(t=f"{n}: {ser['2026']:.1f} → {ser['2027']:.1f}", v=ser['2027'] - ser['2026'], d=1))
+        s.append(dict(t=f"= DRAM demand 2027 ({pct(d27/d26-1)})", v=d27, sub=1))
+        s.append(dict(t=f"Supply 2027: {M_['dram_sup']['2026']:.1f} × (1 {pct(A0['dram']['supply_growth']['2027'])}) . {A0['dram']['supply_why']}", v=M_['dram_sup']['2027'], src=A0['dram']['supply_src'][:4]))
+        s.append(dict(t=f"Demand ÷ supply {M_['dram_ratio']['2027']*100:.0f}% (2027), {M_['dram_ratio']['2028']*100:.0f}% (2028), {M_['dram_ratio']['2029']*100:.0f}% (2029): above 103% prices rise, below 97% they fall", end=1))
+        s.append(dict(t=f"HBM: chips shipped × GB per chip × 1.35 = {M_['hbm_dem']['2027']:.1f} bn GB in 2027 vs supply {M_['hbm_sup']['2027']:.1f} ({A0['hbm_supply']['why']})", src=A0['hbm_supply']['src'][:3]))
+    else:
+        d26 = M_['nand_dem']['2026']; d27 = M_['nand_dem']['2027']
+        s.append(dict(t="NAND demand 2026 (EB)", v=d26))
+        s.append(dict(t=f"AI data-center SSD: installed AI GW {M_['inst_ai_gw']['2026']:.0f} → {M_['inst_ai_gw']['2027']:.0f} GW × EB per GW. {A0['nand']['eb_why']}", v=M_['ai_ssd']['2027'] - M_['ai_ssd']['2026'], d=1, src=A0['nand']['eb_src'][:4]))
+        for k in M_['nand_seg']:
+            ser = M_['nand_seg'][k]; s.append(dict(t=f"{k.replace('_', ' ')}: {ser['2026']:.0f} → {ser['2027']:.0f}", v=ser['2027'] - ser['2026'], d=1))
+        s.append(dict(t=f"= NAND demand 2027 ({pct(d27/d26-1)})", v=d27, sub=1))
+        s.append(dict(t=f"Supply 2027: {M_['nand_sup']['2026']:.0f} × (1 {pct(A0['nand']['supply_growth']['2027'])}). {A0['nand']['supply_why']}", v=M_['nand_sup']['2027'], src=A0['nand']['supply_src'][:4]))
+        s.append(dict(t=f"Demand ÷ supply {M_['nand_ratio']['2027']*100:.0f}% / {M_['nand_ratio']['2028']*100:.0f}% / {M_['nand_ratio']['2029']*100:.0f}% (2027/28/29)", end=1))
+    return s
+HOW['dram'] = dict(p='2027', intro="Demand is built from the chips we ship (HBM and AI-server memory per chip) plus each end market grown at rates the datapoints support; supply grows at the rate the makers and checks point to.", steps=mem_steps('dram'))
+HOW['nand'] = dict(p='2027', intro="AI storage scales with installed AI capacity (KV cache, data lakes), easing per GW as density rises; other end markets grow at rates the datapoints support.", steps=mem_steps('nand'))
+for s_ in sections:
+    if s_['id'] in HOW: s_['how'] = HOW[s_['id']]
+
+# triage: where we differ most from the Street
+div = []
+for s_ in sections:
+    for r in s_['rows']:
+        st_ = r.get('street')
+        if not st_ or 'v' not in r: continue
+        for i, p in enumerate(FP):
+            a, c = r['v'][i], st_[i]
+            if a is None or c in (None, 0): continue
+            if abs(c) < 5: continue
+            div.append(dict(id=r['id'], l=r['l'], sec=s_['t'], p=p, claude=a, street=c, pct=round(a / c - 1, 3)))
+div = sorted([x for x in div if x['p'] in ('2027', '2028')], key=lambda x: -abs(x['pct']))[:8]
+log = []
+changes = []
+if PREV:
+    try:
+        pv = json.load(open(PREV))
+        old = {r['id']: r for s in pv.get('sections', []) for r in s['rows'] if 'v' in r}
+        for s in sections:
+            for r in s['rows']:
+                o = old.get(r['id'])
+                if not o or 'v' not in r: continue
+                for i, p in enumerate(FP):
+                    a, b2 = (o['v'][i] if i < len(o['v']) else None), r['v'][i]
+                    if a is None or b2 is None: continue
+                    if abs(b2 - a) > max(0.02 * abs(a), 0.05):
+                        changes.append(dict(id=r['id'], l=r['l'], sec=s['t'], p=p, old=a, new=b2, u=r.get('u', '')))
+        log = list(pv.get('log', []))
+    except Exception as e:
+        changes.append(dict(err=str(e)))
+log.append(dict(date=A0['as_of'], wm=A0['watermark_sb'], text=os.environ.get('FC_LOG', 'Run; datapoints through SB #%s.' % A0['watermark_sb'])))
+log = log[-60:]
+
+doc = dict(
+    title="Claude forecast: AI infrastructure", as_of=A0['as_of'], updated_at=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+    watermark_sb=A0['watermark_sb'], periods=FP, view='Claude view, separate from Rebecca\'s model',
+    lede="Our own numbers, built from every datapoint we track: what gets spent, how many chips that buys, whether there are homes for them, what renting them costs and what they need in memory.",
+    bullets=bul, sections=sections, how_states=HOW['lps'], states=dict(top=st_rows[:25], all_count=len(st_rows), note=("US critical-IT GW added in each period. 2027 and 2028 come from the site-by-site schedule below (tracked sites as scheduled plus the existing-campus allowance, spread by state). 4Q26 splits each operator's US GW by its tracked sites, probability-weighted by status and start date; 2029 blends the 2028 state mix 50/50 with that pipeline split." if SJ else "US critical-IT GW added in each period, split by state using each operator's tracked sites (probability-weighted by status and start date) blended 70/30 with the overall pipeline; operators with few tracked sites use the overall pipeline mix."),
+                sites=([dict(s=x['st'], n=x['site'], u=x['user'], mw=x['mw'], b=x['basis'], v=[x['add'].get(p) for p in SJ['periods']], ops=list(x['ops']), why=x['why'], src=x['src'])
+                        for x in sorted(SJ['sites'], key=lambda x: (-states_tot['2028'].get(x['st'], 0) - states_tot['2027'].get(x['st'], 0), -(x['add']['2027'] + x['add']['2028'])))] if SJ else []),
+                site_periods=(SJ['periods'] if SJ else []),
+                allow=({k: [v[p] for p in SJ['periods']] for k, v in SJ['allowance']['by_state'].items()} if SJ else {}),
+                gating=(dict(t=SJ['gating']['why'], src=SJ['gating']['src']) if SJ else None)),
+    cowos={p: dict(cap_units=r1(B['cowos'][p]['cap_units'], 2), dem_units=r1(B['cowos'][p]['dem_units'], 2), util=r1(B['cowos'][p]['util'], 3)) for p in FP},
+    method=[
+        "Chain: capex by operator → accelerator dollars by vendor → units (÷ ASP) → GW of chip demand (× all-in kW per chip) → CoWoS check → homes (land, power and shell added) → chips without a home → rental prices → memory demand.",
+        "Every driver has the Supabase datapoints behind it (SB ids, click Source) and a confidence. Bear and bull scale capex, LPS, ASPs, rents and memory demand by period.",
+        "Capex is built bottom-up for the eight biggest spenders (AI IT GW x all-in $ per GW, starting from SRS's $41.4bn and adding memory inflation: $43-48bn NVIDIA-heavy, $41-45bn TPU/Trainium, $35-39bn neoclouds, plus non-AI capex) and stated on FactSet's cash basis; Oracle's fiscal guidance is calendarized (5/12 of FY(t) + 7/12 of FY(t+1)).",
+        "US land, power and shell for 2027-28 comes from a site-by-site schedule (fc/tools/sites.json): each tracked site gets an IT-MW add from its permits, power and financing, with ERCOT gating in Texas, plus an existing-campus allowance by state; operators' US GW are their sites plus a share of the allowance.",
+        "Funding gap = capex minus FactSet consensus cash from operations, positive gaps only, tagged by the market that fills it (investment grade, equity and GPU-backed, high yield and asset-backed).",
+        "Capex is total company capex on FactSet's basis; AI share is applied per operator. Oracle shows its own spend; customer-provided hardware at Oracle sites sits under Stargate.",
+        "GW are critical IT, energized in the period, counted once under whoever runs the compute: neocloud capacity rented by Microsoft or Meta sits under the neocloud; Anthropic-dedicated TPU capacity sits under Google; Abilene under Oracle.",
+        "Rental prices are 1-yr reserved period averages (Compute Desk index as the anchor, SemiAnalysis contract quotes as the check). The blend weights each family by its average installed base; the like-for-like line holds the end-2026 mix.",
+        "Memory: HBM = accelerator units × GB per chip × 1.35 (yield, inventory, other); DRAM end markets start from the Nomura model's 2026 and grow on our rates; NAND server SSD = installed AI GW × EB per GW plus non-AI servers.",
+        "Baseline: all datapoints in the 12 months to 2026-12-21 (SB ids up to the watermark), read through the Tech Daily trackers built from them plus a direct read of the most recent and highest-signal rows by topic. Weekly runs read only rows above the watermark and log what moved.",
+    ],
+    changes=changes, vs_street=div, log=log,
+    watch=[
+        "Rubin volume in 1Q27 and NVIDIA's revenue-share terms with neoclouds (pricing floor on Rubin rents).",
+        "ERCOT: when the nine base-load data centers (~5 GW) are energized, and whether studied-load allocations hold Oct 8, 2027 (the biggest swing in US 2028 homes).",
+        "Site slips that move the schedule: Frontier's on-site power permit, Lighthouse (3Q28), Jupiter's air permit and pipeline, Starbase's 4.3 GW Bloom permit, Monarch's sale.",
+        "SpaceX: Starbase Bloom permit, Cochise build and whether ~3 GW of untenanted capacity finds tenants.",
+        "Trainium3 and TPU 8i volumes (custom-chip GW) and Broadcom's OpenAI/Meta programs for 2028.",
+        "Memory LTA pricing resets on Jan 1 and China CSP demand cuts.",
+    ],
+    scen=dict(bear='Capex -10% in 2027 to -22% by 2029; LPS -18% to -25%; ASPs and rents lower', bull='Capex +8% to +18%; LPS +12% to +20%; ASPs and rents higher'),
+)
+import os
+dpf = os.path.join(os.path.dirname(os.path.abspath(AS)), 'dps.json')
+if os.path.exists(dpf): doc['dps'] = json.load(open(dpf))
+s = json.dumps(doc, allow_nan=False, separators=(',', ':'))
+json.loads(s, parse_constant=lambda c: (_ for _ in ()).throw(ValueError(c)))
+open(OUT, 'w').write(s)
+print('ok', len(s))
