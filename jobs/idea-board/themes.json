@@ -1,0 +1,250 @@
+{
+  "version": "v0 draft, 2026-12-22",
+  "owner": "Bobby sets status and stance. Agents may add evidence and names, never change a stance.",
+  "status_values": {
+    "confirmed": "Bobby agreed (2026-12-22)",
+    "proposed": "Suggested by Claude from the system's own evidence; awaiting Bobby",
+    "open": "Bobby has not taken a side"
+  },
+  "stance_values": ["long", "short", "pair", "open"],
+  "evidence_rule": "Every whats_changing line names its source and date as stored in Supabase (research_evidence, research_ideas, meta_callouts, meta_pitches). Names in not_tracked are not in public.research yet and must pass the 75mm USD ADV gate before they are added.",
+  "themes": [
+    {
+      "key": "computer_use",
+      "name": "Computer use changes who does the work; RPA is roadkill",
+      "stance": "pair",
+      "status": "confirmed",
+      "thesis": "Agents that operate software like a person replace scripted automation first, then the labour-arbitrage businesses built around it. Winners sell the compute, identity and security the agents need.",
+      "whats_changing": [
+        {"text": "Insurance customer ripping out UiPath for Anthropic agents at ~1/3 the TCO; SIs cutting RPA programs to fund AI", "source": "Cleveland checks (research_evidence)", "date": "2026-12"},
+        {"text": "An SI sees its UiPath practice growth slowing to ~10% next year from ~25%; another gets non-renewal letters every ~3 weeks", "source": "Cleveland checks (research_evidence)", "date": "2026-12"},
+        {"text": "UiPath CFO: some large deals slipped, slowdown confined to large end-to-end transformations", "source": "earnings call (research_evidence)", "date": "2026-12"},
+        {"text": "AI-native apps are winning seat-priced SaaS workflows on outcome pricing and fast migrations", "source": "alphasense-expert-calls (research_ideas)", "date": "2026-12-18"}
+      ],
+      "key_variables": ["RPA renewal and non-renewal rates (PATH NRR, ARR net new)", "computer-use benchmark scores at each model launch (model-launch-tracker)", "share of enterprise automation budgets moving to agents (ETR, Cleveland)"],
+      "short": ["PATH", "NICE"],
+      "long": ["AMD", "ARM", "OKTA", "PANW", "CRWD", "NET"],
+      "not_tracked": ["APPN", "PEGA"],
+      "notes": "Second-order shorts sit in labor_arbitrage_services and seat_saas_disrupted. Long side is the agent stack: server CPUs (agents run in VMs and browsers), agent identity, bot and traffic management."
+    },
+    {
+      "key": "space",
+      "name": "Space: launch, satellites, and compute in and for space",
+      "stance": "long",
+      "status": "confirmed",
+      "thesis": "SpaceX is becoming a compute buyer and seller. The near-term money flows through the ground (Starbase compute) into our AI hardware chain; orbital compute is the long-dated option.",
+      "whats_changing": [
+        {"text": "SpaceX has sold >1GW of short-term compute at $40-50M per MW per year, ~2x the ~$22M five-year market rate", "source": "SemiAnalysis (research_evidence)", "date": "2026-12"},
+        {"text": "SpaceX targeting 7-8GW of compute in CY27; each GW needs 2.5-3EB of NAND (low-20s EB, 4-5x CY26) plus 30-40EB QLC", "source": "Edgewater (research_evidence)", "date": "2026-12"},
+        {"text": "SpaceX 4.3GW Starbase registration would make it Bloom's largest behind-the-meter customer", "source": "SemiAnalysis Energy Model (research_evidence)", "date": "2026-12"},
+        {"text": "FCC conditionally approved SpaceX Starmind (up to 1 million orbital computing satellites); Compeq holds 80-90% of SpaceX communication-satellite PCBs", "source": "research_evidence", "date": "2026-12"},
+        {"text": "Delta Electronics in talks to be SpaceX's main 800VDC power-rack supplier, taking a majority of CDU orders", "source": "SemiAnalysis (research_evidence)", "date": "2026-12-09"}
+      ],
+      "key_variables": ["SpaceX compute GW contracted and energised", "Starship launch cadence and $/kg", "orbital compute $/W vs ground"],
+      "long": ["SPCX", "2308 TT", "2313 TT", "BE", "SNDK", "285A JT"],
+      "not_tracked": ["RKLB", "ASTS", "PL", "IRDM", "KRMN", "RDW", "MDA"],
+      "watch_short": ["VSAT", "SATS", "GSAT"],
+      "notes": "Bobby on CRDO (2026-12-13): SpaceX deploying 7-10GW is an upside risk to the CRDO short. NAND names gain from SpaceX demand while consumer NAND loosens (see memory_split)."
+    },
+    {
+      "key": "pqc",
+      "name": "Post-quantum cryptography refresh",
+      "stance": "long",
+      "status": "confirmed",
+      "thesis": "PQC turns into hardware and silicon refresh: advisory first, then firewalls, ADCs and secure silicon as PQC enters RFPs.",
+      "whats_changing": [
+        {"text": "Partners expect PQC demand in waves: discovery and advisory in 1H27 (2027 budgets set), then network refresh from 2H27 into 2028 as PQC enters RFPs", "source": "channel checks (research_evidence)", "date": "2026-12"},
+        {"text": "A Palo Alto partner sees a notable acceleration in Gen5 hardware orders on PQC concerns", "source": "Cleveland (research_evidence)", "date": "2026-12-21"},
+        {"text": "PQC and AI-driven incidents are pulling security spend forward", "source": "research-folder-digest (research_ideas)", "date": "2026-12-21"},
+        {"text": "F5 PQC pull-forward (new positive vs the FY27 guide cut)", "source": "meta_pitches note", "date": "2026-12-09"}
+      ],
+      "key_variables": ["PQC named in RFPs and refresh orders (channel checks)", "firewall and ADC hardware order growth", "PQC-capable secure silicon design wins"],
+      "long": ["PANW", "FTNT", "FFIV", "CSCO", "LSCC", "RMBS", "NXPI", "IFX GR"],
+      "not_tracked": ["HO FP"],
+      "notes": "Advisory wave in 1H27 is a near-term positive for IT services, against the labor_arbitrage_services short. LSCC: security/PQC is a 2028 option in the existing long work."
+    },
+    {
+      "key": "supply_constrained_ai_components",
+      "name": "Supply-constrained AI components",
+      "stance": "long",
+      "status": "confirmed",
+      "thesis": "Physical inputs (substrates, CCL, HDD heads and media, InP, metrology) stay short while lead times stretch into 2028.",
+      "whats_changing": [
+        {"text": "AI-hardware materials stay capacity-short; upstream tightness spreads to wafers", "source": "thesis-tracker (research_ideas)", "date": "2026-12-21"},
+        {"text": "Unimicron mgmt: ABF GM >50% 2027, ~60% 2H27 vs ~49% implied by consensus", "source": "meta_callouts", "date": "2026-12-16"}
+      ],
+      "key_variables": ["lead times", "contract vs spot pricing", "LTA length"],
+      "long": ["3037 TT", "4062 JT", "2383 TT", "WDC", "STX", "COHR", "AXTI", "KLAC", "ONTO"]
+    },
+    {
+      "key": "ai_power_grid",
+      "name": "AI power and grid, speed to power",
+      "stance": "long",
+      "status": "confirmed",
+      "thesis": "Power is the binding constraint; speed to power earns a premium, including behind-the-meter generation and batteries.",
+      "whats_changing": [
+        {"text": "Speed to power is being priced at a premium", "source": "alphasense-digest (research_ideas)", "date": "2026-12-21"},
+        {"text": "Data centers are giving battery sellers pricing power", "source": "analyst-folder-extractor (research_ideas)", "date": "2026-12-20"}
+      ],
+      "key_variables": ["interconnect approvals and ERCOT batches", "turbine slots and BTM orders", "GW energised vs planned"],
+      "long": ["VST", "GEV", "BE", "2308 TT", "ETN"],
+      "watch": ["VRT"],
+      "notes": "VRT: hard-source evidence tone turned negative in the last 30 days (+0.32 to -0.22)."
+    },
+    {
+      "key": "seat_saas_disrupted",
+      "name": "Seat-based software disrupted by agents",
+      "stance": "short",
+      "status": "confirmed",
+      "thesis": "Outcome-priced AI-native apps and agents take seat-priced workflows; renewal uplifts compress.",
+      "whats_changing": [
+        {"text": "5 SI partners see AI-SKU renewal uplift ~10-20% vs 20-30% in Sept (NOW)", "source": "meta_callouts / idea_feedback (pursue)", "date": "2026-12-13"}
+      ],
+      "key_variables": ["renewal uplift", "NRR", "seat counts"],
+      "short": ["NOW", "WDAY", "ADBE US", "DT", "CRM", "HUBS"]
+    },
+    {
+      "key": "consumer_hw_memory_squeeze",
+      "name": "Consumer hardware squeezed by memory costs",
+      "stance": "short",
+      "status": "confirmed",
+      "thesis": "AI takes the DRAM wafers; PCs and phones absorb the cost or cut units.",
+      "whats_changing": [
+        {"text": "MU sees smartphones down high-teens % in CY26 and mid-single digits in CY27", "source": "meta-macro (research_ideas)", "date": "2026-12-18"}
+      ],
+      "key_variables": ["memory % of BOM", "units", "channel inventory"],
+      "short": ["HPQ", "AAPL", "992 HK"],
+      "notes": "Bobby (2026-12-13): HPQ short overlaps the memory longs. HPQ evidence tone improved in the last 30 days (-0.91 to -0.18)."
+    },
+    {
+      "key": "ai_server_oem_margins",
+      "name": "AI-server OEM margins",
+      "stance": "short",
+      "status": "confirmed",
+      "thesis": "ODM-direct takes high-end racks and PCs fall; OEM margins come down while revenue is backlogged.",
+      "whats_changing": [
+        {"text": "Street FY1/28 EBIT margin 11.5% vs our 9.5-10.5%; ODM-direct ~89% of high-end AI racks in 2027", "source": "meta_pitches (DELL)", "date": "2026-12-07"}
+      ],
+      "key_variables": ["OEM vs ODM-direct share", "group EBIT margin"],
+      "short": ["DELL", "HPE", "SMCI"]
+    },
+    {
+      "key": "ai_hw_2028_air_pocket",
+      "name": "2028 AI-hardware air pocket",
+      "stance": "short",
+      "status": "confirmed",
+      "thesis": "Chip shipments planned for 2028 exceed data-center capacity that can take them.",
+      "whats_changing": [
+        {"text": "Rebecca's model has 22.0GW (34%) of 2028 chip shipments (~$326B) with no data-center home; SA cuts 2028 AI hw capex to $1.28T (-16% y/y)", "source": "meta_callouts (confluence)", "date": "2026-12-17"}
+      ],
+      "key_variables": ["2028 chip GW vs data-center GW", "2028 CoWoS wafers"],
+      "exposed_book_longs": ["TSM", "000660 KS", "3037 TT", "4062 JT"],
+      "notes": "Mostly a risk to the book's longs. Short expressions still to be found (names exposed to 2028 without book overlap)."
+    },
+    {
+      "key": "memory_split",
+      "name": "Memory splits: DRAM/HBM tight, NAND loosening",
+      "stance": "open",
+      "status": "open",
+      "thesis": "Proposed split of the open memory theme: own DRAM/HBM, avoid or short consumer NAND.",
+      "whats_changing": [
+        {"text": "MU: DRAM/HBM tighter in CY27-28; NAND only 'as tight as CY26'; Cleveland sees C1Q NAND prices falling", "source": "meta_callouts / meta-macro", "date": "2026-12-18"},
+        {"text": "Consumer NAND is breaking while data-center NAND holds", "source": "alphasense-digest (research_ideas)", "date": "2026-12-21"},
+        {"text": "China CSPs push back on memory LTAs", "source": "meta-macro (research_ideas)", "date": "2026-12-18"}
+      ],
+      "key_variables": ["DRAM contract vs spot", "NAND contract price direction", "LTA coverage"],
+      "long": ["000660 KS", "005930 KS", "MU"],
+      "short": ["SNDK", "285A JT"],
+      "notes": "Book: Hynix health 'broken', Kioxia 'pressured' (meta_thesis_state). SpaceX NAND demand cuts against the NAND short."
+    },
+    {
+      "key": "labor_arbitrage_services",
+      "name": "Labour-arbitrage services are next after RPA",
+      "stance": "short",
+      "status": "proposed",
+      "thesis": "Once agents can operate applications, offshore IT services, BPO and call centres reprice.",
+      "whats_changing": [
+        {"text": "IT services repricing continues into 2027", "source": "analyst-folder-extractor (research_ideas)", "date": "2026-12-20"},
+        {"text": "Accenture AMS discounts 40% to 75%", "source": "meta_pitches (ACN, passed for the print)", "date": "2026-12-14"}
+      ],
+      "key_variables": ["pricing per FTE and AMS discounts", "headcount", "bookings vs revenue"],
+      "short": ["ACN", "EPAM", "GLOB", "CTSH", "INFY", "WPRO IN", "G", "CNXC"],
+      "not_tracked": ["TEP", "TTEC"],
+      "notes": "PQC advisory in 1H27 is a near-term offset."
+    },
+    {
+      "key": "agents_need_cpus",
+      "name": "Agents need CPUs",
+      "stance": "long",
+      "status": "proposed",
+      "thesis": "Agent workloads run in VMs and browsers, which shifts mix toward server CPUs and DRAM; foundry capacity decides who ships them.",
+      "whats_changing": [
+        {"text": "SA: TSMC server CPU revenue $8.6B to $16B in 2027 (~6.8% of FY27 consensus revenue), 59% CAGR to 2030", "source": "meta_callouts", "date": "2026-12-18"},
+        {"text": "Server CPUs move to TSMC and AMD", "source": "thesis-tracker (research_ideas)", "date": "2026-12-18"}
+      ],
+      "key_variables": ["server CPU units and ASPs", "CPU share of AI cluster capex"],
+      "long": ["AMD", "ARM", "TSM"],
+      "short": ["INTC"]
+    },
+    {
+      "key": "ai_credit_chain",
+      "name": "AI credit chain",
+      "stance": "short",
+      "status": "proposed",
+      "thesis": "Financing, not demand, becomes the binding constraint; risk moves onto suppliers, sites and lenders.",
+      "whats_changing": [
+        {"text": "OpenAI credit is now the binding risk for its suppliers", "source": "thesis-tracker (research_ideas)", "date": "2026-12-21"},
+        {"text": "Neocloud financing, not GPU demand, is the binding constraint on Nvidia's non-hyperscale growth", "source": "alphasense-digest (research_ideas)", "date": "2026-12-21"},
+        {"text": "DC infra is the worst group: -13.7% 1M, -49.6% YTD", "source": "meta-macro (research_ideas)", "date": "2026-12-18"}
+      ],
+      "key_variables": ["neocloud and DC-developer credit spreads", "vendor financing share", "lease commencement delays"],
+      "short": ["CRWV", "NBIS", "IREN", "ORCL"],
+      "notes": "Partly priced (DC infra -49.6% YTD): the 'late' check matters most here. ORCL is a book long (health 'broken')."
+    },
+    {
+      "key": "ai_second_sourcing",
+      "name": "Second sources open in AI hardware",
+      "stance": "pair",
+      "status": "proposed",
+      "thesis": "Single-source premiums erode as hyperscalers qualify second sources; long the share taker, short the incumbent.",
+      "whats_changing": [
+        {"text": "Second sources open in AI hardware supply chains", "source": "semianalysis-digest (research_ideas)", "date": "2026-12-21"},
+        {"text": "HBM share rotates to Samsung; Google diversifies its TPU and optics supply chain", "source": "thesis-tracker (research_ideas)", "date": "2026-12-21"},
+        {"text": "One auto OEM moving >=20% of TXN PMIC volume to MPWR", "source": "meta_pitches (TXN/MPWR)", "date": "2026-12-14"}
+      ],
+      "key_variables": ["share at the top 4 hyperscalers by component", "qualification dates"],
+      "long": ["MPWR", "005930 KS", "ALAB", "MRVL"],
+      "short": ["TXN", "CRDO"],
+      "notes": "Bobby on CRDO (2026-12-13): crushed and cheap with SpaceX/optics upside; not a clean short."
+    },
+    {
+      "key": "optics_to_siph",
+      "name": "Optics moves to silicon photonics",
+      "stance": "pair",
+      "status": "proposed",
+      "thesis": "At 1.6T, optics shifts to silicon photonics; CW lasers, InP and SiPh foundry gain, EML-heavy and discrete assemblers lose.",
+      "whats_changing": [
+        {"text": "NVDA 1.6T optics move to SiPh (~90%)", "source": "thesis-tracker (research_ideas)", "date": "2026-12-21"},
+        {"text": "Hyperscalers are reshuffling optical suppliers toward capacity and SiPh", "source": "research-folder-digest (research_ideas)", "date": "2026-12-21"},
+        {"text": "Copper at 1.6T: AEC reach limits and new entrants vs ACC/DAC", "source": "research-folder-digest (research_ideas)", "date": "2026-12-21"}
+      ],
+      "key_variables": ["SiPh share of 1.6T modules", "CW laser vs EML mix"],
+      "long": ["TSEM", "LITE", "AXTI", "COHR", "TSM"],
+      "short_to_map": "EML-heavy and discrete-assembly transceiver makers (names to confirm)"
+    },
+    {
+      "key": "ai_security_flood",
+      "name": "AI finds bugs faster than teams can patch",
+      "stance": "pair",
+      "status": "proposed",
+      "thesis": "AI-found vulnerabilities and AI-driven incidents pull security spend forward toward platforms and remediation; standalone scanning reprices. Sits next to PQC.",
+      "whats_changing": [
+        {"text": "Patch volume is overwhelming IT teams", "source": "analyst-call-notes (research_ideas)", "date": "2026-12-21"},
+        {"text": "Qualys and Tenable: platforms take seats while the remaining network floor reprices", "source": "analyst-call-notes (research_ideas)", "date": "2026-12-21"}
+      ],
+      "key_variables": ["CVE volume", "remediation budgets", "platform consolidation wins"],
+      "long": ["CRWD", "PANW", "ZS"],
+      "short": ["QLYS", "TENB"]
+    }
+  ]
+}
