@@ -2,7 +2,8 @@
 
 Replaces the Stocks-tab Signal score as the way ideas surface in Bobby Tech Daily (Bobby, 2026-12-21/22). The Signal
 score stays as a context column. Status (2026-12-22): **v1 built.** 7,087 Nov-Dec datapoints scored, all market and
-evidence triggers built, first board run. Daily scheduling and the Tech Daily Ideas view are not built yet.
+evidence triggers built, board loaded to Supabase and shown on a private board page (`page.py`). Daily scheduling and
+the Tech Daily Ideas view are not built yet.
 
 ## Why the Signal score misses (2026-12-21 review)
 
@@ -26,7 +27,8 @@ numbers or datapoints change first and finds the theme afterwards.
    | Evidence change | rubric-scored tone (tier 1-3, weighted by `eff_weight`) over the last 30 days vs the 90 before moves >= 0.4 / 0.8 / 1.2 with 2+ sources on that side; or 2+ / 4+ size-2 tier 1-2 datapoints in 14 days | `evidence_triggers.sql` |
    | Earnings change | latest two sales guides (quarter or year, 120 days) vs consensus >= +8 / 15 / 25% or <= -3 / -6 / -12%; last sales surprise (100 days) >= +10 / 20% or <= -2 / -5%; moves over 50% capped at 1 and marked 'check data' (M&A or definition change), over 100% ignored | `build_triggers.py` |
    | Estimate revisions | mean percentile of 4- and 12-week EPS and sales revisions (same fiscal year) in the top or bottom 10 / 5 / 2%; or EPS +-10% in 12 weeks while the stock lags or leads peers by 15 points | `build_triggers.py` |
-   | Numbers gap | META `numbers` callouts in 30 days, netted across sides in `combine.py`: net 1 / 2-3 / 4+ (v1 proxy; mostly book names) | `evidence_triggers.sql` |
+   | Numbers gap | run-rate flex vs Street: last 5 quarterly sales actuals (LTM >= $400m); growth g = next-quarter USD guide vs the year-ago quarter, else last y/y; Street = NTM consensus / LTM - 1. Long: (1 + 0.75 x min(g, 100%)) / (1 + Street) - 1 >= 10 / 20 / 35%. Short: (1 + g) / (1 + Street) - 1 <= -15 / -25 / -40%. Street > +100% or g < -50% capped at 1 and marked 'revenue base in transition'; memory and storage flagged cyclical. No M&A adjustment yet | `build_triggers.py` |
+   | META numbers | META `numbers` callouts in 30 days, netted across sides in `combine.py`: net 1 / 2-3 / 4+ (mostly book names) | `evidence_triggers.sql` |
    | Business change | size-2 datapoints labelled pricing, business model, new product or market, customer won or lost, share gain or loss in 30 days, net of the other side (longs need one from tier 1-2): net 1 / 2-3 / 4+ | `evidence_triggers.sql` |
    | Technical (weekly) | count of: 52-week high or low in the last 2 weeks; cross of the 40-week line on 1.3x volume; top or bottom decile 13-week return vs peers | `build_triggers.py` |
    | Insider buying | open-market buys in 90 days: CEO/CFO >= $250k (1), >= $1m (2), >= $10m or >= $1m with 3+ buyers (3); 3+ / 5+ buyers (1 / 2); >= $1m in total (1) | `build_triggers.py` |
@@ -47,13 +49,14 @@ numbers or datapoints change first and finds the theme afterwards.
    - **B:** score >= 2.
    - **C:** score >= 1.
    The board also lists the top names under each trigger, so every criterion gets airtime even when nothing else agrees.
-4. **Flags, not filters** (from Bobby's triage, `idea_feedback` and `meta_pitches`). Each is shown on the idea card:
-   - squeeze-prone short around $1bn market cap (SMR);
+4. **Flags, not filters** (from Bobby's triage, `idea_feedback` and `meta_pitches`). Each is shown on the idea card.
+   Built in v1: late (the move already happened), oversold or overbought, small-cap short ($0.05-2.5bn US market cap,
+   the SMR lesson), reports within 30 days (confirmed or projected date), cyclical P/E, theme risk, stay-away long.
+   Not built yet:
    - crushed, cheap short with upside options (CRDO);
    - binary, highly levered long (CRWV);
    - overlaps the book (HPQ vs memory longs);
-   - no catalyst within 2 quarters (SNDK);
-   - late: the move or revisions already happened.
+   - no catalyst within 2 quarters (SNDK).
    Only `store/ideas/exclude_long.json` (Bobby's explicit stay-away longs) removes a name, and only on the long side.
 5. **Theme discovery.** Names that surface with no theme are grouped weekly by shared drivers, customers, suppliers
    and datapoint text. Any group of 3+ names showing the same change is proposed as a new theme for Bobby to accept
@@ -67,7 +70,8 @@ numbers or datapoints change first and finds the theme afterwards.
    and loads into `evidence_scores` as `idea-board-scorer` / `rubric-v2+change-v1`. `evidence_scores` allows one score
    per datapoint, so rows another scorer owns (META thesis owner) stay in staging and the triggers read them there.
 2. **Market triggers**: `build_triggers.py inputs.json --as-of D --out OUT` reads FactSet consensus, guidance,
-   surprises, NTM EPS history, quarterly and weekly prices, Insider Score files, `themes.json` and `exclude_long.json`.
+   surprises (last quarter and the 5 quarters of actuals), NTM sales and EPS, shares outstanding, the earnings calendar,
+   quarterly and weekly prices, Insider Score files, `themes.json` and `exclude_long.json` (see `inputs.example.json`).
    Writes `10_universe.sql` (`idea_universe`), `20_market_triggers.sql` (`idea_triggers`), `triggers.json`,
    `universe_out.json`.
 3. **Evidence triggers**: `combine.py evidence-sql --out OUT --as-of D [--inline]` renders `evidence_triggers.sql`
@@ -75,19 +79,23 @@ numbers or datapoints change first and finds the theme afterwards.
 4. **Board**: `combine.py board --out OUT --as-of D --book book.json --exclude-long exclude_long.json` writes
    `40_evidence_triggers.sql`, `50_board.sql` (`idea_board`), `board.md` and `rows_<table>.json`.
 5. **Load**: `load_rest.py --out OUT --as-of D` (SUPABASE_URL and SUPABASE_KEY, the publishable key, from the
-   environment) replaces the date's rows in `idea_triggers` and `idea_board` and checks the counts. Add
-   `idea_universe` to `--tables` once that table exists. The SQL files do the same through `execute_sql`.
+   environment) replaces the date's rows in `idea_triggers`, `idea_board` and `idea_universe` and checks the counts.
+   The SQL files do the same through `execute_sql`.
+6. **Page**: `page.py OUT --as-of D` writes `page/index.html` and `page/board.json`; republish both to the private
+   "Idea board" artifact (slug `5c4bced1-2f01-414b-97aa-1d10415b8882`).
 
-First run: `runs/2026-12-22_board.md` (259 names, 421 triggers, 223 board rows: A 19 long / 14 short).
+Latest run: `runs/2026-12-22_board.md` (259 names, 449 triggers, 228 board rows: A 22 long / 19 short, B 47 / 34,
+C 74 / 32).
 
 ## Before it can run well
 
 | Gap | Evidence (2026-12-21) | Fix |
 |---|---|---|
 | Magnitude scoring stopped | `evidence_scores`: last bulk run 2026-11-02 (external daily job, gpt-6-astra) | Done 2026-12-22: 7,087 datapoints (ids 65536-72632) scored; needs a daily scorer |
-| No market-cap or earnings-date inputs | not pulled in v1 | Squeeze-prone and no-catalyst flags; KPI acceleration needs Visible Alpha |
-| Numbers gap is a proxy | META numbers callouts cover book names only | Quick driver flex from FactSet consensus for tier A/B names |
+| No market-cap or earnings-date inputs | not pulled in v1 | Done 2026-12-22: small-cap short and reports-soon flags. KPI acceleration needs Visible Alpha |
+| Numbers gap is a proxy | META numbers callouts cover book names only | Done 2026-12-22: run-rate flex from FactSet actuals, guides and NTM consensus. Still needs an M&A adjustment (CEG/Calpine inflates y/y) |
 | 10b5-1 plan adoptions | not in the insider pull | Add Insider Score plan filings |
+| Insider roles | Insider Score labels some directors as CEO (Brian Halligan at HUBS) | Check role against the latest proxy before a buy reaches tier A |
 | No theme layer | `research.general_theme` empty for 794 of 1,010; `theme_tag` on ~4% of scored rows, free text | `themes.json` -> Supabase registry + company map |
 | No fresh "our numbers" | SRS bull/base/bear last loaded 2026-05-11 (94 names); VA consensus snapshots end 2026-10-31 | Quick flex for Tier A/B names from FactSet consensus |
 | Theme names untracked | RKLB, ASTS, PL, IRDM, KRMN, RDW, MDA, APPN, PEGA, TEP, TTEC, HO FP not in `research` | FactSet screen, 75mm USD ADV gate, then add |

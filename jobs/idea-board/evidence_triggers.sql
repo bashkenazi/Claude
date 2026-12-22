@@ -3,7 +3,7 @@
 --                    or 2+ size-2 datapoints from the company or a primary source in the last 14 days
 --   business_model   size-2 business changes (pricing, business model, new product/market, customer win/loss,
 --                    share gain/loss) in the last 30 days, net of the other side; longs need one from tier 1-2
---   numbers_gap      META numbers callouts (our numbers vs consensus) in the last 30 days, by direction
+--   meta_numbers     META numbers callouts (our numbers vs consensus) in the last 30 days, by direction
 -- combine.py merges these with build_triggers.py output and writes idea_triggers and idea_board.
 -- Placeholders: {{AS_OF}} (date). The umap CTE reads idea_universe; combine.py can inline it as VALUES.
 -- Scores: every rubric score in evidence_scores, plus staged idea-board scores for datapoints whose only
@@ -137,7 +137,7 @@ select fs, 'business_model', dir,
                           'items', (select jsonb_agg(x) from (select x from jsonb_array_elements(items) x limit 3) y))
 from bm
 union all
-select fs, 'numbers_gap', dir, least(3, case when n >= 4 then 3 when n >= 2 then 2 else 1 end), n,
+select fs, 'meta_numbers', dir, least(3, case when n >= 4 then 3 when n >= 2 then 2 else 1 end), n,
        jsonb_build_object('n', n, 'why', format('%s META numbers callout(s) in 30 days', n),
                           'items', (select jsonb_agg(x) from (select x from jsonb_array_elements(items) x limit 3) y))
 from callouts

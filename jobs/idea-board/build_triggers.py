@@ -305,6 +305,93 @@ def main():
         if (cheap or rich) and any(k in grp for k in ('dram', 'nand', 'memory', 'hdd', 'storage')):
             flags[fs].append({'flag': 'cyclical P/E', 'side': 'both', 'why': 'P/E looks cheap at peak earnings and rich at the trough'})
 
+    # ---------- numbers gap: Street NTM sales vs a run-rate flex ----------
+    # Actual quarterly sales come from FactSet surprise data (surpriseAfter, consensus basis, USD). If growth only
+    # slows to 3/4 of today's y/y rate (the guided next quarter when there is a guide; capped at +100%), how far is
+    # next-12-month sales from Street? Seasonality-safe: compares against the same quarters a year earlier (LTM).
+    if I.get('actual_sales_q') and I.get('ntm_sales'):
+        AQS = defaultdict(dict)
+        for p in I['actual_sales_q']:
+            for r in data(p):
+                if r.get('surpriseAfter') is not None and r.get('fiscalPeriod'):
+                    AQS[r['requestId']][(r['fiscalYear'], r['fiscalPeriod'])] = (r['surpriseAfter'], r['surpriseDate'])
+        NTMS = {r['requestId']: r['mean'] for r in data(I['ntm_sales']) if r.get('mean')}
+        GQ = {}
+        for p in I['guide_qtr']:
+            for r in data(p):
+                if r.get('guidanceMidpoint') and r.get('currency') == 'USD' and recent(r.get('guidanceDate'), 120):
+                    k = (r['requestId'], r['fiscalYear'], r['fiscalPeriod'])
+                    if k not in GQ or r['guidanceDate'] > GQ[k][1]:
+                        GQ[k] = (r['guidanceMidpoint'], r['guidanceDate'])
+        prev_q = lambda k: (k[0], k[1] - 1) if k[1] > 1 else (k[0] - 1, 4)
+        next_q = lambda k: (k[0], k[1] + 1) if k[1] < 4 else (k[0] + 1, 1)
+        for fs, q in AQS.items():
+            if fs not in NTMS or fs not in by_fs:
+                continue
+            k0 = max(q, key=lambda k: q[k][1])
+            ks = [k0]
+            for _ in range(4):
+                ks.append(prev_q(ks[-1]))
+            if not all(k in q for k in ks):
+                continue
+            ltm = sum(q[k][0] for k in ks[:4])
+            if ltm < 400 or q[ks[4]][0] <= 0:          # skip sub-$400m revenue bases (USD millions)
+                continue
+            yoy = q[k0][0] / q[ks[4]][0] - 1
+            g, basis = yoy, f"FQ{k0[1]} {k0[0]} sales {yoy:+.0%} y/y"
+            gq = GQ.get((fs,) + next_q(k0))
+            if gq and q[ks[3]][0] > 0:
+                g = gq[0] / q[ks[3]][0] - 1
+                basis = f"guide for FQ{next_q(k0)[1]} {next_q(k0)[0]} {g:+.0%} y/y (last quarter {yoy:+.0%})"
+            if abs(g) > 3:
+                continue
+            street = NTMS[fs] / ltm - 1
+            flex = 0.75 * min(g, 1.0) if g > 0 else g
+            gap_l = (1 + flex) / (1 + street) - 1      # long: Street below even a slowing run-rate
+            gap_s = (1 + g) / (1 + street) - 1         # short: Street needs growth above today's full rate
+            sL = 3 if gap_l >= .35 else 2 if gap_l >= .20 else 1 if gap_l >= .10 else 0
+            sS = 3 if gap_s <= -.40 else 2 if gap_s <= -.25 else 1 if gap_s <= -.15 else 0
+            shift = street > 1.0 or g < -.5             # revenue base in transition (new business, divestiture)
+            if shift:
+                sL, sS = min(sL, 1), min(sS, 1)
+            note = ' (revenue base in transition: check)' if shift else ''
+            d = {'growth_now': round(g, 3), 'yoy_last_q': round(yoy, 3), 'street_ntm_growth': round(street, 3),
+                 'gap_long': round(gap_l, 3), 'gap_short': round(gap_s, 3), 'ltm': round(ltm), 'ntm_cons': round(NTMS[fs])}
+            fire(fs, 'numbers_gap', 'long', sL, round(gap_l, 4), {**d, 'why':
+                 f"{basis}; Street NTM sales {street:+.0%} vs LTM; if growth slows to {flex:+.0%}, NTM sales {gap_l:+.0%} vs Street{note}"})
+            fire(fs, 'numbers_gap', 'short', sS, round(gap_s, 4), {**d, 'why':
+                 f"{basis}; Street NTM sales {street:+.0%} vs LTM needs growth above today's; at today's rate NTM sales {gap_s:+.0%} vs Street{note}"})
+            grp = (by_fs[fs].get('group') or '').lower()
+            if (sL or sS) and any(k in grp for k in ('memory', 'storage')):
+                flags[fs].append({'flag': 'cyclical revenue', 'side': 'both',
+                                  'why': 'run-rate growth at a cycle peak or trough overstates the gap'})
+
+    # ---------- flags: small-cap shorts (squeeze risk) and the next print ----------
+    if I.get('shares_out'):
+        for r in data(I['shares_out']):
+            fs, sh = r['requestId'], r.get('value')
+            if not sh or fs not in tech or not fs.endswith('-US'):
+                continue
+            mcap = sh * tech[fs]['last'] / 1e3                  # USD bn (shares in millions, US listings in USD)
+            if 0.05 <= mcap < 2.5:
+                flags[fs].append({'flag': 'small-cap short', 'side': 'short',
+                                  'why': f"${mcap:.1f}bn market cap: squeeze risk (SMR lesson)"})
+    if I.get('calendar'):
+        nxt = {}
+        for r in data(I['calendar']):
+            d0 = (r.get('eventDateTime') or '')[:10]
+            if not d0 or d0 < a.as_of:
+                continue
+            k = r['requestId']
+            conf = r.get('eventType') != 'ProjectedEarningsRelease'
+            if k not in nxt or d0 < nxt[k][0]:
+                nxt[k] = (d0, conf)
+        for fs, (d0, conf) in nxt.items():
+            days = (dt.date.fromisoformat(d0) - as_of).days
+            if fs in by_fs and days <= 30:
+                flags[fs].append({'flag': f'reports in {days}d', 'side': 'both',
+                                  'why': f"{'confirmed' if conf else 'projected'} {d0}"})
+
     # ---------- insiders ----------
     def rows(path):
         seen = {}

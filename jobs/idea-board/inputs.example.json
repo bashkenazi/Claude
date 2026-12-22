@@ -3,15 +3,48 @@
  "universe": "universe.json",
  "themes": "jobs/idea-board/themes.json",
  "exclude_long": "dashboards/earnings-monitor/store/ideas/exclude_long.json",
- "weekly_px": ["<GlobalPrices weekly, 1y, 25 ids per call>.txt"],
- "cons_eps": {"now": "<EstimatesConsensus EPS ANN rel FY1-2, latest>.txt", "w4": "<... 4 weeks earlier>.txt", "w12": "<... 12 weeks earlier>.txt"},
- "cons_sales": {"now": "<EstimatesConsensus SALES ANN rel FY1-2, latest>.txt", "w4": "<...>.txt", "w12": "<...>.txt"},
- "surprise_sales": ["<EstimatesConsensus surprise SALES QTR, last quarter, 86 ids per call>.txt"],
- "guide_qtr": ["<EstimatesConsensus guidance SALES QTR>.txt"],
- "guide_ann": ["<EstimatesConsensus guidance SALES ANN>.txt"],
- "ntm_eps_hist": ["<EstimatesConsensus EPS NTMA, 5y, AQ>.txt"],
- "px_q": ["<GlobalPrices 5y, AQ, price only>.txt"],
+ "weekly_px": [
+  "<GlobalPrices weekly, 1y, 25 ids per call>.txt"
+ ],
+ "cons_eps": {
+  "now": "<EstimatesConsensus EPS ANN rel FY1-2, latest>.txt",
+  "w4": "<... 4 weeks earlier>.txt",
+  "w12": "<... 12 weeks earlier>.txt"
+ },
+ "cons_sales": {
+  "now": "<EstimatesConsensus SALES ANN rel FY1-2, latest>.txt",
+  "w4": "<...>.txt",
+  "w12": "<...>.txt"
+ },
+ "surprise_sales": [
+  "<EstimatesConsensus surprise SALES QTR, last quarter, 86 ids per call>.txt"
+ ],
+ "guide_qtr": [
+  "<EstimatesConsensus guidance SALES QTR>.txt"
+ ],
+ "guide_ann": [
+  "<EstimatesConsensus guidance SALES ANN>.txt"
+ ],
+ "ntm_eps_hist": [
+  "<EstimatesConsensus EPS NTMA, 5y, AQ>.txt"
+ ],
+ "px_q": [
+  "<GlobalPrices 5y, AQ, price only>.txt"
+ ],
  "ins_buys": "ins_buys.csv",
  "ins_sells_nonplan": "ins_csuite_sells_nonplan.csv",
- "extra_rids": {"2308-TW": [145], "NICE-US": [890]}
+ "extra_rids": {
+  "2308-TW": [
+   145
+  ],
+  "NICE-US": [
+   890
+  ]
+ },
+ "actual_sales_q": [
+  "<EstimatesConsensus surprise SALES QTR, last 5 quarters (surpriseAfter = actual)>.txt"
+ ],
+ "ntm_sales": "<EstimatesConsensus consensus_rolling SALES NTMA, relativeFiscalStart/End 1>.txt",
+ "shares_out": "<Fundamentals FF_COM_SHS_OUT QTR, 250 ids per call>.txt",
+ "calendar": "<CalendarEvents earnings, next 60 days>.txt"
 }

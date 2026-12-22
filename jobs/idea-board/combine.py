@@ -17,7 +17,7 @@ Two steps:
 Rules (README): each trigger is an OR. Score = strongest agreeing trigger + 0.5 per other agreeing trigger.
 Tier A >= 3 with 2+ non-theme triggers agreeing, B >= 2, C >= 1. Triggers on the other side are listed as 'against'
 with no penalty; a name with triggers on both sides shows on its stronger side only (both when tied).
-numbers_gap is netted across sides (META callouts often hit a book name both ways).
+meta_numbers is netted across sides (META callouts often hit a book name both ways).
 A theme on its own puts a name on the board at tier C at most: the data has to say something is changing.
 Names in exclude_long are dropped as longs only. book.json lists META thesis tickers ('000660-KS', 'TSM').
 """
@@ -29,7 +29,7 @@ from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LABEL = {'evidence_change': 'Evidence', 'earnings_change': 'Earnings', 'revisions': 'Revisions',
-         'numbers_gap': 'Numbers gap', 'business_model': 'Business change', 'technical': 'Technical',
+         'numbers_gap': 'Numbers gap', 'meta_numbers': 'META numbers', 'business_model': 'Business change', 'technical': 'Technical',
          'insider_buy': 'Insider buying', 'insider_sell': 'Insider selling', 'cheap': 'Cheap',
          'expensive': 'Expensive', 'theme': 'Theme'}
 
@@ -80,12 +80,13 @@ def board(a):
         d = r['detail'] if isinstance(r['detail'], dict) else json.loads(r['detail'])
         if r['fs'] not in uni:
             continue
-        rows.append({'fs': r['fs'], 'trigger': r['trigger'], 'direction': r['direction'], 'strength': int(r['strength']),
+        trig = 'meta_numbers' if r['trigger'] == 'numbers_gap' else r['trigger']   # name before 2026-12-22 v2
+        rows.append({'fs': r['fs'], 'trigger': trig, 'direction': r['direction'], 'strength': int(r['strength']),
                      'value': None if r['value'] is None else float(r['value']), 'detail': d,
                      'source': 'evidence_triggers.sql'})
 
-    # numbers_gap: META callouts often hit a book name from both sides; keep only the net side
-    ng = {(r['fs'], r['direction']): r for r in rows if r['trigger'] == 'numbers_gap'}
+    # meta_numbers: META callouts often hit a book name from both sides; keep only the net side
+    ng = {(r['fs'], r['direction']): r for r in rows if r['trigger'] == 'meta_numbers'}
     for (fs, side), r in list(ng.items()):
         other = ng.get((fs, 'short' if side == 'long' else 'long'))
         net = int(r['value'] or 0) - int((other or {}).get('value') or 0)
