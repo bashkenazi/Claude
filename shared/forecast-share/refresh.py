@@ -43,9 +43,17 @@ EDITS = [
     {
       if (hs && SECS.some(([k]) => k === hs)) S.sec = hs;"""),
     ("  setTimeout(route, 900); setTimeout(route, 2500); /* deep links like #forecast/lps: re-assert after the main router's first paint */\n", ""),
+    ("    try { const db = window.claude && window.claude.use ? await window.claude.use('db') : null; if (db) { const sn = await db.collection('forecast_notes').doc('howto').get(); if (sn && sn.exists) S.notes = String((sn.data() || {}).text || ''); } } catch (e) {}\n", ""),
+    ("localStorage.getItem('td-fc-notes') ||", "localStorage.getItem('td-fcs-notes') ||"),
+    ("    try { localStorage.setItem('td-fc-notes', S.notes || ''); } catch (e) {}\n    let ok = false; try { const db = window.claude && window.claude.use ? await window.claude.use('db') : null; if (db) { await db.collection('forecast_notes').doc('howto').set({ text: S.notes || '', at: new Date().toISOString() }); ok = true; } } catch (e) {}\n",
+     "    try { localStorage.setItem('td-fcs-notes', S.notes || ''); } catch (e) {}\n    const ok = false;\n"),
+    ("'Saved in this browser'", "'Saved in your browser only'"),
+    (" The datapoint panel at the very bottom has the filters and rating buttons.", " The datapoint panel at the very bottom has the filters."),
+    ("localStorage.getItem('td-fc-how')", "localStorage.getItem('td-fcs-how')"),
+    ("localStorage.setItem('td-fc-how',", "localStorage.setItem('td-fcs-how',"),
 ]
 # Things the shared copy must never contain after the edits (database access, Bobby's ratings).
-FORBIDDEN = ["collection('forecast')", "collection('fc_fund_adj')", "'★ Most important'"]
+FORBIDDEN = ["collection('forecast')", "collection('fc_fund_adj')", "collection('forecast_notes')", "'★ Most important'", "has the filters and rating buttons"]
 
 
 def db_doc(path):

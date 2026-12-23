@@ -1,7 +1,7 @@
 /* SHARED COPY for colleagues: standalone, read-only snapshot of the Tech Daily Forecast tab, made by refresh.py. No database: forecast data from fc/forecast.json; view choices and funding adjustments stay in each viewer's browser (localStorage td-fcs, td-fcs-adj). Ratings filter removed. Plain #section hashes.
    forecast-tab v1.1 (Bobby, 2026-12-21; 2026-12-22 adds the Funding gap section and the site-by-site schedule under By state): "Forecast" top tab = Claude's own forecast of the AI build, separate from Rebecca's model.
    Capex by operator, accelerator dollars by vendor, units and GW of chip demand, land/power/shell by operator and US state,
-   chips vs homes, GPU rental prices by family and install-base blend, DRAM/HBM/NAND demand vs supply. 4Q26, 2027, 2028, 2029.
+   chips vs homes, GPU rental prices by family and install-base blend, DRAM/HBM/NAND demand vs supply. Calendar 2025-2029 plus 4Q26 (annual-v1, 2026-12-23).
    Data: page db forecast/latest (written by the ai-forecast skill), fallback fc/forecast.json. Datapoints behind each driver
    render as .li rows with SB ids so rg.js (ratings, Read) and src.js (Source) attach. Refreshed weekly by the "AI forecast (weekly)" task. */
 (function () {
@@ -10,8 +10,12 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\b(20\d\d-\d\d-\d\d)\b/g, '<b>$1</b>');
   const S = { alt: {}, doc: null, err: '', sec: 'sum', rng: false, cmp: true, open: new Set(), op: 'All', loaded: false };
-  try { const s = JSON.parse(localStorage.getItem('td-fcs') || '{}'); if (s.sec) S.sec = s.sec; if (s.rng != null) S.rng = s.rng; if (s.cmp != null) S.cmp = s.cmp; } catch (e) {}
-  const save = () => { try { localStorage.setItem('td-fcs', JSON.stringify({ sec: S.sec, rng: S.rng, cmp: S.cmp })); } catch (e) {} };
+  try { const s = JSON.parse(localStorage.getItem('td-fcs') || '{}'); if (s.sec) S.sec = s.sec; if (s.rng != null) S.rng = s.rng; if (s.cmp != null) S.cmp = s.cmp; if (s.q4 != null) S.q4 = s.q4; } catch (e) {}
+  if (S.q4 == null) S.q4 = true;  /* q4-toggle v1 (Bobby, 2026-12-23): show or hide the 4Q26 column on every forecast table */
+  const qix = () => { const P0 = (S.doc && S.doc.periods) || []; return P0.map((p, i) => i).filter(i => S.q4 || P0[i] !== '4Q26'); };
+  const qpick = a => Array.isArray(a) ? qix().map(i => a[i]) : a;
+  const qrow = r => Object.assign({}, r, { v: qpick(r.v), lo: qpick(r.lo), hi: qpick(r.hi), street: qpick(r.street), reb: qpick(r.reb) });
+  const save = () => { try { localStorage.setItem('td-fcs', JSON.stringify({ sec: S.sec, rng: S.rng, cmp: S.cmp, q4: S.q4 })); } catch (e) {} };
   const dots = r => r >= 2 ? '🟢🟢 ' : r === 1 ? '🟢 ' : r === -1 ? '🔴 ' : r <= -2 ? '🔴🔴 ' : '';
   /* decimals by unit (Bobby, 2026-12-23): $ billions and EB 0, GW and m units 1, bn GB 1, $/GPU-hr 2, % 0 */
   const decOf = u => { u = String(u || '').toLowerCase(); if (!u) return null; if (/\/gpu|\/hr/.test(u)) return 2; if (u.trim() === '%') return 0; if (/\$\s?bn|\$bn|\$ billion/.test(u)) return 0; if (/^eb\b|\beb$/.test(u.trim())) return 0; if (/\bgw\b/.test(u)) return 1; if (/bn gb/.test(u)) return 1; if (/^m\b|m units|\bunits\b/.test(u)) return 1; if (/\bmw\b/.test(u)) return 0; return null; };
@@ -44,7 +48,7 @@
     const s = document.createElement('style'); s.id = 'fc-css';
     s.textContent = '.fc-nav{display:flex;flex-wrap:wrap;gap:6px;position:sticky;top:0;z-index:3;background:var(--bg,#fff);padding:6px 0}.fc-nav a{padding:4px 10px;border:1px solid var(--rule,#e5e7eb);border-radius:999px;text-decoration:none;font-size:13px}.fc-nav a[aria-current]{background:var(--ink,#111);color:var(--bg,#fff)}' +
       '.fc-t{border-collapse:collapse;width:100%;font-size:13px}.fc-t th,.fc-t td{padding:5px 8px;border-bottom:1px solid var(--rule,#e5e7eb);text-align:right;white-space:nowrap;vertical-align:top}.fc-t th:first-child,.fc-t td:first-child{text-align:left;white-space:normal;position:sticky;left:0;background:var(--bg,#fff)}.fc-t thead th{position:sticky;top:0;background:var(--bg,#fff);z-index:2}' +
-      '.fc-t tr.tot td{font-weight:700;border-top:2px solid var(--rule,#e5e7eb)}.fc-t tr.sub td:first-child{padding-left:20px}.fc-t tr.chk td,.fc-t tr.memo td{color:var(--muted,#6b7280);font-size:12px}.fc-t tr.cmp td{color:var(--muted,#6b7280);font-size:11.5px;border-bottom:0;padding-top:0}.fc-t tr.cmp td:first-child{padding-left:30px}.fc-fund tr.fc-cohd td{padding-top:12px;border-bottom:1px solid var(--rule,#e5e7eb)}.fc-fund tr.fc-ind td:first-child{padding-left:22px}.fc-fund tr.fc-ind.cmp td:first-child{padding-left:30px}.fc-fund .fc-b{font-weight:700}.fc-t td.fc-wrap{white-space:normal;text-align:left}.fc-adj{width:64px;text-align:right;font:inherit;padding:1px 4px;border:1px solid var(--rule-2,#c5cad4);border-radius:4px;background:var(--surface,#fff);color:inherit}.fc-adjrow td{background:color-mix(in srgb,var(--accent,#2563eb) 5%,transparent)}.fc-t tr.fc-why td{padding-left:30px!important}.fc-t th{font-weight:700}' +
+      '.fc-t tr.tot td{font-weight:700;border-top:2px solid var(--rule,#e5e7eb)}.fc-t tr.sub td:first-child{padding-left:20px}.fc-t tr.chk td,.fc-t tr.memo td{color:var(--muted,#6b7280);font-size:12px}.fc-t tr.cmp td{color:var(--muted,#6b7280);font-size:11.5px;border-bottom:0;padding-top:0}.fc-t tr.cmp td:first-child{padding-left:30px}.fc-fund tr.fc-cohd td{padding-top:12px;border-bottom:1px solid var(--rule,#e5e7eb)}.fc-fund tr.fc-ind td:first-child{padding-left:22px}.fc-fund tr.fc-ind.cmp td:first-child{padding-left:30px}.fc-fund .fc-b{font-weight:700}.fc-how-use>summary{cursor:pointer;list-style:revert}.fc-howcols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;margin-top:8px}@media (max-width:800px){.fc-howcols{grid-template-columns:1fr}}p.fc-ln{margin:3px 0}#fc-notes{width:100%;box-sizing:border-box;margin-top:4px;font:inherit;padding:8px;border:1px solid var(--rule-2,#c5cad4);border-radius:6px;background:var(--surface,#fff);color:inherit;resize:vertical}.fc-t .fc-q{background:color-mix(in srgb,var(--ink,#111) 4%,transparent);font-style:italic}.fc-t td.fc-wrap{white-space:normal;text-align:left}.fc-adj{width:64px;text-align:right;font:inherit;padding:1px 4px;border:1px solid var(--rule-2,#c5cad4);border-radius:4px;background:var(--surface,#fff);color:inherit}.fc-adjrow td{background:color-mix(in srgb,var(--accent,#2563eb) 5%,transparent)}.fc-t tr.fc-why td{padding-left:30px!important}.fc-t th{font-weight:700}' +
       '.fc-t tr.row{cursor:pointer}.fc-t tr.row:hover td{background:color-mix(in srgb,var(--muted,#6b7280) 6%,transparent)}.fc-rg{display:block;font-size:10.5px;color:var(--muted,#6b7280)}.fc-why td{background:color-mix(in srgb,var(--muted,#6b7280) 5%,transparent);text-align:left!important;white-space:normal!important}' +
       '.fc-why .li{padding:4px 0}.fc-scroll{overflow-x:auto}.fc-bul li{margin:6px 0;line-height:1.45}.fc-tg{margin-left:10px;font-size:13px;white-space:nowrap}.fc-how{border-top:2px solid var(--rule,#e5e7eb);padding:12px 0 4px;margin:16px 0 4px}.fc-how-h{display:flex;gap:10px;align-items:center}.fc-how-h h3{margin:0;font-size:15px}.fc-how-sum{margin:6px 0;font-size:14px;line-height:1.5}.fc-walk{font-size:13.5px;line-height:1.5}.fc-w{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:8px 6px;border-bottom:1px solid var(--rule,#e5e7eb)}.fc-w-v{text-align:right;font-weight:700;white-space:nowrap}.fc-w-n{font-size:14px}.fc-w-ln{color:var(--ink-2,inherit);padding-left:10px;position:relative}.fc-w-ln:before{content:"\\00B7";position:absolute;left:0;color:var(--muted,#6b7280)}.fc-w-dp{font-size:11px;color:var(--muted,#6b7280);margin-top:3px}.fc-w.start,.fc-w.ref{background:color-mix(in srgb,var(--muted,#6b7280) 6%,transparent)}.fc-w.ref{color:var(--muted,#6b7280)}.fc-w.tot{background:color-mix(in srgb,var(--muted,#6b7280) 9%,transparent);border-top:2px solid var(--rule-2,#c5cad4)}.fc-w.tot .fc-w-n{font-weight:700}.fc-w-hd{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted,#6b7280);padding-top:2px;padding-bottom:4px}.fc-w-hd .fc-w-v{font-weight:600}.fc-alt{font-size:11.5px;padding:1px 8px;border:1px solid var(--rule,#e5e7eb);border-radius:999px;background:none;cursor:pointer}.fc-step{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px solid var(--rule,#e5e7eb);font-size:13px}.fc-step>span:last-child{white-space:nowrap;min-width:70px;text-align:right}.fc-step.tot{font-weight:700;border-top:2px solid var(--rule,#e5e7eb)}.fc-step.ref{color:var(--muted,#6b7280)}.fc-conf{font-size:10.5px;padding:1px 6px;border-radius:999px;border:1px solid var(--rule,#e5e7eb)}';
     document.head.appendChild(s);
@@ -57,14 +61,14 @@
       return `<div class="li"><div class="body">${x.t ? '<b>' + esc(x.t) + '</b> ' : ''}${hlNum(esc(x.x))} <span class="sub"><b>${esc(x.d)}</b> · ${esc(x.s || '')}</span> <span class="sub mono">SB #${esc(i)}</span></div></div>`; }).join('') + '</div>';
   }
   function table(sec) {
-    const P = S.doc.periods; const hasSt = sec.rows.some(r => r.street && r.street.some(x => x != null));
-    let h = `<div class="fc-scroll"><table class="fc-t"><thead><tr><th>${esc(sec.t)} <span class="sub">(${esc(sec.u)})</span></th>${P.map(p => `<th>${p}</th>`).join('')}${hasSt && S.cmp ? '<th>vs Street 2027</th><th>vs Street 2028</th>' : ''}</tr></thead><tbody>`;
-    sec.rows.forEach(r => {
-      if (!r.v) return;
+    const P = qpick(S.doc.periods); const hasSt = sec.rows.some(r => r.street && r.street.some(x => x != null));
+    let h = `<div class="fc-scroll"><table class="fc-t"><thead><tr><th>${esc(sec.t)} <span class="sub">(${esc(sec.u)})</span></th>${P.map(p => `<th class="${p === '4Q26' ? 'fc-q' : ''}">${p === '4Q26' ? '4Q26 <span class="sub">(qtr)</span>' : p === '2025' ? '2025<span class="sub">A</span>' : p}</th>`).join('')}${hasSt && S.cmp ? '<th>vs Street 2027</th><th>vs Street 2028</th>' : ''}</tr></thead><tbody>`;
+    sec.rows.forEach(r0 => {
+      if (!r0.v) return; const r = qrow(r0);
       const k = r.k || 'row', id = r.id, can = !!(r.why || (r.src && r.src.length) || r.note);
       h += `<tr class="${k === 'row' ? 'row' : k}${can ? ' row' : ''}" data-fcr="${esc(id)}"><td>${can ? (S.open.has(id) ? '▾ ' : '▸ ') : ''}${esc(r.l)} <span class="sub">${esc(r.u || '')}</span>${r.conf ? ` <span class="fc-conf">${esc(r.conf)}</span>` : ''}${r.now != null ? ` <span class="sub">now $${fmt(r.now, { d: 2 })}</span>` : ''}</td>` +
-        P.map((p, i) => `<td class="mono">${fmt(r.v[i], r)}${S.rng && r.lo && r.hi && r.lo[i] != null ? `<span class="fc-rg">${fmt(r.lo[i], r)}–${fmt(r.hi[i], r)}</span>` : ''}</td>`).join('') +
-        (hasSt && S.cmp ? (r.street ? vsCell(r.v[1], r.street[1]) + vsCell(r.v[2], r.street[2]) : '<td></td><td></td>') : '') + '</tr>';
+        P.map((p, i) => `<td class="mono${p === '4Q26' ? ' fc-q' : ''}">${fmt(r.v[i], r)}${S.rng && r.lo && r.hi && r.lo[i] != null ? `<span class="fc-rg">${fmt(r.lo[i], r)}–${fmt(r.hi[i], r)}</span>` : ''}</td>`).join('') +
+        (hasSt && S.cmp ? (r.street ? vsCell(r.v[P.indexOf('2027')], r.street[P.indexOf('2027')]) + vsCell(r.v[P.indexOf('2028')], r.street[P.indexOf('2028')]) : '<td></td><td></td>') : '') + '</tr>';
       if (S.cmp && r.street && r.street.some(x => x != null)) h += `<tr class="cmp"><td>${esc(r.street_l || 'Street (FactSet / Visible Alpha consensus)')}</td>${P.map((p, i) => `<td class="mono">${fmt(r.street[i], r)}</td>`).join('')}${hasSt ? '<td></td><td></td>' : ''}</tr>`;
       if (S.cmp && r.reb && r.reb.some(x => x != null)) h += `<tr class="cmp"><td>${esc(r.reb_l || "Rebecca's model")}</td>${P.map((p, i) => `<td class="mono">${fmt(r.reb[i], r)}</td>`).join('')}${hasSt ? '<td></td><td></td>' : ''}</tr>`;
       if (can && S.open.has(id)) h += `<tr class="fc-why"><td colspan="${P.length + 1 + (hasSt && S.cmp ? 2 : 0)}">${r.why ? `<p style="margin:2px 0 6px"><b>Why:</b> ${hlNum(esc(r.why))}</p>` : ''}${r.note ? `<p class="sub" style="margin:2px 0 6px">${hlDate(esc(r.note))}</p>` : ''}${r.us_share != null ? `<p class="sub" style="margin:2px 0 6px">US share of this operator's adds: ${(r.us_share * 100).toFixed(0)}%</p>` : ''}${r.src ? dpList(r.src) : ''}</td></tr>`;
@@ -109,14 +113,14 @@
   function secPanel(id) {
     const sec = (S.doc.sections || []).find(s => s.id === id); if (!sec) return '';
     let extra = '';
-    if (sec.calls) extra = `<p>${Object.entries(sec.calls).map(([k, c]) => `<b>${esc(k.toUpperCase())} price call:</b> ${S.doc.periods.map(p => `${p} <span class="${c[p] === 'up' ? 'c-pos' : c[p] === 'down' ? 'c-neg' : ''}">${esc(c[p])}</span>`).join(' · ')}`).join('<br>')}</p>`;
-    return `<section class="panel"><h2>${esc(sec.t)}</h2>${extra}${table(sec)}<p class="sub">Click a row for the reason and the datapoints behind it. ${S.rng ? 'Small figures under each value are the bear–bull range.' : ''}</p>${howBox(sec.how, sec.id, sec.u)}</section>`;
+    if (sec.calls) extra = `<p>${Object.entries(sec.calls).map(([k, c]) => `<b>${esc(k.toUpperCase())} price call:</b> ${S.doc.periods.filter(p => c[p] != null && (S.q4 || p !== '4Q26')).map(p => `${p} <span class="${c[p] === 'up' ? 'c-pos' : c[p] === 'down' ? 'c-neg' : ''}">${esc(c[p])}</span>`).join(' · ')}`).join('<br>')}</p>`;
+    return `<section class="panel"><h2>${esc(sec.t)}</h2>${extra}${table(sec)}${sdBox(sec.id)}<p class="sub">Click a row for the reason and the datapoints behind it. ${S.rng ? 'Small figures under each value are the bear–bull range.' : ''}${S.doc.period_note ? ' ' + esc(S.doc.period_note) : ''}</p>${howBox(sec.how, sec.id, sec.u)}</section>`;
   }
   function states() {
-    const st = S.doc.states || {}, P = S.doc.periods, top = st.top || [];
+    const st = S.doc.states || {}, IX = qix(), P = IX.map(i => S.doc.periods[i]), top = st.top || [];
     const ops = ['All', ...new Set(top.flatMap(r => Object.values(r.ops || {}).flatMap(o => Object.keys(o))))];
-    const val = (r, i) => S.op === 'All' ? r.v[i] : ((r.ops || {})[P[i]] || {})[S.op] || 0;
-    const rows = top.map(r => ({ r, tot: P.reduce((a, p, i) => a + (val(r, i) || 0), 0) })).filter(x => x.tot > 0.001).sort((a, b) => b.tot - a.tot);
+    const val = (r, i) => S.op === 'All' ? r.v[IX[i]] : ((r.ops || {})[P[i]] || {})[S.op] || 0;
+    const rows = top.map(r => ({ r, tot: P.reduce((a, p, i) => a + (['2027', '2028', '2029'].includes(p) ? (val(r, i) || 0) : 0), 0) })).filter(x => x.tot > 0.001).sort((a, b) => b.tot - a.tot);
     return `<section class="panel"><h2>Land, power and shell by US state</h2><p class="sub">${esc(st.note || '')}</p><p>Operator <select id="fc-op">${ops.map(o => `<option${o === S.op ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select></p>` +
       `<div class="fc-scroll"><table class="fc-t"><thead><tr><th>State <span class="sub">(GW critical IT added)</span></th>${P.map(p => `<th>${p}</th>`).join('')}<th>2027–29</th></tr></thead><tbody>` +
       rows.map(({ r, tot }) => `<tr><td><b>${esc(r.s)}</b>${S.op === 'All' ? `<span class="fc-rg">${esc(Object.entries((r.ops || {})['2027'] || {}).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([o, g]) => `${o} ${g}`).join(' · '))}</span>` : ''}</td>${P.map((p, i) => `<td class="mono">${fmt(val(r, i), { d: 1 })}</td>`).join('')}<td class="mono">${fmt(P.slice(1).reduce((a, p, i) => a + (val(r, i + 1) || 0), 0), { d: 1 })}</td></tr>`).join('') +
@@ -287,6 +291,119 @@
   document.addEventListener('change', e => { const el = e.target; if (!el || !el.classList || !el.classList.contains('fc-adj')) return; const t = el.dataset.t, y = el.dataset.y, v = el.value.trim();
     S.adj = S.adj || {}; S.adj[t] = S.adj[t] || {}; if (v === '' || isNaN(+v)) delete S.adj[t][y]; else S.adj[t][y] = +v; adjSave(); drawFund(); });
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-fcfy]'); if (b) { e.preventDefault(); S.fy = b.dataset.fcfy; drawFund(); } });
+  /* sd-compare v1 (Bobby, 2026-12-23): on the DRAM & HBM and NAND sub-tabs, set what our forecast chain implies against Bobby's own
+     supply-demand models (sd/data/dram.json, nand.json, read live, never changed here) and call out the gaps and the assumption behind
+     each, so inconsistent assumptions across his work are visible. The models only change if Bobby decides to change them. */
+  S.sd = {};
+  const SDMAP = {
+    dram: { file: 'sd/data/dram.json', unit: 'bn GB', lines: [
+      { l: 'HBM demand', ours: ['hb_d'], model: ['hbm'] },
+      { l: 'AI-server DDR', ours: ['dr_ai'], model: ['ai'] },
+      { l: 'General-purpose server', ours: ['dr_gp'], model: ['gp'] },
+      { l: 'Mobile', ours: ['dr_mo'], model: ['mobile'] },
+      { l: 'PC', ours: ['dr_pc'], model: ['pc'] },
+      { l: 'Other', ours: ['dr_ot'], model: ['other'] },
+      { l: 'Total DRAM demand incl. HBM', ours: ['dr_d'], model: ['*demand'], k: 'tot' },
+      { l: 'Production incl. HBM', ours: ['dr_s'], model: ['*supply'], k: 'sub' },
+      { l: 'HBM supply', ours: ['hb_s'], model: ['s:hbm_s'], k: 'sub' },
+      { l: 'Demand ÷ production', ratio: true, k: 'chk' }] },
+    nand: { file: 'sd/data/nand.json', unit: 'EB', lines: [
+      { l: 'Server and storage SSD (ours: AI + other server)', ours: ['nd_ai', 'nd_sv'], model: ['server'] },
+      { l: 'PC SSD', ours: ['nd_pc'], model: ['pc'] },
+      { l: 'Smartphone', ours: ['nd_ph'], model: ['phone'] },
+      { l: 'Other (embedded, tablet, cards, industrial)', ours: ['nd_ot'], model: ['otheremb', 'tablet', 'removable', 'indssd'] },
+      { l: 'Total NAND demand', ours: ['nd_d'], model: ['*demand'], k: 'tot' },
+      { l: 'Production', ours: ['nd_s'], model: ['*supply'], k: 'sub' },
+      { l: 'Demand ÷ production', ratio: true, k: 'chk' }] } };
+  const SDY = ['2026', '2027', '2028'];
+  async function sdLoad(id) {
+    if (S.sd[id]) return; S.sd[id] = 'loading';
+    try { const r = await fetch(SDMAP[id].file); if (!r.ok) throw new Error(r.status); S.sd[id] = await r.json(); } catch (e) { S.sd[id] = { err: String(e && e.message || e) }; }
+    const el = document.getElementById('fc-sd-' + id); if (el) el.innerHTML = sdInner(id);
+  }
+  function sdBox(id) { if (!SDMAP[id]) return ''; if (!S.sd[id]) sdLoad(id); return `<div id="fc-sd-${id}" class="fc-sd">${sdInner(id)}</div>`; }
+  function sdInner(id) {
+    const M = S.sd[id], cfg = SDMAP[id];
+    if (!M || M === 'loading') return '<p class="sub">Loading your supply-demand model…</p>';
+    if (M.err) return `<p class="sub">Could not load your ${id.toUpperCase()} supply-demand model (${esc(M.err)}).</p>`;
+    const P = S.doc.periods, sec = (S.doc.sections || []).find(s => s.id === id) || { rows: [] };
+    const row = rid => sec.rows.find(r => r.id === rid);
+    const oursAt = (ids, y) => { let t = 0; for (const rid of ids) { const r = row(rid), i = P.indexOf(y); const v = r && r.v ? r.v[i] : null; if (v == null) return null; t += v; } return t; };
+    const mp = M.periods || [], mi = y => mp.indexOf(y + 'E') >= 0 ? mp.indexOf(y + 'E') : mp.indexOf(y);
+    const segs = (k) => (M[k] && M[k].segments) || [];
+    const modelAt = (ids, y) => { const i = mi(y); if (i < 0) return null; let t = 0;
+      for (const sid of ids) {
+        const list = sid === '*demand' ? segs('demand') : sid === '*supply' ? segs('supply') : sid.startsWith('s:') ? segs('supply').filter(s => s.id === sid.slice(2)) : segs('demand').filter(s => s.id === sid);
+        if (!list.length) return null; for (const s of list) { const v = s.values[i]; if (v == null) return null; t += v; } }
+      return t; };
+    const val = (ln, y) => {
+      if (ln.ratio) { const tl = cfg.lines.find(x => x.k === 'tot'), sl = cfg.lines.find(x => x.k === 'sub');
+        const od = oursAt(tl.ours, y), os = oursAt(sl.ours, y), md = modelAt(tl.model, y), ms = modelAt(sl.model, y);
+        return { o: od != null && os ? od / os : null, m: md != null && ms ? md / ms : null }; }
+      return { o: oursAt(ln.ours, y), m: modelAt(ln.model, y) }; };
+    const f1 = v => v == null ? '–' : (Math.abs(v) >= 100 ? v.toLocaleString('en-US', { maximumFractionDigits: 0 }) : v.toFixed(1));
+    const pc = v => v == null ? '–' : (v * 100).toFixed(0) + '%';
+    const gapCell = (o, m, ratio) => { if (o == null || m == null) return '<td class="mono">–</td>';
+      if (ratio) { const d = (o - m) * 100; return `<td class="mono ${Math.abs(d) >= 5 ? (d < 0 ? 'c-neg' : 'c-pos') : ''}"><b>${d > 0 ? '+' : ''}${d.toFixed(0)} pts</b></td>`; }
+      const d = o - m, p = m ? d / m : null; const big = p != null && Math.abs(p) >= 0.15;
+      if (Math.abs(d) < 0.05) return '<td class="mono">0</td>';
+      return `<td class="mono ${big ? (d < 0 ? 'c-neg' : 'c-pos') : ''}">${big ? '<b>' : ''}${d > 0 ? '+' : ''}${f1(d)}${p != null ? ` <span class="sub">(${p > 0 ? '+' : ''}${(p * 100).toFixed(0)}%)</span>` : ''}${big ? '</b>' : ''}</td>`; };
+    // biggest gaps (2027, end markets only)
+    const gaps = cfg.lines.filter(x => !x.k && !x.ratio).map(ln => { const v = val(ln, '2027'); return { ln, o: v.o, m: v.m, d: v.o != null && v.m != null ? v.o - v.m : null }; }).filter(x => x.d != null).sort((a, b) => Math.abs(b.d) - Math.abs(a.d));
+    const tl = cfg.lines.find(x => x.k === 'tot'), rl = cfg.lines.find(x => x.ratio);
+    const t27 = val(tl, '2027'), r27 = val(rl, '2027'), r28 = val(rl, '2028');
+    // implied per-accelerator content (DRAM): our accelerator units x GB per chip vs what the model's bits need on our units
+    let lev = '';
+    if (id === 'dram') {
+      const us = (S.doc.sections || []).find(s => s.id === 'units'); const ui = y => (us ? us.rows.filter(r => /^un_/.test(r.id)).reduce((a, r) => a + (r.v[P.indexOf(y)] || 0), 0) : 0);
+      lev = SDY.map(y => { const u = ui(y), h = val(cfg.lines[0], y), a = val(cfg.lines[1], y); if (!u || h.o == null || h.m == null) return '';
+        return `<p class="fc-ln">• <b>${y}:</b> on our <b>${u.toFixed(1)}m</b> accelerators, the model's HBM needs <b>${f1(h.m * 1000 / u / 1.35)} GB</b> per chip vs our <b>${f1(h.o * 1000 / u / 1.35)} GB</b> (after the 1.35x yield/inventory factor); its AI-server DDR needs <b>${f1(a.m * 1000 / u)} GB</b> per accelerator vs our <b>${f1(a.o * 1000 / u)} GB</b>.</p>`; }).join('');
+      const gpr = SDY.slice(1).map(y => { const p = String(+y - 1), o1 = val(cfg.lines[2], y).o, o0 = val(cfg.lines[2], p).o, m1 = val(cfg.lines[2], y).m, m0 = val(cfg.lines[2], p).m;
+        return o1 && o0 && m1 && m0 ? `${y} <b>${pc(o1 / o0 - 1)}</b> ours vs <b>${pc(m1 / m0 - 1)}</b> model` : ''; }).filter(Boolean).join(' · ');
+      if (gpr) lev += `<p class="fc-ln">• <b>General-purpose server DRAM growth:</b> ${gpr}.</p>`;
+    } else {
+      const sv = cfg.lines[0]; const gr = SDY.slice(1).map(y => { const p = String(+y - 1), a = val(sv, y), b = val(sv, p); return a.o && b.o && a.m && b.m ? `${y} <b>${pc(a.o / b.o - 1)}</b> ours vs <b>${pc(a.m / b.m - 1)}</b> model` : ''; }).filter(Boolean).join(' · ');
+      const ai = row('nd_ai'); const ai27 = ai ? ai.v[P.indexOf('2027')] : null, sv27 = val(sv, '2027');
+      lev = `<p class="fc-ln">• <b>Server and storage SSD growth:</b> ${gr}.</p>` + (ai27 != null && sv27.m ? `<p class="fc-ln">• Our AI data-center SSD alone is <b>${f1(ai27)} EB</b> in 2027, <b>${pc(ai27 / sv27.m)}</b> of the model's whole server and storage SSD line.</p>` : '');
+    }
+    const lead = gaps.length ? `<p style="margin:4px 0 8px"><b>Biggest 2027 gaps:</b> ${gaps.slice(0, 3).map(g => `<b>${esc(g.ln.l)}</b> ours <b>${f1(g.o)}</b> vs model <b>${f1(g.m)}</b> (${g.d > 0 ? '+' : ''}${f1(g.d)} ${cfg.unit})`).join(' · ')}. Total demand ours <b>${f1(t27.o)}</b> vs model <b>${f1(t27.m)}</b>; demand ÷ production <b>${pc(r27.o)}</b> vs <b>${pc(r27.m)}</b> in 2027 and <b>${pc(r28.o)}</b> vs <b>${pc(r28.m)}</b> in 2028.</p>` : '';
+    const head = `<thead><tr><th>${cfg.unit}/yr</th>${SDY.map(y => `<th class="mono">${y} ours</th><th class="mono">${y} model</th><th class="mono">Gap</th>`).join('')}</tr></thead>`;
+    const body = cfg.lines.map(ln => `<tr class="${ln.k || ''}"><td>${esc(ln.l)}</td>${SDY.map(y => { const v = val(ln, y); return ln.ratio ? `<td class="mono">${pc(v.o)}</td><td class="mono cmp">${pc(v.m)}</td>${gapCell(v.o, v.m, true)}` : `<td class="mono">${f1(v.o)}</td><td class="mono">${f1(v.m)}</td>${gapCell(v.o, v.m)}`; }).join('')}</tr>`).join('');
+    return `<h3 style="margin:14px 0 4px">Our forecast vs your ${esc(M.name || id.toUpperCase())} supply-demand model</h3>${lead}` +
+      `<div class="fc-scroll"><table data-norg class="fc-t">${head}<tbody>${body}</tbody></table></div>` +
+      (lev ? `<p style="margin:8px 0 2px"><b>What would reconcile them</b></p><div class="fc-guide">${lev}</div>` : '') +
+      `<p class="sub">Your model is not changed here: ${esc((M.model || {}).source || '')} (${esc((M.model || {}).file || '')}, model as of ${esc((M.model || {}).as_of || '')}; tab refreshed <b>${esc(M.refreshed || '')}</b>). Gaps of 15% or more are highlighted; green means our forecast is higher, red lower. Our 2026 is the forecast chain's full year; the model has no 2029.</p>`;
+  }
+  /* howto v1 (Bobby, 2026-12-23): a "How to use this tab" section with a short guide and Bobby's own notes, saved to the page db
+     (forecast_notes/howto) with a localStorage fallback. */
+  S.notes = null; S.howOpen = (() => { try { const v = localStorage.getItem('td-fcs-how'); return v == null ? true : v === '1'; } catch (e) { return true; } })();
+  async function notesLoad() {
+    if (S.notes != null) return; S.notes = '';
+    if (!S.notes) { try { S.notes = localStorage.getItem('td-fcs-notes') || ''; } catch (e) {} }
+    const ta = document.getElementById('fc-notes'); if (ta && document.activeElement !== ta) ta.value = S.notes;
+  }
+  let notesT = null;
+  function notesSave() { clearTimeout(notesT); notesT = setTimeout(async () => {
+    try { localStorage.setItem('td-fcs-notes', S.notes || ''); } catch (e) {}
+    const ok = false;
+    const st = document.getElementById('fc-notes-st'); if (st) st.textContent = ok ? 'Saved ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : 'Saved in your browser only';
+  }, 700); }
+  function howto() {
+    notesLoad();
+    return `<details class="panel fc-how-use"${S.howOpen ? ' open' : ''} id="fc-howuse"><summary><b>How to use this tab</b> <span class="sub">guide and your notes</span></summary>` +
+      `<div class="fc-howcols"><div class="fc-guide">` +
+      `<p class="fc-ln">• <b>Start on Summary:</b> what we think, where we differ most from the Street, and what moved since the last weekly run.</p>` +
+      `<p class="fc-ln">• <b>Columns:</b> <b>2025A</b> = reported where we track it (blank otherwise); <b>2026</b> = full year (reported quarters plus our 4Q26 where reported); <b>4Q26</b> = one quarter (untick "4Q26 column" to hide it); <b>2027-2029</b> = our forecast.</p>` +
+      `<p class="fc-ln">• <b>Each sub-tab:</b> numbers first. Click a row for the reason and the datapoints behind it. <b>How we got here</b> at the bottom walks from the Street to our number. The datapoint panel at the very bottom has the filters.</p>` +
+      `<p class="fc-ln">• <b>Toggles:</b> bear–bull ranges under each value; Street and Rebecca adds their rows and the vs-Street 2027 / 2028 columns.</p>` +
+      `<p class="fc-ln">• <b>DRAM & HBM, NAND:</b> compare our chain with your supply-demand models. Gaps of 15%+ are highlighted. Your models are never changed here; change them only if you decide the gap is real.</p>` +
+      `<p class="fc-ln">• <b>Funding gap:</b> type your own + / − adjustments to Street cash from operations; every shortfall updates.</p>` +
+      `<p class="fc-ln">• <b>Refresh:</b> the "AI forecast (weekly)" task, Mondays 7:13 PM ET, reads only new datapoints and logs what moved.</p>` +
+      `</div><div><label for="fc-notes"><b>Your notes</b> <span class="sub" id="fc-notes-st">saves as you type</span></label>` +
+      `<textarea id="fc-notes" rows="9" placeholder="How you use this tab: what to check first, which lines matter, reminders…">${esc(S.notes || '')}</textarea></div></div></details>`;
+  }
+  document.addEventListener('input', e => { if (e.target && e.target.id === 'fc-notes') { S.notes = e.target.value; const st = document.getElementById('fc-notes-st'); if (st) st.textContent = 'Saving…'; notesSave(); } });
+  document.addEventListener('toggle', e => { if (e.target && e.target.id === 'fc-howuse') { S.howOpen = e.target.open; try { localStorage.setItem('td-fcs-how', S.howOpen ? '1' : '0'); } catch (x) {} } }, true);
   let host = null;
   function paint() {
     const v = document.getElementById('v-' + KEY); if (!v || !v.classList.contains('on')) return; css(); host = v;
@@ -294,7 +411,7 @@
     const d = S.doc, lead = (d.bullets || [])[0];
     v.innerHTML = `<section class="panel"><div class="panel-h"><h2>Claude forecast: AI build ${dots(lead ? lead.r : 0)}</h2><span class="sub">${esc(d.view || '')} · as of <b>${esc(d.as_of)}</b> · 4Q26 is one quarter, other columns calendar years</span></div>` +
       `<p style="margin:6px 0">${lead ? md(lead.t) : ''}</p><p class="sub" style="margin:0">${esc(d.lede || '')}</p>` +
-      `<label class="fc-tg"><input type="checkbox" id="fc-rng"${S.rng ? ' checked' : ''}> bear–bull ranges</label><label class="fc-tg"><input type="checkbox" id="fc-cmp"${S.cmp ? ' checked' : ''}> Street and Rebecca</label></section>` +
+      `<label class="fc-tg"><input type="checkbox" id="fc-rng"${S.rng ? ' checked' : ''}> bear–bull ranges</label><label class="fc-tg"><input type="checkbox" id="fc-cmp"${S.cmp ? ' checked' : ''}> Street and Rebecca</label><label class="fc-tg"><input type="checkbox" id="fc-q4"${S.q4 ? ' checked' : ''}> 4Q26 column</label></section>` + howto() +
       `<nav class="fc-nav">${SECS.map(([k, l]) => `<a href="#${k}" data-fcs="${k}"${k === S.sec ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>` +
       (S.sec === 'sum' ? summary() : S.sec === 'states' ? states() : S.sec === 'method' ? method() : S.sec === 'fund' ? fundPanel() : secPanel(S.sec)) + dpPanel(S.sec);
   }
@@ -307,6 +424,7 @@
     if (!e.target) return;
     if (e.target.id === 'fc-rng') { S.rng = e.target.checked; save(); paint(); }
     if (e.target.id === 'fc-cmp') { S.cmp = e.target.checked; save(); paint(); }
+    if (e.target.id === 'fc-q4') { S.q4 = e.target.checked; save(); paint(); }
     if (e.target.id === 'fc-op') { S.op = e.target.value; paint(); }
   });
   function route() {
