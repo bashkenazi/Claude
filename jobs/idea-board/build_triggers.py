@@ -9,6 +9,7 @@ database by evidence_triggers.sql; combine.sql builds public.idea_board.
 Usage: build_triggers.py inputs.json --as-of 2026-12-22 --out out_dir
 inputs.json keys (file paths): universe, themes, exclude_long, weekly_px[], cons_eps{now,w4,w12}, cons_sales{now,w4,w12},
 surprise_sales[], guide_qtr[], guide_ann[], ntm_eps_hist[], px_q[], ins_buys (csv), ins_sells_nonplan (csv).
+Optional: sales_q_hist[], eps_q_hist[] (growth accelerating / decelerating, beats getting larger / smaller).
 """
 import argparse, csv, datetime as dt, json, os, re, statistics as st
 from collections import defaultdict
@@ -251,6 +252,95 @@ def main():
         for side, ps in parts.items():
             if ps:
                 fire(fs, 'earnings_change', side, max(s for s, _ in ps), None, {'why': '; '.join(w for _, w in ps)})
+
+    # ---------- growth and beat trends (Bobby, 2026-12-23: "accelerating growth and decelerating growth ... beats are
+    # getting smaller, beats are getting larger"). Reported quarterly sales (FactSet surpriseAfter in local currency, so
+    # y/y is not moved by FX) and the sales and EPS surprise vs consensus for the last four quarters. Inputs: sales_q_hist[]
+    # (SALES surprise QTR, monthly samples over ~21 months, plus a same-day snapshot) and eps_q_hist[] (EPS, ~16 months). ----
+    def qhist(paths):
+        H = defaultdict(dict)
+        for p in paths or []:
+            for r in data(p):
+                if r.get('fiscalPeriod') and r.get('surpriseDate'):
+                    H[r['requestId']][(r['fiscalYear'], r['fiscalPeriod'])] = r
+        return H
+    pq = lambda k: (k[0], k[1] - 1) if k[1] > 1 else (k[0] - 1, 4)
+    def chain(q, n):
+        k0 = max(q, key=lambda k: q[k]['surpriseDate'])
+        ks = [k0]
+        for _ in range(n):
+            ks.append(pq(ks[-1]))
+        return k0, ks
+    SH, EQ = qhist(I.get('sales_q_hist')), qhist(I.get('eps_q_hist'))
+    # size floor as in the numbers gap: LTM sales >= $400m (USD actuals), so tiny or pre-revenue bases do not swing
+    LTMU = {}
+    for p in I.get('actual_sales_q') or []:
+        for r in data(p):
+            if r.get('surpriseAfter') is not None and r.get('fiscalPeriod'):
+                LTMU.setdefault(r['requestId'], {})[(r['fiscalYear'], r['fiscalPeriod'])] = (r['surpriseDate'], r['surpriseAfter'])
+    LTMU = {k: sum(x[1] for x in sorted(v.values(), reverse=True)[:4]) for k, v in LTMU.items() if len(v) >= 4}
+    big_enough = lambda fs: LTMU.get(fs, 0) >= 400
+    for fs, q in SH.items():
+        if fs not in by_fs or not big_enough(fs):
+            continue
+        k0, ks = chain(q, 7)
+        if not recent(q[k0]['surpriseDate'], 120):
+            continue
+        def yoy(i):
+            a, b = q.get(ks[i]), q.get(ks[i + 4])
+            va, vb = (a or {}).get('surpriseAfter'), (b or {}).get('surpriseAfter')
+            return None if va is None or vb is None or vb <= 0 or va < 0 else (va / vb - 1) * 100
+        g = [yoy(i) for i in range(3)]
+        if g[0] is None or g[1] is None or any(abs(x) > 300 for x in g if x is not None):
+            continue
+        d1, d2 = g[0] - g[1], (g[1] - g[2]) if g[2] is not None else None
+        thr = max(5.0, 0.25 * abs(g[1]))          # 5pp, or a quarter of the prior rate for fast growers
+        if abs(d1) < thr:
+            continue
+        same = d2 is not None and d2 * d1 > 0 and abs(d2) >= thr / 2
+        turn = d2 is not None and d2 * d1 < 0 and abs(d2) >= thr / 2
+        # Capped at 2: one earnings report is one input, so it supports an idea but cannot make tier A alone with one weak
+        # helper. 2 = second straight quarter, an inflection, or a change of 3x the threshold.
+        sg = 2 if same or turn or abs(d1) >= 3 * thr else 1
+        why = (('Inflection: ' if turn else '') + f"FQ{k0[1]} {k0[0]} sales {g[0]:+.0f}% y/y {'▲' if d1 > 0 else '▼'} from {g[1]:+.0f}% "
+               f"({d1:+.0f}pp {'accel' if d1 > 0 else 'decel'}; " + ('2nd straight quarter' if same else f'prior quarter {d2:+.0f}pp' if d2 is not None else 'one quarter of history')
+               + f"), reported {q[k0]['surpriseDate']}, local currency")
+        fire(fs, 'growth_accel' if d1 > 0 else 'growth_decel', 'long' if d1 > 0 else 'short', sg, round(d1, 1),
+             {'why': why, 'yoy_pct': [None if x is None else round(x, 1) for x in g]})
+    def beat_trend(q, cap, eps=False):
+        if not q:
+            return None
+        k0, ks = chain(q, 3)
+        if not recent(q[k0]['surpriseDate'], 120):
+            return None
+        ok = lambda r: r and r.get('surprisePercent') is not None and abs(r['surprisePercent']) <= cap and (not eps or (r.get('surpriseBefore') or 0) > 0)
+        v = [q[k]['surprisePercent'] if ok(q.get(k)) else None for k in ks]   # sales beyond +-25% is usually a definition break;
+        if any(x is None for x in v[:3]):                                     # EPS only where consensus expected a profit
+            return None
+        prior = [x for x in v[1:] if x is not None]
+        return {'k0': k0, 'date': q[k0]['surpriseDate'], 'v': v, 'd': v[0] - st.mean(prior), 'avg': st.mean(prior),
+                'up3': v[0] > v[1] > v[2], 'dn3': v[0] < v[1] < v[2]}
+    for fs in set(SH) | set(EQ):
+        if fs not in by_fs or not big_enough(fs):
+            continue
+        bs, be = beat_trend(SH.get(fs), 25), beat_trend(EQ.get(fs), 40, eps=True)
+        for side in ('long', 'short'):
+            sg, parts = 0, []
+            for b, nm, t1, t2 in ((bs, 'Sales', 2.0, 5.0), (be, 'EPS', 7.0, 20.0)):
+                if not b:
+                    continue
+                hit = b['d'] >= t1 and b['v'][0] > 0 if side == 'long' else b['d'] <= -t1
+                if not hit:
+                    continue
+                run = b['up3'] if side == 'long' else b['dn3']
+                sg += 1 if not sg else 0                                  # one point for the first metric that fires
+                sg += (1 if run else 0) + (1 if abs(b['d']) >= t2 else 0) + (1 if parts else 0)   # both metrics agree: +1
+                parts.append(f"{nm} {'beat' if b['v'][0] >= 0 else 'miss'} {b['v'][0]:+.1f}% vs consensus in FQ{b['k0'][1]} {b['k0'][0]} "
+                             f"vs {b['avg']:+.1f}% avg of the prior {len(b['v']) - 1 if b['v'][3] is not None else 2} ({b['d']:+.1f}pp"
+                             + ('; 3rd straight ' + ('larger' if side == 'long' else 'smaller') if run else '') + f"), reported {b['date']}")
+            if parts:
+                fire(fs, 'beats_up' if side == 'long' else 'beats_down', side, max(1, min(2, sg)),   # capped at 2, as growth
+                     round((bs or be)['d'], 2), {'why': '; '.join(parts)})
 
     # ---------- valuation: NTM P/E vs own 5-year history and vs peers ----------
     EH = defaultdict(dict)

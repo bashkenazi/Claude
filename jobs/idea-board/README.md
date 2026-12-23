@@ -26,6 +26,8 @@ numbers or datapoints change first and finds the theme afterwards.
    |---|---|---|
    | Evidence change | rubric-scored tone (tier 1-3, weighted by `eff_weight`) over the last 30 days vs the 90 before moves >= 0.4 / 0.8 / 1.2 with 2+ sources on that side; or 2+ / 4+ size-2 tier 1-2 datapoints in 14 days | `evidence_triggers.sql` |
    | Earnings change | latest two sales guides (quarter or year, 120 days) vs consensus >= +8 / 15 / 25% or <= -3 / -6 / -12%; last sales surprise (100 days) >= +10 / 20% or <= -2 / -5%; moves over 50% capped at 1 and marked 'check data' (M&A or definition change), over 100% ignored | `build_triggers.py` |
+   | Growth accelerating / decelerating | latest reported quarter (120 days, LTM >= $400m): y/y sales growth vs the quarter before moves >= max(5pp, a quarter of the prior rate); 2 when it is the second straight quarter, an inflection (marked ⚡) or 3x the threshold. Capped at 2: one report is one input. Added 2026-12-23 | `build_triggers.py` (FactSet reported quarterly sales, local currency) |
+   | Beats getting larger / smaller | latest sales surprise vs the average of the prior 2-3 quarters >= +2pp / <= -2pp (5pp big); EPS >= 7pp (20pp big), only where consensus expected a profit; +1 for a third straight quarter, a big move, or sales and EPS agreeing; capped at 2. Sales surprises over 25% and EPS over 40% are skipped as definition breaks | `build_triggers.py` (FactSet sales and EPS surprise) |
    | Estimate revisions | mean percentile of 4- and 12-week EPS and sales revisions (same fiscal year) in the top or bottom 10 / 5 / 2%; or EPS +-10% in 12 weeks while the stock lags or leads peers by 15 points | `build_triggers.py` |
    | Numbers gap | run-rate flex vs Street: last 5 quarterly sales actuals (LTM >= $400m); growth g = next-quarter USD guide vs the year-ago quarter, else last y/y; Street = NTM consensus / LTM - 1. Long: (1 + 0.75 x min(g, 100%)) / (1 + Street) - 1 >= 10 / 20 / 35%. Short: (1 + g) / (1 + Street) - 1 <= -15 / -25 / -40%. Street > +100% or g < -50% capped at 1 and marked 'revenue base in transition'; memory and storage flagged cyclical. No M&A adjustment yet | `build_triggers.py` |
    | META numbers | META `numbers` callouts in 30 days, netted across sides in `combine.py`: net 1 / 2-3 / 4+ (mostly book names) | `evidence_triggers.sql` |
@@ -40,12 +42,14 @@ numbers or datapoints change first and finds the theme afterwards.
    Valuation and divergence are ranked against the universe and peers, not in absolute terms: after the Q4 de-rating
    (NVDA $222 to $141 in 13 weeks, 9x NTM P/E), 74 names sat in the bottom decile of their own history.
 
-2. **Score** = strength of the strongest trigger + 0.5 for each other trigger pointing the same way. Triggers pointing
+2. **Score** = strength of the strongest trigger + 0.5 for each other trigger pointing the same way. Earnings change,
+   growth and beats read the same earnings report, so they count as one input: after the first, each adds 0.25. Triggers pointing
    the other way are shown as "against" chips. They do not block a name or lower its score. A name with triggers on
    both sides shows on its stronger side only (both when tied).
 3. **Tiers:**
-   - **A:** score >= 3 with at least two non-theme triggers agreeing. One extreme trigger alone stops at B and still
-     leads its trigger's list.
+   - **A:** score >= 3.5 with at least two independent non-theme inputs agreeing, or >= 3 with three. One extreme
+     trigger alone stops at B and still leads its trigger's list. (Was score >= 3 with two inputs until the growth and
+     beat triggers came in on 2026-12-23: A longs went from 22 to 42 under the old rule, 30 under this one.)
    - **B:** score >= 2.
    - **C:** score >= 1.
    The board also lists the top names under each trigger, so every criterion gets airtime even when nothing else agrees.

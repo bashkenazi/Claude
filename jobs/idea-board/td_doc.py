@@ -17,7 +17,9 @@ MKT_SRC = {'technical': 'FactSet weekly prices', 'revisions': 'FactSet consensus
            'insider_buy': 'Insider Score Form 4', 'insider_sell': 'Insider Score Form 4',
            'cheap': 'FactSet NTM P/E and 5-year history', 'expensive': 'FactSet NTM P/E and 5-year history',
            'theme': 'themes.json (Bobby, 2026-12-22)', 'evidence_change': 'Supabase research_evidence, scored',
-           'business_model': 'Supabase research_evidence, scored', 'meta_numbers': 'META numbers agent (meta_callouts)'}
+           'business_model': 'Supabase research_evidence, scored', 'meta_numbers': 'META numbers agent (meta_callouts)',
+           'growth_accel': 'FactSet reported quarterly sales', 'growth_decel': 'FactSet reported quarterly sales',
+           'beats_up': 'FactSet sales and EPS surprise', 'beats_down': 'FactSet sales and EPS surprise'}
 SHORT = {'computer_use': 'Computer use', 'space': 'Space', 'pqc': 'Post-quantum crypto',
          'supply_constrained_ai_components': 'Constrained AI parts', 'ai_power_grid': 'AI power and grid',
          'seat_saas_disrupted': 'Seat SaaS disrupted', 'consumer_hw_memory_squeeze': 'Consumer HW memory squeeze',
@@ -89,6 +91,8 @@ def main():
             m = TONE.search(c['why']) if c['trigger'] == 'evidence_change' else None
             if m and float(m.group(1)) * float(m.group(2)) < 0:
                 o['inf'] = 1        # tone flipped sign: an inflection
+            if o['w'].startswith('Inflection: '):
+                o['inf'], o['w'] = 1, o['w'][len('Inflection: '):]   # growth turned (decel to accel or back)
             tr.append(o)
         ag = []
         for c in r['against']:

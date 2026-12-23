@@ -31,7 +31,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 LABEL = {'evidence_change': 'Evidence', 'earnings_change': 'Earnings', 'revisions': 'Revisions',
          'numbers_gap': 'Numbers gap', 'meta_numbers': 'META numbers', 'business_model': 'Business change', 'technical': 'Technical',
          'insider_buy': 'Insider buying', 'insider_sell': 'Insider selling', 'cheap': 'Cheap',
-         'expensive': 'Expensive', 'theme': 'Theme'}
+         'expensive': 'Expensive', 'theme': 'Theme', 'growth_accel': 'Growth accelerating', 'growth_decel': 'Growth decelerating',
+         'beats_up': 'Beats getting larger', 'beats_down': 'Beats getting smaller'}
+FAMILY = {k: 'reported' for k in ('earnings_change', 'growth_accel', 'growth_decel', 'beats_up', 'beats_down')}
 
 
 def q(s):
@@ -102,9 +104,16 @@ def board(a):
     chip = lambda r: {'trigger': r['trigger'], 'label': LABEL.get(r['trigger'], r['trigger']), 'strength': r['strength'],
                       'why': r['detail'].get('why', ''),
                       **({'top': (r['detail']['items'][0].get('text') or '')[:160]} if r['detail'].get('items') else {})}
+    # Triggers read off the same earnings report (guide or surprise, growth trend, beat trend) are one input (Bobby,
+    # 2026-11-30: a name becomes an idea when several independent inputs agree): the first counts in full, the others add
+    # 0.25 each instead of 0.5, and the family counts once toward tier A's two non-theme inputs.
     def side_score(ts):
         ts = sorted(ts, key=lambda r: (-r['strength'], r['trigger'] == 'theme'))
-        score = ts[0]['strength'] + 0.5 * (len(ts) - 1)
+        seen, score = {FAMILY.get(ts[0]['trigger'], ts[0]['trigger'])}, ts[0]['strength']
+        for r in ts[1:]:
+            f = FAMILY.get(r['trigger'], r['trigger'])
+            score += 0.25 if f in seen else 0.5
+            seen.add(f)
         return ts, (score if any(r['trigger'] != 'theme' for r in ts) else min(score, 1))
 
     out = []
@@ -115,9 +124,11 @@ def board(a):
         ts, score = side_score(ts)
         if T.get((fs, other)) and side_score(T[(fs, other)])[1] > score:
             continue                      # a name shows on its stronger side; the weaker side's triggers are 'against'
-        n_non_theme = sum(1 for r in ts if r['trigger'] != 'theme')
-        # A needs agreement: one extreme trigger alone stops at B (it still leads its trigger's list)
-        tier = 'A' if score >= 3 and n_non_theme >= 2 else 'B' if score >= 2 else 'C' if score >= 1 else None
+        n_non_theme = len({FAMILY.get(r['trigger'], r['trigger']) for r in ts if r['trigger'] != 'theme'})
+        # A needs agreement: one extreme trigger alone stops at B (it still leads its trigger's list). Since the growth and
+        # beat triggers (2026-12-23): score 3.5+ with 2 independent non-theme inputs, or 3+ with 3 of them.
+        tier = ('A' if (score >= 3.5 and n_non_theme >= 2) or (score >= 3 and n_non_theme >= 3)
+                else 'B' if score >= 2 else 'C' if score >= 1 else None)
         if not tier:
             continue
         x = uni[fs]
