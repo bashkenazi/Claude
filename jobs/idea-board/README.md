@@ -62,7 +62,8 @@ numbers or datapoints change first and finds the theme afterwards.
    and datapoint text. Any group of 3+ names showing the same change is proposed as a new theme for Bobby to accept
    or reject.
 6. **Calibration:** thresholds and weights refit on Bobby's verdicts (pursue / watch / pass plus a reason chip: late,
-   too small, too levered, overlaps book, no catalyst, no gap), not only on forward returns.
+   too small, too levered, overlaps book, no catalyst, no gap), not only on forward returns. The loop is in
+   `FEEDBACK.md` (built 2026-12-23).
 
 ## How it runs (v1)
 
@@ -90,6 +91,10 @@ numbers or datapoints change first and finds the theme afterwards.
    `db_write_files` set `idea_board/latest` on Bobby Tech Daily (slug `1c5dbf57-f845-4522-a1af-9ad046ecd7b9`).
    Rows and cited datapoints carry the rg.js rating group, so ratings reach `dp_strength` and `dp_filter_feedback`
    (section "Idea board"). `td/index.html` is a local working copy of Tech Daily and is not committed.
+8. **Feedback** (Bobby 2026-12-23, `FEEDBACK.md`): every row has Your take buttons (✓ Pursue / 👀 Watch / ✕ Pass /
+   ⇄ Wrong direction / 💬) from `td/meta/ideas-fb.js`; verdicts go to page db `idea_feedback/<key>` and Supabase
+   `public.idea_feedback` (source `idea-board`, `context` = the board state at that moment). `fb_sync.py` turns them
+   into the Notion toggles under "Idea Board" on OpenClaw Agent Feedback and into per-trigger calibration counts.
 
 Latest run: `runs/2026-12-22_board.md` (259 names, 449 triggers, 228 board rows: A 22 long / 19 short, B 47 / 34,
 C 74 / 32).
