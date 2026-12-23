@@ -1,4 +1,4 @@
-/* SHARED COPY for colleagues (2026-12-23): standalone, read-only snapshot of the Tech Daily Forecast tab. No database: forecast data from fc/forecast.json; view choices and funding adjustments stay in each viewer's browser (localStorage, keys td-fcs-*). Ratings filter removed. Refresh weekly by copying fc/ from Tech Daily.
+/* SHARED COPY for colleagues: standalone, read-only snapshot of the Tech Daily Forecast tab, made by refresh.py. No database: forecast data from fc/forecast.json; view choices and funding adjustments stay in each viewer's browser (localStorage td-fcs, td-fcs-adj). Ratings filter removed. Plain #section hashes.
    forecast-tab v1.1 (Bobby, 2026-12-21; 2026-12-22 adds the Funding gap section and the site-by-site schedule under By state): "Forecast" top tab = Claude's own forecast of the AI build, separate from Rebecca's model.
    Capex by operator, accelerator dollars by vendor, units and GW of chip demand, land/power/shell by operator and US state,
    chips vs homes, GPU rental prices by family and install-base blend, DRAM/HBM/NAND demand vs supply. 4Q26, 2027, 2028, 2029.
