@@ -26,7 +26,9 @@ header{background:var(--surface);border-bottom:1px solid var(--rule)}
 h1{margin:0;font-size:clamp(28px,4.4vw,40px);line-height:1.05;font-weight:780;letter-spacing:-.015em;font-variation-settings:"wdth" 112;flex:1 1 300px}
 .hd p{margin:0;color:var(--ink-2);font-size:13.5px;max-width:64ch;flex:1 1 320px}
 .hd b{color:var(--accent);font-weight:650}
-#reset{margin-left:auto}
+.acts{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#refresh{background:var(--ink);color:var(--surface);border-color:var(--ink)}#refresh:disabled{opacity:.6;cursor:default}
+.stamp{flex-basis:100%;font-size:12px;color:var(--muted)}#rmsg{color:var(--ink-2)}
 main{max-width:1480px;margin:0 auto;padding:18px 16px 60px;display:flex;flex-direction:column;gap:18px}
 h2,h3{margin:0;text-wrap:balance}h2{font-size:17px;font-weight:700;font-variation-settings:"wdth" 108}h3{font-size:14px;font-weight:680}
 .mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
@@ -63,8 +65,9 @@ footer{max-width:1480px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
 <body>
 <header><div class="hd">
   <h1>AI build forecast</h1>
-  <p>A read-only copy, updated weekly. Switch sections, turn on ranges and comparisons, and try your own funding-gap adjustments: <b>your changes stay in your own browser</b> and nobody else sees them.</p>
-  <button type="button" class="btn" id="reset">Reset my view</button>
+  <p>A read-only copy of the forecast, refreshed from the source. Switch sections, turn on ranges and comparisons, and try your own funding-gap adjustments: <b>your changes stay in your own browser</b> and nobody else sees them.</p>
+  <div class="acts"><button type="button" class="btn" id="refresh" hidden>Refresh from Tech Daily</button><button type="button" class="btn" id="reset">Reset my view</button></div>
+  <p class="stamp"><span id="stamp"></span> <span id="rmsg" role="status"></span></p>
 </div></header>
 <main><div class="view on" id="v-forecast" data-view="forecast"><section class="panel"><p class="sub">Loading the forecast…</p></section></div></main>
 <footer>Internal research for SRS colleagues; it summarizes licensed third-party research, so please don't share it outside the firm.</footer>
@@ -75,6 +78,43 @@ footer{max-width:1480px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
     history.replaceState(null, '', location.pathname + location.search);
     location.reload();
   });
+  const $ = i => document.getElementById(i);
+  fetch('fc/refresh.json').then(r => r.json()).then(j => {
+    $('stamp').textContent = 'Forecast as of ' + (j.forecast_as_of || '–') + ' · copied from the source ' + String(j.refreshed_at || '').replace('T', ' ').replace('Z', ' UTC');
+  }).catch(() => {});
+}
+</script>
+<script type="module">
+{
+  /* Owner only: the button starts the "Refresh shared AI build forecast" scheduled task, which copies the
+     Forecast tab from Tech Daily into this artifact and republishes it (open pages reload to the new version). */
+  const $ = i => document.getElementById(i), btn = $('refresh'), msg = $('rmsg'), NAME = 'Refresh shared AI build forecast';
+  const say = t => { msg.textContent = t; };
+  const items = res => {
+    const out = [], add = o => { if (!o) return; if (Array.isArray(o)) o.forEach(add); else if (typeof o === 'object') { if (o.id && o.name) out.push(o); ['triggers', 'data', 'items'].forEach(k => o[k] && add(o[k])); } };
+    add(res && res.payload);
+    (res && res.content || []).forEach(c => { if (c.type === 'text') { try { add(JSON.parse(c.text)); } catch (e) {} } });
+    return out;
+  };
+  const user = await self.claude?.use?.('user');
+  if ((await user?.isOwner?.()) ?? false) {
+    btn.hidden = false;
+    btn.addEventListener('click', async () => {
+      btn.disabled = true; say('Starting the refresh…');
+      try {
+        const mcp = await self.claude?.use?.('mcp');
+        if (!mcp) throw new Error('The Claude Code Remote connector is not available in this view.');
+        const list = await mcp.callTool('Claude Code Remote', 'list_triggers', { limit: 100 });
+        const t = items(list).find(x => x.name === NAME);
+        if (!t) throw new Error('The "' + NAME + '" scheduled task was not found. Ask Claude to set it up.');
+        await mcp.callTool('Claude Code Remote', 'fire_trigger', { trigger_id: t.id });
+        say('Refresh started. It takes about 5 to 10 minutes; this page reloads by itself when the new copy is ready.');
+      } catch (e) {
+        say('Could not start the refresh: ' + (e && e.message || e));
+        btn.disabled = false;
+      }
+    });
+  }
 }
 </script>
 <script src="fc/forecast-tab.js"></script>
