@@ -2,8 +2,8 @@
 
 Replaces the Stocks-tab Signal score as the way ideas surface in Bobby Tech Daily (Bobby, 2026-12-21/22). The Signal
 score stays as a context column. Status (2026-12-22): **v1 built.** 7,087 Nov-Dec datapoints scored, all market and
-evidence triggers built, board loaded to Supabase and shown on a private board page (`page.py`). Daily scheduling and
-the Tech Daily Ideas view are not built yet.
+evidence triggers built, board loaded to Supabase and shown on the Tech Daily Stocks tab (Idea board view). Daily
+scheduling is not built yet.
 
 ## Why the Signal score misses (2026-12-21 review)
 
@@ -83,6 +83,13 @@ numbers or datapoints change first and finds the theme afterwards.
    The SQL files do the same through `execute_sql`.
 6. **Page**: `page.py OUT --as-of D` writes `page/index.html` and `page/board.json`; republish both to the private
    "Idea board" artifact (slug `5c4bced1-2f01-414b-97aa-1d10415b8882`).
+7. **Tech Daily** (the main view, Bobby 2026-12-23): Stocks tab, `#stocks/~ideas` and the top of the Stocks landing,
+   drawn by `td/ideas/board.js` from page db `idea_board/latest`. Fetch the cited datapoints' sources into
+   `OUT/sb_sources.json` (REST `research_evidence?select=id,primary_source,secondary_source,event_date,source_url`),
+   run `td_doc.py OUT --as-of D` (writes `page/td/idea_board_latest.json`, must stay under 256 KiB), then
+   `db_write_files` set `idea_board/latest` on Bobby Tech Daily (slug `1c5dbf57-f845-4522-a1af-9ad046ecd7b9`).
+   Rows and cited datapoints carry the rg.js rating group, so ratings reach `dp_strength` and `dp_filter_feedback`
+   (section "Idea board"). `td/index.html` is a local working copy of Tech Daily and is not committed.
 
 Latest run: `runs/2026-12-22_board.md` (259 names, 449 triggers, 228 board rows: A 22 long / 19 short, B 47 / 34,
 C 74 / 32).
