@@ -4,7 +4,7 @@
 Usage: python3 -I validate_rows.py OUT.json IN.json [IN.json ...]
 
 Each IN file is one subagent's JSON reply. OUT gets, per file, the parse status, coverage
-flags and, per row, a list of contract errors. Judgment (admission, dedup, mapping) stays
+flags and, per row and per theme candidate, a list of contract errors. Judgment (admission, dedup, mapping) stays
 with the orchestrator; this only catches what a script can catch reliably.
 """
 import datetime
@@ -87,6 +87,39 @@ def check_row(row, today):
     return errors
 
 
+STANCES = {"supports", "challenges", "mixed"}
+THEME_REQUIRED = ("claim", "claim_as_stated", "mechanism", "tickers", "dimensions", "stance", "firm",
+                  "report_date", "source_quotes")
+
+
+def check_theme(theme, row_count):
+    errors = []
+    missing = [f for f in THEME_REQUIRED if not theme.get(f)]
+    if missing:
+        errors.append(f"missing or empty: {missing}")
+    tickers = theme.get("tickers") or []
+    if len({str(t).strip().upper() for t in tickers}) < 2:
+        errors.append("fewer than 2 tickers (single-company story, not a theme)")
+    bad_dims = [d for d in theme.get("dimensions") or [] if d not in FIELD_KEYS]
+    if bad_dims:
+        errors.append(f"bad dimensions: {bad_dims}")
+    if theme.get("stance") not in STANCES:
+        errors.append(f"bad stance: {theme.get('stance')!r}")
+    if parse_date(theme.get("report_date")) is None:
+        errors.append(f"bad report_date: {theme.get('report_date')!r}")
+    refs = theme.get("evidence_rows") or []
+    if not all(isinstance(i, int) and 0 <= i < row_count for i in refs):
+        errors.append(f"evidence_rows out of range: {refs}")
+    quotes = theme.get("source_quotes") or []
+    if not all(isinstance(q, str) and q.strip() for q in quotes):
+        errors.append("blank source_quotes")
+    stated = " ".join(str(theme.get(k) or "") for k in ("claim", "mechanism"))
+    unsupported = norm_numbers(stated) - norm_numbers(" ".join(q for q in quotes if isinstance(q, str)))
+    if unsupported:
+        errors.append(f"numbers not found in quotes: {sorted(unsupported)}")
+    return errors
+
+
 def check_file(entry, today):
     rows = entry.get("rows") or []
     pages_read, page_count = entry.get("pages_read"), entry.get("page_count")
@@ -100,6 +133,9 @@ def check_file(entry, today):
         "rows": [{"index": i, "errors": check_row(r, today)} for i, r in enumerate(rows)],
         "row_count": len(rows),
         "cut_count": len(entry.get("cuts") or []),
+        "themes": [{"index": i, "errors": check_theme(t, len(rows))}
+                   for i, t in enumerate(entry.get("theme_candidates") or [])],
+        "themes_missing": "theme_candidates" not in entry,
     }
 
 
@@ -122,7 +158,11 @@ def main(out_path, in_paths):
     bad_rows = sum(1 for r in report for f in r.get("files", []) for row in f["rows"] if row["errors"])
     parse_errors = sum(1 for r in report if "parse_error" in r)
     incomplete = sum(1 for r in report for f in r.get("files", []) if not f["complete_read"])
-    print(f"inputs={len(report)} parse_errors={parse_errors} incomplete_files={incomplete} rows_with_errors={bad_rows}")
+    bad_themes = sum(1 for r in report for f in r.get("files", []) for t in f["themes"] if t["errors"])
+    themes = sum(len(f["themes"]) for r in report for f in r.get("files", []))
+    no_theme_key = sum(1 for r in report for f in r.get("files", []) if f["themes_missing"])
+    print(f"inputs={len(report)} parse_errors={parse_errors} incomplete_files={incomplete} rows_with_errors={bad_rows} "
+          f"themes={themes} themes_with_errors={bad_themes} files_without_theme_key={no_theme_key}")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 ---
 name: sellside-folder-digest
-description: Sell-side Daily Research extractor for Bobby Ashkenazi (SRS). Inventories the OneDrive "Daily Research" folder through the Microsoft 365 connector, diffs every PDF against the Supabase ledger, fans the new or changed PDFs out to sellside-pdf-extractor subagents, applies the datapoint-filter skill, publishes a Notion digest under Openclaw Output and auto-loads qualifying rows to Supabase. Use when asked to "run the sell-side extractor", "sweep Daily Research", "run sellside-folder-digest", for the scheduled routine, or for a dry run or backfill of one date folder.
+description: Sell-side Daily Research extractor for Bobby Ashkenazi (SRS). Inventories the OneDrive "Daily Research" folder through the Microsoft 365 connector, diffs every PDF against the Supabase ledger, fans the new or changed PDFs out to sellside-pdf-extractor subagents, applies the datapoint-filter skill, surfaces new, emerging and gaining-traction themes, publishes a Notion digest under Openclaw Output and auto-loads qualifying rows and theme mentions to Supabase. Use when asked to "run the sell-side extractor", "sweep Daily Research", "run sellside-folder-digest", for the scheduled routine, or for a dry run or backfill of one date folder.
 ---
 
 # Sell-Side Folder Digest
@@ -22,6 +22,7 @@ Subagents: `.claude/agents/sellside-pdf-extractor.md` (reads PDFs) and `.claude/
 | `Daily Research` folder | `file:///{driveId}/01Q4NHPUUUMGKP4YG7B5GK2V7KCPMGVONJ` |
 | Supabase project | `hftouzahniiwigcchvje` (never `wjpjpzdzpsauwjccxaec`) |
 | Ledger tables | `public.sellside_runs`, `public.sellside_file_ledger` |
+| Theme tables | `public.market_themes`, `public.theme_mentions`, view `public.theme_stats` |
 | Rules page (Notion) | OpenClaw Agent Feedback `33aa883333de817c853ef25feefea41d` |
 | Output parent (Notion) | Openclaw Output `2fba883333de80e4b112d56bfe32e124` |
 
@@ -38,7 +39,7 @@ Read them from the request; defaults in brackets.
 - `trigger`: `scheduled` when started by the routine, else `manual`.
 
 **dry_run** = full inventory and extraction, **no Supabase writes of any kind** (no `research_evidence`, no
-`sellside_runs`, no `sellside_file_ledger`), Notion page title prefixed `DRY RUN — `, ledger diff computed by
+`sellside_runs`, no `sellside_file_ledger`, no `market_themes` or `theme_mentions`), Notion page title prefixed `DRY RUN — `, ledger diff computed by
 read-only SELECT.
 
 Work in a scratch directory (`$WORK`, e.g. a fresh temp dir). Save every subagent reply and SQL result you need
@@ -61,12 +62,15 @@ later as a file there; read files back instead of holding large outputs in conte
    publicity, customer) or scores, datapoint-filter governs: stricter admission, nine fields, no tags, no scores.
    Keep their compatible parts: publication-date rule, ticker = whose P&L moves, split heterogeneous bundles,
    relays ≠ corroboration, numbers-first wording, Daily Callout Block layout.
-   Write `$WORK/rules-pack.md`: master text, calibration, compression rules, entry contract, the compatible
-   extractor rules, and a first line stating the datapoint-filter version or Notion master date. Do not edit the
-   installed skill or the Notion page.
+   Write `$WORK/rules-pack.md`: master text, calibration, compression rules, entry contract, the datapoint-filter
+   **Themes** section, the compatible extractor rules, and a first line stating the datapoint-filter version or
+   Notion master date. If the installed skill predates v1.4 (no Themes section), take that section from
+   `skill-updates/datapoint-filter-v1.4.zip` in this repo and note it in Inputs. Do not edit the installed skill or
+   the Notion page.
 5. **Schema check** (the filter's Auto-load destination check): one query confirming `research_evidence` columns,
    the six `active_research_fields` keys and the `source_type_enum` values. A mismatch makes the run `dry_run`;
-   report the difference.
+   report the difference. In the same query, confirm `market_themes`, `theme_mentions` and `theme_stats` exist. If
+   they do not, themes still run and appear on the page, but nothing theme-related is written; say so in Inputs.
 
 ## 2. Inventory
 
@@ -166,7 +170,8 @@ types register only when a session starts, so a type added mid-session is not vi
    subagent per batch (`concurrency` at a time) with the rules-pack path and the batch path. Apply its decisions:
    a cut is a cut with its reason; a keep replaces `evidence_text` (and `field_key`/`field_impact` if it changed
    them). A batch whose reply does not return every key is retried once; a second failure keeps the extractor's
-   rows as held "filter pass failed". Re-run `validate_rows.py` on the rewritten rows: a rewrite that introduces a
+   rows as held "filter pass failed". Do not send theme candidates to the filter pass; themes never change row
+   admission (§9b handles them). Re-run `validate_rows.py` on the rewritten rows: a rewrite that introduces a
    number not in the quotes reverts to the extractor's wording and is held. Then read the kept rows yourself; you
    stay the final judge and may cut more, never re-admit a filter-pass cut.
 
@@ -196,17 +201,59 @@ the page is too large for one call, create it with the main body and append the 
 
 Never UPDATE or DELETE `research_evidence`, create `research` records, change schema or enums, or touch scores.
 
+## 9b. Themes
+
+The point is to surface themes Bobby has **not** named: new, emerging, and finally gaining traction. Follow the
+datapoint-filter **Themes** section; its criteria and lifecycle govern. Do this after §9 so mentions can cite loaded
+`SB #` IDs (in a dry run, do it after §8 and link staged rows instead).
+
+1. **Collect.** Every `theme_candidates` entry from files with `complete_read: true` (incomplete files' themes wait
+   for the retry). Drop candidates `validate_rows.py` flagged for fewer than 2 tickers, bad stance or date, or
+   unsupported numbers; list them under "cut" with the reason. Map `evidence_rows` to the rows' final fate: loaded
+   (`SB #`), held, or cut. A cut row is not evidence for the theme.
+2. **Load stored themes (read-only):**
+   `select t.*, s.* from market_themes t join theme_stats s using (id) where t.status <> 'retired'`, plus
+   `select thesis_key, tenet_key, title, claim from thesis_tenets`. Save both to `$WORK`.
+3. **Cluster within the run.** Merge candidates making the same claim through the same mechanism (wording may
+   differ). Keep one mention per firm per theme (the fullest report). A candidate that argues against another is a
+   `challenges` mention on it, not a separate theme.
+4. **Match to stored themes** by claim and mechanism, not wording. If a cluster matches a stored theme, it becomes
+   mentions on it. If it matches a thesis tenet but no stored theme, create the theme with `thesis_key`/`tenet_key`
+   set. Otherwise it is a new theme: write `theme_key` (snake_case, stable), `title`, the neutral `claim`,
+   `mechanism`, `dimensions`, `tickers`, `measures`, `kill_condition` (or null) and `first_seen` = earliest report
+   date. When unsure whether two claims are the same, keep them separate and note the possible overlap.
+5. **Mark independence.** A mention is `independent = true` only when its loaded `SB #` evidence is not already
+   linked to the theme and does not restate a linked row's event (use §8's duplicate findings). Same firm, same
+   checks, or no evidence = `false`.
+6. **Set status.** New theme from one firm = `new`. A theme that now has 2+ distinct firms (stored + this run), or
+   an independent mention, moves `new → emerging` with `emerging_at = now()`. 3+ firms over 90 days moves to
+   `established`. Never retire automatically; flag instead.
+7. **Write (live only).** Insert new `market_themes` rows (`origin = 'system'`), then one multi-row insert into
+   `theme_mentions` (`on conflict (theme_id, firm, report_date, report_title) do nothing`), with `source_skill =
+   'sellside-folder-digest'`, `run_id`, `drive_item_id`, quotes and `evidence_ids`. Then update status changes and
+   `updated_at`. Dollar-quote text. Read back the inserted IDs before reporting them.
+8. **Compute flags** from `theme_stats` after the writes (dry run: compute the same measures in memory):
+   - **NEW:** created this run.
+   - **EMERGING:** moved to `emerging` this run.
+   - **GAINING TRACTION:** not new this run, and `breadth_90d > breadth_90d_prior_wk` or
+     `independent_90d > independent_90d_prior_wk`, without challenges rising faster than supports; also a theme
+     with no mention for 30+ days that is picked up again.
+   - **FADING / CONTESTED:** `challenges_90d - challenges_90d_prior_wk` > the same for supports, or
+     `last_mention` older than 60 days.
+   A theme gets its highest flag only (NEW > EMERGING > GAINING TRACTION).
+
 ## 10. Close out (live)
 
 One `UPDATE sellside_file_ledger ... FROM (VALUES ...)` setting per file: `status` (`loaded` if ≥ 1 row loaded;
 `held_only` if rows were kept but none loaded; `no_datapoints` if zero kept; `failed` as above), `page_count`,
 `kept`, `held`, `cut`, `evidence_ids`, `hold_reasons`, `last_error`, `updated_at = now()`. Then close the run row:
 `finished_at`, `status` (`completed`, or `partial` when files remain pending or failed), counts, `notion_url`,
-`notes` (unresolved tickers, drift notes, stored-evidence check scope).
+`notes` (unresolved tickers, drift notes, stored-evidence check scope, and `themes`: candidates, cut, new, emerging,
+gaining traction, mentions written).
 
 The last line of the session is exactly:
 
-`Supabase: N loaded (IDs a–b) · H held · D duplicates skipped · F failed · P files pending`
+`Supabase: N loaded (IDs a–b) · H held · D duplicates skipped · F failed · P files pending · themes: X new · Y emerging · Z gaining traction`
 
 ## Blocked source
 
@@ -222,15 +269,23 @@ Title: `Sell-Side Folder Sweep — YYYY-MM-DD — N PDFs · R rows` (N = PDFs pr
 dry run). Use datapoint-filter display conventions: impact dots (🟢🟢 🟢 🔵 🔴 🔴🔴), bold model-moving figures,
 dates as YYYY-MM-DD. Sections, omitting any that would be empty except contradictions:
 
-1. **Callouts** (Daily Callout Block order): biggest datapoint; up to 5 most positive; up to 5 most negative; up to 5
-   inflections; up to 5 themes; contradictions (or "no thesis stress today"); supply/demand state changes;
+1. **Themes** (first, from §9b): three groups, **🆕 NEW**, **📈 EMERGING**, **🚀 GAINING TRACTION**, then one line
+   listing fading or contested themes. No cap on NEW or EMERGING; list GAINING TRACTION by the largest
+   week-over-week rise. Per theme: the claim in one line; tickers; firms this run (report titles);
+   broker breadth 90d with Δ vs last week; supports / challenges with Δ; independent evidence with Δ; linked `SB #`
+   IDs; and for new themes the measure to watch and kill condition. Say "no new or emerging themes" when that is
+   the result.
+2. **Callouts** (Daily Callout Block order): biggest datapoint; up to 5 most positive; up to 5 most negative; up to 5
+   inflections; contradictions (or "no thesis stress today"); supply/demand state changes;
    revisions (≤ 5); new names or gaps (≤ 3). Numbers first.
-2. **Ticker summary:** ticker | loaded | held | top datapoint.
-3. **Ticker toggles** (alphabetical): per row, header `dot **TICKER** | field_key | confidence`, the evidence text,
+3. **Ticker summary:** ticker | loaded | held | top datapoint.
+4. **Ticker toggles** (alphabetical): per row, header `dot **TICKER** | field_key | confidence`, the evidence text,
    event date, primary/secondary source, source PDF file name and folder, then `SB #id` or `Held: reason`.
-4. **Held, cut and duplicates:** each with its reason; duplicates name the stored ID.
-5. **Coverage:** files listed / new / changed / processed / pending / failed / re-filed copies skipped / non-PDF
+5. **Held, cut and duplicates:** each with its reason; duplicates name the stored ID; theme candidates cut, with
+   reasons.
+6. **Coverage:** files listed / new / changed / processed / pending / failed / re-filed copies skipped / non-PDF
    skipped, per date folder; any incomplete reads with pages.
-6. **Inputs and run summary:** datapoint-filter version or Notion master date and any drift note; stored-evidence
-   check scope (window, rows read, unresolved tickers); 📤 Supabase load block; run ID, mode, trigger, start/end
+7. **Inputs and run summary:** datapoint-filter version or Notion master date and any drift note; stored-evidence
+   check scope (window, rows read, unresolved tickers); 📤 Supabase load block; 🧭 themes block (candidates, matched,
+   created, mentions written, status changes, or why theme writes were skipped); run ID, mode, trigger, start/end
    time PT; subagent count.

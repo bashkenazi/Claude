@@ -13,6 +13,7 @@ insert), which is retired.
 | Read PDFs and propose rows (JSON + exact quotes) | `sellside-pdf-extractor` subagents, Sonnet 5.5, read-only |
 | Validate, re-map, stored-evidence check, admission and load gate | main session + installed **datapoint-filter** skill + `validate_rows.py` |
 | Publish digest, then insert, then read back and annotate `SB #id` | Notion (Openclaw Output) → Supabase `research_evidence` |
+| Themes: cluster broker theme candidates, match to stored themes, write mentions, flag NEW / EMERGING / GAINING TRACTION | main session → Supabase `market_themes`, `theme_mentions`, view `theme_stats` (migration `20261223120000_market_themes.sql`) |
 | Close out file and run records | Supabase `sellside_file_ledger`, `sellside_runs` |
 
 The runbook is `.claude/skills/sellside-folder-digest/SKILL.md`; the subagent is
