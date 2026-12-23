@@ -7,7 +7,7 @@
 
 | Where | What it judges | Stored in | Reaches |
 |---|---|---|---|
-| **Your take** buttons on every Idea board row (✓ Pursue / 👀 Watch / ✕ Pass / ⇄ Wrong direction / 💬 note) | the idea | page db `idea_feedback/ib-<side>-<TICKER>`; Supabase `public.idea_feedback` (source `idea-board`, `context` jsonb = as_of, tier, score, triggers, against, flags, themes at that moment), with the price that day (`px0`) | Notion "Idea Board" toggles; calibration below; ✓ Pursue also feeds the Pipeline view and queues the Notion Ideas Pipeline (`pipeline_status`) |
+| **Your take** buttons on every Idea board row (＋ Pipeline = ✓ Pursue / 👀 Watch / ✕ Pass / ⇄ Wrong direction / 💬 note; an opened row has an always-open note box) | the idea | page db `idea_feedback/ib-<side>-<TICKER>`; Supabase `public.idea_feedback` (source `idea-board`, `context` jsonb = as_of, tier, score, triggers, against, flags, themes at that moment), with the price that day (`px0`) | Notion "Idea Board" toggles; calibration below; ✓ Pursue also feeds the Pipeline view and queues the Notion Ideas Pipeline (`pipeline_status`) |
 | ▲ Strong / ▼ Weak / ★ Most important / ✕ Not relevant / 💬 Feedback on every row, trigger line and cited datapoint (rg.js) | the evidence | `dp_strength/<id>`, `dp_filter_feedback/fb-…`, `cm-…` with section "Idea board: …" | Datapoint Filter calibration task (6:47 PM ET) → Notion "Bobby's feedback from Tech Daily" |
 | Notion page OpenClaw Agent Feedback → **Idea Board** → "Idea Board — feedback" | rules in Bobby's words | Notion | read at the start of every board run |
 
@@ -28,16 +28,19 @@ chips, which rg.js strips from row text, so a verdict never changes a row's rati
 ## Sync to Notion (scheduled daily, approved by Bobby 2026-12-23)
 
 1. Rows: Supabase project `hftouzahniiwigcchvje` (read-only):
-   `select key, ticker, fs_id, direction, headline, verdict, why, triaged_at, px0, px0_date, context from public.idea_feedback where source = 'idea-board' and verdict is not null order by triaged_at desc`
+   `select key, ticker, fs_id, direction, headline, verdict, why, triaged_at, updated_at, px0, px0_date, context from public.idea_feedback where source = 'idea-board' and (verdict is not null or coalesce(why, '') <> '') order by coalesce(triaged_at, updated_at) desc`
+   (keys `ib-board-<time>` are Bobby's free-text feedback on the board itself, from the box at the top of
+   Pipeline › Idea board; notes without a verdict are kept too)
    saved as `rows.json`.
 2. Prices (optional): FactSet GlobalPrices last close for the `fs_id`s → `px.json` `{fs_id: price}`.
-3. `python3 -I fb_sync.py rows.json --px px.json --asof D --out OUT` writes `verdicts.md`, `calibration.md`,
+3. `python3 -I fb_sync.py rows.json --px px.json --asof D --out OUT` writes `board_notes.md`, `verdicts.md`, `calibration.md`,
    `calibration.json`.
 4. Notion page OpenClaw Agent Feedback (`576c595f491082d689e581151461103e`), toggle **Idea Board**:
    - replace the body of "Bobby's verdicts from Tech Daily" (below its italic line) with `verdicts.md`;
    - replace the italic first line of "Calibration from Bobby's verdicts" and any "By trigger" / "reasons" bullets with
      `calibration.md`, keeping the standing "What a verdict does now" and "Proposed rules" bullets;
-   - never edit "Idea Board — feedback" (Bobby's own words) except to add a dated line Bobby asked for.
+   - add each line of `board_notes.md` not already there to the end of "Idea Board — feedback" (these are Bobby's own
+     words from the Tech Daily box, which says they are copied there); otherwise never edit that toggle.
 5. The idea-board rows of `dp_filter_feedback` already reach Notion through the Datapoint Filter calibration task.
 
 ## Calibration (proposed; applies once Bobby approves, after 20+ verdicts)

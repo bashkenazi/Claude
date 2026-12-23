@@ -86,17 +86,18 @@ numbers or datapoints change first and finds the theme afterwards.
 5. **Load**: `load_rest.py --out OUT --as-of D` (SUPABASE_URL and SUPABASE_KEY, the publishable key, from the
    environment) replaces the date's rows in `idea_triggers`, `idea_board` and `idea_universe` and checks the counts.
    The SQL files do the same through `execute_sql`.
-6. **Page**: `page.py OUT --as-of D` writes `page/index.html` and `page/board.json`; republish both to the private
-   "Idea board" artifact (slug `5c4bced1-2f01-414b-97aa-1d10415b8882`).
-7. **Tech Daily** (the main view, Bobby 2026-12-23): Stocks tab, `#stocks/~ideas` and the top of the Stocks landing,
-   drawn by `td/ideas/board.js` from page db `idea_board/latest`. Fetch the cited datapoints' sources into
+6. (Retired 2026-12-23: the standalone "Idea board" page. The board lives only in Tech Daily.)
+7. **Tech Daily** (the only view; Bobby 2026-12-23: "a separate tab ... part of the pipeline tab"): Pipeline tab ›
+   Idea board, `#ideas/board` (`#stocks/~ideas` redirects there; Pipeline › Everything shows a summary card), drawn by `td/ideas/board.js` from page db `idea_board/latest`. Fetch the cited datapoints' sources into
    `OUT/sb_sources.json` (REST `research_evidence?select=id,primary_source,secondary_source,event_date,source_url`),
    run `td_doc.py OUT --as-of D` (writes `page/td/idea_board_latest.json`, must stay under 256 KiB), then
    `db_write_files` set `idea_board/latest` on Bobby Tech Daily (slug `1c5dbf57-f845-4522-a1af-9ad046ecd7b9`).
    Rows and cited datapoints carry the rg.js rating group, so ratings reach `dp_strength` and `dp_filter_feedback`
    (section "Idea board"). `td/index.html` is a local working copy of Tech Daily and is not committed.
-8. **Feedback** (Bobby 2026-12-23, `FEEDBACK.md`): every row has Your take buttons (✓ Pursue / 👀 Watch / ✕ Pass /
-   ⇄ Wrong direction / 💬) from `td/meta/ideas-fb.js`; verdicts go to page db `idea_feedback/<key>` and Supabase
+8. **Feedback** (Bobby 2026-12-23, `FEEDBACK.md`): every row has Your take buttons (＋ Pipeline, which is ✓ Pursue and
+   adds the idea to Pipeline › Pursued and the Notion Ideas Pipeline queue / 👀 Watch / ✕ Pass / ⇄ Wrong direction / 💬),
+   an opened row has a note box, and the top of the board takes free-text feedback on the board (`ib-board-<time>`),
+   all saved through `td/meta/ideas-fb.js`; verdicts go to page db `idea_feedback/<key>` and Supabase
    `public.idea_feedback` (source `idea-board`, `context` = the board state at that moment). `fb_sync.py` turns them
    into the Notion toggles under "Idea Board" on OpenClaw Agent Feedback and into per-trigger calibration counts.
 

@@ -6,19 +6,24 @@
    ✓ Pursue / 👀 Watch / ✕ Pass / ⇄ Wrong direction / 💬 save through meta/ideas-fb.js to idea_feedback/<key> and Supabase
    public.idea_feedback (source idea-board, context = the board state at that moment). A pass hides the idea until something new
    fires. The verdicts and reasons are synced to the Notion page OpenClaw Agent Feedback (Idea Board toggle) and calibrate the board.
-   The take cell holds only buttons and chips, which rg.js strips from row text, so a verdict never changes a row's rating key. */
+   The take cell holds only buttons and chips, which rg.js strips from row text, so a verdict never changes a row's rating key.
+   v1.2 (Bobby, 2026-12-23: "a separate tab in the Tech Daily, not in the Stocks tab ... part of the pipeline tab ... click and add it
+   to the pipeline ... text feedback"): lives in Pipeline › Idea board (#ideas/board); #stocks/~ideas redirects there. ✓ Pursue is now
+   "＋ Pipeline" (same record: Pipeline › Pursued and the Notion Ideas Pipeline queue). An opened row has its own Your take block with
+   an always-open note box, and the top of the board takes free-text feedback on the board itself (idea_feedback/ib-board-<time>). */
 (function () {
   if (window.__ideaBoard) return;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const KEY = 'ib.filters.v1';
-  const IB = window.__IB = { doc: null, err: '', started: false, hosts: new Set(),
+  const IB = window.__IB = { doc: null, err: '', started: false, hosts: new Set(), teasers: new Set(), drafts: {},
     st: { q: '', side: '', tiers: ['A', 'B', 'C'], trig: [], theme: [], grp: [], book: '', rate: '', take: '', sort: 'tier', dir: 'desc' }, open: new Set(), fb: {}, recent: new Set() };
   try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && typeof s === 'object') Object.assign(IB.st, s); } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(IB.st)); } catch (e) {} };
   const TRIG = [['evidence_change', 'Evidence'], ['business_model', 'Business change'], ['meta_numbers', 'META numbers'], ['numbers_gap', 'Numbers gap'], ['earnings_change', 'Earnings'], ['revisions', 'Revisions'], ['technical', 'Technical'], ['insider_buy', 'Insider buying'], ['insider_sell', 'Insider selling'], ['cheap', 'Cheap'], ['expensive', 'Expensive'], ['growth_accel', 'Growth accelerating'], ['growth_decel', 'Growth decelerating'], ['beats_up', 'Beats getting larger'], ['beats_down', 'Beats getting smaller'], ['theme', 'Theme']];
   const TIER = { A: 0, B: 1, C: 2 };
-  const VERD = [['pursue', '✓', 'Pursue', 'Worth work: put it in the pipeline'], ['watch', '👀', 'Watch', 'Interesting, not yet'], ['pass', '✕', 'Pass', 'Not for me: hide it until something new fires'], ['flip', '⇄', 'Wrong direction', 'I would do the opposite trade']];
-  const VL = Object.fromEntries(VERD.map(v => [v[0], v[1] + ' ' + v[2]]));
+  const VERD = [['pursue', '＋', 'Add to pipeline', 'Put it in the Pipeline (Pipeline › Pursued) and queue it for the Notion Ideas Pipeline'], ['watch', '👀', 'Watch', 'Interesting, not yet'], ['pass', '✕', 'Pass', 'Not for me: hide it until something new fires'], ['flip', '⇄', 'Wrong direction', 'I would do the opposite trade']];
+  const VL = { pursue: '✓ In pipeline', watch: '👀 Watch', pass: '✕ Pass', flip: '⇄ Wrong direction' };
+  const BOARD_META = { tk: '', dir: 'long', head: 'Feedback on the Idea board', src: 'idea-board', fs: '' };
   const fbKey = r => 'ib-' + r.d + '-' + String(r.t).toUpperCase().replace(/[^A-Z0-9]+/g, '_');
   const headOf = r => { const l = lead(r); return (l.l + ': ' + l.w).slice(0, 300); };
   const ctxOf = (r, D) => ({ board: 'idea-board', as_of: D.as_of, tier: r.tier, sc: r.sc, tr: r.tr.map(t => [t.k, t.s]), ag: r.ag.map(t => [t.k, t.s]), fl: r.fl.map(f => f[0]), th: r.th });
@@ -78,10 +83,18 @@
 .ib-src{width:100%}.ib-src td{white-space:normal}
 .ib-tbl[data-rate=strong] tr.ib-row:not(.rg-strong),.ib-tbl[data-rate=weak] tr.ib-row:not(.rg-weak),.ib-tbl[data-rate=irr] tr.ib-row:not(.rg-irr),.ib-tbl[data-rate=none] tr.ib-row.rg-strong,.ib-tbl[data-rate=none] tr.ib-row.rg-weak,.ib-tbl[data-rate=none] tr.ib-row.rg-irr{display:none}
 .ib-tbl[data-rate] tr.ib-det{display:none}
-.ib-yt{white-space:normal;min-width:150px;max-width:180px}.ib-yt .ib-v{font:inherit;font-size:12px;line-height:1;padding:3px 5px;margin:0 2px 2px 0;border:1px solid var(--rule-2);border-radius:5px;background:var(--surface);color:var(--ink);cursor:pointer}
+.ib-yt{white-space:normal;min-width:190px;max-width:220px}.ib-yt .ib-v.ib-plb,.ib-fb .ib-v.ib-plb{font-weight:600;white-space:nowrap}.ib-yt .ib-v{font:inherit;font-size:12px;line-height:1;padding:3px 5px;margin:0 2px 2px 0;border:1px solid var(--rule-2);border-radius:5px;background:var(--surface);color:var(--ink);cursor:pointer}
 .ib-yt .ib-v.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:700;background:var(--surface-2)}
 .ib-yt .ib-vd{display:block;width:fit-content;max-width:100%;font-size:11px;margin:2px 0 0;white-space:normal}
-.ib-idf{margin:0 0 10px;border-top:none;padding-top:0}
+.ib-fb{margin:0 0 12px;padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--surface)}
+.ib-fb-h{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.ib-fb-h a{font-size:12.5px;color:var(--accent)}
+.ib-fb .ib-v{font:inherit;font-size:12.5px;line-height:1.2;padding:4px 8px;border:1px solid var(--rule-2);border-radius:6px;background:var(--surface);color:var(--ink);cursor:pointer}
+.ib-fb .ib-v.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:700;background:var(--surface-2)}
+.ib-fb-l{display:block;margin-top:8px;font-size:12.5px;font-weight:600}.ib-fb-l .sub{font-weight:400}
+.ib-fb textarea,.ib-bfb textarea{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:13px;margin-top:4px;padding:6px 8px;border:1px solid var(--rule-2);border-radius:6px;background:var(--surface);color:var(--ink);resize:vertical}
+.ib-fb-a{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.ib-bfb{margin-top:10px;padding-top:10px;border-top:1px solid var(--rule)}.ib-bfb label{font-size:13px}
+.ib-bfb-l{margin:8px 0 0;font-size:12.5px;display:flex;flex-direction:column;gap:3px}.ib-bfb-l>div{padding-left:10px;border-left:2px solid var(--rule-2)}
 `;
   function css() { if (document.getElementById('ib-css')) return; const s = document.createElement('style'); s.id = 'ib-css'; s.textContent = STYLE; document.head.appendChild(s); }
 
@@ -98,7 +111,7 @@
       }, () => { clearTimeout(t); IB.err = 'Could not read the idea board from the page database.'; drawAll(); });
     }).catch(() => { clearTimeout(t); IB.err = 'Could not open the page database.'; drawAll(); });
   }
-  function drawAll() { IB.hosts.forEach(h => { if (h.isConnected) draw(h); else IB.hosts.delete(h); }); }
+  let drawAll = function () { IB.hosts.forEach(h => { if (h.isConnected) draw(h); else IB.hosts.delete(h); }); };
 
   function pass(r) {
     const s = IB.st, q = s.q.trim().toLowerCase();
@@ -137,24 +150,40 @@
   /* buttons and chips only: rg.js strips both from row text, so the row's rating key does not move */
   function takeCell(r) {
     const k = fbKey(r), x = IB.fb[k] || {}, nw = since(r, x);
-    return VERD.map(([v, ic, l, t]) => `<button type="button" class="ib-v${x.verdict === v ? ' on' : ''}" data-ibv="${v}" title="${esc(l + ': ' + t)}" aria-label="${esc(l)}" aria-pressed="${x.verdict === v}">${ic}</button>`).join('') +
-      `<button type="button" class="ib-v" data-ibv="note" title="${esc(x.why ? 'Your note: ' + x.why : 'What I think: add a note')}" aria-label="Note">💬</button>` +
-      (x.verdict ? `<span class="chip out ib-vd">${esc(VL[x.verdict] || '')} ${esc(String(x.at || '').slice(0, 10))}</span>` : '') +
+    return VERD.map(([v, ic, l, t]) => { const on = x.verdict === v, pl = v === 'pursue';
+      return `<button type="button" class="ib-v${on ? ' on' : ''}${pl ? ' ib-plb' : ''}" data-ibv="${v}" title="${esc(pl && on ? 'In the Pipeline: click to take it out' : l + ': ' + t)}" aria-label="${esc(pl && on ? 'In pipeline' : l)}" aria-pressed="${on}">${pl ? (on ? '✓ Pipeline' : '＋ Pipeline') : ic}</button>`; }).join('') +
+      `<button type="button" class="ib-v" data-ibv="note" title="${esc(x.why ? 'Your note: ' + x.why : 'Write a note on this idea')}" aria-label="Note">💬${x.why ? '✎' : ''}</button>` +
+      (x.verdict && x.verdict !== 'pursue' ? `<span class="chip out ib-vd">${esc(VL[x.verdict] || '')} ${esc(String(x.at || '').slice(0, 10))}</span>` : '') +
       (nw ? `<span class="chip s-positive ib-vd" title="Something new since your take">↻ ${esc(nw)}</span>` : '');
   }
   function takeSum() {
     const xs = Object.values(IB.fb).filter(x => x && x.verdict && x.source === 'idea-board'), c = v => xs.filter(x => x.verdict === v).length;
-    return `<b>Your take:</b> ${xs.length ? `${xs.length} triaged · ✓ ${c('pursue')} · 👀 ${c('watch')} · ✕ ${c('pass')} · ⇄ ${c('flip')}` : 'nothing triaged yet'}. Click ✓ ✕ 👀 ⇄ on a row and say why: a pass hides the idea until something new fires (a newer datapoint, a new trigger or a better tier), Pursue adds it to the Pipeline, and every verdict and reason goes to the Notion page OpenClaw Agent Feedback (Idea Board toggle) and into the board's calibration.`;
+    return `<b>Your take:</b> ${xs.length ? `${xs.length} triaged · ✓ ${c('pursue')} in pipeline · 👀 ${c('watch')} · ✕ ${c('pass')} · ⇄ ${c('flip')}` : 'nothing triaged yet'}. <b>＋ Pipeline</b> adds an idea to the Pipeline (Pipeline › Pursued, and queued for the Notion Ideas Pipeline). 👀 Watch, ✕ Pass and ⇄ Wrong direction judge it; a pass hides it until something new fires (a newer datapoint, a new trigger or a better tier). 💬 or opening a row gives you a note box. Every verdict and note goes to the Notion page OpenClaw Agent Feedback (Idea Board toggle) on the daily sync and into the board's calibration.`;
   }
   function paintTakes() {
     IB.hosts.forEach(h => { if (!h.isConnected) return;
       const rows = (IB.doc && IB.doc.rows) || [];
       h.querySelectorAll('td.ib-yt[data-k]').forEach(td => { const r = rows.find(x => x.d + ':' + x.t === td.dataset.k); if (r) td.innerHTML = takeCell(r); });
+      h.querySelectorAll('.ib-fb[data-k] .ib-fb-h').forEach(el => { const k = el.parentElement.dataset.k, r = rows.find(x => x.d + ':' + x.t === k); if (r) el.innerHTML = fbHead(r); });
+      const bl = h.querySelector('#ib-bfb-list'); if (bl) bl.innerHTML = boardNotes();
       const s = h.querySelector('#ib-take-sum'); if (s) s.innerHTML = takeSum(); });
+  }
+  function fbHead(r) {
+    const x = IB.fb[fbKey(r)] || {};
+    return `<b>Your take</b>${VERD.map(([v, ic, l, t]) => { const on = x.verdict === v, pl = v === 'pursue';
+      return `<button type="button" class="ib-v${on ? ' on' : ''}${pl ? ' ib-plb' : ''}" data-ibv="${v}" aria-pressed="${on}" title="${esc(pl && on ? 'Click to take it out of the Pipeline' : t)}">${pl ? (on ? '✓ In the pipeline' : '＋ Add to pipeline') : esc(ic + ' ' + l)}</button>`; }).join('')}` +
+      (x.verdict === 'pursue' ? `<a href="#ideas" data-ibgo="pursued">See it in Pipeline › Pursued →</a>` : '');
+  }
+  function boardNotes() {
+    const xs = Object.values(IB.fb).filter(x => x && String(x.key || '').startsWith('ib-board-') && x.why).sort((a, b) => String(b.at).localeCompare(String(a.at)));
+    return xs.length ? `<div class="ib-bfb-l">${xs.slice(0, 6).map(x => `<div><b>${esc(String(x.at || '').slice(0, 10))}</b> ${esc(x.why)}</div>`).join('')}</div>${xs.length > 6 ? `<p class="sub">${xs.length - 6} earlier notes are on the Notion page.</p>` : ''}` : '';
   }
   function detail(r, D, key) {
     const TH = D.themes || {};
-    return `<tr class="ib-det" data-for="${esc(r.d + ':' + r.t)}"><td colspan="9"><i class="rt" hidden></i><div class="idf ib-idf" data-idf="${esc(fbKey(r))}" data-tk="${esc(r.t)}" data-dir="${esc(r.d)}" data-head="${esc(headOf(r))}" data-src="idea-board" data-fs="${esc(r.fs || '')}" data-ctx="${esc(JSON.stringify(ctxOf(r, D)))}"></div><div class="ib-dg"><div>
+    const k = fbKey(r), x = IB.fb[k] || {}, dr = IB.drafts[k];
+    return `<tr class="ib-det" data-for="${esc(r.d + ':' + r.t)}"><td colspan="9"><i class="rt" hidden></i><div class="ib-fb" data-k="${esc(r.d + ':' + r.t)}"><div class="ib-fb-h">${fbHead(r)}</div>
+<label class="ib-fb-l">Your note on ${esc(r.t)} <span class="sub">what resonates or doesn't, what would make it work, what's missing (valuation, catalyst, crowding, already known)</span><textarea rows="2" data-ibnote>${esc(dr != null ? dr : x.why || '')}</textarea></label>
+<div class="ib-fb-a"><button type="button" class="btn" data-ibsave>Save note</button><span class="sub" data-ibst>${x.why ? 'Saved ' + esc(String(x.at || '').slice(0, 10)) + ' · goes to Notion on the daily sync' : 'Ctrl/⌘ + Enter saves'}</span></div></div><div class="ib-dg"><div>
 <div class="eyebrow">Why it is on the board · ${esc(cap(r.d))} · tier ${esc(r.tier)} · score ${esc(r.sc)}</div>${r.tr.map(t => trigLine(t, r.d, D)).join('')}</div><div>
 ${r.ag.length ? `<div class="eyebrow">Against (shown, not scored)</div>${r.ag.map(t => trigLine(t, opp(r.d), D)).join('')}` : '<div class="eyebrow">Against</div><p class="sub">Nothing points the other way.</p>'}
 ${r.fl.length ? `<div class="eyebrow" style="margin-top:8px">Flags</div>${r.fl.map(([f, w]) => `<div class="ib-dp"><span class="chip ib-fl">${esc(cap(f))}</span> ${esc(w)}</div>`).join('')}` : ''}
@@ -188,7 +217,10 @@ ${key ? `<p style="margin-top:8px"><a href="#stocks/${encodeURIComponent(key)}/d
 <div><b>Key callouts</b><ul class="ib-call">${call.map(cl).join('')}</ul></div>
 <div class="ib-kpis">${['A', 'B', 'C'].map(t => kpi(t, 'long') + kpi(t, 'short')).join('')}</div>
 <p class="ib-rule"><b>Tiers:</b> score = strongest trigger (1 to 3) + 0.5 for each other trigger on the same side; triggers from the same earnings report (Earnings, Growth, Beats) count as one input, so each extra one adds 0.25. <b>A</b>: score 3.5+ with 2+ independent non-theme inputs agreeing, or 3+ with 3+ of them. <b>B</b>: score 2+. <b>C</b>: score 1+, so one trigger is enough; a theme alone never passes C. Triggers on the other side show under Against and do not lower the score.</p>
-<p class="ib-rule" id="ib-take-sum">${takeSum()}</p></section>`;
+<p class="ib-rule" id="ib-take-sum">${takeSum()}</p>
+<div class="ib-bfb"><label for="ib-bfb-t"><b>💬 Feedback on the Idea board</b> <span class="sub">anything to change: rules, triggers, themes, what you want to see or never see. Saved with today's date, copied to Notion (OpenClaw Agent Feedback › Idea Board) on the daily sync, and listed by the weekday refresh as a change to make.</span></label>
+<textarea id="ib-bfb-t" rows="2" placeholder="e.g. Rank inflections above everything else · drop names under $2bn from shorts · RPA vendors belong on the short side">${esc(IB.drafts.board || '')}</textarea>
+<div class="ib-fb-a"><button type="button" class="btn" id="ib-bfb-s">Send feedback</button><span class="sub" id="ib-bfb-st"></span></div><div id="ib-bfb-list">${boardNotes()}</div></div></section>`;
     const bar = `<div class="ib-bar" role="group" aria-label="Idea board filters">
 <input type="search" id="ib-q" placeholder="Search ticker, name or reason" value="${esc(st.q)}" aria-label="Search ideas">
 <div class="seg" id="ib-side">${[['', 'All'], ['long', 'Long'], ['short', 'Short']].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${st.side === v}">${l}</button>`).join('')}</div>
@@ -198,7 +230,7 @@ ${ms('ib-theme', 'Theme', themesU.map(k => [k, ((D.themes || {})[k] || [k])[0], 
 ${ms('ib-grp', 'Group', groups.map(g => [g, g, rows.filter(r => r.g === g).length]), st.grp)}
 <select id="ib-book" aria-label="Book"><option value="">Book and not</option><option value="in"${st.book === 'in' ? ' selected' : ''}>In book only</option><option value="out"${st.book === 'out' ? ' selected' : ''}>Not in book</option></select>
 <select id="ib-rate" aria-label="Your rating"><option value="">Any rating</option><option value="strong"${st.rate === 'strong' ? ' selected' : ''}>▲ Strong</option><option value="weak"${st.rate === 'weak' ? ' selected' : ''}>▼ Weak</option><option value="irr"${st.rate === 'irr' ? ' selected' : ''}>✕ Not relevant</option><option value="none"${st.rate === 'none' ? ' selected' : ''}>Not rated yet</option></select>
-<select id="ib-take" aria-label="Your take"><option value="">Hide passed (unless new)</option>${[['all', 'All, incl. passed'], ['none', 'Not triaged yet'], ['new', '↻ New since your take'], ...VERD.map(v => [v[0], v[1] + ' ' + v[2]])].map(([v, l]) => `<option value="${v}"${st.take === v ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>
+<select id="ib-take" aria-label="Your take"><option value="">Hide passed (unless new)</option>${[['all', 'All, incl. passed'], ['none', 'Not triaged yet'], ['new', '↻ New since your take'], ...VERD.map(v => [v[0], VL[v[0]]])].map(([v, l]) => `<option value="${v}"${st.take === v ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>
 <button type="button" class="btn" id="ib-reset">Clear</button>
 <span class="ib-cnt" id="ib-cnt" aria-live="polite">Showing ${L.length} of ${rows.length}${hidP ? ` · ${hidP} passed hidden` : ''}</span></div>`;
     const TH = [['t', 'Ticker', 'ib-tk'], ['side', 'Side · tier', ''], ['', 'Your take', ''], ['sc', 'Score', 'n'], ['n', 'Triggers', ''], ['', 'What changed', ''], ['ag', 'Against', ''], ['', 'Flags', ''], ['g', 'Themes · group', '']];
@@ -219,15 +251,15 @@ ${ms('ib-grp', 'Group', groups.map(g => [g, g, rows.filter(r => r.g === g).lengt
 <td class="ib-cs">${r.th.map(x => `<span class="chip out">${esc(((D.themes || {})[x] || [x])[0])}</span>`).join(' ')}<span class="chip out">${esc(r.g)}</span></td></tr>${op ? detail(r, D, k) : ''}`;
     }).join('');
     const src = (D.src || []).map(s => `<tr><td>${esc(s[0])}</td><td>${esc(s[1])}</td><td>${esc(s[2])}</td><td>${esc(s[3])}</td><td class="mono">${esc(s[4])}</td><td>${esc(s[5])}</td></tr>`).join('');
-    const foot = `<section class="panel"><details><summary><b>How the board works and its sources</b> <span class="sub">Built ${esc(D.built_at)} from the 2026-12-22 run; the next run is ${run.next ? esc(run.next) : 'not scheduled yet'}.</span></summary>
+    const foot = `<section class="panel"><details><summary><b>How the board works and its sources</b> <span class="sub">Built ${esc(D.built_at)} from the ${esc(D.as_of)} run; the next run is ${run.next ? esc(run.next) : 'not scheduled yet'}.</span></summary>
 <ul class="sub" style="margin:8px 0;padding-left:18px;display:flex;flex-direction:column;gap:4px">
 <li>Sixteen triggers, each long or short with strength 1 to 3. Any one can put a name on the board: Bobby's criteria are ORs, not ANDs.</li>
 <li>Evidence and Business change read Supabase datapoints scored with the idea-board rubric (tone over 30 days vs the prior 90; large business-model, pricing, customer and share changes). META numbers reads the META agents' numbers callouts.</li>
 <li>Numbers gap carries the current run-rate (next-quarter guide, else y/y growth) forward against Street NTM revenue. Earnings reads the latest guide or sales surprise vs consensus. Revisions ranks NTM revisions across the universe and against peers.</li>
-<li>Growth accelerating / decelerating (Bobby, 2026-12-23): reported y/y sales growth in local currency, latest quarter vs the one before; it fires at 3pp or 15% of the prior rate, whichever is larger; +1 for a second straight quarter or a turn (⚡), +1 for twice the threshold. Beats getting larger / smaller: the latest sales and EPS surprise vs consensus against the average of the prior three (sales 1.5pp, EPS 5pp); +1 for three quarters in a row, +1 for a big move (4pp / 15pp).</li>
+<li>Growth accelerating / decelerating (Bobby, 2026-12-23): reported y/y sales growth in local currency, latest quarter (120 days, $400m+ sales) vs the one before; it fires at 5pp or a quarter of the prior rate, whichever is larger; strength 2 for a second straight quarter, a turn (⚡) or 3x the threshold. Beats getting larger / smaller: the latest sales and EPS surprise vs consensus against the average of the prior 2-3 quarters (sales 2pp, EPS 7pp where a profit was expected); strength 2 for three quarters in a row, a big move (5pp / 20pp) or sales and EPS agreeing. Both cap at 2, and with Earnings they count as one input for the tiers.</li>
 <li>Technical reads weekly trend, 52-week highs and lows and 13-week strength vs peers. Insider buying and selling read Form 4 trades by size, seniority and breadth. Cheap and Expensive compare NTM P/E with its own 5-year history and peers.</li>
 <li>Flags are warnings, not triggers. A ⚡ marks a datapoint tone that flipped sign.</li>
-<li>Two kinds of feedback. <b>Your take</b> (✓ Pursue / 👀 Watch / ✕ Pass / ⇄ Wrong direction, plus a note) judges the idea: saved with the price that day and the board's triggers at that moment, so the scorecard can show what you pursued and how it moved. <b>▲ Strong / ▼ Weak / ✕ Not relevant</b> judges a single row, trigger line or datapoint: it goes to the Datapoint Filter feedback. Both reach the Notion page OpenClaw Agent Feedback and the board's calibration (which triggers produce ideas you pursue, and which you pass on and why).</li></ul>
+<li>Three kinds of feedback. <b>Feedback on the Idea board</b> (the box at the top) is free text about the board itself. <b>Your take</b> (＋ Pipeline / 👀 Watch / ✕ Pass / ⇄ Wrong direction, plus a note) judges the idea: saved with the price that day and the board's triggers at that moment, so the scorecard can show what you added to the pipeline and how it moved. <b>▲ Strong / ▼ Weak / ✕ Not relevant</b> judges a single row, trigger line or datapoint: it goes to the Datapoint Filter feedback. Both reach the Notion page OpenClaw Agent Feedback and the board's calibration (which triggers produce ideas you pursue, and which you pass on and why).</li></ul>
 <div class="tbl-wrap"><table class="dt ib-src" data-norg><thead><tr><th>Source</th><th>What it captures</th><th>Cadence</th><th>Lag</th><th>Last published</th><th>Next expected</th></tr></thead><tbody>${src}</tbody></table></div>
 <p class="sub">Inputs read: Supabase research_evidence and meta_callouts; FactSet EstimatesConsensus, GlobalPrices, Fundamentals and CalendarEvents; Insider Score insider transactions; jobs/idea-board/themes.json. Code and rules: jobs/idea-board in the Claude repository.</p></details></section>`;
     const y = host.contains(document.activeElement) && document.activeElement.id === 'ib-q' ? document.activeElement.selectionStart : null;
@@ -239,16 +271,34 @@ ${ms('ib-grp', 'Group', groups.map(g => [g, g, rows.filter(r => r.g === g).lengt
 
   /* a row button saves through ideas-fb (same record, price at triage and Supabase copy as every other "Your take"), then opens
      the row with the note box so the reason is one step away */
+  function saveNote(r, tr, D, det) {
+    const F = window.__IDF, k = fbKey(r), ta = det.querySelector('[data-ibnote]'), st = det.querySelector('[data-ibst]'), why = (ta.value || '').trim();
+    if (!F || !F.save) { if (st) st.textContent = 'Feedback is still loading: try again in a moment'; return; }
+    const x = F.fb[k] || IB.fb[k] || {};
+    IB.fb[k] = Object.assign({}, x, { key: k, ticker: r.t, direction: r.d, source: 'idea-board', why, at: new Date().toISOString() }); delete IB.drafts[k]; IB.recent.add(k);
+    F.save(k, { tk: r.t, dir: r.d, head: headOf(r), src: 'idea-board', fs: r.fs || '', ctx: ctxOf(r, D) }, { why });
+    if (st) st.textContent = why ? 'Saved ✓ · goes to Notion on the daily sync' : 'Note cleared'; paintTakes();
+  }
+  function sendBoard(host) {
+    const F = window.__IDF, ta = host.querySelector('#ib-bfb-t'), st = host.querySelector('#ib-bfb-st'), why = (ta.value || '').trim();
+    if (!why) { st.textContent = 'Write something first'; return; }
+    if (!F || !F.save) { st.textContent = 'Feedback is still loading: try again in a moment'; return; }
+    const at = new Date().toISOString(), k = 'ib-board-' + at.replace(/[^0-9]/g, '').slice(0, 14);
+    IB.fb[k] = { key: k, source: 'idea-board', headline: BOARD_META.head, why, at }; IB.drafts.board = ''; ta.value = '';
+    F.save(k, BOARD_META, { why });
+    st.textContent = 'Sent ✓ · copied to Notion on the daily sync'; paintTakes();
+  }
   function verdict(v, r, tr, D, openRow) {
     const F = window.__IDF, k = fbKey(r);
     openRow(tr, r);
     if (!F || !F.save) { const td = tr.querySelector('td.ib-yt'); if (td) td.insertAdjacentHTML('beforeend', '<span class="chip ib-fl ib-vd">Feedback is still loading: try again in a moment</span>'); return; }
     const x = F.fb[k] || IB.fb[k] || {}, meta = { tk: r.t, dir: r.d, head: headOf(r), src: 'idea-board', fs: r.fs || '', ctx: ctxOf(r, D) };
     IB.recent.add(k);
-    if (v === 'note') { F.open = F.open === k ? null : k; F.paint(); return; }
+    const focus = () => setTimeout(() => { const det = tr.parentElement.querySelector(`tr.ib-det[data-for="${CSS.escape(tr.dataset.k)}"]`), ta = det && det.querySelector('[data-ibnote]'); if (ta) ta.focus({ preventScroll: true }); }, 0);
+    if (v === 'note') { focus(); return; }
     const nv = x.verdict === v ? null : v;
     IB.fb[k] = Object.assign({}, x, { key: k, ticker: r.t, direction: r.d, source: 'idea-board', verdict: nv, at: new Date().toISOString(), ctx: meta.ctx }); paintTakes();
-    if (nv && !x.why) F.open = k;
+    if (nv && !x.why) focus();
     F.save(k, meta, { verdict: nv });
   }
   function bind(host, D, rows, keyOf) {
@@ -269,9 +319,20 @@ ${ms('ib-grp', 'Group', groups.map(g => [g, g, rows.filter(r => r.g === g).lengt
       IB.open.add(k); tr.setAttribute('aria-expanded', 'true');
       let at = tr; while (at.nextElementSibling && at.nextElementSibling.classList.contains('rg-why')) at = at.nextElementSibling;
       at.insertAdjacentHTML('afterend', detail(r, D, keyOf(r))); };
-    host.querySelector('.ib-tbl tbody').addEventListener('click', e => {
+    const rowOf = el => { const det = el.closest('tr.ib-det'); return el.closest('tr.ib-row') || (det && det.parentElement.querySelector(`tr.ib-row[data-k="${CSS.escape(det.dataset.for)}"]`)); };
+    $('#ib-bfb-s').addEventListener('click', () => sendBoard(host));
+    $('#ib-bfb-t').addEventListener('input', e => { IB.drafts.board = e.target.value; });
+    $('#ib-bfb-t').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) sendBoard(host); });
+    const tb = host.querySelector('.ib-tbl tbody');
+    tb.addEventListener('input', e => { const ta = e.target.closest('[data-ibnote]'); if (!ta) return; const tr = rowOf(ta), r = tr && rows.find(x => x.d + ':' + x.t === tr.dataset.k); if (r) IB.drafts[fbKey(r)] = ta.value; });
+    tb.addEventListener('keydown', e => { const ta = e.target.closest('[data-ibnote]'); if (!ta || e.key !== 'Enter' || !(e.metaKey || e.ctrlKey)) return; e.preventDefault(); const tr = rowOf(ta), r = tr && rows.find(x => x.d + ':' + x.t === tr.dataset.k); if (r) saveNote(r, tr, D, ta.closest('tr.ib-det')); });
+    tb.addEventListener('click', e => {
+      const go = e.target.closest('[data-ibgo]');
+      if (go) { e.preventDefault(); const b = document.querySelector(`#it-type [data-v="${go.dataset.ibgo}"]`); if (b) { b.click(); window.scrollTo({ top: 0 }); } return; }
+      const sv = e.target.closest('[data-ibsave]');
+      if (sv) { e.preventDefault(); const tr = rowOf(sv), r = tr && rows.find(x => x.d + ':' + x.t === tr.dataset.k); if (r) saveNote(r, tr, D, sv.closest('tr.ib-det')); return; }
       const vb = e.target.closest('[data-ibv]');
-      if (vb) { e.preventDefault(); e.stopPropagation(); const tr = vb.closest('tr.ib-row'), r = tr && rows.find(x => x.d + ':' + x.t === tr.dataset.k); if (r) verdict(vb.dataset.ibv, r, tr, D, openRow); return; }
+      if (vb) { e.preventDefault(); e.stopPropagation(); const tr = rowOf(vb), r = tr && rows.find(x => x.d + ':' + x.t === tr.dataset.k); if (r) verdict(vb.dataset.ibv, r, tr, D, openRow); return; }
       if (e.target.closest('a, button, input, textarea, label, .rg-acts, .rg-str, .rg-why')) return;
       const tr = e.target.closest('tr.ib-row'); if (!tr) return;
       const k = tr.dataset.k, r = rows.find(x => x.d + ':' + x.t === k); if (!r) return;
@@ -282,6 +343,21 @@ ${ms('ib-grp', 'Group', groups.map(g => [g, g, rows.filter(r => r.g === g).lengt
     document.addEventListener('click', e => { host.querySelectorAll('details.ib-ms[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; }); }, { once: true, capture: true });
   }
 
+  /* Pipeline › Everything shows this summary; the full board is its own sub-tab (Pipeline › Idea board) */
+  function teaser(h) {
+    css();
+    const D = IB.doc;
+    if (!D) { h.innerHTML = `<div class="panel-h"><h2>Idea board · long and short ideas</h2></div><p class="sub">${esc(IB.err || 'Loading the idea board…')}</p>`; return; }
+    const C = D.counts || {}, rows = D.rows || [], nL = rows.filter(r => r.d === 'long').length, nS = rows.length - nL;
+    const xs = Object.values(IB.fb).filter(x => x && x.verdict && x.source === 'idea-board'), inPl = xs.filter(x => x.verdict === 'pursue').length;
+    h.innerHTML = `<div class="panel-h"><h2>Idea board · long and short ideas</h2><span class="muted">as of ${esc(D.as_of)} · ${esc(D.names)} names screened</span></div>
+<p class="ib-take"><b>${nL} long</b> and <b>${nS} short</b> ideas; <b>${esc((C.A || {}).long || 0)} long</b> and <b>${esc((C.A || {}).short || 0)} short</b> reach tier A. ${xs.length ? `You have triaged ${xs.length}, ${inPl} in the pipeline.` : 'Nothing triaged yet.'}</p>
+<p style="margin:8px 0 0"><button type="button" class="btn" data-ibopen>Open the Idea board →</button></p>`;
+    h.querySelector('[data-ibopen]').addEventListener('click', () => { const b = document.querySelector('#it-type [data-v="board"]'); if (b) { b.click(); window.scrollTo({ top: 0 }); } });
+  }
+  const _drawAll = drawAll;
+  drawAll = function () { _drawAll(); IB.teasers.forEach(h => { if (h.isConnected) teaser(h); else IB.teasers.delete(h); }); };
+  window.__ideaBoardTeaser = h => { if (!h) return; IB.teasers.add(h); start(); teaser(h); };
   window.__ideaBoard = (host, stocks) => { if (!host) return; if (stocks) window.__ibST = stocks; IB.hosts.add(host); start(); draw(host); };
   window.addEventListener('claude:export', e => { if (!IB.doc || !e.detail || !e.detail.setRows || !document.querySelector('.ib-tbl')) return;
     e.detail.setRows('.ib-tbl', (IB.doc.rows || []).map(r => ({ Ticker: r.t, Company: r.n, Group: r.g, Side: r.d, Tier: r.tier, Score: String(r.sc), 'In book': r.b ? 'yes' : '',
@@ -289,4 +365,5 @@ ${ms('ib-grp', 'Group', groups.map(g => [g, g, rows.filter(r => r.g === g).lengt
       Against: r.ag.map(t => `${t.l} ${t.s}: ${t.w}`).join('; '), Flags: r.fl.map(f => f.join(': ')).join('; '),
       Themes: r.th.map(k => ((IB.doc.themes || {})[k] || [k])[0]).join(', '), 'Your take': (VL[(IB.fb[fbKey(r)] || {}).verdict] || ''), 'Your note': ((IB.fb[fbKey(r)] || {}).why || '') }))); });
   document.querySelectorAll('[data-ib]').forEach(h => window.__ideaBoard(h));
+  document.querySelectorAll('[data-ibt]').forEach(h => window.__ideaBoardTeaser(h));
 })();

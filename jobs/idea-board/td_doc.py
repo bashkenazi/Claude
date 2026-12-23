@@ -44,6 +44,14 @@ def firm(sec):
     return s.strip(' ,;—-')[:60]
 
 
+def next_run(as_of):
+    """The next weekday after the run date, at the scheduled 6:23 AM ET."""
+    d = datetime.date.fromisoformat(as_of) + datetime.timedelta(days=1)
+    while d.weekday() >= 5:
+        d += datetime.timedelta(days=1)
+    return d.isoformat() + ' 06:23 ET'
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('out')
@@ -111,7 +119,8 @@ def main():
     doc = {'v': 1, 'as_of': a.as_of, 'built_at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),
            'names': names, 'n_trig': ntrig, 'n_rows': len(rows),
            'counts': {t: {'long': cnt[(t, 'long')], 'short': cnt[(t, 'short')]} for t in 'ABC'},
-           'run': {'task': '', 'how': 'manual run in a Claude session (jobs/idea-board)', 'next': ''},
+           'run': {'task': 'Idea board refresh (Tech Daily, weekdays 6:23 AM ET)', 'how': 'scheduled task following jobs/idea-board/REFRESH.md',
+                   'next': next_run(a.as_of)},
            'themes': themes,
            # [source, what it captures, cadence, lag, last published, next expected]
            'src': [['Supabase research_evidence (scored with the idea-board rubric)', 'datapoints from every digest, with magnitude, tier and change type', 'daily (digests)', 'same day', last_ev, 'with each digest'],

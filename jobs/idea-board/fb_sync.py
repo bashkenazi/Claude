@@ -5,10 +5,14 @@ Usage: python3 -I fb_sync.py ROWS.json [--px PRICES.json] [--asof YYYY-MM-DD] [-
 
 ROWS.json  rows from Supabase (project hftouzahniiwigcchvje), as a JSON list:
            select key, ticker, fs_id, direction, headline, verdict, why, triaged_at, px0, px0_date, context
-           from public.idea_feedback where source = 'idea-board' and verdict is not null order by triaged_at desc
+           from public.idea_feedback where source = 'idea-board' and (verdict is not null or coalesce(why, '') <> '')
+           order by coalesce(triaged_at, updated_at) desc
+           (add updated_at to the select). Keys ib-board-<time> are Bobby's free-text feedback on the board itself (no ticker).
 PRICES.json optional {fs_id: latest price} (FactSet GlobalPrices) to grade the move since triage.
 
-Writes OUTDIR/verdicts.md (body of the toggle "Bobby's verdicts from Tech Daily"), OUTDIR/calibration.md (first lines of
+Writes OUTDIR/board_notes.md (dated lines for the toggle "Idea Board — feedback": Bobby's own words from the box at the top
+of Pipeline › Idea board), OUTDIR/verdicts.md (body of the toggle "Bobby's verdicts from Tech Daily", notes without a
+verdict included), OUTDIR/calibration.md (first lines of
 "Calibration from Bobby's verdicts"; keep the standing bullets under them) and OUTDIR/calibration.json (counts per trigger,
 per reason word and the triage hit rate). Counts only: the proposed weight changes in SCORING.md apply once Bobby approves.
 """
@@ -44,10 +48,19 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('rows'); ap.add_argument('--px'); ap.add_argument('--asof', default=''); ap.add_argument('--out', default='.')
     a = ap.parse_args()
-    rows = json.load(open(a.rows))
+    allrows = json.load(open(a.rows))
     px = json.load(open(a.px)) if a.px else {}
+    board = [r for r in allrows if str(r.get('key') or '').startswith('ib-board-') and r.get('why')]
+    notes = [r for r in allrows if r not in board]
+    bl = [f"- <b>{esc(str(r.get('updated_at') or r.get('triaged_at') or r.get('key', '')[9:17])[:10])}</b> (Tech Daily box) {esc(r.get('why'))}" for r in board]
+    open(f'{a.out}/board_notes.md', 'w').write('\n'.join(bl) if bl else '')
+    rows = [r for r in notes if r.get('verdict')]
     lines = []
-    for r in rows:
+    for r in notes:
+        if not r.get('verdict'):
+            d = str(r.get('updated_at') or r.get('triaged_at') or '')[:10]
+            lines.append(f"- <b>{esc(d)}</b> · <b>{esc(r.get('ticker'))}</b> {esc(r.get('direction'))} · <b>💬 note</b> — \"{esc(r.get('why'))}\"")
+            continue
         m = move(r, px)
         d = str(r.get('triaged_at') or '')[:10]
         mv = f" · {r.get('px0')} → {'+' if m >= 0 else ''}{m * 100:.1f}% since" if m is not None else (f" · triaged at {r.get('px0')}" if r.get('px0') else '')
