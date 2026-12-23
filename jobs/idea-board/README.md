@@ -100,8 +100,13 @@ numbers or datapoints change first and finds the theme afterwards.
    `public.idea_feedback` (source `idea-board`, `context` = the board state at that moment). `fb_sync.py` turns them
    into the Notion toggles under "Idea Board" on OpenClaw Agent Feedback and into per-trigger calibration counts.
 
+9. **Scheduled** (Bobby approved 2026-12-23): weekdays, `REFRESH.md` reruns steps 1-7 with `refresh.py` (plans the
+   FactSet and Insider Score calls, assembles `inputs.json`, extracts SQL rows, fetches sources) from `state/universe.json`
+   and `state/book.json`; daily, the `FEEDBACK.md` sync writes Bobby's verdicts to Notion.
+
 Latest run: `runs/2026-12-22_board.md` (259 names, 449 triggers, 228 board rows: A 22 long / 19 short, B 47 / 34,
-C 74 / 32).
+C 74 / 32). Rerun 2026-12-23 with growth and beats on the 2026-12-22 data: 667 triggers, 252 rows: A 30 / 18, B 95 / 47,
+C 40 / 22.
 
 ## Before it can run well
 

@@ -25,7 +25,7 @@ chips, which rg.js strips from row text, so a verdict never changes a row's rati
 - The META → Ideas "Your triage record" scorecard grades every verdict on the move since triage, in the idea's direction
   (Pursue right when > 0; Pass right when ≤ +5%; Wrong direction right when < 0).
 
-## Sync to Notion (manual until Bobby approves a scheduled task)
+## Sync to Notion (scheduled daily, approved by Bobby 2026-12-23)
 
 1. Rows: Supabase project `hftouzahniiwigcchvje` (read-only):
    `select key, ticker, fs_id, direction, headline, verdict, why, triaged_at, px0, px0_date, context from public.idea_feedback where source = 'idea-board' and verdict is not null order by triaged_at desc`

@@ -15,7 +15,8 @@ Two steps:
         OUT/board.json, OUT/board.md  for review
 
 Rules (README): each trigger is an OR. Score = strongest agreeing trigger + 0.5 per other agreeing trigger.
-Tier A >= 3 with 2+ non-theme triggers agreeing, B >= 2, C >= 1. Triggers on the other side are listed as 'against'
+Earnings change, growth and beats are one input (the first counts in full, the others add 0.25).
+Tier A: score >= 3.5 with 2+ independent non-theme inputs, or >= 3 with 3+; B >= 2; C >= 1. Triggers on the other side are listed as 'against'
 with no penalty; a name with triggers on both sides shows on its stronger side only (both when tied).
 meta_numbers is netted across sides (META callouts often hit a book name both ways).
 A theme on its own puts a name on the board at tier C at most: the data has to say something is changing.
