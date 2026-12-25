@@ -1,0 +1,1014 @@
+[
+{
+"id": "rbc-timt-2026",
+"name": "RBC Global TIMT Conference",
+"broker": "RBC",
+"start": "2026-11-17",
+"end": "2026-11-18",
+"city": "New York, NY",
+"venue": "InterContinental New York Barclay, 111 E 48th St",
+"hotel": "InterContinental New York Barclay (local)",
+"mode": "In-person",
+"due": "2026-10-08",
+"due_note": "1x1s due Oct 8; late adds accepted into Nov",
+"status": "Attending",
+"team": [
+"Poojan",
+"Rebecca"
+],
+"contact": "Tripp Stevens (RBC)",
+"companies": [
+"AMAT",
+"ALAB",
+"AXON",
+"LRCX",
+"TWLO",
+"ACN",
+"ASML",
+"LSCC",
+"NET",
+"DT",
+"FIG",
+"MU",
+"RDDT",
+"JKHY",
+"TEAM",
+"DDOG",
+"FFIV",
+"FSLY",
+"FIVN",
+"NOW",
+"WIX",
+"CLS",
+"SNDK"
+],
+"submitted": [
+{
+"t": "TEAM",
+"who": "PJ"
+},
+{
+"t": "DDOG",
+"who": "PJ"
+},
+{
+"t": "FFIV",
+"who": "PJ"
+},
+{
+"t": "FSLY",
+"who": "PJ"
+},
+{
+"t": "FIVN",
+"who": "PJ"
+},
+{
+"t": "NOW",
+"who": "PJ"
+},
+{
+"t": "WIX",
+"who": "PJ"
+},
+{
+"t": "CLS",
+"who": "PJ"
+},
+{
+"t": "SNDK",
+"who": "PJ"
+},
+{
+"t": "MU",
+"who": "PJ"
+},
+{
+"t": "ACN"
+},
+{
+"t": "ASML"
+},
+{
+"t": "LSCC"
+},
+{
+"t": "AMAT"
+},
+{
+"t": "ALAB"
+},
+{
+"t": "AXON"
+},
+{
+"t": "LRCX"
+},
+{
+"t": "TWLO"
+}
+],
+"granted": [
+{
+"t": "TWLO",
+"date": "2026-11-17",
+"time": "2:40-3:10 PM",
+"fmt": "Group",
+"people": "Cole Stubstad (Manager IR)",
+"who": "Poojan"
+},
+{
+"t": "AXON",
+"date": "2026-11-18",
+"time": "10:00-10:30 AM",
+"fmt": "Group",
+"people": "Brittany Bagley (CFO/COO); Erik Lapinski (VP IR)",
+"who": "Rebecca"
+},
+{
+"t": "AMAT",
+"date": "2026-11-18",
+"time": "10:40-11:10 AM",
+"fmt": "Group",
+"people": "Mike Sullivan (CVP IR); Kevin Moraes (CVP Strategy & Marketing, SPG)",
+"who": "Rebecca"
+},
+{
+"t": "ALAB",
+"date": "2026-11-18",
+"time": "1:20-1:50 PM",
+"fmt": "Group",
+"people": "Nick Aberle (VP Finance & IR)",
+"who": "Rebecca"
+},
+{
+"t": "LRCX",
+"date": "2026-11-18",
+"time": "6:00-7:30 PM",
+"fmt": "Dinner",
+"people": "Ram Ganesh (Sr Director IR)",
+"who": "Rebecca"
+}
+],
+"not_granted": [
+{
+"t": "ACN",
+"reason": "Company chose own meetings; 31x oversubscribed. RBC offered to push."
+},
+{
+"t": "ASML",
+"reason": "Company chose own meetings (mostly long-only). RBC offered to push."
+},
+{
+"t": "LSCC",
+"reason": "Company chose own meetings. RBC offered to push."
+}
+],
+"pending": "Poojan's Nov 9 adds (TEAM, DDOG, FFIV, FSLY, FIVN, NOW, WIX, CLS, SNDK, MU) not yet on the schedule.",
+"notes": "MU also offered: NDR 1x1 + group dinner Nov 16 (Satya Kumar, VP IR) and conference 1x1/group Nov 17. Dinners: RDDT, MU, LRCX, Ad-Tech.",
+"src": "RBC schedule email 11/5 (Tripp Stevens); Poojan requests 11/9"
+},
+{
+"id": "ubs-tech-2026",
+"name": "UBS Global Technology and AI Conference",
+"broker": "UBS",
+"start": "2026-11-30",
+"end": "2026-12-03",
+"city": "Scottsdale, AZ",
+"venue": "The Phoenician, 6000 E Camelback Rd",
+"hotel": "The Phoenician / W Scottsdale (UBS block full; waitlist via globaltechconferencehotels@ubs.com)",
+"mode": "In-person",
+"due": "2026-10-02",
+"due_note": "1x1s due Oct 2; schedule adjustments due Nov 10",
+"status": "Requests submitted",
+"team": [
+"Poojan",
+"Rebecca"
+],
+"contact": "Ryan Oelkers; Patrick Wu / Diana Tian (Asia)",
+"submitted": [
+{
+"t": "AMD",
+"who": "PJ"
+},
+{
+"t": "ARM",
+"who": "PJ"
+},
+{
+"t": "ATS",
+"name": "AT&S",
+"who": "PJ",
+"pri": "high"
+},
+{
+"t": "CLS",
+"who": "PJ",
+"pri": "high"
+},
+{
+"t": "CRWV",
+"who": "PJ",
+"pri": "high"
+},
+{
+"t": "Databricks",
+"who": "PJ"
+},
+{
+"t": "DELL",
+"who": "PJ"
+},
+{
+"t": "FSLY",
+"who": "PJ"
+},
+{
+"t": "FLEX",
+"who": "PJ",
+"pri": "high"
+},
+{
+"t": "HUBS",
+"who": "PJ"
+},
+{
+"t": "INTC",
+"who": "PJ"
+},
+{
+"t": "INTU",
+"who": "PJ"
+},
+{
+"t": "FROG",
+"who": "PJ"
+},
+{
+"t": "285A",
+"name": "Kioxia",
+"who": "PJ",
+"pri": "high"
+},
+{
+"t": "MU",
+"who": "PJ"
+},
+{
+"t": "MSFT",
+"who": "PJ"
+},
+{
+"t": "MDB",
+"who": "PJ"
+},
+{
+"t": "NBIS",
+"who": "PJ"
+},
+{
+"t": "NVDA",
+"who": "PJ"
+},
+{
+"t": "SNDK",
+"who": "PJ"
+},
+{
+"t": "SHOP",
+"who": "PJ",
+"pri": "high"
+},
+{
+"t": "SNOW",
+"who": "PJ",
+"pri": "high"
+},
+{
+"t": "9984",
+"name": "SoftBank",
+"who": "PJ"
+},
+{
+"t": "2330",
+"name": "TSMC",
+"who": "PJ"
+},
+{
+"t": "TWLO",
+"who": "PJ"
+},
+{
+"t": "2513",
+"name": "Z.AI",
+"who": "PJ"
+},
+{
+"t": "ZS",
+"who": "PJ"
+},
+{
+"t": "ANET",
+"who": "RC"
+},
+{
+"t": "ALAB",
+"who": "RC"
+},
+{
+"t": "AXON",
+"who": "RC",
+"pri": "high"
+},
+{
+"t": "AXTI",
+"who": "RC"
+},
+{
+"t": "COHR",
+"who": "RC",
+"pri": "high"
+},
+{
+"t": "CRDO",
+"who": "RC",
+"pri": "high"
+},
+{
+"t": "AAOI",
+"who": "RC"
+},
+{
+"t": "LITE",
+"who": "RC"
+},
+{
+"t": "SMTC",
+"who": "RC"
+},
+{
+"t": "STX",
+"who": "RC"
+},
+{
+"t": "AIXA",
+"who": "RC"
+},
+{
+"t": "LRCX",
+"who": "RC"
+},
+{
+"t": "ASML",
+"who": "RC"
+},
+{
+"t": "P",
+"who": "RC"
+},
+{
+"t": "ACMR",
+"who": "RC"
+}
+],
+"granted": [],
+"not_granted": [],
+"pending": "Preliminary schedule was due ~Nov 5; it is not in your mailbox yet. UBS Asia offered late adds: Xiaomi CFO 1x1 (Dec 1) and Agibot IR (Dec 2) \u2014 reply yes to Patrick Wu.",
+"notes": "30th year; fireside chats, 1x1s, company dinners. Asia corporates confirmed incl. TSMC, Kioxia, Advantest, TEL, Kokusai, Hitachi, SoftBank, Lenovo, Hua Hong, SIMO.",
+"src": "Poojan reply 9/29 to Ryan Oelkers; Patrick Wu 11/10",
+"companies_file": "ubs_cos.json",
+"companies": []
+},
+{
+"id": "citi-asia-semis-2026",
+"name": "Citi Asia Semis Tour (Taiwan Corporate Day + Kyoto Conference + Seoul)",
+"broker": "Citi",
+"start": "2026-11-23",
+"end": "2026-12-01",
+"city": "Taipei \u2192 Tokyo \u2192 Kyoto \u2192 Seoul",
+"venue": "W Taipei (11/23-24); Citi Tokyo office (11/25); Four Seasons Kyoto (11/26-27); Four Seasons Seoul (11/30-12/1)",
+"hotel": "Four Seasons Kyoto; Four Seasons Seoul",
+"mode": "In-person",
+"due": null,
+"due_note": "Register via Citi Velocity; RSVP for buy-side dinners Nov 26 (Kyoto) and Nov 30 (Seoul)",
+"status": "Invited",
+"team": [],
+"contact": "Nara Kim (Citi Asia tech sales)",
+"companies": [
+{
+"t": "6525",
+"name": "Kokusai Electric"
+},
+{
+"t": "6590",
+"name": "Shibaura Mechatronics"
+},
+{
+"t": "3110",
+"name": "Nittobo"
+},
+{
+"t": "6857",
+"name": "Advantest"
+},
+{
+"t": "8035",
+"name": "Tokyo Electron"
+},
+{
+"t": "Sumco",
+"name": "SUMCO"
+},
+{
+"t": "000660",
+"name": "SK Hynix"
+},
+{
+"t": "005930",
+"name": "Samsung Elec"
+},
+{
+"t": "000150",
+"name": "Doosan"
+},
+{
+"t": "095340",
+"name": "ISC"
+},
+{
+"t": "009150",
+"name": "SEMCO"
+},
+{
+"t": "042700",
+"name": "Hanmi Semicon"
+},
+{
+"t": "489790",
+"name": "Hanwha Vision"
+},
+{
+"t": "222800",
+"name": "Simmtech"
+},
+{
+"t": "007660",
+"name": "Isu Petasys"
+},
+{
+"t": "011070",
+"name": "LG Innotek"
+}
+],
+"granted": [],
+"submitted": [],
+"not_granted": [],
+"notes": "Group meetings; experts on Japan semis (Techno Systems Research) and memory (KS Park).",
+"src": "Nara Kim 11/16 final agenda"
+},
+{
+"id": "needham-techweek-2026",
+"name": "Needham Virtual Tech Week",
+"broker": "Needham",
+"start": "2026-11-18",
+"end": "2026-11-20",
+"city": "Virtual",
+"venue": "",
+"hotel": "",
+"mode": "Virtual",
+"due": "2026-10-14",
+"due_note": "",
+"status": "Invited",
+"companies": [
+"ANET",
+"LITE",
+"RKLB",
+"AAOI",
+"AXON",
+"FFIV",
+"FN",
+"CHKP",
+"TYL",
+"FROG",
+"PCTY",
+"GLBE"
+],
+"src": "tech@ 10/13 (Eric Ritter)",
+"submitted": [],
+"granted": [],
+"not_granted": [],
+"team": []
+},
+{
+"id": "wolfe-smid-2026",
+"name": "Wolfe Virtual Small & Mid-Cap Conference",
+"broker": "Wolfe",
+"start": "2026-12-02",
+"end": "2026-12-03",
+"city": "Virtual",
+"venue": "",
+"hotel": "",
+"mode": "Virtual",
+"due": "2026-11-02",
+"due_note": "Register and enter 1x1s, or reply YES",
+"status": "Invited",
+"companies": [],
+"src": "tech@ 11/5",
+"submitted": [],
+"granted": [],
+"not_granted": [],
+"team": []
+},
+{
+"id": "wolfe-experts-2026",
+"name": "Wolfe (Badishkanian) Virtual Small Group Conference: AI, data center, chips & space experts",
+"broker": "Wolfe",
+"start": "2026-11-30",
+"end": "2026-12-09",
+"city": "Virtual",
+"venue": "",
+"hotel": "",
+"mode": "Virtual",
+"due": null,
+"due_note": "Submit requests on registration page",
+"status": "Invited",
+"companies": [],
+"notes": "275+ speakers; experts and CTOs, not company management.",
+"src": "tech@ 11/8",
+"submitted": [],
+"granted": [],
+"not_granted": [],
+"team": []
+},
+{
+"id": "wfs-tmt-2026",
+"name": "Wells Fargo 10th Annual TMT Summit",
+"broker": "Wells Fargo",
+"start": "2026-12-07",
+"end": "2026-12-09",
+"city": "Rancho Palos Verdes, CA",
+"venue": "Terranea Resort",
+"hotel": "Terranea Resort",
+"mode": "In-person",
+"due": "2026-10-23",
+"due_note": "",
+"status": "Invited",
+"companies": [
+"MSFT",
+"CRWD",
+"V",
+{
+"t": "OAI",
+"name": "OpenAI"
+},
+{
+"t": "SPCX",
+"name": "SpaceX"
+}
+],
+"notes": "Keynotes: OpenAI, SpaceX, MSFT, Visa, CRWD.",
+"src": "tech@ 10/19 (Jordan Brondo)",
+"submitted": [],
+"granted": [],
+"not_granted": [],
+"team": []
+},
+{
+"id": "ubs-media-2026",
+"name": "UBS Media & Communications Conference",
+"broker": "UBS",
+"start": "2026-12-07",
+"end": "2026-12-08",
+"city": "New York, NY",
+"venue": "",
+"hotel": "",
+"mode": "In-person",
+"due": "2026-10-23",
+"due_note": "",
+"status": "Invited",
+"companies": [
+"FOXA",
+"NFLX",
+"TTWO"
+],
+"src": "tech@ 10/23",
+"submitted": [],
+"granted": [],
+"not_granted": [],
+"team": []
+},
+{
+"id": "gs-fin-2026",
+"name": "Goldman Sachs Financial Services Conference",
+"broker": "Goldman Sachs",
+"start": "2026-12-07",
+"end": "2026-12-09",
+"city": "New York, NY",
+"venue": "",
+"hotel": "",
+"mode": "In-person",
+"due": null,
+"due_note": "",
+"status": "Invited",
+"companies": [],
+"notes": "Financials; outside core coverage.",
+"src": "tech@ 10/13",
+"submitted": [],
+"granted": [],
+"not_granted": [],
+"team": []
+},
+{
+"id": "nomura-ces-2027",
+"name": "Nomura CES 2027",
+"broker": "Nomura",
+"start": "2027-01-04",
+"end": "2027-01-06",
+"city": "Las Vegas, NV",
+"venue": "",
+"hotel": "",
+"mode": "In-person",
+"due": null,
+"due_note": "Register on Nomura site",
+"status": "Invited",
+"companies": [
+{
+"t": "042700",
+"name": "Hanmi Semi"
+},
+{
+"t": "6501",
+"name": "Hitachi"
+},
+{
+"t": "2317",
+"name": "Hon Hai"
+},
+{
+"t": "6525",
+"name": "Kokusai Electric"
+},
+{
+"t": "402340",
+"name": "SK Square"
+},
+{
+"t": "8035",
+"name": "TEL"
+},
+{
+"t": "TSEM",
+"name": "Tower Semi"
+},
+{
+"t": "2327",
+"name": "Yageo"
+}
+],
+"notes": "Kick-off dinner Jan 4; 1x1s and groups Jan 5-6.",
+"src": "tech@ 10/6 (Jenny Hahm)",
+"submitted": [],
+"granted": [],
+"not_granted": [],
+"team": []
+},
+{
+"id": "jef-ces-2027",
+"name": "Jefferies Hosted Meetings at CES 2027",
+"broker": "Jefferies",
+"start": "2027-01-05",
+"end": "2027-01-07",
+"city": "Las Vegas, NV",
+"venue": "",
+"hotel": "",
+"mode": "In-person",
+"due": null,
+"due_note": "",
+"status": "Invited",
+"companies": [
+"SNDK",
+"ON",
+"IFX",
+"MU",
+"STMPA",
+"MRVL",
+"AMS",
+"MXL",
+"NOD",
+"AMBQ",
+"MCHP"
+],
+"src": "Rankie Wong 11/16",
+"submitted": [],
+"granted": [],
+"not_granted": [],
+"team": []
+},
+{
+"id": "citi-ces-2027",
+"name": "Citi Hosted Meetings at CES 2027",
+"broker": "Citi",
+"start": "2027-01-05",
+"end": "2027-01-07",
+"city": "Las Vegas, NV",
+"venue": "",
+"hotel": "",
+"mode": "In-person",
+"due": null,
+"due_note": "Register via Citi link",
+"status": "Invited",
+"companies": [
+"OSK",
+"DE"
+],
+"notes": "Full agenda in the Citi email; only new adds captured so far.",
+"src": "tech@ 11/11, 11/16",
+"submitted": [],
+"granted": [],
+"not_granted": [],
+"team": []
+},
+{
+"id": "ubs-china-2027",
+"name": "UBS Greater China Conference 2027",
+"broker": "UBS",
+"start": "2027-01-11",
+"end": "2027-01-15",
+"city": "Shanghai",
+"venue": "",
+"hotel": "",
+"mode": "In-person",
+"due": null,
+"due_note": "Preliminary schedule Dec 16; final Jan 6",
+"status": "Invited",
+"companies": [],
+"src": "Patrick Wu 10/29",
+"submitted": [],
+"granted": [],
+"not_granted": [],
+"team": []
+},
+{
+"id": "needham-growth-2027",
+"name": "Needham Growth Conference",
+"broker": "Needham",
+"start": "2027-01-12",
+"end": "2027-01-15",
+"city": "New York, NY + Virtual",
+"venue": "Lotte New York Palace",
+"hotel": "Lotte New York Palace",
+"mode": "Hybrid",
+"due": "2026-11-20",
+"due_note": "Reply to Eric Ritter with requests",
+"status": "Invited",
+"companies": [
+"NVDA",
+"SPCX",
+"CIEN",
+"RKLB",
+"HUT",
+"ALAB",
+"P",
+"IREN",
+"OKTA",
+"MDB",
+"CRDO",
+"SRAD",
+"TDY",
+"JBL",
+"CSGP",
+"MTSI",
+"MP",
+"CHWY"
+],
+"notes": "400+ public and private companies.",
+"src": "tech@ 10/22, 11/10",
+"submitted": [],
+"granted": [],
+"not_granted": [],
+"team": []
+},
+{
+"id": "citi-industrial-2027",
+"name": "Citi Global Industrial Tech & Transportation Conference",
+"broker": "Citi",
+"start": "2027-02-16",
+"end": "2027-02-18",
+"city": "Miami, FL",
+"venue": "",
+"hotel": "",
+"mode": "In-person",
+"due": null,
+"due_note": "1x1 requests open now",
+"status": "Invited",
+"companies": [],
+"src": "tech@ 11/12",
+"submitted": [],
+"granted": [],
+"not_granted": [],
+"team": []
+},
+{
+"id": "bernstein-tmt-2027",
+"name": "Bernstein 5th Annual TMT Forum",
+"broker": "Bernstein",
+"start": "2027-02-23",
+"end": "2027-02-25",
+"city": "Palo Alto, CA",
+"venue": "",
+"hotel": "",
+"mode": "In-person",
+"due": null,
+"due_note": "Save the date",
+"status": "Invited",
+"companies": [],
+"notes": "Technology & Data Center Day Feb 23; 1x1s, groups and firesides Feb 24-25.",
+"src": "tech@ 10/20",
+"submitted": [],
+"granted": [],
+"not_granted": [],
+"team": []
+},
+{
+"id": "jpm-tmc-2027",
+"name": "J.P. Morgan Global Technology, Media & Communications Conference",
+"broker": "JPMorgan",
+"start": "2027-05-11",
+"end": "2027-05-13",
+"city": "Boston, MA",
+"venue": "Westin Boston Seaport District",
+"hotel": "Westin Boston Seaport (room block released Nov 11-12)",
+"mode": "In-person",
+"due": null,
+"due_note": "Book hotel now",
+"status": "Invited",
+"companies": [],
+"src": "tech@ 11/6 (Molly Price)",
+"submitted": [],
+"granted": [],
+"not_granted": [],
+"team": []
+},
+{
+"id": "cantor-2026",
+"name": "Cantor Convergence: Crypto, FinTech, AI & Energy Infrastructure",
+"broker": "Cantor",
+"start": "2026-11-10",
+"end": "2026-11-12",
+"city": "Miami, FL",
+"venue": "",
+"hotel": "",
+"mode": "In-person",
+"due": null,
+"due_note": "",
+"status": "Declined",
+"team": [
+"Adish"
+],
+"companies": [],
+"notes": "Adish (11/3): preliminary schedule didn't seem worth the trip.",
+"src": "Adish 11/3",
+"submitted": [],
+"granted": [],
+"not_granted": []
+},
+{
+"id": "ms-tmt-2026",
+"name": "Morgan Stanley Technology, Media & Telecom Conference",
+"broker": "Morgan Stanley",
+"start": "2026-03-02",
+"end": "2026-03-05",
+"city": "San Francisco, CA",
+"mode": "In-person",
+"status": "Attended",
+"team": [
+"Bobby"
+],
+"src": "Morgan Stanley Events 3/2 'Your meetings today'",
+"notes": "Final schedule via MS Dealogic link; meetings not yet extracted (backfill).",
+"companies": [],
+"submitted": [],
+"granted": [],
+"not_granted": []
+},
+{
+"id": "needham-tmt-2026",
+"name": "Needham Technology, Media & Consumer Conference",
+"broker": "Needham",
+"start": "2026-05-12",
+"end": "2026-05-13",
+"approx": true,
+"city": "New York, NY",
+"mode": "In-person",
+"status": "Attended",
+"team": [
+"Rebecca",
+"Adish"
+],
+"src": "Eric Ritter 5/7 SRS schedule",
+"granted": [
+{
+"t": "COHR",
+"date": "2026-05-12",
+"time": "11:00-11:40 AM",
+"fmt": "1x1",
+"people": "Giovanni Barbarossa (CSO); Sanjai Parthasarathi",
+"who": "Rebecca/Adish"
+}
+],
+"notes": "Rest of schedule to be extracted on backfill.",
+"companies": [],
+"submitted": [],
+"not_granted": []
+},
+{
+"id": "cantor-unlisted-2026",
+"name": "Cantor Unlisted (private companies)",
+"broker": "Cantor",
+"start": "2026-05-14",
+"end": "2026-05-14",
+"city": "New York, NY",
+"mode": "In-person",
+"status": "Attended",
+"team": [
+"Rebecca"
+],
+"src": "Cantor preliminary/updated schedule 5/12-5/14",
+"companies": [],
+"submitted": [],
+"granted": [],
+"not_granted": []
+},
+{
+"id": "bofa-tech-2026",
+"name": "BofA Securities Global Technology Conference",
+"broker": "BofA",
+"start": "2026-06-02",
+"end": "2026-06-04",
+"approx": true,
+"city": "San Francisco, CA",
+"mode": "In-person",
+"status": "Attended",
+"team": [
+"Bobby"
+],
+"src": "Anne Doupe final schedule 6/1 (AMD added)",
+"granted": [
+{
+"t": "AMD",
+"date": "2026-06-02",
+"time": "",
+"fmt": "",
+"people": "",
+"who": "Bobby"
+}
+],
+"notes": "AMD added to final schedule after Bobby asked; full schedule to be extracted on backfill.",
+"companies": [],
+"submitted": [],
+"not_granted": []
+},
+{
+"id": "jef-semis-2026",
+"name": "Jefferies Semiconductor, IT Hardware & Communications Technology Conference",
+"broker": "Jefferies",
+"start": "2026-08-25",
+"end": "2026-08-26",
+"approx": true,
+"city": "Chicago, IL",
+"mode": "In-person",
+"status": "Attended",
+"team": [
+"Bobby"
+],
+"src": "Bobby's schedule 8/11",
+"notes": "Dates and city approximate until the schedule is read on backfill.",
+"companies": [],
+"submitted": [],
+"granted": [],
+"not_granted": []
+},
+{
+"id": "gs-communacopia-2026",
+"name": "Goldman Sachs Communacopia + Technology Conference",
+"broker": "Goldman Sachs",
+"start": "2026-09-08",
+"end": "2026-09-10",
+"approx": true,
+"city": "San Francisco, CA",
+"mode": "In-person",
+"status": "Attended",
+"team": [
+"Bobby",
+"Poojan",
+"Rebecca",
+"Tom Chung"
+],
+"src": "Quentin Murray / Katya Sarieva 8/27\u20139/8",
+"notes": "Bobby joined Poojan's and Rebecca's meetings; asked to move ZS to 1:45 or 2:25. GS had no more flex on seats.",
+"companies": [],
+"submitted": [],
+"granted": [],
+"not_granted": []
+}
+]

@@ -1,0 +1,356 @@
+<!doctype html>
+<!--
+HOW TO FILL THIS TEMPLATE (delete this whole comment before publishing)
+- Replace every FILL-IN: marker (title, subtitle, config constants, data, column/KPI/chart config, sidecar link).
+- Keep the <title>. NEVER add a meta description tag: the .srsdoc sidecar supplies the description.
+- This is the SRS DEFAULT theme's template (themes/README.md; trade-ops, fund or finance pages usually take SRS
+  Finance, themes/srs-finance.html). The look comes from the THEME, not from this file:
+  /~srs/themes/srs-default/v1/theme.css (tokens, cards, header, segmented controls, pill buttons, tables, up/down
+  text) and theme.js (Light / Dark). A theme version never changes once published, so the page keeps this look
+  until its owner asks to move to a newer version (change v1 in both links). Do not
+  edit the srs-fallback block below to restyle: it only keeps the page readable when theme.css cannot load (a
+  downloaded copy, an offline file). Page-specific CSS goes in a plain <style> after the theme <link> and uses
+  the tokens (var(--card), var(--muted), ...).
+- The page owner may change any colour on their page (a series, the accent, the page background). Override the
+  token in that <style>, never inline in the chart code: light values on :root, dark values under BOTH
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {...} } and :root[data-theme="dark"].
+  Run the dataviz skill's validate_palette.js on the result in both modes and tell the owner what it found; if it
+  fails, offer a passing alternative, but the owner's choice stands. Note the override in the sidecar body's
+  "Good to know".
+- Light / Dark belongs to the SITE. On apps.srsinvest.com the page sits in the site's frame, whose top-bar icon
+  (Auto / Light / Dark) sets the theme; theme.js follows it and theme.css hides this page's own switch there. The
+  switch below only shows when the page is opened on its own (local preview). So: style both modes through
+  data-theme (the pattern above), never @media (prefers-color-scheme) alone; redraw every chart on
+  srs:themechange (onThemeChange below); never add another switch, never set color-scheme (theme.css does, from
+  data-theme), and never read the srs_theme URL parameter (it belongs to the frame).
+- Charts take colours from --series-1 ... --series-6 in that fixed order, by the series' position in the
+  config, never cycled and never by rank. --down / --up colour up/down TEXT only (always with a sign or
+  arrow), never a series or a fill; slot 4 is a red series, which the sign keeps distinct from --down.
+  More than 6 series: fold the rest into "Other" or use small multiples. Any colour you add or change is
+  checked with the dataviz skill's validate_palette.js, and the result is shown to the owner.
+- Tabular data NEVER goes in this file. Every block of rows is a JSON file in the page's own folder, listed in
+  DATA_FILES (one data.json, or one file per source: "traffic.json", "va_revenue.json"). The files are fetched
+  with relative URLs and their top-level keys merged, so each block name must be unique across files. This holds
+  for hand-built Snapshots and for Workflow/Routine pages alike: the HTML stays under 60 KiB and a refresh or a
+  new source only touches a JSON file. Locally (file:// or localhost) the files, and the theme, are read through
+  the preview proxy at DATA_FOLDER, see scripts/local_dev/html_preview/CLAUDE.md.
+- Delete the SAMPLE DATA block and keep DATA_MODE = "file". "inline" exists only so this unfilled template can be
+  viewed on its own (set it to "inline" to see the sample).
+- Data contract, per file: {"generated_at": ISO-8601 UTC, "source_workflow": optional, "<block>": [rows]}.
+  With several files the stamp shows the OLDEST generated_at.
+  The page shows only the "Data as of" stamp, never a stale threshold: whether a scheduled page is late
+  shows on its tile (on time / delayed), from its job's schedule and run history.
+  The block names used in KPIS, TABLE and CHART below ("series", "companies") MUST match the JSON.
+  Inlined JSON: write "</" as "<\/" inside strings, or a "</script>" in the data ends the block early.
+- Make the footer link match the sidecar filename (<page>.html.srsdoc).
+- Keep the partial current week/month in every number and label it ("week to date"); never cut off recent data.
+- No em dashes in visible text; no meta description; no forms, iframes or popups; no tracking.
+- Built in, keep them (patterns and snippets: dashboard-patterns.md): the theme with an Auto/Light/Dark
+  switch and charts redrawn on every theme change; rolling average (window in the series label, raw drawn
+  faintly); chart tooltips; click a legend entry to hide/show a series; full-screen button per chart card;
+  click-to-sort table headers; page-wide filters mirrored in the URL (?q=, ?roll=, ?sort=&dir=) so views can
+  be bookmarked and shared. Add a new page-wide filter by giving it an entry in PARAMS and calling setParam().
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FILL-IN: Dashboard name</title>
+<!-- Fallback only (theme.css unreachable). Declared first, in a lower cascade layer, so theme.css always wins. -->
+<style>
+@layer srs-fallback{
+:root{--bg:#f2f2f7;--card:#fff;--line:#e5e5ea;--text:#1d1d1f;--muted:#6e6e73;--accent:#0066cc;--hl:#e8f1ff;--hover:#f5f5f7;
+ --up:#1e7b34;--down:#d70015;--track:#e3e3e8;--seg:#fff;--grid:#e5e5ea;--axis:#6e6e73;--bad-bg:#ffe5e5;--bad-fg:#a3000f;
+ --series-1:#007aff;--series-2:#b08800;--series-3:#8944ab;--series-4:#d30f45;--series-5:#0098b4;--series-6:#e8710a;
+ --radius-bar:4px;--font:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Helvetica Neue",sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1c1c1e;--line:#38383a;--text:#f5f5f7;--muted:#98989d;
+ --accent:#0a84ff;--hl:#0a2a52;--hover:#2c2c2e;--up:#30d158;--down:#ff6961;--track:#2c2c2e;--seg:#636366;--grid:#38383a;--axis:#98989d;
+ --bad-bg:#3b0d0c;--bad-fg:#ff9f9a;--series-1:#0a84ff;--series-2:#b08800;--series-3:#d45bc8;--series-4:#ff375f;--series-5:#00a88f;--series-6:#e65c00;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--line:#38383a;--text:#f5f5f7;--muted:#98989d;--accent:#0a84ff;--hl:#0a2a52;
+ --hover:#2c2c2e;--up:#30d158;--down:#ff6961;--track:#2c2c2e;--seg:#636366;--grid:#38383a;--axis:#98989d;--bad-bg:#3b0d0c;--bad-fg:#ff9f9a;
+ --series-1:#0a84ff;--series-2:#b08800;--series-3:#d45bc8;--series-4:#ff375f;--series-5:#00a88f;--series-6:#e65c00;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 var(--font)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}main.wrap{display:grid;gap:16px;padding-top:16px;padding-bottom:32px}
+.card{background:var(--card);border-radius:14px;padding:16px 18px;min-width:0}.chartbox{position:relative;height:300px}
+.tools,.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.sub,.stamp,.kpi .l,.na{color:var(--muted)}a{color:var(--accent)}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}.num{text-align:right}.up{color:var(--up)}.down{color:var(--down)}
+.seg button[aria-pressed="true"]{font-weight:700}[data-theme-switch]{display:none}.banner.bad{background:var(--bad-bg);color:var(--bad-fg);padding:8px 12px}
+}
+</style>
+<link rel="stylesheet" href="/~srs/themes/srs-default/v1/theme.css">
+<script src="/~srs/themes/srs-default/v1/theme.js"></script>
+<script>
+/* Local preview (file:// or localhost): the theme comes from the html_preview proxy, which serves the repo's copy. */
+if (location.protocol === "file:" || ["localhost", "127.0.0.1"].includes(location.hostname)) {
+  const P = "http://127.0.0.1:8765/~srs/themes/srs-default/v1/", l = document.createElement("link"), s = document.createElement("script");
+  l.rel = "stylesheet"; l.href = P + "theme.css"; s.src = P + "theme.js";
+  document.head.append(l, s);
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="page-header"><div class="wrap">
+  <div class="bar">
+    <h1>FILL-IN: Dashboard name</h1>
+    <div class="actions">
+      <!-- Shown only outside the site's frame (local preview); in the frame the top bar's icon owns Light / Dark. -->
+      <div class="seg" role="group" aria-label="Theme" data-theme-switch>
+        <button type="button" data-theme-choice="auto">Auto</button><button type="button" data-theme-choice="light">Light</button><button type="button" data-theme-choice="dark">Dark</button>
+      </div>
+    </div>
+  </div>
+  <p class="sub">FILL-IN: one-line subtitle saying what this shows and for whom.</p>
+  <div class="stamp" id="stamp">Data as of ...</div>
+  <div id="banner" role="status"></div>
+</div></header>
+<main class="wrap">
+  <section class="kpis" id="kpis" aria-label="Key figures" data-srs-section="kpis"></section>
+  <section class="card" id="chart-card" data-srs-section="chart">
+    <div class="tools"><h2 id="chart-title"></h2>
+      <div class="ctl" data-srs-hide><span id="roll-wrap" class="ctl">Rolling average <span class="seg" role="group" aria-label="Rolling average" id="roll"></span></span>
+        <button type="button" class="btn" data-fs="chart-card" aria-label="Full screen" title="Full screen">&#x2922;</button></div></div>
+    <div class="chartbox"><canvas id="chart" role="img" aria-label="Chart of the main series"></canvas></div>
+    <p class="stamp" id="chart-note"></p>
+  </section>
+  <section class="card" data-srs-section="table">
+    <div class="tools"><h2 id="table-title"></h2>
+      <input type="search" id="filter" placeholder="Filter rows" aria-label="Filter table rows" data-srs-hide></div>
+    <div class="scroll"><table><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div>
+  </section>
+</main>
+<footer class="wrap"><!-- FILL-IN: href = this page's filename + .srsdoc -->
+  <a href="./index.html.srsdoc">Source and method: see the documentation</a>
+</footer>
+
+<!-- SAMPLE DATA: lets the unfilled template render on its own. DELETE it: real rows go in JSON files (DATA_FILES). -->
+<script type="application/json" id="dashboard-data">
+{"generated_at":"2026-10-08T21:30:00Z","source_workflow":"SAMPLE",
+ "series":[{"month":"2026-01","revenue":410,"yoy":8.1},{"month":"2026-02","revenue":422,"yoy":8.9},
+  {"month":"2026-03","revenue":445,"yoy":9.4},{"month":"2026-04","revenue":438,"yoy":7.7},
+  {"month":"2026-05","revenue":461,"yoy":10.2},{"month":"2026-06","revenue":473,"yoy":11.0}],
+ "companies":[{"ticker":"AAA","name":"Alpha Corp","revenue":1240.5,"yoy":12.4,"margin":31.2},
+  {"ticker":"BBB","name":"Beta Inc","revenue":860.0,"yoy":-3.1,"margin":18.7},
+  {"ticker":"CCC","name":"Gamma Ltd","revenue":2105.9,"yoy":7.8,"margin":null},
+  {"ticker":"DDD","name":"Delta Co","revenue":310.2,"yoy":null,"margin":9.4},
+  {"ticker":"EEE","name":"Epsilon plc","revenue":1675.3,"yoy":15.9,"margin":27.5}]}
+</script>
+
+<script>
+"use strict";
+/* ---- FILL-IN: configuration ---- */
+const DATA_MODE = "file";                         // "file" for every real page; "inline" only to view this unfilled template
+const DATA_FILES = ["data.json"];                 // FILL-IN: every JSON file beside this page, e.g. ["traffic.json", "va_revenue.json"]
+const DATA_FOLDER = "FILL-IN/slug/";              // the page's folder key, ending in "/"; only used in local preview
+const KPIS = [                                    // FILL-IN: cards; v() gets the whole data object
+  {label: "Latest revenue", v: d => last(d.series, "revenue"), fmt: n => fmt(n, 0)},
+  {label: "Latest YoY %", v: d => last(d.series, "yoy"), fmt: n => fmt(n, 1) + "%"},
+  {label: "Companies", v: d => d.companies.length, fmt: n => fmt(n, 0)}
+];
+const TABLE = {block: "companies", title: "Companies", cols: [   // FILL-IN: type "text" or "num"; signed: true = up/down colour
+  {key: "ticker", label: "Ticker", type: "text"}, {key: "name", label: "Name", type: "text"},
+  {key: "revenue", label: "Revenue", type: "num", digits: 1},
+  {key: "yoy", label: "YoY %", type: "num", digits: 1, signed: true},
+  {key: "margin", label: "Margin %", type: "num", digits: 1}]};
+const CHART = {block: "series", title: "Monthly revenue", type: "line",  // "line" or "bar"
+  x: "month", ys: [{key: "revenue", label: "Revenue"}],                  // up to 6 series
+  digits: 0,                                                            // decimals in tooltips
+  unit: "month", roll: 3, rollOptions: [0, 2, 3]};   // rolling avg: window unit, default and choices (0 = off).
+                                                    // Daily data: unit "day", roll 7, options [0, 7, 14, 28]
+/* Page-wide filters mirrored in the URL: name -> default (a value equal to its default is left out). */
+const PARAMS = {q: "", roll: String(CHART.roll), sort: "", dir: "asc"};
+
+/* ---- helpers ---- */
+const $ = id => document.getElementById(id);
+const isNum = v => typeof v === "number" && isFinite(v);
+const fmt = (n, d = 0) => isNum(n) ? n.toLocaleString("en-US", {minimumFractionDigits: d, maximumFractionDigits: d}) : "n/a";
+const last = (rows, k) => { const r = (rows || []).filter(x => isNum(x[k])); return r.length ? r[r.length - 1][k] : null; };
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const LOCAL = location.protocol === "file:" || ["localhost", "127.0.0.1"].includes(location.hostname);
+const dataUrl = f => LOCAL ? "http://127.0.0.1:8765/" + DATA_FOLDER + f : f;   // relative: the CSP allows the page's folder
+
+const rgba = (hex, a) => { const h = hex.replace("#", ""), n = parseInt(h.length === 3 ? h.replace(/./g, "$&$&") : h, 16);
+  return "rgba(" + (n >> 16) + "," + (n >> 8 & 255) + "," + (n & 255) + "," + a + ")"; };
+/* Theme colours for canvas charts, read fresh on every render (canvas does not read CSS). */
+function theme() {
+  return {series: [1, 2, 3, 4, 5, 6].map(i => css("--series-" + i)), axis: css("--axis"), grid: css("--grid"),
+    card: css("--card"), text: css("--text"), line: css("--line"), font: css("--font"),
+    barRadius: parseFloat(css("--radius-bar")) || 4};
+}
+/* Redraw on every theme change: the frame's icon, the OS flipping while on Auto, another tab, the local switch. */
+function onThemeChange(fn) {
+  window.addEventListener("srs:themechange", fn);                                     // theme.js
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (!window.SRSTheme) fn(); });  // no theme.js
+}
+
+/* ---- URL params: read on load, written with replaceState (real ?query, never #) ---- */
+const URLQ = new URLSearchParams(location.search);
+const getParam = k => URLQ.get(k) ?? PARAMS[k];
+function setParam(k, v) {
+  if (v == null || v === "" || String(v) === PARAMS[k]) URLQ.delete(k); else URLQ.set(k, v);
+  const s = URLQ.toString();
+  try { history.replaceState(null, "", location.pathname + (s ? "?" + s : "") + location.hash); } catch (e) {}
+}
+
+/* ---- rolling average: trailing mean of n points; null until the window is full or if a point is missing ---- */
+function rolling(vals, n) {
+  return vals.map((_, i) => { const w = vals.slice(Math.max(0, i - n + 1), i + 1);
+    return i >= n - 1 && w.every(isNum) ? w.reduce((a, b) => a + b, 0) / n : null; });
+}
+const rollLabel = n => n + "-" + CHART.unit + " avg";
+
+/* ---- full screen: button[data-fs=id] expands element #id; fixed overlay if the Fullscreen API is refused ---- */
+function syncFs() {
+  document.querySelectorAll("[data-fs]").forEach(b => {
+    const box = $(b.dataset.fs), on = document.fullscreenElement === box || box.classList.contains("enlarged");
+    b.setAttribute("aria-pressed", on); b.title = b.ariaLabel = on ? "Exit full screen (Esc)" : "Full screen";
+  });
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-fs]"); if (!b) return;
+  const box = $(b.dataset.fs);
+  if (document.fullscreenElement === box) document.exitFullscreen();
+  else if (box.classList.contains("enlarged")) box.classList.remove("enlarged");
+  else if (box.requestFullscreen) box.requestFullscreen().catch(() => { box.classList.add("enlarged"); syncFs(); });
+  else box.classList.add("enlarged");
+  syncFs();
+});
+document.addEventListener("fullscreenchange", syncFs);
+document.addEventListener("keydown", e => { if (e.key === "Escape") { document.querySelectorAll(".enlarged").forEach(x => x.classList.remove("enlarged")); syncFs(); } });
+
+function banner(msg, kind) { $("banner").innerHTML = '<div class="banner ' + kind + '">' + esc(msg) + "</div>"; }
+
+async function loadData() {
+  if (DATA_MODE === "inline") return JSON.parse($("dashboard-data").textContent);
+  const parts = await Promise.all(DATA_FILES.map(async f => {
+    const r = await fetch(dataUrl(f), {cache: "no-store"});
+    if (!r.ok) throw new Error("HTTP " + r.status + " fetching " + f);
+    const j = await r.json();
+    if (!j || typeof j !== "object" || Array.isArray(j)) throw new Error(f + " must be an object {generated_at, <block>: [rows]}, not a bare array");
+    if (!j.generated_at) throw new Error(f + " has no generated_at");
+    return j;
+  }));
+  const seen = {};
+  parts.forEach((p, i) => Object.keys(p).forEach(k => {
+    if (k !== "generated_at" && seen[k]) throw new Error("block '" + k + "' is in both " + seen[k] + " and " + DATA_FILES[i]);
+    seen[k] = DATA_FILES[i];
+  }));
+  // One object with every file's blocks; the stamp shows the oldest file's generated_at.
+  const stamps = parts.map(p => p.generated_at).filter(Boolean).sort();
+  return Object.assign({}, ...parts, {generated_at: stamps[0]});
+}
+
+function freshness(d) {
+  const t = d && d.generated_at ? Date.parse(d.generated_at) : NaN;
+  if (isNaN(t)) { $("stamp").textContent = "Data as of unknown"; banner("Data date unknown. Treat these figures with caution.", "bad"); return; }
+  $("stamp").textContent = "Data as of " + new Date(t).toISOString().replace("T", " ").slice(0, 16) + " UTC";
+}
+
+function renderKpis(d) {
+  $("kpis").innerHTML = KPIS.map(k => '<div class="card kpi"><div class="v">' + esc(k.fmt(k.v(d))) + '</div><div class="l">' + esc(k.label) + "</div></div>").join("");
+}
+
+/* ---- table ---- */
+let focusKey = null, rows = [], sortKey = getParam("sort") || null, sortDir = getParam("dir") === "desc" ? -1 : 1;
+/* A signed number: up/down colour AND an explicit sign, so colour never carries the meaning alone. */
+const signed = (v, d) => '<span class="' + (v > 0 ? "up" : v < 0 ? "down" : "") + '">' + (v > 0 ? "+" : v < 0 ? "−" : "") + fmt(Math.abs(v), d) + "</span>";
+function renderTable() {
+  const q = $("filter").value.trim().toLowerCase();
+  let r = rows.filter(x => !q || TABLE.cols.some(c => x[c.key] != null && String(x[c.key]).toLowerCase().includes(q)));
+  if (sortKey) {
+    const c = TABLE.cols.find(c => c.key === sortKey);
+    r = r.slice().sort((a, b) => {
+      const x = a[sortKey], y = b[sortKey];
+      if (x == null || x === "") return 1;          // missing values always last
+      if (y == null || y === "") return -1;
+      return (c.type === "num" ? x - y : String(x).localeCompare(String(y))) * sortDir;
+    });
+  }
+  $("thead").innerHTML = TABLE.cols.map(c => '<th scope="col" class="' + (c.type === "num" ? "num" : "") + '" aria-sort="' +
+    (c.key === sortKey ? (sortDir > 0 ? "ascending" : "descending") : "none") + '"><button type="button" data-k="' + c.key + '">' + esc(c.label) + "</button></th>").join("");
+  if (focusKey) { const b = $("thead").querySelector('[data-k="' + focusKey + '"]'); if (b) b.focus(); focusKey = null; }
+  $("tbody").innerHTML = r.length ? r.map(x => "<tr>" + TABLE.cols.map(c => {
+    const v = x[c.key], miss = v == null || v === "";
+    return '<td class="' + (c.type === "num" ? "num" : "") + (miss ? " na" : "") + '">' +
+      (miss ? "n/a" : c.type !== "num" ? esc(v) : c.signed ? signed(v, c.digits || 0) : fmt(v, c.digits || 0)) + "</td>";
+  }).join("") + "</tr>").join("") : '<tr><td colspan="' + TABLE.cols.length + '" class="na">No matching rows.</td></tr>';
+}
+$("thead").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const c = TABLE.cols.find(c => c.key === b.dataset.k);
+  sortDir = sortKey === c.key ? -sortDir : (c.type === "num" ? -1 : 1);   // numbers: biggest first; text: A to Z
+  sortKey = c.key; focusKey = c.key; renderTable();
+  setParam("sort", sortKey); setParam("dir", sortDir < 0 ? "desc" : "asc");
+});
+$("filter").addEventListener("input", () => { renderTable(); setParam("q", $("filter").value.trim()); });
+
+/* ---- chart ---- */
+let chart = null, chartRows = [], roll = +getParam("roll") || 0;
+const hiddenSeries = new Set();                    // legend toggles survive a re-theme or window change
+function renderChart() {
+  if (!window.Chart) { $("chart-title").textContent = CHART.title + " (chart library unavailable)"; return; }
+  if (chart) chart.destroy();
+  const t = theme(), smooth = roll > 1, sets = [];
+  Chart.defaults.font.family = t.font;
+  CHART.ys.slice(0, 6).forEach((y, i) => {
+    // colour by the series' fixed position in CHART.ys: --series-1 first, never cycled, never by rank
+    const vals = chartRows.map(r => isNum(r[y.key]) ? r[y.key] : null), c = t.series[i];
+    // raw values: faint when a rolling line is drawn over them, full strength otherwise
+    sets.push({label: y.label, data: vals, borderColor: smooth ? rgba(c, .4) : c,
+      backgroundColor: smooth ? rgba(c, .3) : c, borderWidth: smooth ? 1.5 : 2, tension: .25,
+      pointRadius: smooth ? 2 : 3, spanGaps: false,
+      borderRadius: t.barRadius, borderSkipped: "start"});   // bars: 4px rounded data end, square at the baseline
+    if (smooth) sets.push({type: "line", label: y.label + " (" + rollLabel(roll) + ")", data: rolling(vals, roll),
+      borderColor: c, backgroundColor: c, borderWidth: 2.5, tension: .25, pointRadius: 0, pointHoverRadius: 4, spanGaps: false});
+  });
+  sets.forEach(s => { s.hidden = hiddenSeries.has(s.label); });
+  chart = new Chart($("chart"), {
+    type: CHART.type, data: {labels: chartRows.map(r => r[CHART.x]), datasets: sets},
+    options: {responsive: true, maintainAspectRatio: false, animation: false,
+      interaction: {mode: "index", intersect: false},                    // tooltip lists every series at the hovered x
+      plugins: {
+        legend: {labels: {color: t.axis, usePointStyle: true, boxWidth: 8, boxHeight: 8},
+          onClick(e, item, legend) {                                     // default toggles the series; also remember it
+            Chart.defaults.plugins.legend.onClick.call(this, e, item, legend);
+            hiddenSeries[legend.chart.isDatasetVisible(item.datasetIndex) ? "delete" : "add"](item.text);
+          },
+          onHover: e => { e.native.target.style.cursor = "pointer"; }, onLeave: e => { e.native.target.style.cursor = ""; }},
+        tooltip: {backgroundColor: t.card, titleColor: t.text, bodyColor: t.text, borderColor: t.line, borderWidth: 1,
+          cornerRadius: 10, padding: 10, usePointStyle: true,
+          callbacks: {label: c => " " + c.dataset.label + ": " + fmt(c.parsed.y, CHART.digits)}}},
+      scales: {x: {ticks: {color: t.axis, maxTicksLimit: 8, autoSkip: true, maxRotation: 0}, grid: {display: false}, border: {color: t.grid}},
+               y: {ticks: {color: t.axis}, grid: {color: t.grid}, border: {display: false}}}}
+  });
+  $("chart-note").textContent = (smooth ? "Faint: raw values. Solid: " + rollLabel(roll) + " (trailing). " : "") + "Click a legend entry to hide or show it.";
+}
+function initRoll() {
+  const opts = CHART.rollOptions; $("roll-wrap").hidden = opts.length < 2;
+  if (!opts.includes(roll)) roll = CHART.roll;
+  const draw = () => { $("roll").innerHTML = opts.map(n => '<button type="button" data-roll="' + n + '" aria-pressed="' + (n === roll) + '">' +
+    (n ? n + " " + CHART.unit + (n > 1 ? "s" : "") : "Off") + "</button>").join(""); };
+  draw();
+  $("roll").addEventListener("click", e => { const b = e.target.closest("[data-roll]"); if (!b) return;
+    roll = +b.dataset.roll; setParam("roll", roll); draw(); renderChart(); });
+}
+onThemeChange(renderChart);   // charts read colours from the CSS variables
+
+/* ---- boot ---- */
+(async () => {
+  $("chart-title").textContent = CHART.title; $("table-title").textContent = TABLE.title;
+  $("filter").value = getParam("q"); initRoll(); syncFs();
+  try {
+    const d = await loadData();
+    freshness(d);
+    renderKpis(d);
+    rows = d[TABLE.block] || []; chartRows = d[CHART.block] || [];
+    renderTable(); renderChart();
+  } catch (err) {
+    banner("Could not load or read the data: " + err.message, "bad");
+    $("stamp").textContent = "Data as of unknown";
+  }
+})();
+</script>
+</body>
+</html>

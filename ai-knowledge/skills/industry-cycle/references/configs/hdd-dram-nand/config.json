@@ -1,0 +1,7 @@
+{"title": "HDD vs DRAM vs NAND — cycle history",
+ "industries": {"HDD": ["STX","WDC"], "DRAM": ["MU","SKH","NANYA","ELPIDA"], "NAND": ["SNDK_OLD","SNDK","KIOXIA"]},
+ "memo": ["SAMSUNG"],
+ "names": {"STX":"Seagate","WDC":"Western Digital","MU":"Micron","SKH":"SK hynix","NANYA":"Nanya","ELPIDA":"Elpida","SNDK_OLD":"SanDisk (legacy)","SNDK":"Sandisk","KIOXIA":"Kioxia","SAMSUNG":"Samsung (memo)"},
+ "consensus_members": {"HDD": ["STX","WDC"], "DRAM": ["MU","SKH","NANYA"], "NAND": ["SNDK","KIOXIA"]},
+ "consensus_ids": {"STX":"STX-US","WDC":"WDC-US","MU":"MU-US","SKH":"000660-KR","NANYA":"2408-TW","SNDK":"SNDK-US","KIOXIA":"285A-JP","SAMSUNG":"005930-KR"},
+ "turn_threshold": 0.05}

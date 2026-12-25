@@ -1,0 +1,174 @@
+<!doctype html>
+<!--
+SRS FINANCE THEME (trade ops) TEMPLATE. Delete this comment before publishing.
+- The look comes from the THEME, not from this file: /~srs/themes/srs-finance/v1/theme.css (tokens, top bar,
+  headings, panels, KPI cards, tables, chips, banners) and theme.js (tells charts when Light / Dark changes).
+  A theme version never changes once published (README.md in this folder); the page keeps this look until its
+  owner asks to move to a newer version (change v1 in both links). Never paste the theme into the page.
+- Page-specific CSS goes in the plain <style> after the theme link and uses the tokens (var(--card), var(--tx2)).
+  A colour the owner asks for is a token override there: light on :root, dark under :root[data-theme="dark"].
+  Do not restyle the page by editing the srs-fallback block: it only keeps a downloaded copy readable.
+- Light / Dark belongs to the site: the frame stamps data-theme on <html>, theme.js fires srs:themechange, and
+  the chart redraws. No stamp (local preview, a downloaded copy) is light. Never add a page-level switch, never
+  set color-scheme, never read the srs_theme URL parameter.
+- Chart series: --cyan then --orange (theme().series), in that order. Past two series, add tokens of your own
+  and run the dataviz skill's validate_palette.js on the full set in both modes (surface: each mode's --card).
+  --green / --amber / --red are status colours (chips, signed text, banners), never a series.
+- Behaviour rules still apply (SKILL.md "Dashboard behaviour", dashboard-patterns.md): sortable tables, legend
+  click hides a series, tooltips, page filters in the URL as real query parameters, no em dashes, no meta
+  description (the .srsdoc sidecar supplies it).
+- Replace every FILL-IN and the SAMPLE data. Data contract and inline-vs-file data: ../page-template.html.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FILL-IN: Dashboard name</title>
+<!-- Fallback only (theme.css unreachable). Declared first, in a lower cascade layer, so theme.css always wins. -->
+<style>
+@layer srs-fallback{
+:root{--ink:#1a2b52;--navy:#1a2b52;--cyan:#29abe2;--orange:#d9622b;--bg:#f2f5f9;--card:#fff;--line:#dde4ec;--line2:#c3cedb;
+ --tx:#22314f;--tx2:#5a6b7f;--tx3:#8b98a9;--green:#1d9e75;--amber:#ba7517;--red:#c0392b;--thbg:#f0f4f9;--badbg:#fbeceb}
+:root[data-theme="dark"]{--ink:#e4eaf6;--bg:#0a0e13;--card:#10151c;--line:#1c2531;--line2:#2c3849;--tx:#e6e4dd;--tx2:#9aa3ad;
+ --tx3:#606b78;--green:#3dc98f;--amber:#e0a83c;--red:#e05a4e;--thbg:#131a24;--badbg:#2a1414}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,sans-serif;font-size:14.5px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 16px 30px}.topbar{background:var(--navy);color:#fff;padding:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}.kpi,.panel{background:var(--card);border:1px solid var(--line)}
+.kpi{padding:14px 16px}.chartbox{position:relative;height:280px;padding:14px 16px}table{border-collapse:collapse;width:100%}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{background:var(--thbg)}.num{text-align:right}
+.down{color:var(--red)}.na{color:var(--tx3)}
+}
+</style>
+<link rel="stylesheet" href="/~srs/themes/srs-finance/v1/theme.css">
+<script src="/~srs/themes/srs-finance/v1/theme.js"></script>
+<script>
+/* Local preview (file:// or localhost): the theme comes from the html_preview proxy, which serves the repo's copy. */
+if (location.protocol === "file:" || ["localhost", "127.0.0.1"].includes(location.hostname)) {
+  const P = "http://127.0.0.1:8765/~srs/themes/srs-finance/v1/", l = document.createElement("link"), s = document.createElement("script");
+  l.rel = "stylesheet"; l.href = P + "theme.css"; s.src = P + "theme.js";
+  document.head.append(l, s);
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
+<style>
+/* FILL-IN: page-specific CSS only, using the theme's tokens. */
+</style>
+</head>
+<body>
+<div class="topbar"><div class="in">
+<div class="logo">SRS</div>
+<h1>FILL-IN: Dashboard name</h1>
+<div class="sub"><span id="stamp">Data as of ...</span><br>FILL-IN: one-line subtitle</div>
+</div></div>
+<div class="wrap">
+
+<section class="ctl" aria-label="Filters">
+  <span><label class="micro" for="q">Search</label><input type="search" id="q" placeholder="Filter rows"></span>
+  <span class="grow"></span>
+</section>
+
+<div class="kpis" id="kpis"></div>
+
+<h2><span class="osq"></span>FILL-IN: Chart section <span class="tag">Daily</span></h2>
+<div class="rule"></div>
+<p class="desc">FILL-IN: one sentence on what the chart shows.</p>
+<div class="panel"><div class="chartbox"><canvas id="chart" aria-label="FILL-IN: chart description"></canvas></div>
+<div class="foot">Click a legend entry to hide or show it.</div></div>
+
+<h2><span class="osq"></span>FILL-IN: Table section</h2>
+<div class="rule"></div>
+<div class="cap"><span id="count"></span></div>
+<div class="panel scroll"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+
+<footer><!-- FILL-IN: href = this page's filename + .srsdoc -->
+  FILL-IN: source and method in one line. <a href="./index.html.srsdoc">About this page</a></footer>
+</div>
+
+<script id="dashboard-data" type="application/json">
+{"generated_at": "2026-10-28T12:00:00Z",
+ "series": [{"date": "2026-10-26", "a": 12, "b": 3}, {"date": "2026-10-27", "a": 15, "b": 1}, {"date": "2026-10-28", "a": 9, "b": 4}],
+ "rows": [{"name": "SAMPLE Fund A", "status": "ok", "value": 1250000.5}, {"name": "SAMPLE Fund B", "status": "bad", "value": -32000}]}
+</script>
+<script>
+const $ = id => document.getElementById(id);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const num = new Intl.NumberFormat("en-US", {maximumFractionDigits: 0});
+const DATA = JSON.parse($("dashboard-data").textContent);
+const PARAMS = {q: "", sort: "value", dir: "desc"};
+const URLQ = new URLSearchParams(location.search);
+const getParam = k => URLQ.get(k) ?? PARAMS[k];
+function setParam(k, v) {
+  if (v == null || v === "" || String(v) === PARAMS[k]) URLQ.delete(k); else URLQ.set(k, v);
+  const s = URLQ.toString();
+  try { history.replaceState(null, "", location.pathname + (s ? "?" + s : "")); } catch (e) {}
+}
+// Chart colours are read from the tokens on every draw: canvas does not follow CSS.
+function theme() {
+  return {series: [css("--cyan"), css("--orange")], axis: css("--tx2"), grid: css("--line"),
+    card: css("--card"), text: css("--tx"), line: css("--line2"), font: "'Source Sans 3', system-ui, sans-serif"};
+}
+// theme.js fires srs:themechange when the site's Light / Dark changes.
+addEventListener("srs:themechange", () => renderChart());
+
+/* ---- KPIs ---- */
+const KPIS = [  // FILL-IN
+  {label: "Funds", value: d => d.rows.length},
+  {label: "Breaks", value: d => d.rows.filter(r => r.status === "bad").length, warn: v => v > 0},
+];
+function renderKpis() {
+  $("kpis").innerHTML = KPIS.map(k => {
+    const v = k.value(DATA);
+    return '<div class="kpi' + (k.warn && k.warn(v) ? " warn" : "") + '"><div class="micro">' + esc(k.label) +
+      '</div><div class="v">' + esc(num.format(v)) + "</div></div>";
+  }).join("");
+}
+
+/* ---- Chart ---- */
+const CHART = {block: "series", x: "date", ys: [{key: "a", label: "FILL-IN A"}, {key: "b", label: "FILL-IN B"}]};
+let chart, hidden = {};
+function renderChart() {
+  const t = theme(), rows = DATA[CHART.block];
+  if (chart) { chart.data.datasets.forEach((s, i) => hidden[i] = !chart.isDatasetVisible(i)); chart.destroy(); }
+  chart = new Chart($("chart"), {type: "bar",
+    data: {labels: rows.map(r => r[CHART.x]), datasets: CHART.ys.map((y, i) => ({label: y.label,
+      data: rows.map(r => r[y.key]), backgroundColor: t.series[i], hidden: !!hidden[i]}))},
+    options: {responsive: true, maintainAspectRatio: false, interaction: {mode: "index", intersect: false},
+      plugins: {legend: {labels: {color: t.text, font: {family: t.font}}},
+        tooltip: {backgroundColor: t.card, titleColor: t.text, bodyColor: t.text, borderColor: t.line, borderWidth: 1}},
+      scales: {x: {ticks: {color: t.axis}, grid: {display: false}},
+               y: {ticks: {color: t.axis}, grid: {color: t.grid}, beginAtZero: true}}}});
+}
+
+/* ---- Table ---- */
+const COLS = [  // FILL-IN
+  {key: "name", label: "Fund"},
+  {key: "status", label: "Status", html: v => '<span class="chip ' + esc(v) + '">' + esc(v.toUpperCase()) + "</span>"},
+  {key: "value", label: "Value", num: true, html: v => '<span class="' + (v < 0 ? "down" : "") + '">' + esc(num.format(v)) + "</span>"},
+];
+function renderTable() {
+  const q = getParam("q").toLowerCase(), sort = getParam("sort"), dir = getParam("dir") === "asc" ? 1 : -1;
+  const rows = DATA.rows.filter(r => !q || Object.values(r).some(v => String(v).toLowerCase().includes(q)))
+    .sort((a, b) => a[sort] == null ? 1 : b[sort] == null ? -1 : (a[sort] > b[sort] ? 1 : a[sort] < b[sort] ? -1 : 0) * dir);
+  $("tbl").tHead.innerHTML = "<tr>" + COLS.map(c => '<th class="' + (c.num ? "num" : "") + '"' +
+    (c.key === sort ? ' aria-sort="' + (dir > 0 ? "ascending" : "descending") + '"' : "") +
+    '><button type="button" data-k="' + c.key + '">' + esc(c.label) + "</button></th>").join("") + "</tr>";
+  $("tbl").tBodies[0].innerHTML = rows.map(r => "<tr>" + COLS.map(c => '<td class="' + (c.num ? "num" : "") + '">' +
+    (r[c.key] == null ? '<span class="na">n/a</span>' : c.html ? c.html(r[c.key]) : esc(r[c.key])) + "</td>").join("") + "</tr>").join("");
+  $("count").textContent = rows.length + " of " + DATA.rows.length + " rows";
+}
+$("tbl").addEventListener("click", e => {
+  const k = e.target.closest("button[data-k]")?.dataset.k;
+  if (!k) return;
+  const col = COLS.find(c => c.key === k);
+  setParam("dir", getParam("sort") === k ? (getParam("dir") === "asc" ? "desc" : "asc") : (col.num ? "desc" : "asc"));
+  setParam("sort", k);
+  renderTable();
+});
+$("q").value = getParam("q");
+$("q").addEventListener("input", () => { setParam("q", $("q").value); renderTable(); });
+
+$("stamp").textContent = "Data as of " + new Date(DATA.generated_at).toISOString().replace("T", " ").slice(0, 16) + " UTC";
+renderKpis(); renderChart(); renderTable();
+</script>
+</body></html>

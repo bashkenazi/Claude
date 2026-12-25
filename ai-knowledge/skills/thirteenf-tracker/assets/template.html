@@ -1,0 +1,411 @@
+<title>13F Conviction Tracker</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky header with quarter switch, tabbed workspace (Summary, Moves, Consensus, Out of consensus, Funds), fund drawer */
+:root{
+  --bg:#f5f6f4; --panel:#ffffff; --ink:#18201f; --muted:#5d6966; --line:#dde2df; --soft:#eef1ef;
+  --accent:#0f6e6a; --accent-ink:#ffffff; --buy:#1d7a3e; --buy-bg:#e3f2e7; --sell:#b4382c; --sell-bg:#f8e4e1;
+  --warn:#9a6a00; --warn-bg:#fbf0d6;
+  --f-display:"Instrument Sans",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Instrument Sans",ui-sans-serif,system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111615; --panel:#181f1e; --ink:#e4eae8; --muted:#97a5a1; --line:#2a3432; --soft:#1f2826;
+  --accent:#4fb8b0; --accent-ink:#0b1514; --buy:#6fcf8d; --buy-bg:#16301f; --sell:#f08a7e; --sell-bg:#3a1c18;
+  --warn:#e9b949; --warn-bg:#33290f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111615; --panel:#181f1e; --ink:#e4eae8; --muted:#97a5a1; --line:#2a3432; --soft:#1f2826;
+  --accent:#4fb8b0; --accent-ink:#0b1514; --buy:#6fcf8d; --buy-bg:#16301f; --sell:#f08a7e; --sell-bg:#3a1c18;
+  --warn:#e9b949; --warn-bg:#33290f; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--panel)}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding-block:12px}
+h1{font-family:var(--f-display);font-size:19px;font-weight:700;margin:0;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:12.5px}
+.grow{flex:1}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-family:var(--f-mono);font-size:12.5px;padding:6px 12px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+nav.tabs{display:flex;gap:4px;overflow-x:auto}
+nav.tabs a{padding:10px 12px;color:var(--muted);text-decoration:none;font-weight:600;border-bottom:2px solid transparent;white-space:nowrap}
+nav.tabs a[aria-current="page"]{color:var(--ink);border-color:var(--accent)}
+main{padding-block:20px 40px}
+section[hidden]{display:none}
+h2{font-family:var(--f-display);font-size:16px;margin:0 0 10px;text-wrap:balance}
+h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:22px 0 8px;font-weight:600}
+.recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}
+.rec{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.rec .kind{font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:700}
+.rec h4{margin:4px 0 6px;font-size:15px}
+.rec p{margin:0;color:var(--ink)}
+.rec .tick{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+.k-long{color:var(--buy)} .k-short{color:var(--sell)} .k-watch{color:var(--warn)} .k-theme{color:var(--accent)}
+.headline{font-size:15.5px;max-width:80ch;margin:0 0 16px}
+details.qd{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
+details.qd>summary{cursor:pointer;padding:12px 16px;font-weight:600;display:flex;gap:10px;align-items:center}
+details.qd>summary .sub{font-weight:400}
+.qbody{padding:0 16px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}
+.qbody>div{min-width:0}
+.chip{display:inline-block;font-family:var(--f-mono);font-size:12px;padding:1px 7px;border-radius:999px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+.chip.buy{background:var(--buy-bg);color:var(--buy);border-color:transparent}
+.chip.sell{background:var(--sell-bg);color:var(--sell);border-color:transparent}
+.chip.warn{background:var(--warn-bg);color:var(--warn);border-color:transparent}
+.chip.cov{background:transparent;color:var(--accent);border-color:var(--accent)}
+.filters{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:12px}
+.filters label{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:13px}
+.filters input[type=search],.filters select{font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.filters input[type=range]{accent-color:var(--accent);width:130px}
+.filters output{font-family:var(--f-mono);color:var(--ink);min-width:3.5em}
+.tw{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--panel);cursor:pointer;user-select:none}
+th[data-sort]::after{content:" ↕";opacity:.35}
+th.asc::after{content:" ↑";opacity:1} th.desc::after{content:" ↓";opacity:1}
+td.n,th.n{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+tbody tr:hover{background:var(--soft)}
+tr.click{cursor:pointer}
+.pos{color:var(--buy)} .neg{color:var(--sell)}
+.fundlink{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--muted);cursor:pointer;background:none;border-top:0;border-left:0;border-right:0;font:inherit;padding:0}
+.fundlink:hover,.fundlink:focus-visible{color:var(--accent);border-color:var(--accent)}
+.count{color:var(--muted);font-size:12.5px;margin:6px 2px}
+.expand td{white-space:normal;background:var(--soft)}
+.expand .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.mini{display:flex;gap:2px;align-items:flex-end;height:22px}
+.mini i{display:block;width:9px;background:var(--accent);opacity:.75;border-radius:1px 1px 0 0}
+.mini i.zero{background:var(--line);height:2px!important;opacity:1}
+.mini i.last{opacity:1}
+#drawer{position:fixed;inset:0;z-index:20;display:flex;justify-content:flex-end;background:rgba(10,15,14,.45)}
+#drawer .panel{width:min(760px,100%);height:100%;overflow-y:auto;background:var(--bg);border-left:1px solid var(--line);padding:18px max(18px,env(safe-area-inset-right,0px)) 40px 18px;padding-top:calc(18px + env(safe-area-inset-top,0px))}
+#drawer .top{display:flex;gap:10px;align-items:flex-start}
+.close{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:4px 10px;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:12px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.stat b{display:block;font-family:var(--f-mono);font-size:16px;font-weight:500}
+.stat span{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.note{background:var(--warn-bg);color:var(--warn);border-radius:8px;padding:8px 12px;font-size:13px;margin-bottom:12px}
+footer{color:var(--muted);font-size:12px;padding-block:20px;border-top:1px solid var(--line)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:640px){h1{font-size:17px}.filters input[type=range]{width:100px}}
+</style>
+
+<header>
+  <div class="wrap">
+    <div><h1>13F Conviction Tracker</h1><div class="sub" id="meta"></div></div>
+    <div class="grow"></div>
+    <div class="seg" id="qseg" role="group" aria-label="Quarter"></div>
+  </div>
+  <div class="wrap"><nav class="tabs" id="tabs">
+    <a href="#summary">Summary</a><a href="#moves">Conviction moves</a><a href="#consensus">Consensus</a><a href="#contrarian">Out of consensus</a><a href="#funds">Funds</a>
+  </nav></div>
+</header>
+
+<main class="wrap">
+  <section id="v-summary">
+    <h2>What I'd act on</h2>
+    <p class="headline" id="headline"></p>
+    <div class="recs" id="recs"></div>
+    <h3 id="cov-h">Your coverage this quarter</h3>
+    <div class="tw"><table id="t-cov"><thead><tr><th>Ticker</th><th>Tier</th><th class="n">Holders</th><th class="n">Top-10 in</th>
+      <th class="n">Buyers</th><th class="n">Sellers</th><th class="n">Net move (pp)</th><th class="n">4Q trend</th><th>Biggest movers</th></tr></thead><tbody></tbody></table></div>
+    <h3>Biggest conviction changes by quarter</h3>
+    <div id="qdetails"></div>
+    <div id="warnings"></div>
+  </section>
+
+  <section id="v-moves" hidden>
+    <div class="filters">
+      <label>Min move <input type="range" id="f-min" min="1" max="15" step="0.5" value="3"><output id="f-min-o">3.0pp</output></label>
+      <label>Direction <select id="f-dir"><option value="all">Buys and sells</option><option value="buy">Buys</option><option value="sell">Sells</option></select></label>
+      <label>Action <select id="f-status"><option value="all">All</option><option value="new">New</option><option value="add">Add</option><option value="trim">Trim</option><option value="exit">Exit</option></select></label>
+      <label>Funds <select id="f-group"><option value="all">All funds</option><option value="core">My list</option><option value="added">Added</option></select></label>
+      <label><input type="checkbox" id="f-cov"> My coverage only</label>
+      <label><input type="checkbox" id="f-ht"> Hide high-turnover</label>
+      <label><input type="search" id="f-q" placeholder="Ticker or fund"></label>
+    </div>
+    <div class="count" id="moves-count"></div>
+    <div class="tw"><table id="t-moves"><thead><tr>
+      <th data-sort="fund">Fund</th><th data-sort="ticker">Ticker</th><th data-sort="status">Action</th>
+      <th class="n" data-sort="flow">Move (pp)</th><th class="n" data-sort="w">Weight now</th><th class="n" data-sort="w_prior">Prior wt</th>
+      <th class="n" data-sort="spc">Shares Δ%</th><th class="n" data-sort="rank">Rank</th><th class="n" data-sort="value">Value ($m)</th><th data-sort="tier">Coverage</th>
+    </tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section id="v-consensus" hidden>
+    <div class="filters">
+      <label>Min holders <input type="range" id="c-min" min="1" max="15" step="1" value="3"><output id="c-min-o">3</output></label>
+      <label><input type="checkbox" id="c-cov"> My coverage only</label>
+      <label><input type="search" id="c-q" placeholder="Ticker"></label>
+      <span class="sub">Click a row for holders, buyers and sellers.</span>
+    </div>
+    <div class="count" id="cons-count"></div>
+    <div class="tw"><table id="t-cons"><thead><tr>
+      <th data-sort="ticker">Ticker</th><th class="n" data-sort="holders">Holders</th><th class="n" data-sort="top10">Top-10 in</th>
+      <th class="n" data-sort="sum_w">Sum wt</th><th class="n" data-sort="max_w">Max wt</th><th class="n" data-sort="nb">Buyers</th><th class="n" data-sort="ns">Sellers</th>
+      <th class="n" data-sort="net_flow">Net move (pp)</th><th class="n" data-sort="persist">4Q trend</th><th data-sort="tier">Coverage</th>
+    </tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section id="v-contrarian" hidden>
+    <p class="sub" style="max-width:80ch;margin:0 0 10px">Names few of the tracked funds own, but where one owns them big. Building: the big holder added this quarter. Long-held: owned every quarter in the window. Discovered: more holders than last quarter. Abandoned: fewer holders, so the big holder is increasingly alone.</p>
+    <div class="filters">
+      <label>Max holders <input type="range" id="x-max" min="1" max="5" step="1" value="3"><output id="x-max-o">3</output></label>
+      <label>Min weight <input type="range" id="x-w" min="3" max="30" step="1" value="5"><output id="x-w-o">5%</output></label>
+      <label>Signal <select id="x-tag"><option value="all">Any</option><option value="building">Building</option><option value="long-held">Long-held</option><option value="discovered">Discovered</option><option value="abandoned">Abandoned</option></select></label>
+      <label><input type="checkbox" id="x-cov"> My coverage only</label>
+      <label><input type="checkbox" id="x-ht"> Hide high-turnover</label>
+      <label><input type="search" id="x-q" placeholder="Ticker or fund"></label>
+    </div>
+    <div class="count" id="x-count"></div>
+    <div class="tw"><table id="t-x"><thead><tr>
+      <th data-sort="ticker">Ticker</th><th data-sort="top_fund">Big holder</th><th class="n" data-sort="top_w">Weight</th><th class="n" data-sort="top_rank">Rank in book</th>
+      <th data-sort="top_flow">This quarter</th><th class="n" data-sort="held">Held</th><th class="n" data-sort="holders">Holders</th><th>Other holders</th><th>Signals</th><th data-sort="tier">Coverage</th>
+    </tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section id="v-funds" hidden>
+    <div class="filters">
+      <label>Funds <select id="u-group"><option value="all">All funds</option><option value="core">My list</option><option value="added">Added</option></select></label>
+      <label><input type="search" id="u-q" placeholder="Fund"></label>
+      <span class="sub">Click a fund for its biggest changes and largest positions.</span>
+    </div>
+    <div class="tw"><table id="t-funds"><thead><tr>
+      <th data-sort="name">Fund</th><th class="n" data-sort="aum">13F book ($bn)</th><th class="n" data-sort="positions">Positions</th>
+      <th class="n" data-sort="top10">Top-10 %</th><th class="n" data-sort="gross_flow">Gross moves (pp)</th><th class="n" data-sort="new">New</th><th class="n" data-sort="exits">Exits</th><th data-sort="top1">Largest position</th>
+    </tr></thead><tbody></tbody></table></div>
+  </section>
+  <footer id="footer"></footer>
+</main>
+
+<div id="drawer" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="d-title"></div></div>
+
+<script>
+const SUMMARY = /*__SUMMARY__*/null;
+const META = /*__META__*/null;
+let D = null, Q = null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num = (x, d=1) => x == null ? "–" : Number(x).toFixed(d);
+const sgn = (x, d=1) => x == null ? "–" : (x > 0 ? "+" : "") + Number(x).toFixed(d);
+const cls = x => x > 0 ? "pos" : x < 0 ? "neg" : "";
+const tierChip = t => t ? `<span class="chip cov">T${esc(t)}</span>` : "";
+const statusChip = (s, listing) => listing ? `<span class="chip warn" title="No tracked fund held this name before: likely an IPO or a pre-IPO stake now public">new listing</span>`
+  : `<span class="chip ${s==="new"||s==="add"?"buy":s==="exit"||s==="trim"?"sell":""}">${s}</span>`;
+const trendChip = p => p >= 2 ? `<span class="chip buy">accumulating ${p}/4</span>` : p <= -2 ? `<span class="chip sell">distributing ${-p}/4</span>` : `<span class="sub">${p>0?"+":""}${p}</span>`;
+const fundBtn = (name, cik) => `<button class="fundlink" data-cik="${esc(cik)}">${esc(name)}</button>`;
+const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+fetch("data.json").then(r => r.json()).then(d => { D = d; init(); }).catch(() => {
+  $("#headline").textContent = "The data file did not load. Re-run the tracker to republish it.";
+});
+
+function init(){
+  const qs = D.quarters.slice().reverse();
+  Q = qs.includes(store.get("q13f")) ? store.get("q13f") : qs[0];
+  $("#qseg").innerHTML = qs.map(q => `<button type="button" data-q="${q}" aria-pressed="${q===Q}">${q}</button>`).join("");
+  $("#qseg").onclick = e => { const b = e.target.closest("button"); if(!b) return; Q = b.dataset.q; store.set("q13f", Q);
+    document.querySelectorAll("#qseg button").forEach(x => x.setAttribute("aria-pressed", x.dataset.q===Q)); renderAll(); };
+  const n = D.funds.filter(f => Object.values(f.quarters).some(q => q.filed)).length;
+  $("#meta").textContent = `${n} funds · ${D.quarters[0]}–${D.quarters[D.quarters.length-1]} · moves are price-neutral, % of each fund's 13F book`;
+  $("#footer").textContent = META ? `Source: InsiderScore 13F-HR holdings. Generated ${META.generated} · est. ${META.tokens} tokens` : "";
+  ["#f-min","#f-dir","#f-status","#f-group","#f-cov","#f-ht","#f-q"].forEach(s => $(s).addEventListener("input", renderMoves));
+  ["#c-min","#c-cov","#c-q"].forEach(s => $(s).addEventListener("input", renderCons));
+  ["#u-group","#u-q"].forEach(s => $(s).addEventListener("input", renderFunds));
+  ["#x-max","#x-w","#x-tag","#x-cov","#x-ht","#x-q"].forEach(s => $(s).addEventListener("input", renderX));
+  document.addEventListener("click", e => { const b = e.target.closest(".fundlink"); if (b) { e.stopPropagation(); openFund(b.dataset.cik); } });
+  $("#drawer").addEventListener("click", e => { if (e.target.id === "drawer" || e.target.closest(".close")) closeFund(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeFund(); });
+  window.addEventListener("hashchange", route); route(); renderAll();
+}
+function route(){
+  let h = location.hash.slice(1) || "summary";
+  if (h.startsWith("fund-")) { openFund(h.slice(5), true); return; }
+  if (!["summary","moves","consensus","contrarian","funds"].includes(h)) h = "summary";
+  ["summary","moves","consensus","contrarian","funds"].forEach(v => $("#v-"+v).hidden = v !== h);
+  document.querySelectorAll("#tabs a").forEach(a => { if (a.getAttribute("href")==="#"+h) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+}
+function renderAll(){ renderSummary(); renderMoves(); renderCons(); renderX(); renderFunds(); }
+
+// ---------- sortable tables ----------
+const sorts = {};
+function sortable(id, render){
+  $(id).querySelector("thead").addEventListener("click", e => {
+    const th = e.target.closest("th[data-sort]"); if (!th) return;
+    const k = th.dataset.sort, s = sorts[id] || {};
+    sorts[id] = {k, dir: s.k === k && s.dir === "desc" ? "asc" : "desc"};
+    $(id).querySelectorAll("th").forEach(x => x.classList.remove("asc","desc"));
+    th.classList.add(sorts[id].dir); render();
+  });
+}
+function applySort(id, rows, defK, defDir="desc", keyFn){
+  const s = sorts[id] || {k: defK, dir: defDir}; const m = s.dir === "asc" ? 1 : -1;
+  const g = keyFn || ((r,k) => r[k]);
+  return rows.sort((a,b) => { let x = g(a,s.k), y = g(b,s.k);
+    if (x == null) return 1; if (y == null) return -1;
+    return (typeof x === "string" ? x.localeCompare(y) : x - y) * m; });
+}
+
+// ---------- summary ----------
+function renderSummary(){
+  const S = SUMMARY || {headline:"", recs:[]};
+  $("#headline").textContent = S.headline || "";
+  $("#recs").innerHTML = (S.recs||[]).map(r => `<article class="rec">
+    <div class="kind k-${esc(r.kind)}">${esc({long:"Long idea",short:"Short / avoid",watch:"Watch",theme:"Theme"}[r.kind] || r.kind)}</div>
+    <h4>${esc(r.title)}</h4><p>${esc(r.text)}</p>
+    <div class="tick">${(r.tickers||[]).map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div></article>`).join("");
+  // Tier 1-2 names that at least two funds moved on with conviction this quarter
+  const cov = (D.names[Q]||[]).filter(r => r.tier && r.tier <= 2 && r.buyers.length + r.sellers.length >= 2)
+    .sort((a,b) => Math.abs(b.net_flow) - Math.abs(a.net_flow)).slice(0, 20);
+  $("#cov-h").textContent = `Your coverage in ${Q}: Tier 1–2 names two or more funds moved on`;
+  const movers = r => [...r.buyers.slice(0,2).map(b => `<span class="chip buy">${esc(b[0].split(" ")[0])} ${sgn(b[1])}</span>`),
+    ...r.sellers.slice(0,2).map(s => `<span class="chip sell">${esc(s[0].split(" ")[0])} ${sgn(s[1])}</span>`)].join(" ");
+  $("#t-cov tbody").innerHTML = cov.map(r => `<tr><td><b>${esc(r.ticker)}</b></td><td>${tierChip(r.tier)}</td><td class="n">${r.holders}</td><td class="n">${r.top10}</td>
+    <td class="n pos">${r.buyers.length||""}</td><td class="n neg">${r.sellers.length||""}</td><td class="n ${cls(r.net_flow)}">${sgn(r.net_flow)}</td>
+    <td class="n">${trendChip(r.persist)}</td><td>${movers(r)}</td></tr>`).join("") || `<tr><td colspan="9" class="sub">No Tier 1–2 name had two or more conviction movers.</td></tr>`;
+  $("#qdetails").innerHTML = D.quarters.slice().reverse().map((q,i) => {
+    const mv = D.moves.filter(m => m.q === q);
+    const buys = mv.filter(m => m.flow > 0).sort((a,b) => b.flow - a.flow).slice(0,10);
+    const sells = mv.filter(m => m.flow < 0).sort((a,b) => a.flow - b.flow).slice(0,10);
+    const names = (D.names[q]||[]).slice();
+    const nb = names.filter(r => r.buyers.length).sort((a,b) => b.buyers.length - a.buyers.length || b.net_flow - a.net_flow).slice(0,8);
+    const ns = names.filter(r => r.sellers.length).sort((a,b) => b.sellers.length - a.sellers.length || a.net_flow - b.net_flow).slice(0,8);
+    const note = (SUMMARY && SUMMARY.quarters && SUMMARY.quarters[q]) || "";
+    const li = m => `<tr><td>${fundBtn(m.fund, m.cik)}</td><td><b>${esc(m.ticker)}</b> ${tierChip(m.tier)}</td><td>${statusChip(m.status, m.listing)}</td><td class="n ${cls(m.flow)}">${sgn(m.flow)}</td><td class="n">${num(m.w)}%</td></tr>`;
+    const nm = (r, side) => `<tr><td><b>${esc(r.ticker)}</b> ${tierChip(r.tier)}</td><td class="n">${(side==="b"?r.buyers:r.sellers).length}</td><td class="n">${(side==="b"?r.sellers:r.buyers).length}</td><td class="n ${cls(r.net_flow)}">${sgn(r.net_flow)}</td><td class="sub">${esc((side==="b"?r.buyers:r.sellers).slice(0,3).map(x=>x[0]).join(", "))}</td></tr>`;
+    return `<details class="qd" ${i===0?"open":""}><summary>${q} <span class="sub">${esc(note)}</span></summary><div class="qbody">
+      <div><h3>Biggest buys</h3><div class="tw"><table><tbody>${buys.map(li).join("")}</tbody></table></div></div>
+      <div><h3>Biggest sells</h3><div class="tw"><table><tbody>${sells.map(li).join("")}</tbody></table></div></div>
+      <div><h3>Most funds buying</h3><div class="tw"><table><thead><tr><th>Ticker</th><th class="n">Buy</th><th class="n">Sell</th><th class="n">Net pp</th><th>Who</th></tr></thead><tbody>${nb.map(r=>nm(r,"b")).join("")}</tbody></table></div></div>
+      <div><h3>Most funds selling</h3><div class="tw"><table><thead><tr><th>Ticker</th><th class="n">Sell</th><th class="n">Buy</th><th class="n">Net pp</th><th>Who</th></tr></thead><tbody>${ns.map(r=>nm(r,"s")).join("")}</tbody></table></div></div>
+    </div></details>`; }).join("");
+  $("#warnings").innerHTML = (D.warnings||[]).length ? `<h3>Data notes</h3>` + D.warnings.map(w => `<div class="note">${esc(w)}</div>`).join("") : "";
+}
+
+// ---------- moves ----------
+sortable("#t-moves", () => renderMoves());
+function renderMoves(){
+  const min = +$("#f-min").value; $("#f-min-o").textContent = min.toFixed(1)+"pp";
+  const dir = $("#f-dir").value, st = $("#f-status").value, grp = $("#f-group").value;
+  const cov = $("#f-cov").checked, ht = $("#f-ht").checked, q = $("#f-q").value.trim().toLowerCase();
+  const groups = Object.fromEntries(D.funds.map(f => [f.cik, f.group]));
+  let rows = D.moves.filter(m => m.q === Q && Math.abs(m.flow) >= min
+    && (dir==="all" || (dir==="buy" ? m.flow>0 : m.flow<0)) && (st==="all" || m.status===st)
+    && (grp==="all" || groups[m.cik]===grp) && (!cov || m.tier) && (!ht || !m.high_turnover)
+    && (!q || m.ticker.toLowerCase().includes(q) || m.fund.toLowerCase().includes(q)));
+  rows = applySort("#t-moves", rows, "flow", "desc", (r,k) => k==="flow" && !sorts["#t-moves"] ? Math.abs(r.flow) : r[k]);
+  $("#moves-count").textContent = `${rows.length} moves of at least ${min.toFixed(1)}pp in ${Q}`;
+  $("#t-moves tbody").innerHTML = rows.slice(0,600).map(m => `<tr>
+    <td>${fundBtn(m.fund, m.cik)} ${m.high_turnover?'<span class="chip warn">high turnover</span>':""}</td>
+    <td><b>${esc(m.ticker)}</b></td><td>${statusChip(m.status, m.listing)}</td><td class="n ${cls(m.flow)}">${sgn(m.flow)}</td>
+    <td class="n">${num(m.w)}%</td><td class="n">${m.w_prior?num(m.w_prior)+"%":"–"}</td><td class="n ${cls(m.spc)}">${m.status==="new"?"new":sgn(m.spc,0)}</td>
+    <td class="n">${m.rank??"–"}</td><td class="n">${m.value?num(m.value/1e6,0):"–"}</td><td>${tierChip(m.tier)}</td></tr>`).join("");
+}
+
+// ---------- consensus ----------
+sortable("#t-cons", () => renderCons());
+const open = new Set();
+function renderCons(){
+  const min = +$("#c-min").value; $("#c-min-o").textContent = min;
+  const cov = $("#c-cov").checked, q = $("#c-q").value.trim().toLowerCase();
+  let rows = (D.names[Q]||[]).filter(r => r.holders >= min && (!cov || r.tier) && (!q || r.ticker.toLowerCase().includes(q)));
+  rows = applySort("#t-cons", rows, "top10", "desc", (r,k) => k==="nb" ? r.buyers.length : k==="ns" ? r.sellers.length : r[k]);
+  $("#cons-count").textContent = `${rows.length} names held by at least ${min} funds in ${Q}`;
+  const trend = trendChip;
+  $("#t-cons tbody").innerHTML = rows.slice(0,400).map(r => `<tr class="click" data-t="${esc(r.ticker)}">
+    <td><b>${esc(r.ticker)}</b></td><td class="n">${r.holders}</td><td class="n">${r.top10}</td><td class="n">${num(r.sum_w)}</td><td class="n">${num(r.max_w)}%</td>
+    <td class="n pos">${r.buyers.length||""}</td><td class="n neg">${r.sellers.length||""}</td><td class="n ${cls(r.net_flow)}">${sgn(r.net_flow)}</td><td class="n">${trend(r.persist)}</td><td>${tierChip(r.tier)}</td></tr>
+    ${open.has(r.ticker) ? `<tr class="expand"><td colspan="10"><div class="cols">
+      <div><h3>Holders (weight)</h3>${r.holders_list.map(h => `${esc(h[0])} <span class="chip">${num(h[1])}%</span>`).join("<br>")}</div>
+      <div><h3>Conviction buyers</h3>${r.buyers.map(b => `${esc(b[0])} <span class="chip buy">${sgn(b[1])} ${b[2]}</span>`).join("<br>") || "<span class='sub'>None</span>"}</div>
+      <div><h3>Conviction sellers</h3>${r.sellers.map(b => `${esc(b[0])} <span class="chip sell">${sgn(b[1])} ${b[2]}</span>`).join("<br>") || "<span class='sub'>None</span>"}</div>
+    </div></td></tr>` : ""}`).join("");
+}
+$("#t-cons tbody").addEventListener("click", e => { const tr = e.target.closest("tr.click"); if (!tr) return;
+  const t = tr.dataset.t; open.has(t) ? open.delete(t) : open.add(t); renderCons(); });
+
+// ---------- out of consensus ----------
+sortable("#t-x", () => renderX());
+const tagChip = t => `<span class="chip ${t==="building"||t==="discovered"?"buy":t==="abandoned"?"sell":t==="listing"?"warn":""}">${t==="listing"?"new listing":t}</span>`;
+function renderX(){
+  const mx = +$("#x-max").value, mw = +$("#x-w").value; $("#x-max-o").textContent = mx; $("#x-w-o").textContent = mw + "%";
+  const tag = $("#x-tag").value, cov = $("#x-cov").checked, ht = $("#x-ht").checked, q = $("#x-q").value.trim().toLowerCase();
+  const hiTurn = new Set(D.funds.filter(f => f.flags.includes("high_turnover")).map(f => f.cik));
+  let rows = ((D.contrarian||{})[Q]||[]).filter(r => r.holders <= mx && r.top_w >= mw && (tag==="all" || r.tags.includes(tag))
+    && (!cov || r.tier) && (!ht || !hiTurn.has(r.top_cik))
+    && (!q || r.ticker.toLowerCase().includes(q) || r.top_fund.toLowerCase().includes(q) || r.others.some(o => o[0].toLowerCase().includes(q))));
+  rows = applySort("#t-x", rows, "top_w");
+  $("#x-count").textContent = `${rows.length} names held by ${mx} or fewer tracked funds, with one at ${mw}% or more, in ${Q}`;
+  $("#t-x tbody").innerHTML = rows.map(r => `<tr>
+    <td><b>${esc(r.ticker)}</b></td><td>${fundBtn(r.top_fund, r.top_cik)} ${hiTurn.has(r.top_cik)?'<span class="chip warn">high turnover</span>':""}</td>
+    <td class="n">${num(r.top_w)}%</td><td class="n">#${r.top_rank??"–"}</td>
+    <td>${r.top_status==="hold"?'<span class="sub">held</span>':statusChip(r.top_status, r.tags.includes("listing"))} <span class="${cls(r.top_flow)}">${r.top_status==="hold"?"":sgn(r.top_flow)}</span></td>
+    <td class="n">${r.held}/${r.of}</td><td class="n">${r.holders}${r.prev_holders!=null?` <span class="sub">(was ${r.prev_holders})</span>`:""}</td>
+    <td style="white-space:normal">${r.others.map(o => `${esc(o[0].split(" ")[0])} <span class="chip">${num(o[1])}%</span>`).join(" ") || '<span class="sub">alone</span>'}</td>
+    <td>${r.tags.filter(t => t!=="listing").map(tagChip).join(" ")}</td><td>${tierChip(r.tier)}</td></tr>`).join("")
+    || `<tr><td colspan="10" class="sub">No names match. Loosen the sliders.</td></tr>`;
+}
+
+// ---------- funds ----------
+sortable("#t-funds", () => renderFunds());
+function renderFunds(){
+  const grp = $("#u-group").value, q = $("#u-q").value.trim().toLowerCase();
+  let rows = D.funds.filter(f => (grp==="all" || f.group===grp) && (!q || f.name.toLowerCase().includes(q)))
+    .map(f => { const s = f.quarters[Q] || {}; return {f, name:f.name, aum:s.aum, positions:s.positions, top10:s.top10,
+      gross_flow:s.gross_flow, new:s.new, exits:s.exits, top1:s.top && s.top[0] ? s.top[0].ticker : null, filed:s.filed}; });
+  rows = applySort("#t-funds", rows, "gross_flow");
+  $("#t-funds tbody").innerHTML = rows.map(r => `<tr class="click" data-cik="${esc(r.f.cik)}">
+    <td>${fundBtn(r.name, r.f.cik)} ${r.f.flags.includes("high_turnover")?'<span class="chip warn">high turnover</span>':""} ${r.f.group==="added"?'<span class="chip">added</span>':""}</td>
+    ${r.filed ? `<td class="n">${r.aum?num(r.aum/1e9,1):"–"}</td><td class="n">${r.positions}</td><td class="n">${num(r.top10)}%</td><td class="n">${num(r.gross_flow)}</td><td class="n">${r.new}</td><td class="n">${r.exits}</td>
+      <td>${r.top1?`<b>${esc(r.top1)}</b> ${num(r.f.quarters[Q].top[0].w)}%`:"–"}</td>` : `<td colspan="7" class="sub">No 13F on file for ${Q}</td>`}</tr>`).join("");
+}
+$("#t-funds tbody").addEventListener("click", e => { const tr = e.target.closest("tr.click"); if (tr) openFund(tr.dataset.cik); });
+
+function openFund(cik, fromHash){
+  const f = D.funds.find(x => x.cik === cik); if (!f) return;
+  const s = f.quarters[Q] || {};
+  const mv = D.moves.filter(m => m.cik === cik && m.q === Q).sort((a,b) => Math.abs(b.flow) - Math.abs(a.flow));
+  const hist = f.history || {};
+  const maxH = Math.max(1, ...Object.values(hist).flat().filter(x => x != null));
+  const bars = arr => `<div class="mini" title="${D.quarters.map((q,i)=>q+": "+(arr[i]==null?"n/a":arr[i]+"%")).join(" · ")}">${arr.map((v,i) =>
+    `<i class="${!v?"zero":""} ${i===arr.length-1?"last":""}" style="height:${v?Math.max(3,v/maxH*22):2}px"></i>`).join("")}</div>`;
+  const opt = (D.options||[]).filter(o => o.cik === cik && o.q === Q);
+  $("#drawer .panel").innerHTML = `<div class="top"><div class="grow"><h2 id="d-title">${esc(f.name)}</h2>
+      <div class="sub">CIK ${esc(f.cik)}${f.note?" · "+esc(f.note):""} · ${Q}</div></div><button class="close" type="button">Close</button></div>
+    ${f.flags.includes("high_turnover") ? `<div class="note">High-turnover fund: quarter-end snapshots understate how much it trades, so treat its moves as noisier signals.</div>` : ""}
+    ${!s.filed ? `<div class="note">No 13F on file for ${Q}.</div>` : `
+    <div class="stats"><div class="stat"><span>13F book</span><b>$${num(s.aum/1e9,1)}bn</b></div><div class="stat"><span>Positions</span><b>${s.positions}</b></div>
+      <div class="stat"><span>Top-10 weight</span><b>${num(s.top10)}%</b></div><div class="stat"><span>Gross moves</span><b>${num(s.gross_flow)}pp</b></div>
+      <div class="stat"><span>New / exits</span><b>${s.new} / ${s.exits}</b></div>
+      <div class="stat"><span>In your Tier 1–2</span><b>${num(s.cov_w)}%</b></div></div>
+    <h3>Biggest changes in ${Q}</h3>
+    <div class="tw"><table><thead><tr><th>Ticker</th><th>Action</th><th class="n">Move (pp)</th><th class="n">Now</th><th class="n">Prior</th><th class="n">Shares Δ%</th></tr></thead><tbody>
+      ${mv.slice(0,25).map(m => `<tr><td><b>${esc(m.ticker)}</b> ${tierChip(m.tier)}</td><td>${statusChip(m.status, m.listing)}</td><td class="n ${cls(m.flow)}">${sgn(m.flow)}</td><td class="n">${num(m.w)}%</td><td class="n">${m.w_prior?num(m.w_prior)+"%":"–"}</td><td class="n">${m.status==="new"?"new":sgn(m.spc,0)}</td></tr>`).join("") || `<tr><td colspan="6" class="sub">No moves of 0.5pp or more.</td></tr>`}
+    </tbody></table></div>
+    <h3>Largest positions in ${Q}</h3>
+    <div class="tw"><table><thead><tr><th class="n">#</th><th>Ticker</th><th class="n">Weight</th><th class="n">Shares Δ%</th><th>Weight, ${D.quarters[0]}–${D.quarters[D.quarters.length-1]}</th></tr></thead><tbody>
+      ${(s.top||[]).map((p,i) => `<tr><td class="n">${i+1}</td><td><b>${esc(p.ticker)}</b> ${tierChip(p.tier)}</td><td class="n">${num(p.w)}%</td><td class="n ${cls(p.spc)}">${sgn(p.spc,0)}</td><td>${hist[p.ticker]?bars(hist[p.ticker]):""}</td></tr>`).join("")}
+    </tbody></table></div>
+    <h3>Top moves, last 4 quarters</h3>
+    <div class="tw"><table><tbody>${D.quarters.slice().reverse().map(q => {
+      const fq = f.quarters[q] || {};
+      const top = D.moves.filter(m => m.cik === cik && m.q === q).sort((a,b) => Math.abs(b.flow) - Math.abs(a.flow)).slice(0,5);
+      return `<tr><td><b>${q}</b></td><td style="white-space:normal">${!fq.filed ? '<span class="sub">No 13F on file</span>' : top.map(m =>
+        `<span class="chip ${m.flow>0?"buy":"sell"}">${esc(m.ticker)} ${m.listing?"listing":m.status} ${sgn(m.flow)}</span>`).join(" ") || '<span class="sub">No moves of 0.5pp or more</span>'}</td></tr>`; }).join("")}
+    </tbody></table></div>
+    ${opt.length ? `<h3>Options (notional, % of book)</h3><div class="tw"><table><tbody>${opt.map(o => `<tr><td><b>${esc(o.ticker)}</b></td><td>${esc(o.cls)}</td><td class="n">${num(o.w)}%</td><td>${statusChip(o.status)}</td><td class="n ${cls(o.flow)}">${sgn(o.flow)}</td></tr>`).join("")}</tbody></table></div>` : ""}`}`;
+  $("#drawer").hidden = false; document.body.style.overflow = "hidden";
+  if (!fromHash) history.replaceState(null, "", "#fund-" + cik);
+  $("#drawer .close").focus();
+}
+function closeFund(){
+  if ($("#drawer").hidden) return;
+  $("#drawer").hidden = true; document.body.style.overflow = "";
+  if (location.hash.startsWith("#fund-")) { history.replaceState(null, "", "#funds"); route(); }
+}
+</script>

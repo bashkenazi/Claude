@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>__TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --paper:#eef1f4; --panel:#ffffff; --ink:#1c2430; --ink2:#4b5666; --rule:#d5dbe2; --track:#e3e8ee;
+  --hdd:#2f6fa8; --dram:#b07d14; --nand:#2b8a70; --memo:#8a94a3;
+  --pos:#2b8a50; --neg:#b2453a; --hi:#fff3d6;
+  color-scheme: light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#141a22; --panel:#1b232d; --ink:#e6eaf0; --ink2:#a3adbb; --rule:#2c3643; --track:#26303c;
+  --hdd:#6ea6dc; --dram:#e0ac45; --nand:#58c2a2; --memo:#8f99a8; --pos:#5cc285; --neg:#e07a6e; --hi:#3a3220;
+  color-scheme: dark; } }
+:root[data-theme="dark"]{
+  --paper:#141a22; --panel:#1b232d; --ink:#e6eaf0; --ink2:#a3adbb; --rule:#2c3643; --track:#26303c;
+  --hdd:#6ea6dc; --dram:#e0ac45; --nand:#58c2a2; --memo:#8f99a8; --pos:#5cc285; --neg:#e07a6e; --hi:#3a3220;
+  color-scheme: dark; }
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 22px 60px}
+h1{font:600 clamp(26px,3.4vw,38px)/1.12 "Newsreader",Georgia,serif;margin:0 0 6px;letter-spacing:-.01em}
+h2{font:600 22px/1.2 "Newsreader",Georgia,serif;margin:30px 0 10px}
+h3{font-size:15px;margin:18px 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;max-width:78ch}
+.read{max-width:80ch;font-size:16px;margin:0 0 22px}
+b,strong{font-weight:700}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--rule);display:flex;gap:4px;overflow-x:auto;margin:0 -22px 18px;padding:0 22px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+nav a{padding:12px 12px 10px;color:var(--ink2);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap;font-weight:600;font-size:14px}
+nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--ink)}
+nav a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--hdd);outline-offset:2px}
+section{display:none} section.on{display:block}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.grid3{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:16px 16px 12px}
+.ind-h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px}
+.ind-h strong{font:600 20px "Newsreader",Georgia,serif}
+.ind-h span{color:var(--ink2);font-size:13px}
+.strip{display:grid;grid-template-columns:118px 1fr 58px;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--rule);font-size:13px}
+.strip:first-of-type{border-top:0}
+.strip .lab{color:var(--ink2)}
+.strip .val{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.track{position:relative;height:16px;background:var(--track);border-radius:8px}
+.track .med{position:absolute;top:2px;bottom:2px;width:2px;background:var(--ink2);opacity:.55}
+.track .dot{position:absolute;top:2px;width:12px;height:12px;border-radius:50%;margin-left:-6px;border:2px solid var(--panel)}
+.track .part{position:absolute;top:4px;width:8px;height:8px;border-radius:50%;margin-left:-4px;background:transparent;border:2px dashed var(--ink2)}
+.pct{display:block;font-size:11px;color:var(--ink2);font-weight:500}
+.legend{font-size:12px;color:var(--ink2);margin-top:8px}
+.callouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:8px 0 6px}
+@media (max-width:900px){.callouts{grid-template-columns:1fr}}
+.callouts ul{margin:0;padding-left:18px} .callouts li{margin:0 0 8px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 12px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.seg button{background:var(--panel);color:var(--ink2);border:0;padding:7px 12px;font:600 13px "Public Sans",sans-serif;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+select{background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:7px 10px;font:500 14px "Public Sans",sans-serif}
+.chart{position:relative;height:380px}
+.chart.sm{height:260px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+tr.peak td:first-child{border-left:3px solid var(--pos)} tr.trough td:first-child{border-left:3px solid var(--neg)}
+tr.open td{background:var(--hi)}
+.note{font-size:13px;color:var(--ink2);max-width:90ch}
+.k{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+footer{margin-top:36px;font-size:12px;color:var(--ink2);border-top:1px solid var(--rule);padding-top:12px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1 id="title"></h1>
+<p class="sub" id="subtitle"></p>
+<nav id="tabs">
+  <a href="#position">Where we are</a>
+  <a href="#cycles">Cycles</a>
+  <a href="#turns">Peaks and troughs</a>
+  <a href="#capital">Returns and capital</a>
+  <a href="#valuation">Valuation</a>
+  <a href="#consensus">Consensus</a>
+  <a href="#notes">Notes and inputs</a>
+</nav>
+
+<section id="s-position">
+  <p class="read" id="read"></p>
+  <div class="grid3" id="strips"></div>
+  <p class="legend">Each bar ranks the latest value within the industry’s own history since 4Q16 (valuation: monthly since Nov-2011), from the lowest reading on the left to the highest on the right. The grey tick is the median, the dot is the latest quarter with full vendor coverage, and the dashed ring is a later partial quarter. Hover a bar for its range.</p>
+  <div class="callouts">
+    <div class="panel"><h3>Most positive</h3><ul id="c-pos"></ul></div>
+    <div class="panel"><h3>Most negative</h3><ul id="c-neg"></ul></div>
+    <div class="panel"><h3>Inflections</h3><ul id="c-inf"></ul></div>
+  </div>
+</section>
+
+<section id="s-cycles">
+  <div class="controls">
+    <select id="cy-metric" aria-label="Metric"></select>
+    <div class="seg" id="cy-freq"><button data-v="A" aria-pressed="true">Annual 2006+</button><button data-v="Q" aria-pressed="false">Quarterly 4Q16+</button></div>
+    <div class="seg" id="cy-view"><button data-v="ind" aria-pressed="true">Industries</button><button data-v="HDD" aria-pressed="false">HDD vendors</button><button data-v="DRAM" aria-pressed="false">DRAM vendors</button><button data-v="NAND" aria-pressed="false">NAND vendors</button></div>
+  </div>
+  <div class="panel"><div class="chart"><canvas id="cy-chart" aria-label="Cycle chart" role="img"></canvas></div></div>
+  <p class="note" id="cy-note"></p>
+</section>
+
+<section id="s-turns">
+  <p class="note">Turning points are found on annual industry gross margin: a peak or trough is confirmed once margin moves at least 5 points the other way. The last row of each industry is the leg still in progress. P/B and P/E are the industry’s average over that calendar year (available from 2012).</p>
+  <div id="turn-tables"></div>
+</section>
+
+<section id="s-capital">
+  <div class="grid2">
+    <div class="panel"><h3>Pre-tax ROIC (EBIT ÷ average equity + debt − cash)</h3><div class="chart sm"><canvas id="cap-roic"></canvas></div></div>
+    <div class="panel"><h3>3-year incremental ROIC (ΔEBIT ÷ Δinvested capital)</h3><div class="chart sm"><canvas id="cap-iroic"></canvas></div></div>
+    <div class="panel"><h3>Capex ÷ D&amp;A (above 1x = growing the asset base)</h3><div class="chart sm"><canvas id="cap-capda"></canvas></div></div>
+    <div class="panel"><h3>Inventory days (quarterly)</h3><div class="chart sm"><canvas id="cap-dio"></canvas></div></div>
+    <div class="panel"><h3>Net cash ÷ LTM sales (quarterly)</h3><div class="chart sm"><canvas id="cap-net"></canvas></div></div>
+    <div class="panel"><h3>Customer prepayments (deferred income) ÷ LTM sales</h3><div class="chart sm"><canvas id="cap-dfd"></canvas></div></div>
+  </div>
+  <h3>Capital returns through the cycle</h3>
+  <div class="tbl panel" id="cap-returns"></div>
+  <h3>Lead and lag</h3>
+  <div class="tbl panel" id="leadlag"></div>
+</section>
+
+<section id="s-valuation">
+  <div class="controls">
+    <div class="seg" id="va-metric"><button data-v="pe" aria-pressed="true">P/E NTM</button><button data-v="pb" aria-pressed="false">P/B</button><button data-v="pe2" aria-pressed="false">P/E NTM+1</button></div>
+    <div class="seg" id="va-ind"><button data-v="HDD" aria-pressed="false">HDD</button><button data-v="DRAM" aria-pressed="true">DRAM</button><button data-v="NAND" aria-pressed="false">NAND</button></div>
+  </div>
+  <div class="panel"><div class="chart"><canvas id="va-chart"></canvas></div></div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="panel"><h3>Gross margin vs P/B at quarter ends</h3><div class="chart sm"><canvas id="va-scatter"></canvas></div></div>
+    <div class="panel"><h3>12-month forward return by starting valuation quintile</h3><div class="tbl" id="va-quint"></div><p class="note">Market-cap weighted USD price return of included vendors. Quintile 1 is the cheapest fifth of months.</p></div>
+  </div>
+</section>
+
+<section id="s-consensus">
+  <p class="note">FactSet consensus mean, FY1–FY3, summed across vendors (USD). Margins compare with the industry’s best annual actual. Consensus EBIT is the Street’s basis (mostly non-GAAP).</p>
+  <div id="cons-tables"></div>
+</section>
+
+<section id="s-notes">
+  <h2>Caveats</h2><ul id="caveats" class="note"></ul>
+  <h2>Method</h2><ul class="note" id="method"></ul>
+  <h2>Inputs</h2><ul class="note" id="inputs"></ul>
+</section>
+<footer id="foot"></footer>
+</div>
+<script>
+const D = __DATA__;
+const C = __CALLOUTS__;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const IC = {HDD:'--hdd', DRAM:'--dram', NAND:'--nand'};
+const VPAL = ['--hdd','--dram','--nand','--neg','--memo','--pos'];
+const md = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const pct = (x,d=1) => x==null? '–' : (x*100).toFixed(d)+'%';
+const num = (x,d=1) => x==null? '–' : x.toFixed(d);
+const METRICS = {
+  gm:{l:'Gross margin',f:pct}, em:{l:'EBIT margin',f:pct}, roic:{l:'Pre-tax ROIC',f:x=>pct(x,0)},
+  capint:{l:'Capex / sales',f:pct}, fcfm:{l:'FCF margin',f:pct}, growth:{l:'Revenue growth y/y',f:x=>pct(x,0)},
+  cap_da:{l:'Capex / D&A',f:x=>num(x)+'x'}, dio:{l:'Inventory days',f:x=>num(x,0)},
+  netcash_s:{l:'Net cash / LTM sales',f:x=>pct(x,0)}, dfd_s:{l:'Prepayments / LTM sales',f:pct},
+  pb:{l:'P/B',f:x=>num(x)+'x'}, pe:{l:'P/E NTM',f:x=>num(x)+'x'}
+};
+document.getElementById('title').textContent = D.title;
+document.getElementById('subtitle').innerHTML = md(D.subtitle||'') + ' FactSet data as of <b>'+C.generated+'</b>.';
+document.getElementById('read').innerHTML = md(C.read);
+for (const [id,k] of [['c-pos','positive'],['c-neg','negative'],['c-inf','inflections']])
+  document.getElementById(id).innerHTML = (C[k]||[]).map(x=>'<li>'+md(x)+'</li>').join('');
+document.getElementById('caveats').innerHTML = (C.caveats||[]).map(x=>'<li>'+md(x)+'</li>').join('');
+document.getElementById('method').innerHTML = (D.method||[]).map(x=>'<li>'+md(x)+'</li>').join('');
+document.getElementById('inputs').innerHTML = (D.inputs||[]).map(x=>'<li>'+md(x)+'</li>').join('');
+document.getElementById('foot').textContent = D.footer||'';
+
+// ---------- position strips
+(function(){
+  const order = ['gm','em','roic','fcfm','growth','capint','cap_da','dio','pe','pb'];
+  const out = [];
+  for (const ind of Object.keys(D.industries)){
+    const P = D.position[ind]; let rows='';
+    for (const m of order){
+      const r = P[m]; if(!r || r.last==null) continue;
+      const lo=r.min, hi=r.max, at = q => Math.max(2,Math.min(98,q*100));
+      let part='';
+      if (r.partial && r.partial.pct!=null) part='<span class="part" style="left:'+at(r.partial.pct)+'%" title="'+r.partial.period+' partial: '+METRICS[m].f(r.partial.value)+'"></span>';
+      rows += '<div class="strip"><span class="lab">'+METRICS[m].l+'</span><span class="track" title="Range '+METRICS[m].f(lo)+' to '+METRICS[m].f(hi)+', median '+METRICS[m].f(r.med)+'"><span class="med" style="left:50%"></span>'+part+'<span class="dot" style="left:'+at(r.pct_q)+'%;background:var('+IC[ind]+')"></span></span><span class="val">'+METRICS[m].f(r.last)+'<span class="pct">'+(r.pct_q==null?'':Math.round(r.pct_q*100)+'th pct')+'</span></span></div>';
+    }
+    const lp = (P.gm||{}).last_period||'';
+    out.push('<div class="panel"><div class="ind-h"><strong style="color:var('+IC[ind]+')">'+ind+'</strong><span>'+lp+' · '+((P.gm||{}).members_last||[]).map(v=>D.names[v]).join(', ')+'</span></div>'+rows+'</div>');
+  }
+  document.getElementById('strips').innerHTML = out.join('');
+})();
+
+// ---------- charts
+Chart.defaults.font.family = '"Public Sans", system-ui, sans-serif';
+const charts = {};
+function themeChart(){ Chart.defaults.color = css('--ink2'); Chart.defaults.borderColor = css('--rule'); }
+themeChart();
+function mk(id, cfg){ if(charts[id]) charts[id].destroy(); charts[id] = new Chart(document.getElementById(id), cfg); return charts[id]; }
+function yfmt(m){ const f=(METRICS[m]||{}).f; return v => f? f(v) : v; }
+function lineCfg(labels, sets, m, extra={}){
+  return {type:'line', data:{labels, datasets:sets}, options:Object.assign({responsive:true, maintainAspectRatio:false, spanGaps:false,
+    interaction:{mode:'index',intersect:false}, plugins:{legend:{position:'bottom'}, tooltip:{callbacks:{label:c=>c.dataset.label+': '+(c.raw==null?'–':yfmt(m)(c.raw))}}},
+    scales:{y:{ticks:{callback:yfmt(m)}}, x:{ticks:{maxRotation:0,autoSkipPadding:12}}}, elements:{point:{radius:0,hoverRadius:4}}}, extra)};
+}
+const ds = (label, data, color, opt={}) => Object.assign({label, data, borderColor:color, backgroundColor:color, borderWidth:2, tension:0.15}, opt);
+
+// cycles tab
+const cySel = document.getElementById('cy-metric');
+for (const m of ['gm','em','roic','capint','fcfm','growth','cap_da','dio','netcash_s','dfd_s']) cySel.add(new Option(METRICS[m].l, m));
+let cy = {m:'gm', f:'A', v:'ind'};
+function drawCycles(){
+  const F = D[cy.f]; const P = F.periods; let sets=[];
+  if (cy.v==='ind'){
+    for (const ind of Object.keys(D.industries)) sets.push(ds(ind+' industry', P.map(p=>F.agg[ind][p]?.[cy.m] ?? null), css(IC[ind])));
+  } else {
+    const mem = D.industries[cy.v].concat(D.memo||[]);
+    mem.forEach((v,i)=>{
+      const data = P.map(p=>{const inc = v in (F.flags[cy.v]||{}) ? F.flags[cy.v][v][p] : 0; const x=F.vendor[v]?.[p]?.[cy.m]; return x==null?null:x;});
+      const excl = P.map(p=> (D.memo||[]).includes(v) || !(F.flags[cy.v]?.[v]?.[p]));
+      sets.push(ds(D.names[v], data, css(VPAL[i%VPAL.length]), {borderDash:(D.memo||[]).includes(v)?[4,4]:undefined,
+        segment:{borderDash:c=> excl[c.p1DataIndex]? [3,3]:undefined}}));
+    });
+    sets.push(ds(cy.v+' industry', P.map(p=>F.agg[cy.v][p]?.[cy.m] ?? null), css('--ink'), {borderWidth:3}));
+  }
+  mk('cy-chart', lineCfg(P, sets, cy.m));
+  document.getElementById('cy-note').innerHTML = cy.v==='ind' ? 'Industry rows aggregate included vendors that report the period: ratios are Σ numerator ÷ Σ denominator; growth is like-for-like.'
+    : 'Dashed segments are periods where the vendor is excluded from the aggregate (for example WDC before the 2025 Sandisk spin) or shown as memo only.';
+}
+function seg(id, cb){ const el=document.getElementById(id); el.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', x===b)); cb(b.dataset.v);}); }
+cySel.onchange = ()=>{cy.m=cySel.value; drawCycles();};
+seg('cy-freq', v=>{cy.f=v; drawCycles();}); seg('cy-view', v=>{cy.v=v; drawCycles();});
+
+// turns tab
+(function(){
+  let h='';
+  for (const ind of Object.keys(D.industries)){
+    const T = D.turns[ind];
+    h += '<h3 style="color:var('+IC[ind]+')">'+ind+'</h3><div class="tbl panel"><table><thead><tr><th>Year</th><th>Turn</th><th>Gross margin</th><th>Change vs prior turn</th><th>Years</th><th>EBIT margin</th><th>ROIC</th><th>Capex/sales</th><th>FCF margin</th><th>Rev growth</th><th>P/B</th><th>P/E NTM</th></tr></thead><tbody>';
+    for (const r of T.annual){
+      const cls = r.kind.startsWith('peak')?'peak':'trough';
+      h += '<tr class="'+cls+(r.kind.includes('open')?' open':'')+'"><td>'+r.period+'</td><td>'+r.kind+'</td><td><b>'+pct(r.gm)+'</b></td><td>'+(r.chg_gm==null?'–':((r.chg_gm>0?'+':'')+(r.chg_gm*100).toFixed(1)+' pts'))+'</td><td>'+(r.years??'–')+'</td><td>'+pct(r.em)+'</td><td>'+pct(r.roic,0)+'</td><td>'+pct(r.capint)+'</td><td>'+pct(r.fcfm)+'</td><td>'+pct(r.growth,0)+'</td><td>'+(r.pb==null?'–':num(r.pb)+'x')+'</td><td>'+(r.pe==null?'–':num(r.pe)+'x')+'</td></tr>';
+    }
+    h += '</tbody></table></div><p class="note">Quarterly turns since 4Q16: '+T.quarterly.map(q=>'<b>'+q.period+'</b> '+q.kind+' '+pct(q.gm)).join('; ')+'</p>';
+  }
+  document.getElementById('turn-tables').innerHTML = h;
+})();
+
+// capital tab
+function drawCapital(){
+  const A=D.A, Q=D.Q, inds=Object.keys(D.industries);
+  mk('cap-roic', lineCfg(A.periods, inds.map(i=>ds(i, A.periods.map(p=>A.agg[i][p]?.roic??null), css(IC[i]))), 'roic'));
+  mk('cap-iroic', {type:'bar', data:{labels:A.periods, datasets:inds.map(i=>({label:i, data:A.periods.map(p=>{const x=A.iroic[i][p]; return x==null?null:Math.max(-2,Math.min(2,x));}), backgroundColor:css(IC[i])}))},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>c.dataset.label+': '+pct(A.iroic[c.dataset.label][c.label],0)}}},scales:{y:{min:-2,max:2,ticks:{callback:v=>pct(v,0)}}}}});
+  mk('cap-capda', lineCfg(A.periods, inds.map(i=>ds(i, A.periods.map(p=>A.agg[i][p]?.cap_da??null), css(IC[i]))), 'cap_da'));
+  mk('cap-dio', lineCfg(Q.periods, inds.map(i=>ds(i, Q.periods.map(p=>Q.agg[i][p]?.dio??null), css(IC[i]))), 'dio'));
+  mk('cap-net', lineCfg(Q.periods, inds.map(i=>ds(i, Q.periods.map(p=>Q.agg[i][p]?.netcash_s??null), css(IC[i]))), 'netcash_s'));
+  const dv = ['MU','SKH','SNDK','STX','SAMSUNG'];
+  mk('cap-dfd', lineCfg(Q.periods, dv.map((v,k)=>ds(D.names[v], Q.periods.map(p=>Q.vendor[v]?.[p]?.dfd_s??null), css(VPAL[k%VPAL.length]), {spanGaps:true})), 'dfd_s'));
+}
+(function(){
+  const A=D.A; const yrs=A.periods.filter(p=>+p>=2010);
+  let h='<table><thead><tr><th>Industry</th><th>Metric</th>'+yrs.map(y=>'<th>'+y+'</th>').join('')+'</tr></thead><tbody>';
+  for (const i of Object.keys(D.industries)){
+    h+='<tr><td>'+i+'</td><td>Buybacks + dividends ÷ FCF</td>'+yrs.map(y=>'<td>'+pct(A.agg[i][y]?.payout,0)+'</td>').join('')+'</tr>';
+    h+='<tr><td>'+i+'</td><td>Median share count change</td>'+yrs.map(y=>'<td>'+pct(A.agg[i][y]?.sh_chg,1)+'</td>').join('')+'</tr>';
+  }
+  document.getElementById('cap-returns').innerHTML = h+'</tbody></table>';
+  let l='<table><thead><tr><th>Industry</th><th>Inventory days lead gross margin</th><th>Gross margin leads capex/sales</th></tr></thead><tbody>';
+  for (const i of Object.keys(D.industries)){ const L=D.leadlag[i];
+    l+='<tr><td>'+i+'</td><td>'+(L.dio_best[0]==null?'–':('<b>'+L.dio_best[0]+' qtrs</b> (corr '+num(L.dio_best[1],2)+')'))+'</td><td>'+(L.capint_best[0]==null?'–':('<b>'+L.capint_best[0]+' qtrs</b> (corr '+num(L.capint_best[1],2)+')'))+'</td></tr>'; }
+  document.getElementById('leadlag').innerHTML = l+'</tbody></table><p class="note">Correlation of falling y/y inventory days with the y/y gross-margin change k quarters later, and of gross-margin level with capex/sales k quarters later, best k in 0–8. Quarterly data since 4Q16; overlapping y/y windows overstate the strength.</p>';
+})();
+
+// valuation tab
+let va={m:'pe', i:'DRAM'};
+function drawVal(){
+  const V=D.val, s=V.agg[va.i][va.m];
+  const xs=s.filter(x=>x!=null), mean=xs.reduce((a,b)=>a+b,0)/xs.length, sd=Math.sqrt(xs.reduce((a,b)=>a+(b-mean)**2,0)/xs.length);
+  const sorted=[...xs].sort((a,b)=>a-b), med=sorted[Math.floor(sorted.length/2)];
+  const c=css(IC[va.i]), mute=css('--ink2');
+  const L=V.months.map(m=>m.slice(0,7));
+  mk('va-chart', lineCfg(L, [ds(va.i+' '+METRICS[va.m==='pe2'?'pe':va.m].l+(va.m==='pe2'?'+1':''), s, c),
+    ds('Median', s.map(()=>med), mute, {borderDash:[6,4],borderWidth:1}),
+    ds('+1σ', s.map(()=>mean+sd), mute, {borderDash:[2,4],borderWidth:1}),
+    ds('−1σ', s.map(()=>Math.max(0,mean-sd)), mute, {borderDash:[2,4],borderWidth:1})], va.m==='pb'?'pb':'pe',
+    {scales:{y:{type: (va.i==='HDD'&&va.m==='pb')?'logarithmic':'linear', ticks:{callback:v=>num(v)+'x'}}, x:{ticks:{maxRotation:0,autoSkipPadding:20}}}}));
+  const sc=V.scatter[va.i];
+  mk('va-scatter', {type:'scatter', data:{datasets:[{label:va.i, data:sc.map(p=>({x:p.gm,y:p.pb,q:p.q})), backgroundColor:c, pointRadius:sc.map((p,k)=>k===sc.length-1?7:3)}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:t=>t.raw.q+': GM '+pct(t.raw.x)+', P/B '+num(t.raw.y)+'x'}}},
+    scales:{x:{title:{display:true,text:'Gross margin'},ticks:{callback:v=>pct(v,0)}},y:{type:va.i==='HDD'?'logarithmic':'linear',title:{display:true,text:'P/B'},ticks:{callback:v=>num(v)+'x'}}}}});
+  const qm = va.m==='pb'?'pb':'pe'; const Qt=V.quintiles[va.i][qm]||[];
+  document.getElementById('va-quint').innerHTML = Qt.length? '<table><thead><tr><th>Quintile</th><th>'+(qm==='pb'?'P/B':'P/E NTM')+' range</th><th>Months</th><th>Avg return</th><th>Median</th><th>Hit rate</th></tr></thead><tbody>'+
+    Qt.map(r=>'<tr><td>'+r.q+'</td><td>'+(r.lo==null?'&lt; '+num(r.hi)+'x':(r.hi==null?'≥ '+num(r.lo)+'x':num(r.lo)+'–'+num(r.hi)+'x'))+'</td><td>'+r.n+(r.n<20?' ⚠':'')+'</td><td>'+pct(r.avg,0)+'</td><td>'+pct(r.median,0)+'</td><td><b>'+pct(r.hit,0)+'</b></td></tr>').join('')+'</tbody></table>' : '<p class="note">Not enough history.</p>';
+}
+seg('va-metric', v=>{va.m=v; drawVal();}); seg('va-ind', v=>{va.i=v; drawVal();});
+
+// consensus tab
+(function(){
+  let h='';
+  for (const ind of Object.keys(D.consensus||{})){
+    const Cn=D.consensus[ind], A=D.A.agg[ind];
+    const lastA = D.A.periods.filter(p=>A[p]?.gm!=null).slice(-1)[0];
+    h+='<h3 style="color:var('+IC[ind]+')">'+ind+'</h3><div class="tbl panel"><table><thead><tr><th></th><th>Sales ($bn)</th><th>Gross margin</th><th>EBIT margin</th><th>Capex / sales</th></tr></thead><tbody>';
+    h+='<tr><td>Best annual actual</td><td>–</td><td>'+pct(Cn.peak_gm[1])+' ('+Cn.peak_gm[0]+')</td><td>'+pct(Cn.peak_em[1])+' ('+Cn.peak_em[0]+')</td><td>–</td></tr>';
+    h+='<tr><td>Latest annual ('+lastA+')</td><td>'+num((A[lastA].sales||0)/1000)+'</td><td>'+pct(A[lastA].gm)+'</td><td>'+pct(A[lastA].em)+'</td><td>'+pct(A[lastA].capint)+'</td></tr>';
+    for (const r of Cn.agg) h+='<tr><td><b>'+r.fy+'</b> consensus</td><td>'+num((r.sales||0)/1000)+'</td><td><b>'+pct(r.gm)+'</b></td><td><b>'+pct(r.em)+'</b></td><td>'+pct(r.capint)+'</td></tr>';
+    h+='</tbody></table></div><div class="tbl"><table><thead><tr><th>Vendor</th><th>FY</th><th>Gross margin</th><th>EBIT margin</th><th>Capex / sales</th></tr></thead><tbody>';
+    for (const [v,rows] of Object.entries(Cn.vendor)) for (const r of rows) h+='<tr><td>'+D.names[v]+'</td><td>'+(r.end||'')+'</td><td>'+pct(r.gm)+'</td><td>'+pct(r.em)+'</td><td>'+pct(r.capint)+'</td></tr>';
+    h+='</tbody></table></div>';
+  }
+  document.getElementById('cons-tables').innerHTML = h;
+})();
+
+// ---------- routing
+const drawn = {};
+const draw = {cycles:drawCycles, capital:drawCapital, valuation:drawVal};
+function route(){
+  const id = (location.hash||'#position').slice(1);
+  const ok = document.getElementById('s-'+id) ? id : 'position';
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on', s.id==='s-'+ok));
+  document.querySelectorAll('#tabs a').forEach(a=>a.setAttribute('aria-current', a.getAttribute('href')==='#'+ok?'page':'false'));
+  if (draw[ok]) draw[ok]();
+}
+window.addEventListener('hashchange', route);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', ()=>{themeChart(); route();});
+route();
+</script>
+</body>
+</html>

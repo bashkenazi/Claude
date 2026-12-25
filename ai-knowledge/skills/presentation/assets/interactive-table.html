@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive table template</title>
+<meta name="claude:search" content="Interactive data table with a pinned takeaway line, multi-select filters, search, sortable sticky columns, sentiment dots, provenance colours, hover definitions, hideable rows, density toggle, Excel export and a chart that follows the filters.">
+<!--
+  Presentation skill template for DATAPOINT / SCREEN TABLES (one row per item).
+  For models with periods across and SRS vs Street rows, use assets/model-table.html instead.
+  Copy this file, then replace only the three blocks marked EDIT: CONFIG, COLUMNS, DATA. Layout is one
+  full-height column: pinned takeaway + filter bar, collapsible chart, and the table as the only
+  scrolling area. Everything else (fixed filter bar, sticky headers, frozen first column, multi-select,
+  sort, search, count, expandable rows, filtered chart, hover definitions, provenance colours, >6m old
+  tags, hideable rows, Full/Compact density, Excel export) works from those blocks.
+  Hidden rows and density are remembered in localStorage under CONFIG.storageKey.
+-->
+<style>
+  :root{
+    --vpos:#15803d; --pos:#22c55e; --neu:#9ca3af; --neg:#ef4444; --vneg:#b91c1c;
+    --infl:#fef3c7; --ink:#111827; --mute:#6b7280; --line:#e5e7eb; --bg:#fff; --head:#f9fafb;
+    --k-rep:#111827; --k-street:#7c3aed; --k-srs:#1d4ed8; --k-calc:#4b5563; --k-link:#047857;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{display:flex;flex-direction:column;overflow:hidden;margin:0;font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+  /* Fixed horizontal filter bar: pinned, controls run left to right */
+  #bar{flex:0 0 auto;z-index:30;background:#fff;border-bottom:1px solid var(--line);padding:8px 12px}
+  #titleRow{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin-bottom:4px}
+  #titleRow h1{font-size:16px;margin:0} #asof{color:var(--mute)}
+  .legend{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto;font-size:12px}
+  .legend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px;background:currentColor}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .seg button{border:0;background:#fff;padding:4px 9px;cursor:pointer;font:inherit}
+  .seg button.on{background:#eff6ff;font-weight:600}
+  #takeaway{font-size:14px;margin-bottom:6px}
+  #calloutsBox{margin:0 0 6px;font-size:13px} #calloutsBox ul{margin:4px 0 0;padding-left:18px;max-height:30vh;overflow:auto} #calloutsBox li{margin:2px 0}
+  #controls{display:flex;flex-wrap:nowrap;gap:8px;align-items:center;overflow-x:auto;white-space:nowrap;padding-bottom:2px}
+  #controls input[type=search]{padding:5px 8px;border:1px solid var(--line);border-radius:6px;min-width:160px}
+  .ms{position:relative;flex:0 0 auto}
+  .ms>button{padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer}
+  .ms>button.on{border-color:#2563eb;background:#eff6ff}
+  .ms .pop{display:none;position:fixed;z-index:50;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.12);padding:6px;max-height:300px;overflow:auto;min-width:180px}
+  .ms .pop.open{display:block}
+  .ms .pop label{display:flex;gap:6px;align-items:center;padding:3px 6px;border-radius:4px;cursor:pointer}
+  .ms .pop label:hover{background:var(--head)}
+  .ms .pop .act{display:flex;gap:6px;padding:4px 6px;border-bottom:1px solid var(--line);margin-bottom:4px}
+  .ms .pop .act a{cursor:pointer;color:#2563eb}
+  #chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .chip{background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:1px 8px;cursor:pointer}
+  .chip:after{content:" ✕";color:var(--mute)}
+  #count{color:var(--mute);margin-left:auto;padding-left:12px}
+  .tbtn{padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer;font:inherit}
+  /* Chart */
+  #chartWrap{flex:0 0 auto;padding:8px 12px;border-bottom:1px solid var(--line)}
+  #legend{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+  #legend span{cursor:pointer;user-select:none}
+  #legend span.off{opacity:.35;text-decoration:line-through}
+  #tip{position:fixed;pointer-events:none;background:#111827;color:#fff;padding:5px 8px;border-radius:5px;font-size:12px;display:none;z-index:60;max-width:340px;white-space:normal}
+  /* Table: scroll container gives sticky header + frozen first column */
+  #tableWrap{flex:1 1 auto;min-height:0;overflow:auto}
+  #chartWrap.closed svg{display:none}
+  table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%}
+  th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+  thead th{position:sticky;top:0;z-index:10;background:var(--head);cursor:pointer;user-select:none;font-weight:600}
+  thead th .arr{color:var(--mute);font-size:10px;margin-left:4px}
+  thead th[data-def] .lbl{border-bottom:1px dotted var(--mute)}
+  th:first-child,td:first-child{position:sticky;left:0;z-index:5;background:#fff;box-shadow:1px 0 0 var(--line)}
+  thead th:first-child{z-index:15;background:var(--head)}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  td.up{color:var(--vpos);font-weight:600} td.dn{color:var(--vneg);font-weight:600}
+  .k-rep{color:var(--k-rep)} .k-street{color:var(--k-street)} .k-srs{color:var(--k-srs)} .k-calc{color:var(--k-calc);font-style:italic} .k-link{color:var(--k-link)}
+  body.compact .sec{display:none}
+  tr.infl td{background:var(--infl)}
+  tr.row{cursor:pointer} tr.row:hover td{background:#f3f4f6}
+  tr.detail td{background:#fafafa;white-space:normal;color:#374151}
+  tr.detail td div{max-width:min(900px,calc(100vw - 48px))}
+  tr.hidfoot td{color:var(--mute);font-size:12px;cursor:default}
+  tr.hidfoot button{border:0;background:none;color:#2563eb;cursor:pointer;font:inherit;padding:0}
+  .rhide{visibility:hidden;border:0;background:none;color:var(--mute);cursor:pointer;margin-left:6px;font-size:13px;padding:0 2px}
+  tr.row:hover .rhide{visibility:visible}
+  td.wrap{white-space:normal;min-width:260px;max-width:420px}
+  a.src{color:#1d4ed8;text-decoration:none} a.src:hover{text-decoration:underline}
+  #inputs{padding:10px 12px 24px;font-size:12px;color:#374151} #inputs ul{margin:4px 0 0;padding-left:18px}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:2px;vertical-align:middle}
+  .ring{display:inline-block;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--neu);vertical-align:middle}
+  .pill{display:inline-block;font-size:10.5px;font-weight:600;border-radius:4px;padding:0 5px;margin-left:4px;background:#fef3c7;color:#92400e}
+</style>
+</head>
+<body>
+<div id="bar">
+  <div id="titleRow"><h1 id="title"></h1><span id="asof"></span>
+    <span class="seg" id="density"><button data-d="full">Full</button><button data-d="compact" title="Hide secondary columns">Compact</button></span>
+    <span class="legend" id="kindLegend"></span></div>
+  <div id="takeaway"></div>
+  <details id="calloutsBox" open><summary><b>Key callouts</b></summary><ul id="callouts"></ul></details>
+  <div id="controls">
+    <input id="q" type="search" placeholder="Search…">
+    <span id="msHost" style="display:flex;gap:8px"></span>
+    <button class="tbtn" id="clear">Clear all</button>
+    <button class="tbtn" id="chartToggle">Hide chart</button>
+    <button class="tbtn" id="xls" title="Export the filtered rows to Excel">Excel ⤓</button>
+    <span id="count"></span>
+  </div>
+  <div id="chips"></div>
+</div>
+<div id="chartWrap"><div id="legend"></div><svg id="chart" width="100%" height="220"></svg></div>
+<div id="tableWrap"><table><thead><tr id="hdr"></tr></thead><tbody id="body"></tbody></table>
+  <details id="inputs" open><summary><b>Inputs read</b> (click any source to open the original)</summary><ul id="inputsList"></ul></details></div>
+<div id="tip"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<script>
+/* ===== EDIT: CONFIG ===== */
+const CONFIG = {
+  title: "AI hardware growth screen (demo)",
+  asof: "2026-12-20",                                // "Data as of"; also the clock for the >6m old tag
+  storageKey: "itable-demo",                         // localStorage namespace for hidden rows and density
+  takeaway: {rating: "Very Positive", text: "<b>Data-center growth re-accelerated</b> across the group; <b>2 of 8 names decelerating</b>."},
+  filters: ["sector", "rating", "source"],          // categorical columns that get multi-select filters
+  search: ["ticker", "name", "note"],               // columns the search box reads
+  defaultSort: {key: "rating", dir: "desc"},
+  detailKey: "note",                                 // shown when a row is clicked
+  inflectionKey: "inflection",                       // boolean field: ⚡ + amber row
+  staleKey: "date",                                  // date column checked for the >6m old tag; null turns it off
+  callouts: [],                                     // optional: HTML strings, 3-5 ranked callouts (dots first, source link last); [] hides the box
+  inputs: [],                                       // every source read: {label, date, url}; url opens the original (Outlook webLink, Notion, AlphaSense, filing, FactSet audit link)
+  chart: {type: "bar", x: "ticker", series: ["growth", "growthPrior"], title: "Revenue growth y/y, % (filtered rows)"}
+  // chart: null hides the chart. chart.type "line": x should be a date column and each row a point; series are numeric columns
+};
+/* ===== EDIT: COLUMNS =====
+   type: text | num | pct | date | rating | delta
+   def: hover definition (what it is, where it comes from, formula if calculated)
+   kind: where the numbers come from - rep (company disclosed) | street | srs | calc | link; a row can override per cell with _kind: {key: kind}
+   secondary: true hides the column in Compact view; wrap: true lets a long text column wrap;
+   link: "fieldName" makes the cell a link to that row field, e.g. the Source column with link: "sourceUrl" */
+const COLUMNS = [
+  {key: "ticker", label: "Ticker", type: "text"},
+  {key: "rating", label: "Rating", type: "rating"},
+  {key: "name", label: "Company", type: "text", secondary: true},
+  {key: "sector", label: "Sector", type: "text"},
+  {key: "growth", label: "Rev y/y %", type: "pct", kind: "rep", def: "Latest reported quarter revenue growth, y/y (company disclosed)"},
+  {key: "growthPrior", label: "Prior q %", type: "pct", kind: "rep", secondary: true, def: "Prior quarter revenue growth, y/y"},
+  {key: "accel", label: "Accel (pp)", type: "delta", kind: "calc", def: "Rev y/y % minus prior quarter y/y %"},
+  {key: "nextQ", label: "Next q guide vs Street", type: "delta", kind: "street", def: "Company guide midpoint vs Visible Alpha consensus, %"},
+  {key: "gmChg", label: "GM Δ bp", type: "delta", kind: "rep", def: "Gross margin change q/q, basis points"},
+  {key: "date", label: "Date", type: "date"},
+  {key: "source", label: "Source", type: "text", link: "sourceUrl"}
+];
+/* ===== EDIT: DATA ===== */
+const DATA = [
+  {ticker:"NVDA",name:"NVIDIA",sector:"Semis",rating:"Very Positive",growth:66,growthPrior:56,accel:10,nextQ:4,gmChg:-80,date:"2026-11-19",source:"Company",inflection:true,note:"First acceleration in 3 quarters; DC guide +4% vs Street."},
+  {ticker:"AVGO",name:"Broadcom",sector:"Semis",rating:"Positive",growth:28,growthPrior:24,accel:4,nextQ:1.5,gmChg:20,date:"2026-12-11",source:"Company",note:"AI networking +40% y/y."},
+  {ticker:"MRVL",name:"Marvell",sector:"Semis",rating:"Negative",growth:18,growthPrior:27,accel:-9,nextQ:-3,gmChg:-150,date:"2026-12-02",source:"Company",inflection:true,note:"Custom silicon decel; second-source loss at AMZN."},
+  {ticker:"ANET",name:"Arista",sector:"Networking",rating:"Positive",growth:31,growthPrior:29,accel:2,nextQ:0.8,gmChg:10,date:"2026-11-04",source:"Company",note:"Back-end AI clusters ramping."},
+  {ticker:"CRDO",name:"Credo",sector:"Networking",rating:"Very Positive",growth:140,growthPrior:120,accel:20,nextQ:9,gmChg:60,date:"2026-12-03",source:"Company",note:"AEC share gains at 2 hyperscalers."},
+  {ticker:"COHR",name:"Coherent",sector:"Optical",rating:"Neutral",growth:15,growthPrior:15,accel:0,nextQ:0,gmChg:0,date:"2026-11-05",source:"Broker",note:"In line; 1.6T ramp 2H."},
+  {ticker:"LITE",name:"Lumentum",sector:"Optical",rating:"Positive",growth:44,growthPrior:38,accel:6,nextQ:2,gmChg:90,date:"2026-05-06",source:"Broker",note:"EML capacity sold out through 2027.",_kind:{growth:"srs"}},
+  {ticker:"SMCI",name:"Supermicro",sector:"Servers",rating:"Very Negative",growth:-5,growthPrior:12,accel:-17,nextQ:-6,gmChg:-210,date:"2026-11-04",source:"Company",inflection:true,note:"Growth turned negative; GM cut on pricing."}
+];
+/* ===== end of edit blocks ===== */
+
+const RATINGS = ["Very Positive","Positive","Neutral","Negative","Very Negative"];
+const RCOL = {"Very Positive":"var(--vpos)","Positive":"var(--pos)","Neutral":"var(--neu)","Negative":"var(--neg)","Very Negative":"var(--vneg)"};
+const RANK = {"Very Positive":5,"Positive":4,"Neutral":3,"Negative":2,"Very Negative":1};
+const KL = {rep: "Company disclosed", street: "Street", srs: "SRS estimate", calc: "Calculated", link: "From other tab"};
+const SERIES_COL = ["#2563eb","#9ca3af","#f59e0b","#7c3aed","#0891b2"];
+const NOW = Date.parse(CONFIG.asof) || Date.now();
+const SK = k => (CONFIG.storageKey || "itable") + ":" + k;
+const load = (k, d) => { try { const v = localStorage.getItem(SK(k)); return v ? JSON.parse(v) : d; } catch(e){ return d; } };
+const save = (k, v) => { try { localStorage.setItem(SK(k), JSON.stringify(v)); } catch(e){} };
+const state = {q:"", sel:{}, sort:{...CONFIG.defaultSort}, open:new Set(), hidden:new Set(), hiddenRows:new Set(load("hiddenRows", [])), density: load("density", "full")};
+CONFIG.filters.forEach(k => state.sel[k] = new Set());
+
+function dots(r){
+  if(r==="Neutral") return '<span class="ring" title="Neutral"></span> <span style="color:var(--mute)">Neutral</span>';
+  const n = r && r.startsWith("Very") ? 2 : 1, c = RCOL[r]||"var(--neu)";
+  return Array(n).fill(`<span class="dot" style="background:${c}"></span>`).join("")+` <span style="color:var(--mute)">${r||""}</span>`;
+}
+const safeUrl = u => /^https?:\/\//i.test(String(u||"")) ? u : "";
+const link = (u, t) => safeUrl(u) ? `<a class="src" href="${esc(u)}" target="_blank" rel="noopener">${t} ↗</a>` : t;
+const esc = s => String(s??"").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* number format: max one decimal (none at 100+), "–" missing, blank for exact zero, "<0.1" for tiny */
+function fnum(v){ const x = +v; if (!isFinite(x)) return "–"; if (x === 0) return "";
+  const a = Math.abs(x); if (a < 0.05) return (x < 0 ? "-" : "") + "<0.1";
+  const d = a >= 100 ? 0 : 1; return x.toLocaleString("en-US", {minimumFractionDigits: d, maximumFractionDigits: d}); }
+const kindOf = (c, d) => (d && d._kind && d._kind[c.key]) || c.kind || "";
+const stale = v => CONFIG.staleKey && v && (NOW - Date.parse(v)) / 864e5 > 182;
+function cell(c, v, d){
+  const sec = c.secondary ? " sec" : "", k = kindOf(c, d), kc = k ? ` k-${k}` : "";
+  if(c.link && d && safeUrl(d[c.link])) return `<td class="${c.wrap?"wrap":""}${sec}">${link(d[c.link], esc(v))}</td>`;
+  if(c.type==="rating") return `<td class="${sec}">${dots(v)}</td>`;
+  if(v==null||v==="") return `<td class="${c.type==="text"||c.type==="date"?"":"num"}${sec}">–</td>`;
+  if(c.type==="pct") return `<td class="num${kc}${sec}">${+v===0?"0.0":fnum(v)}%</td>`;
+  if(c.type==="num") return `<td class="num${kc}${sec}">${fnum(v)}</td>`;
+  if(c.type==="delta"){const x=+v, cls=x>0?"up":x<0?"dn":"", a=x>0?"▲":x<0?"▼":"▶"; return `<td class="num ${cls}${sec}" ${k?`title="${KL[k]}"`:""}>${a} ${x>0?"+":""}${x===0?"0":fnum(x)}</td>`;}
+  if(c.type==="date") return `<td class="${sec}">${esc(v)}${c.key===CONFIG.staleKey&&stale(v)?' <span class="pill" title="Older than 6 months">&gt;6m old</span>':""}</td>`;
+  return `<td class="${c.wrap?"wrap":""}${kc}${sec}">${esc(v)}</td>`;
+}
+function rows(){
+  const q = state.q.toLowerCase();
+  let r = DATA.filter(d =>
+    CONFIG.filters.every(k => !state.sel[k].size || state.sel[k].has(String(d[k]))) &&
+    (!q || CONFIG.search.some(k => String(d[k]??"").toLowerCase().includes(q))));
+  const {key, dir} = state.sort;
+  if(key && dir){
+    const c = COLUMNS.find(c=>c.key===key) || {type:"text"}, m = dir==="asc"?1:-1;
+    const val = d => c.type==="rating" ? (RANK[d[key]]||0) : ["num","pct","delta"].includes(c.type) ? (d[key]==null?-Infinity:+d[key]) : String(d[key]??"");
+    r = r.slice().sort((a,b)=>{const A=val(a),B=val(b); return (A>B?1:A<B?-1:0)*m;});
+  }
+  return r;
+}
+function renderHeader(){
+  document.getElementById("hdr").innerHTML = COLUMNS.map(c=>{
+    const a = state.sort.key===c.key ? (state.sort.dir==="asc"?"▲":state.sort.dir==="desc"?"▼":"") : "⇅";
+    const num = ["num","pct","delta"].includes(c.type) ? "num" : "";
+    return `<th class="${num}${c.secondary?" sec":""}" data-k="${c.key}"${c.def||c.kind?` data-def="1"`:""}><span class="lbl">${esc(c.label)}</span><span class="arr">${a}</span></th>`;
+  }).join("");
+  document.querySelectorAll("#hdr th").forEach(th => {
+    th.onclick = () => {
+      const k = th.dataset.k, s = state.sort;
+      if(s.key!==k){s.key=k; s.dir=["num","pct","delta","rating","date"].includes(COLUMNS.find(c=>c.key===k).type)?"desc":"asc";}
+      else s.dir = s.dir==="desc"?"asc":s.dir==="asc"?null:"desc";
+      render();
+    };
+    const c = COLUMNS.find(c=>c.key===th.dataset.k);
+    if (c.def || c.kind) { th.onmousemove = e => showTip(`<b>${esc(c.label)}</b>${c.def?`<br>${esc(c.def)}`:""}${c.kind?`<br><i>Source type: ${KL[c.kind]}</i>`:""}`, e); th.onmouseleave = hideTip; }
+  });
+}
+function renderBody(r){
+  const ik = CONFIG.inflectionKey, dk = CONFIG.detailKey, n = COLUMNS.length;
+  const shown = r.filter(d => !state.hiddenRows.has(String(d[COLUMNS[0].key]))), nHid = r.length - shown.length;
+  document.getElementById("body").innerHTML = shown.map((d,i)=>{
+    const id = d[COLUMNS[0].key];
+    const first = COLUMNS.map((c,j)=> j===0 ? `<td><b>${d[ik]?"⚡ ":""}${esc(d[c.key])}</b><button class="rhide" data-hide="${esc(id)}" title="Hide row" aria-label="Hide row">×</button></td>` : cell(c,d[c.key],d)).join("");
+    const det = state.open.has(id) && dk ? `<tr class="detail"><td colspan="${n}"><div>${esc(d[dk])}${d.sourceChain||d.sourceUrl?`<br><span style="color:var(--mute)">Source: ${esc(d.sourceChain||d.source||"")}</span> ${safeUrl(d.sourceUrl)?link(d.sourceUrl,"Open original"):"(no link)"}`:""}</div></td></tr>` : "";
+    return `<tr class="row ${d[ik]?"infl":""}" data-id="${esc(id)}">${first}</tr>${det}`;
+  }).join("") + (nHid ? `<tr class="hidfoot"><td colspan="${n}"><button id="showHid">${nHid} hidden row${nHid>1?"s":""} · show</button></td></tr>` : "");
+  document.querySelectorAll("tr.row a, tr.detail a").forEach(a => a.onclick = e => e.stopPropagation());
+  document.querySelectorAll("button.rhide").forEach(b => b.onclick = e => { e.stopPropagation(); state.hiddenRows.add(b.dataset.hide); save("hiddenRows", [...state.hiddenRows]); render(); });
+  const sh = document.getElementById("showHid"); if (sh) sh.onclick = () => { state.hiddenRows.clear(); save("hiddenRows", []); render(); };
+  document.querySelectorAll("tr.row").forEach(tr => tr.onclick = () => {
+    const id = tr.dataset.id; state.open.has(id)?state.open.delete(id):state.open.add(id); render();
+  });
+  document.getElementById("count").textContent = `Showing ${shown.length} of ${DATA.length}${nHid?` (${nHid} hidden)`:""}`;
+}
+function buildFilters(){
+  const host = document.getElementById("msHost");
+  host.innerHTML = "";
+  CONFIG.filters.forEach(k=>{
+    const c = COLUMNS.find(c=>c.key===k) || {label:k};
+    let vals = [...new Set(DATA.map(d=>String(d[k]??"")))];
+    vals = k==="rating" || c.type==="rating" ? RATINGS.filter(v=>vals.includes(v)) : vals.sort();
+    const w = document.createElement("div"); w.className="ms";
+    w.innerHTML = `<button>${esc(c.label)} ▾</button><div class="pop"><div class="act"><a data-a="all">All</a><a data-a="none">None</a></div>${
+      vals.map(v=>`<label><input type="checkbox" value="${esc(v)}">${c.type==="rating"?dots(v):esc(v)}</label>`).join("")}</div>`;
+    const btn = w.querySelector("button"), pop = w.querySelector(".pop");
+    btn.onclick = e => { e.stopPropagation(); document.querySelectorAll(".pop.open").forEach(p=>p!==pop&&p.classList.remove("open"));
+      const b = btn.getBoundingClientRect(); pop.style.left=b.left+"px"; pop.style.top=(b.bottom+4)+"px"; pop.classList.toggle("open"); };
+    pop.onclick = e => e.stopPropagation();
+    pop.querySelectorAll("input").forEach(cb => cb.onchange = () => { cb.checked?state.sel[k].add(cb.value):state.sel[k].delete(cb.value); render(); });
+    pop.querySelectorAll(".act a").forEach(a => a.onclick = () => { state.sel[k] = a.dataset.a==="all"?new Set(vals):new Set(); render(); });
+    host.appendChild(w);
+  });
+}
+function syncFilters(){
+  document.querySelectorAll("#msHost .ms").forEach((w,i)=>{
+    const k = CONFIG.filters[i], s = state.sel[k];
+    w.querySelectorAll("input").forEach(cb => cb.checked = s.has(cb.value));
+    const b = w.querySelector("button"), lab = (COLUMNS.find(c=>c.key===k)||{label:k}).label;
+    b.classList.toggle("on", s.size>0); b.textContent = `${lab}${s.size?` (${s.size})`:""} ▾`;
+  });
+  const chips = [];
+  CONFIG.filters.forEach(k => state.sel[k].forEach(v => chips.push(`<span class="chip" data-k="${k}" data-v="${esc(v)}">${esc(v)}</span>`)));
+  if(state.q) chips.push(`<span class="chip" data-q="1">“${esc(state.q)}”</span>`);
+  const el = document.getElementById("chips"); el.innerHTML = chips.join("");
+  el.querySelectorAll(".chip").forEach(ch => ch.onclick = () => {
+    if(ch.dataset.q){state.q=""; document.getElementById("q").value="";} else state.sel[ch.dataset.k].delete(ch.dataset.v);
+    render();
+  });
+}
+const tip = document.getElementById("tip");
+function showTip(html, e){ tip.innerHTML = html; tip.style.display = "block";
+  tip.style.left = Math.min(innerWidth - tip.offsetWidth - 8, e.clientX + 10) + "px"; tip.style.top = (e.clientY + 12) + "px"; }
+function hideTip(){ tip.style.display = "none"; }
+function renderChart(r){
+  if(!CONFIG.chart) return;
+  r = r.filter(d => !state.hiddenRows.has(String(d[COLUMNS[0].key])));
+  const svg = document.getElementById("chart"), cfg = CONFIG.chart, W = svg.clientWidth||800, H = 220, P = {l:44,r:12,t:18,b:28};
+  const series = cfg.series.filter(s=>!state.hidden.has(s));
+  document.getElementById("legend").innerHTML = `<b>${esc(cfg.title)}</b>` + cfg.series.map((s,i)=>
+    `<span data-s="${s}" class="${state.hidden.has(s)?"off":""}"><span class="dot" style="background:${SERIES_COL[i%5]}"></span>${esc((COLUMNS.find(c=>c.key===s)||{label:s}).label)}</span>`).join("")
+    + (state.hidden.size ? ` <span data-all="1" style="color:#2563eb">Show all</span>` : "");
+  document.querySelectorAll("#legend span[data-s]").forEach(sp => sp.onclick = () => { const s=sp.dataset.s; state.hidden.has(s)?state.hidden.delete(s):state.hidden.add(s); render(); });
+  const sa = document.querySelector("#legend span[data-all]"); if (sa) sa.onclick = () => { state.hidden.clear(); render(); };
+  const pts = cfg.type==="line" ? r.slice().sort((a,b)=>String(a[cfg.x]).localeCompare(String(b[cfg.x]))) : r;
+  const vals = pts.flatMap(d=>series.map(s=>+d[s]).filter(v=>!isNaN(v)));
+  if(!pts.length || !vals.length){ svg.innerHTML = `<text x="${P.l}" y="40" fill="#6b7280">No rows match the filters</text>`; return; }
+  const lo = Math.min(0,...vals), hi = Math.max(0,...vals), y = v => P.t + (hi - v) / ((hi-lo)||1) * (H-P.t-P.b);
+  let g = "";
+  for(let i=0;i<=4;i++){ const v = lo + (hi-lo)*i/4, yy = y(v);
+    g += `<line x1="${P.l}" x2="${W-P.r}" y1="${yy}" y2="${yy}" stroke="#f3f4f6"/><text x="${P.l-6}" y="${yy+4}" text-anchor="end" font-size="10" fill="#6b7280">${v.toFixed(0)}</text>`; }
+  g += `<line x1="${P.l}" x2="${W-P.r}" y1="${y(0)}" y2="${y(0)}" stroke="#9ca3af"/>`;
+  const band = (W-P.l-P.r)/pts.length;
+  pts.forEach((d,i)=>{
+    const x0 = P.l + i*band;
+    const step = Math.ceil(40/band);
+    if(i % step === 0) g += `<text x="${x0+band/2}" y="${H-10}" text-anchor="middle" font-size="10" fill="#374151">${d[CONFIG.inflectionKey]?"⚡":""}${esc(d[cfg.x])}</text>`;
+    if(d[CONFIG.inflectionKey]) g += `<rect x="${x0}" y="${P.t}" width="${band}" height="${H-P.t-P.b}" fill="#fef3c7" opacity=".6"/>`;
+  });
+  if(cfg.type==="line"){
+    series.forEach(s=>{ const ci = cfg.series.indexOf(s);
+      const path = pts.map((d,i)=>`${i?"L":"M"}${P.l+i*band+band/2},${y(+d[s])}`).join("");
+      g += `<path d="${path}" fill="none" stroke="${SERIES_COL[ci%5]}" stroke-width="2"/>`;
+      pts.forEach((d,i)=> g += `<circle cx="${P.l+i*band+band/2}" cy="${y(+d[s])}" r="3.5" fill="${SERIES_COL[ci%5]}" data-t="${esc(d[cfg.x])} · ${esc(s)}: ${fnum(d[s])}"/>`);
+    });
+  } else {
+    const bw = Math.max(4, band*0.8/Math.max(1,series.length));
+    pts.forEach((d,i)=> series.forEach((s,j)=>{ const ci = cfg.series.indexOf(s), v=+d[s], x = P.l+i*band+band*0.1+j*bw;
+      const col = j===0 && ci===0 ? (v>=0?"#22c55e":"#ef4444") : SERIES_COL[ci%5], hh = Math.abs(y(v)-y(0));
+      g += `<rect x="${x}" y="${Math.min(y(v),y(0))}" width="${bw-1}" height="${hh}" fill="${col}" data-t="${esc(d[cfg.x])} · ${esc((COLUMNS.find(c=>c.key===s)||{label:s}).label)}: ${fnum(v)}${d.date?" · "+d.date:""}"/>`;
+      if (hh >= 14 && bw >= 22) g += `<text x="${x+(bw-1)/2}" y="${Math.min(y(v),y(0))+hh/2+3.5}" text-anchor="middle" font-size="10" fill="#fff" pointer-events="none">${fnum(v)}</text>`; }));
+  }
+  svg.innerHTML = g;
+  svg.querySelectorAll("[data-t]").forEach(el=>{
+    el.onmousemove = e => showTip(esc(el.dataset.t), e);
+    el.onmouseleave = hideTip;
+  });
+}
+/* Excel export: the filtered, visible rows with raw numbers (not formatted text) */
+async function exportXls(){
+  const r = rows().filter(d => !state.hiddenRows.has(String(d[COLUMNS[0].key])));
+  const aoa = [COLUMNS.map(c => c.label)].concat(r.map(d => COLUMNS.map(c => d[c.key] ?? "")));
+  const name = (CONFIG.title || "table").replace(/[\\/?*\[\]:]/g, " ");
+  let data, filename;
+  if (window.XLSX) { const wb = XLSX.utils.book_new(), ws = XLSX.utils.aoa_to_sheet(aoa); XLSX.utils.book_append_sheet(wb, ws, name.slice(0, 30)); data = XLSX.write(wb, {type: "array", bookType: "xlsx"}); filename = name + ".xlsx"; }
+  else { data = new TextEncoder().encode(aoa.map(x => x.map(v => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v).join(",")).join("\n")); filename = name + ".csv"; }
+  let dl = null; try { dl = await window.claude?.use?.("downloads"); } catch(e){}
+  if (dl) { try { await dl.save({filename, data}); } catch(e){} return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([data])); a.download = filename; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function render(){
+  document.body.classList.toggle("compact", state.density === "compact");
+  document.querySelectorAll("#density button").forEach(b => b.classList.toggle("on", b.dataset.d === state.density));
+  const r = rows(); renderHeader(); renderBody(r); renderChart(r); syncFilters();
+}
+document.getElementById("title").textContent = CONFIG.title || ""; if (CONFIG.title) document.title = CONFIG.title;
+document.getElementById("asof").textContent = CONFIG.asof ? "Data as of " + CONFIG.asof : "";
+const kinds = [...new Set(COLUMNS.map(c => c.kind).concat(DATA.flatMap(d => Object.values(d._kind || {}))).filter(Boolean))];
+document.getElementById("kindLegend").innerHTML = kinds.map(k => `<span class="k-${k}">${KL[k]}</span>`).join("");
+document.getElementById("density").onclick = e => { const b = e.target.closest("button[data-d]"); if (!b) return; state.density = b.dataset.d; save("density", state.density); render(); };
+document.getElementById("xls").onclick = exportXls;
+const t = CONFIG.takeaway;
+document.getElementById("takeaway").innerHTML = `${dots(t.rating).replace(/ <span style="color:var\(--mute\)">[^<]*<\/span>/,"")} <b>Takeaway: ${esc(t.rating)}.</b> ${t.text}`;
+document.getElementById("q").oninput = e => { state.q = e.target.value; render(); };
+document.getElementById("chartToggle").onclick = e => { const w=document.getElementById("chartWrap"); w.classList.toggle("closed"); e.target.textContent = w.classList.contains("closed")?"Show chart":"Hide chart"; };
+document.getElementById("clear").onclick = () => { CONFIG.filters.forEach(k=>state.sel[k]=new Set()); state.q=""; document.getElementById("q").value=""; render(); };
+document.addEventListener("click", () => document.querySelectorAll(".pop.open").forEach(p=>p.classList.remove("open")));
+window.addEventListener("resize", render);
+if(!CONFIG.chart){ document.getElementById("chartWrap").style.display="none"; document.getElementById("chartToggle").style.display="none"; }
+const ins = CONFIG.inputs||[];
+if(ins.length) document.getElementById("inputsList").innerHTML = ins.map(i=>`<li>${link(i.url, esc(i.label))}${i.date?` · <b>${esc(i.date)}</b>`:""}${safeUrl(i.url)?"":" (no link)"}</li>`).join(""); else document.getElementById("inputs").style.display="none";
+const co = CONFIG.callouts||[];
+if(co.length) document.getElementById("callouts").innerHTML = co.map(c=>`<li>${c}</li>`).join(""); else document.getElementById("calloutsBox").style.display="none";
+buildFilters(); render();
+</script>
+</body>
+</html>

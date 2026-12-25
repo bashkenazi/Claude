@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model table template</title>
+<meta name="claude:search" content="Estimate model table: periods across, every number coloured by where it comes from, SRS vs Street rows with revision arrows, click-to-trace formulas, Street audit, stale-source tags, change log, aligned charts and Excel export.">
+<!--
+  Presentation skill template for MODELS AND ESTIMATE TABLES (section 8 of the skill).
+  Copy this file, then replace only the three blocks marked EDIT: CONFIG, METRICS, SECTIONS.
+  Everything else (provenance colours, Street rows + revision arrows, Street audit, formula
+  trace, stale tags, SRS edits with a change log, density toggle, hideable rows, collapsible
+  sections, charts aligned above their tables, series picker, Excel export) works from those.
+
+  Saved state (SRS edits, change log, excluded sources, hidden rows, density) lives in
+  localStorage under CONFIG.storageKey. Inside Bobby Tech Daily, swap the storeGet/storeSet
+  functions for the page database (see tech-daily-standard) so edits are shared.
+-->
+<style>
+  :root{
+    --vpos:#15803d; --pos:#22c55e; --neu:#9ca3af; --neg:#ef4444; --vneg:#b91c1c; --infl:#fef3c7;
+    --ink:#111827; --mute:#6b7280; --line:#e5e7eb; --bg:#fff; --head:#f9fafb;
+    --k-rep:#111827; --k-street:#7c3aed; --k-srs:#1d4ed8; --k-calc:#4b5563; --k-link:#047857;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+  header{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line);padding:8px 14px}
+  .top{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+  h1{font-size:17px;margin:0}
+  .asof{color:var(--mute)}
+  .legend{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto;font-size:12px}
+  .legend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px;background:currentColor}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .seg button{border:0;background:#fff;padding:4px 9px;cursor:pointer;font:inherit}
+  .seg button.on{background:#eff6ff;font-weight:600}
+  #takeaway{font-size:14px;margin:6px 0 2px}
+  #calloutsBox{font-size:13px} #calloutsBox ul{margin:4px 0 0;padding-left:18px;max-height:24vh;overflow:auto}
+  main{padding:10px 14px 30px}
+  section.blk{margin:0 0 18px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  section.blk .hd{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--head);border-bottom:1px solid var(--line)}
+  section.blk .hd h2{font-size:14px;margin:0;cursor:pointer}
+  section.blk .hd .sub{color:var(--mute);font-size:12px}
+  section.blk .hd .ctl{margin-left:auto;display:flex;gap:6px}
+  section.blk.coll .bd{display:none}
+  .btn{padding:4px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer;font:inherit}
+  .btn:hover{border-color:var(--mute)}
+  .chartbox{position:relative;padding:4px 0 0}
+  .pick{display:flex;flex-wrap:wrap;gap:4px 10px;padding:6px 10px 0;font-size:12px}
+  .pick label{cursor:pointer;user-select:none}
+  .pick .sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 3px 0 2px;vertical-align:-1px}
+  svg.ch{display:block;width:100%}
+  .tw{overflow:auto;max-height:70vh}
+  table.m{border-collapse:separate;border-spacing:0;width:100%;min-width:max-content}
+  table.m th,table.m td{padding:4px 9px;border-bottom:1px solid #f1f2f4;white-space:nowrap}
+  table.m thead th{position:sticky;top:0;z-index:10;background:var(--head);font-weight:600;text-align:right}
+  table.m th:first-child,table.m td:first-child{position:sticky;left:0;z-index:5;background:#fff;text-align:left;min-width:230px;box-shadow:1px 0 0 var(--line)}
+  table.m thead th:first-child{z-index:15;background:var(--head)}
+  table.m th small{color:var(--mute);font-weight:500;margin-left:1px}
+  td.u{color:var(--mute);font-size:11.5px;width:44px}
+  td.n{text-align:right;font-variant-numeric:tabular-nums;cursor:pointer;position:relative}
+  td.n:hover{background:#f3f4f6}
+  .k-rep{color:var(--k-rep)} .k-street{color:var(--k-street)} .k-srs{color:var(--k-srs)} .k-calc{color:var(--k-calc);font-style:italic} .k-link{color:var(--k-link)}
+  td.ov:after{content:"";position:absolute;top:2px;right:2px;width:5px;height:5px;border-radius:50%;background:var(--k-srs)}
+  tr.b td{font-weight:600} tr.tot td{border-top:1px solid var(--line);font-weight:700}
+  tr.yy td,tr.gap td{color:var(--mute);font-size:11.5px} tr.yy td.n,tr.gap td.n{cursor:default}
+  tr.st td:first-child{color:var(--k-street);font-size:12px}
+  tr.st td.n{font-size:12px}
+  td.pos{color:var(--vpos)!important} td.neg{color:var(--vneg)!important}
+  body.compact tr.yy, body.compact tr.gap{display:none}
+  .ind1{padding-left:22px!important} .ind2{padding-left:34px!important}
+  .rhide{visibility:hidden;border:0;background:none;color:var(--mute);cursor:pointer;margin-left:6px;font-size:13px;padding:0 2px}
+  tr:hover .rhide{visibility:visible}
+  tr.hidfoot td{color:var(--mute);font-size:12px}
+  tr.hidfoot button{border:0;background:none;color:#2563eb;cursor:pointer;font:inherit;padding:0}
+  .arr{display:inline-block;width:10px;font-size:9px;margin-right:3px}
+  .arr.up{color:var(--vpos)} .arr.dn{color:var(--vneg)}
+  td.hl{outline:2px solid #f59e0b;outline-offset:-2px;background:#fffbeb}
+  td.self{outline:2px solid #2563eb;outline-offset:-2px;background:#eff6ff}
+  tr.flash td{animation:fl 2s}
+  @keyframes fl{0%,40%{background:#fef3c7}100%{background:transparent}}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:2px;vertical-align:0}
+  .ring{display:inline-block;width:8px;height:8px;border-radius:50%;border:1.5px solid var(--neu);margin-right:2px;vertical-align:0}
+  .pill{display:inline-block;font-size:10.5px;font-weight:600;border-radius:4px;padding:0 5px;background:#f3f4f6;color:#374151;margin-left:4px}
+  .pill.stale{background:#fef3c7;color:#92400e}
+  #drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100vw);background:#fff;box-shadow:-8px 0 30px rgba(0,0,0,.15);z-index:60;display:flex;flex-direction:column}
+  #drawer[hidden]{display:none}
+  #drawer .dh{display:flex;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+  #drawer .dh h3{margin:0;font-size:15px;flex:1}
+  #drawer .db{overflow:auto;padding:10px 14px 30px}
+  #drawer h4{margin:14px 0 4px;font-size:13px}
+  #drawer table{border-collapse:collapse;width:100%;font-size:12px}
+  #drawer td,#drawer th{border-bottom:1px solid #f1f2f4;padding:3px 6px;text-align:right;white-space:nowrap}
+  #drawer td:first-child,#drawer th:first-child{text-align:left}
+  #drawer td.txt{text-align:left;white-space:normal;color:#374151}
+  #drawer input.num{width:110px;padding:4px 6px;border:1px solid var(--line);border-radius:5px}
+  #drawer input.txt{flex:1;min-width:140px;padding:4px 6px;border:1px solid var(--line);border-radius:5px}
+  .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .note{color:#374151;background:#f9fafb;border-radius:6px;padding:6px 8px;margin:6px 0}
+  .ai{border:1px solid var(--line);border-radius:6px;padding:6px 8px;margin-top:12px;white-space:pre-wrap}
+  #tip{position:fixed;z-index:70;pointer-events:none;background:#fff;color:var(--ink);box-shadow:0 6px 24px rgba(0,0,0,.16),0 0 0 1px var(--line);border-radius:7px;padding:8px 10px;font-size:12px;max-width:360px;display:none}
+  #tip table{border-collapse:collapse;margin-top:4px} #tip td{padding:1px 6px 1px 0;white-space:nowrap}
+  a.src{color:#1d4ed8;text-decoration:none} a.src:hover{text-decoration:underline}
+  #inputs{padding:0 14px 30px;font-size:12px;color:#374151} #inputs ul{margin:4px 0 0;padding-left:18px}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1 id="title"></h1><span class="asof" id="asof"></span>
+    <span class="seg" id="density"><button data-d="full">Full</button><button data-d="compact" title="Hide y/y growth and SRS vs Street rows">Compact</button></span>
+    <span class="legend"><span class="k-rep">Company disclosed</span><span class="k-street">Street</span><span class="k-srs">SRS estimate</span><span class="k-calc">Calculated</span><span class="k-link">From other tab</span></span>
+  </div>
+  <div id="takeaway"></div>
+  <details id="calloutsBox" open><summary><b>Key callouts</b></summary><ul id="callouts"></ul></details>
+</header>
+<main id="main"></main>
+<details id="inputs" open><summary><b>Inputs read</b> (click any source to open the original)</summary><ul id="inputsList"></ul></details>
+<aside id="drawer" hidden><div class="dh"><h3 id="dt"></h3><button class="btn" id="dx" aria-label="Close panel">×</button></div><div class="db" id="db"></div></aside>
+<div id="tip"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+"use strict";
+/* ===== EDIT: CONFIG ===== */
+const CONFIG = {
+  title: "AI capex model (demo)",
+  asof: "2026-12-20",                 // "Data as of"; also the clock for revisions and the 6-month stale test
+  storageKey: "model-demo",           // localStorage namespace for edits, hidden rows, density
+  periods: ["2023","2024","2025","2026","2027","2028"],
+  lastActual: "2025",                 // periods up to this one are headed A, later ones E (works for "3Q26" style too if listed in order)
+  takeaway: {rating: "Positive", text: "<b>SRS 2027 AI capex $432bn, 7% above Street</b>; Street revised <b>▲ up in the last 4 weeks</b>."},
+  callouts: [],                       // HTML strings, 3-5 ranked; [] hides the box
+  inputs: [                           // every source read: {label, date, url}
+    {label: "Visible Alpha consensus", date: "2026-12-18", url: "https://example.com/va"},
+    {label: "UBS AI capex model", date: "2026-12-02", url: "https://example.com/ubs"}
+  ],
+  insights: true                      // show the AI sense-check box in the trace panel (needs claude.ai "sample")
+};
+/* ===== EDIT: METRICS =====
+   id: {label, unit, def (hover definition), rating (optional dot),
+        reported: {period: value}   company disclosed actuals (always win)
+        srs: {period: value}        SRS inputs (editable, logged)
+        formula: "a * b"            calculated from other ids; prev(x) = x in the prior period; if(c,a,b)
+        link: true                  value carried from another tab (green); give linkTo: "url or #anchor"
+        src: {period: {label, url}} or {label, url}   source of reported / SRS numbers
+        street: {VA: {asof, url, values:{}}, Broker: {asof, url, values:{}, history:[{asof, values, reason}]}}  VA wins when present } */
+const METRICS = {
+  msft: {label: "Microsoft", unit: "$bn", def: "Microsoft total capex incl. finance leases, calendar year",
+    reported: {2023: 41.2, 2024: 75.6, 2025: 118.0}, srs: {2026: 165, 2027: 205, 2028: 230},
+    src: {label: "MSFT 10-K / 10-Q", url: "https://example.com/msft"},
+    street: {UBS: {asof: "2026-12-02", url: "https://example.com/ubs", values: {2026: 158, 2027: 190, 2028: 212}, history: [{asof: "2026-10-15", values: {2026: 150, 2027: 178}, reason: "Raised on FQ1 commentary"}]},
+             MS: {asof: "2026-11-20", values: {2026: 160, 2027: 196, 2028: 220}, history: [{asof: "2026-09-01", values: {2026: 152, 2027: 185}}]},
+             Jefferies: {asof: "2026-04-10", values: {2026: 140, 2027: 160}}}},
+  meta: {label: "Meta", unit: "$bn", def: "Meta capex, calendar year",
+    reported: {2023: 28.1, 2024: 39.2, 2025: 72.0}, srs: {2026: 118, 2027: 140, 2028: 150},
+    src: {label: "META 10-K", url: "https://example.com/meta"},
+    street: {VA: {asof: "2026-12-18", url: "https://example.com/va", values: {2026: 112, 2027: 131, 2028: 145}, history: [{asof: "2026-11-10", values: {2026: 108, 2027: 125, 2028: 139}}]}}},
+  googl: {label: "Alphabet", unit: "$bn", def: "Alphabet capex, calendar year",
+    reported: {2023: 32.3, 2024: 52.5, 2025: 91.0}, srs: {2026: 150, 2027: 175, 2028: 190},
+    street: {VA: {asof: "2026-12-18", values: {2026: 146, 2027: 170, 2028: 183}, history: [{asof: "2026-11-10", values: {2026: 141, 2027: 163, 2028: 178}}]}}},
+  total: {label: "Big 3 capex", unit: "$bn", def: "Sum of Microsoft, Meta and Alphabet capex", formula: "msft + meta + googl"},
+  ai_share: {label: "AI share of capex", unit: "%", def: "Share of capex spent on AI infrastructure (SRS)", srs: {2023: .45, 2024: .6, 2025: .72, 2026: .8, 2027: .83, 2028: .85}},
+  ai_capex: {label: "Big 3 AI capex", unit: "$bn", def: "AI capex = Big 3 capex × AI share", formula: "total * ai_share",
+    street: {UBS: {asof: "2026-12-02", values: {2026: 330, 2027: 395}}, Citi: {asof: "2026-11-28", values: {2026: 345, 2027: 410}, history: [{asof: "2026-10-01", values: {2026: 320, 2027: 380}}]}}},
+  gpu_rev: {label: "Datacenter GPU revenue", unit: "$bn", def: "From the Chips tab", link: true, linkTo: "#chips",
+    srs: {2023: 47, 2024: 115, 2025: 190, 2026: 280, 2027: 340, 2028: 380}}
+};
+/* ===== EDIT: SECTIONS =====
+   {title, sub, chart: {ids, stack, street: [ids], unit} | null, rows: [{id, indent, bold, tot, yy:false, street:false, gap:true, label}] | {sec:"Group title"}} */
+const SECTIONS = [
+  {title: "Hyperscaler capex", sub: "$bn, calendar year", chart: {ids: ["msft","meta","googl"], stack: true},
+   rows: [{id: "msft", indent: 1}, {id: "meta", indent: 1}, {id: "googl", indent: 1}, {id: "total", tot: true}]},
+  {title: "AI capex", sub: "", chart: {ids: ["ai_capex"], street: ["ai_capex"]},
+   rows: [{id: "ai_share"}, {id: "ai_capex", bold: true, gap: true}, {sec: "Read-across"}, {id: "gpu_rev", indent: 1}]}
+];
+/* ===== end of edit blocks ===== */
+
+const DAY = 864e5, NOW = Date.parse(CONFIG.asof) || Date.now(), STALE_DAYS = 182;
+const P = CONFIG.periods, $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl = u => /^https?:\/\//i.test(String(u || "")) ? u : "";
+const link = (u, t) => safeUrl(u) ? `<a class="src" href="${esc(u)}" target="_blank" rel="noopener">${t} ↗</a>` : `${t} <span style="color:var(--mute)">(no link)</span>`;
+const PAL = ["#2563eb","#0891b2","#f59e0b","#db2777","#65a30d","#9333ea","#64748b","#ea580c"];
+const RCOL = {"Very Positive":"var(--vpos)","Positive":"var(--pos)","Neutral":"var(--neu)","Negative":"var(--neg)","Very Negative":"var(--vneg)"};
+const KL = {rep: "Company disclosed", street: "Street", srs: "SRS estimate", calc: "Calculated", link: "From other tab"};
+
+/* ---------- saved state (swap storeGet/storeSet for the page database inside Tech Daily) ---------- */
+const K = k => CONFIG.storageKey + ":" + k;
+function storeGet(k, d){ try { const v = localStorage.getItem(K(k)); return v ? JSON.parse(v) : d; } catch(e){ return d; } }
+function storeSet(k, v){ try { localStorage.setItem(K(k), JSON.stringify(v)); } catch(e){} }
+const S = {ov: storeGet("ov", {}), log: storeGet("log", {}), excl: storeGet("excl", {}), hidden: new Set(storeGet("hidden", [])),
+           coll: new Set(storeGet("coll", [])), chartHid: storeGet("chartHid", {}), density: storeGet("density", "full")};
+function saveAll(){ storeSet("ov", S.ov); storeSet("log", S.log); storeSet("excl", S.excl); storeSet("hidden", [...S.hidden]);
+  storeSet("coll", [...S.coll]); storeSet("chartHid", S.chartHid); storeSet("density", S.density); }
+
+/* ---------- format ---------- */
+function fmt(v, unit){
+  if (v == null || !isFinite(v)) return "–";
+  if (v === 0) return "";
+  if (unit === "%") return (v * 100).toFixed(1) + "%";
+  const a = Math.abs(v), d = a >= 100 ? 0 : 1, $p = /^\$/.test(unit || "") ? "$" : "";
+  if (a < 0.05) return (v < 0 ? "-" : "") + $p + "<0.1";
+  return (v < 0 ? "-" : "") + $p + a.toLocaleString("en-US", {minimumFractionDigits: d, maximumFractionDigits: d});
+}
+const pct = v => v == null || !isFinite(v) ? "–" : (v > 0 ? "+" : "") + (v * 100).toFixed(1) + "%";
+const isActual = p => P.indexOf(p) <= P.indexOf(CONFIG.lastActual);
+const prevP = p => { const i = P.indexOf(p); return i > 0 ? P[i - 1] : null; };
+const label = id => METRICS[id]?.label || id, unitOf = id => METRICS[id]?.unit || "";
+const ageDays = d => (NOW - Date.parse(d)) / DAY;
+const staleTag = d => d && ageDays(d) > STALE_DAYS ? ' <span class="pill stale" title="Older than 6 months">&gt;6m old</span>' : "";
+function dots(r){ if (!r) return ""; if (r === "Neutral") return '<span class="ring" title="Neutral"></span>';
+  const n = r.startsWith("Very") ? 2 : 1; return Array(n).fill(`<span class="dot" style="background:${RCOL[r]}"></span>`).join(""); }
+
+/* ---------- value engine ---------- */
+const CALC = {};
+function compile(id, expr){
+  let js = String(expr).replace(/prev\(\s*([a-z_][a-z0-9_]*)\s*\)/gi, "PV('$1',p)").replace(/\bif\(/g, "IF(");
+  js = js.replace(/'[^']*'|\b([a-z_][a-z0-9_]*)\b(?!\s*\()/gi, (m, g) => (!g || m === "p") ? m : `V('${m}',p)`);
+  try { CALC[id] = new Function("p", "V", "PV", "IF", "return (" + js + ");"); } catch(e){ console.warn("Bad formula", id, expr, e); }
+}
+for (const [id, m] of Object.entries(METRICS)) if (m.formula) compile(id, m.formula);
+let memo = {}, onRead = null;
+function val(id, p){
+  if (onRead) onRead(id, p);
+  const k = id + "|" + p; if (k in memo) return memo[k];
+  memo[k] = null; const m = METRICS[id]; let v = null;
+  if (m?.reported?.[p] != null) v = m.reported[p];
+  else if (S.ov[id]?.[p] != null) v = S.ov[id][p];
+  else if (CALC[id]) { const saved = onRead; onRead = null;
+    try { const r = CALC[id](p, (i, q) => { const x = val(i, q); return x == null ? NaN : x; }, (i, q) => { const pp = prevP(q); return pp ? (val(i, pp) ?? NaN) : NaN; }, (c, a, b) => c ? a : b);
+      v = isFinite(r) ? r : null; } finally { onRead = saved; } }
+  else if (m?.srs?.[p] != null) v = m.srs[p];
+  else if (m?.street && isActual(p)) v = street(id, p)?.v ?? null;
+  return memo[k] = v;
+}
+function kindOf(id, p){
+  const m = METRICS[id];
+  if (m?.reported?.[p] != null) return "rep";
+  if (m?.link) return "link";
+  if (S.ov[id]?.[p] != null) return "srs";
+  if (CALC[id]) return "calc";
+  if (m?.srs?.[p] != null) return "srs";
+  if (m?.street && isActual(p)) return "street";
+  return "srs";
+}
+function deps(id, p){ const out = [], seen = new Set(); memo = {};
+  const saved = onRead;
+  // record only direct inputs: reads made while evaluating this formula, not its inputs' own formulas
+  if (!CALC[id]) return out;
+  onRead = (i, q) => { const key = i + "|" + q; if (!seen.has(key) && !(i === id && q === p)) { seen.add(key); out.push([i, q]); } };
+  try { CALC[id](p, (i, q) => { onRead && onRead(i, q); const sv = onRead; onRead = null; const x = val(i, q); onRead = sv; return x == null ? NaN : x; },
+                   (i, q) => { const pp = prevP(q); if (!pp) return NaN; onRead && onRead(i, pp); const sv = onRead; onRead = null; const x = val(i, pp); onRead = sv; return x ?? NaN; }, (c, a, b) => c ? a : b); }
+  catch(e){} finally { onRead = saved; }
+  return out;
+}
+const prettyFormula = id => String(METRICS[id]?.formula || "").replace(/prev\(\s*([a-z_][a-z0-9_]*)\s*\)/gi, (m, g) => `[${label(g)}, prior period]`)
+  .replace(/\b([a-z_][a-z0-9_]*)\b/gi, w => METRICS[w] ? `[${label(w)}]` : w).replace(/\*/g, " × ").replace(/\//g, " ÷ ").replace(/\s+/g, " ");
+
+/* ---------- Street ---------- */
+const excluded = (id, b) => (S.excl[id] || []).includes(b);
+function estAt(e, p, at){
+  const vs = [{asof: e.asof, values: e.values, reason: e.reason}].concat(e.history || []).filter(v => v.asof && Date.parse(v.asof) <= at && v.values?.[p] != null)
+    .sort((a, b) => a.asof < b.asof ? 1 : -1);
+  return vs[0] ? {v: +vs[0].values[p], asof: vs[0].asof} : null;
+}
+function street(id, p, at = NOW){
+  const st = METRICS[id]?.street; if (!st) return null;
+  if (st.VA && !excluded(id, "VA")) { const x = estAt(st.VA, p, at); if (x) return {v: x.v, ests: [{b: "VA", ...x}], va: true}; }
+  const ests = Object.keys(st).filter(b => b !== "VA" && !excluded(id, b)).map(b => { const x = estAt(st[b], p, at); return x ? {b, ...x} : null; }).filter(Boolean);
+  return ests.length ? {v: ests.reduce((a, e) => a + e.v, 0) / ests.length, ests} : null;
+}
+function rev(id, p, days = 28){ const a = street(id, p)?.v, b = street(id, p, NOW - days * DAY)?.v; return a != null && b ? a / b - 1 : null; }
+function arrow(r){ if (r == null || Math.abs(r) < 0.005) return '<span class="arr"></span>';
+  const o = Math.min(1, 0.35 + Math.abs(r) * 8); return `<span class="arr ${r > 0 ? "up" : "dn"}" style="opacity:${o}" title="Street ${r > 0 ? "up" : "down"} ${pct(Math.abs(r)).replace("+","")} in 4 weeks">${r > 0 ? "▲" : "▼"}</span>`; }
+function wow(id, p){ const rows = []; for (let k = 12; k >= 1; k--) { const t1 = NOW - (k - 1) * 7 * DAY, t0 = t1 - 7 * DAY;
+    const a = street(id, p, t1)?.v, b = street(id, p, t0)?.v, st = METRICS[id].street;
+    const who = Object.entries(st).filter(([n, e]) => !excluded(id, n) && [e].concat(e.history || []).some(v => { const d = Date.parse(v.asof); return d > t0 && d <= t1 && v.values?.[p] != null; })).map(([n]) => n);
+    rows.unshift({t: new Date(t1).toISOString().slice(0, 10), v: a, ch: a != null && b ? a / b - 1 : null, who}); }
+  return rows; }
+
+/* ---------- render ---------- */
+const hidKey = (sec, k) => sec + "|" + k;
+function rowsHtml(sec, si){
+  let h = "", nHid = [];
+  const cols = P.length + 2;
+  for (const r of sec.rows) {
+    if (r.sec) { h += `<tr><td colspan="${cols}" style="font-weight:600;color:var(--mute);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em">${esc(r.sec)}</td></tr>`; continue; }
+    const id = r.id, m = METRICS[id]; if (!m) continue; const unit = unitOf(id);
+    const hide = k => { const key = hidKey(si, k); if (S.hidden.has(key)) { nHid.push(key); return true; } return false; };
+    const xb = k => `<button class="rhide" data-hide="${esc(hidKey(si, k))}" title="Hide row" aria-label="Hide row">×</button>`;
+    if (!hide(id)) {
+      h += `<tr class="${r.bold ? "b" : ""} ${r.tot ? "tot" : ""}" data-row="${esc(id)}"><td class="ind${r.indent || 0}" data-def="${esc(id)}">${dots(m.rating)}${esc(r.label || m.label)}${xb(id)}</td><td class="u">${esc(unit)}</td>`;
+      for (const p of P) { const k = kindOf(id, p), ov = S.ov[id]?.[p] != null && m.reported?.[p] == null;
+        h += `<td class="n k-${k}${ov ? " ov" : ""}" data-id="${esc(id)}" data-p="${p}" data-k="${k}">${fmt(val(id, p), unit)}</td>`; }
+      h += "</tr>";
+    }
+    if (r.yy !== false && unit !== "%" && !hide(id + ":yy")) {
+      h += `<tr class="yy"><td class="ind${(r.indent || 0) + 1}">y/y growth${xb(id + ":yy")}</td><td></td>${P.map(p => { const q = prevP(p), a = val(id, p), b = q ? val(id, q) : null; return `<td class="n">${a != null && b ? pct(a / b - 1) : "–"}</td>`; }).join("")}</tr>`;
+    }
+    if (m.street && r.street !== false && !hide(id + ":st")) {
+      h += `<tr class="st"><td class="ind${(r.indent || 0) + 1}">Street${m.street.VA ? " (VA)" : ""}${xb(id + ":st")}</td><td class="u">${esc(unit)}</td>${P.map(p => { const s = street(id, p);
+        return `<td class="n k-street" data-street="${esc(id)}" data-p="${p}">${s ? arrow(rev(id, p)) : ""}${fmt(s?.v, unit)}</td>`; }).join("")}</tr>`;
+    }
+    if (m.street && r.gap && !hide(id + ":gap")) {
+      h += `<tr class="gap"><td class="ind${(r.indent || 0) + 1}">SRS vs Street${xb(id + ":gap")}</td><td class="u">%</td>${P.map(p => { const a = val(id, p), s = street(id, p)?.v;
+        if (isActual(p) || a == null || !s) return `<td class="n">–</td>`; const g = a / s - 1; return `<td class="n ${g > 0.0005 ? "pos" : g < -0.0005 ? "neg" : ""}">${pct(g)}</td>`; }).join("")}</tr>`;
+    }
+  }
+  if (nHid.length) h += `<tr class="hidfoot"><td colspan="${cols}"><button data-show='${esc(JSON.stringify(nHid))}'>${nHid.length} hidden row${nHid.length > 1 ? "s" : ""} · show</button></td></tr>`;
+  return h;
+}
+function render(){
+  memo = {};
+  document.body.classList.toggle("compact", S.density === "compact");
+  document.querySelectorAll("#density button").forEach(b => b.classList.toggle("on", b.dataset.d === S.density));
+  const y = scrollY;
+  $("#main").innerHTML = SECTIONS.map((s, i) => {
+    const c = S.coll.has(String(i));
+    return `<section class="blk${c ? " coll" : ""}" data-i="${i}"><div class="hd"><h2 data-coll="${i}" title="Click to ${c ? "expand" : "collapse"}">${c ? "▸" : "▾"} ${esc(s.title)}</h2>${s.sub ? `<span class="sub">${esc(s.sub)}</span>` : ""}
+      <div class="ctl"><button class="btn xls" data-i="${i}" title="Export this table to Excel">Excel ⤓</button></div></div>
+      <div class="bd">${s.chart ? `<div class="chartbox" id="ch${i}"></div>` : ""}<div class="tw"><table class="m"><thead><tr><th>${esc(s.title)}</th><th></th>${P.map(p => `<th data-p="${p}">${esc(p)}<small>${isActual(p) ? "A" : "E"}</small></th>`).join("")}</tr></thead><tbody>${rowsHtml(s, i)}</tbody></table></div></div></section>`;
+  }).join("");
+  SECTIONS.forEach((s, i) => { if (s.chart && !S.coll.has(String(i))) drawChart(i); });
+  scrollTo(0, y); applyTrace();
+}
+
+/* ---------- charts: aligned to the table's period columns ---------- */
+function drawChart(i){
+  const s = SECTIONS[i], c = s.chart, box = document.getElementById("ch" + i), tb = box.parentNode.querySelector("table.m");
+  const unit = c.unit || unitOf(c.ids[0]), isPct = unit === "%";
+  const hid = S.chartHid[i] = S.chartHid[i] || {};
+  const series = c.ids.map((id, j) => ({id, label: label(id), col: PAL[j % PAL.length], data: P.map(p => val(id, p)), street: false}));
+  const streetS = (c.street || []).map(id => ({id, label: "Street: " + label(id), col: "var(--k-street)", data: P.map(p => isActual(p) ? null : street(id, p)?.v ?? null), street: true}));
+  const all = series.concat(streetS);
+  // series picker (3+ series) doubles as the legend; Show all appears once anything is hidden
+  let pick = `<div class="pick">${all.map((d, j) => `<label><input type="checkbox" data-l="${esc(d.label)}" ${hid[d.label] ? "" : "checked"}><span class="sw" style="background:${d.col}"></span>${esc(d.label)}</label>`).join("")}`;
+  if (series.length >= 3) pick += `<button class="btn" data-all="1" style="padding:1px 7px">All</button><button class="btn" data-none="1" style="padding:1px 7px">None</button>`;
+  if (Object.values(hid).some(Boolean)) pick += `<button class="btn" data-all="1" style="padding:1px 7px">Show all</button>`;
+  pick += "</div>";
+  box.innerHTML = pick + `<svg class="ch" height="210"></svg>`;
+  const svg = box.querySelector("svg"), W = box.clientWidth, H = 210, T = 22, B = 22;
+  const br = box.getBoundingClientRect();
+  const ths = [...tb.querySelectorAll("thead th[data-p]")];
+  const tw = tb.closest(".tw"), scrolled = tw.scrollWidth > tw.clientWidth + 1;
+  // centre each bar on its header TEXT (numbers are right-aligned, so the text centre, not the cell centre)
+  const textMid = th => { const rg = document.createRange(); rg.selectNodeContents(th); const r = rg.getBoundingClientRect(); return r.width ? r.left + r.width / 2 : th.getBoundingClientRect().left + th.offsetWidth / 2; };
+  const xs = ths.map((th, k) => scrolled ? 60 + (k + .5) * (W - 70) / P.length : textMid(th) - br.left);
+  const colW = xs.length > 1 ? (xs[xs.length - 1] - xs[0]) / (xs.length - 1) : 80;
+  const vis = series.filter(d => !hid[d.label]), visSt = streetS.filter(d => !hid[d.label]);
+  const stacked = c.stack && !isPct;
+  const tops = P.map((_, k) => stacked ? vis.reduce((a, d) => a + Math.max(0, d.data[k] || 0), 0) : Math.max(0, ...vis.map(d => d.data[k] || 0)));
+  const vals = tops.concat(visSt.flatMap(d => d.data.filter(v => v != null)), vis.flatMap(d => d.data.filter(v => v != null)));
+  const hi = Math.max(...vals, 0) * 1.08 || 1, lo = Math.min(0, ...vals);
+  const y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+  let g = "";
+  for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4; g += `<line x1="0" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#f3f4f6"/><text x="4" y="${y(v) - 2}" font-size="10" fill="#9ca3af">${fmt(v, unit) || "0"}</text>`; }
+  g += P.map((p, k) => `<text x="${xs[k]}" y="${H - 6}" text-anchor="middle" font-size="10" fill="#6b7280">${p}${isActual(p) ? "A" : "E"}</text>`).join("");
+  const tipT = (k, d, v) => `${esc(d.label)} · ${P[k]}${isActual(P[k]) ? "A" : "E"}: ${fmt(v, unit)} ${esc(unit)}`;
+  if (isPct) { // margins and growth rates: lines
+    for (const d of vis.concat(visSt)) { const pts = d.data.map((v, k) => v == null ? null : [xs[k], y(v)]);
+      g += `<path d="${pts.map((q, k) => q ? (k && pts[k - 1] ? "L" : "M") + q[0] + "," + q[1] : "").join("")}" fill="none" stroke="${d.col}" stroke-width="2" ${d.street ? 'stroke-dasharray="4 3"' : ""}/>`;
+      pts.forEach((q, k) => { if (q) g += `<circle cx="${q[0]}" cy="${q[1]}" r="3.5" fill="${d.col}" data-t="${tipT(k, d, d.data[k])}"/>`; }); }
+  } else {
+    const nb = stacked ? 1 : vis.length + (visSt.length && !stacked ? visSt.length : 0), bw = Math.min(46, colW * 0.7 / Math.max(1, nb));
+    P.forEach((p, k) => {
+      let base = 0;
+      const bars = stacked ? vis : vis.concat(visSt);
+      bars.forEach((d, j) => { const v = d.data[k]; if (v == null) return;
+        const x = stacked ? xs[k] - bw / 2 : xs[k] - nb * bw / 2 + j * bw;
+        const y0 = stacked ? y(base + v) : y(Math.max(v, 0)), hh = Math.abs(y(stacked ? base : 0) - y(stacked ? base + v : v));
+        g += `<rect x="${x}" y="${y0}" width="${bw - 1}" height="${hh}" fill="${d.col}" data-t="${tipT(k, d, v)}"/>`;
+        if (hh >= 14 && bw >= 22) g += `<text x="${x + (bw - 1) / 2}" y="${y0 + hh / 2 + 3.5}" text-anchor="middle" font-size="10" fill="#fff" pointer-events="none">${fmt(v, unit)}</text>`;
+        if (stacked) base += v; });
+      if (stacked && vis.length > 1 && tops[k]) g += `<text x="${xs[k]}" y="${y(tops[k]) - 4}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111827">${fmt(tops[k], unit)}</text>`;
+    });
+    if (stacked) for (const d of visSt) { const pts = d.data.map((v, k) => v == null ? null : [xs[k], y(v)]);
+      g += `<path d="${pts.map((q, k) => q ? (k && pts[k - 1] ? "L" : "M") + q[0] + "," + q[1] : "").join("")}" fill="none" stroke="${d.col}" stroke-width="2" stroke-dasharray="4 3"/>`;
+      pts.forEach((q, k) => { if (q) g += `<circle cx="${q[0]}" cy="${q[1]}" r="3" fill="${d.col}" data-t="${tipT(k, d, d.data[k])}"/>`; }); }
+  }
+  svg.innerHTML = g;
+  svg.querySelectorAll("[data-t]").forEach(el => { el.onmousemove = e => showTip(el.dataset.t, e.clientX + 10, e.clientY + 10, true); el.onmouseleave = hideTip; });
+  box.querySelector(".pick").onchange = e => { const l = e.target.dataset.l; if (l == null) return; hid[l] = !e.target.checked; saveAll(); drawChart(i); };
+  box.querySelector(".pick").onclick = e => { const a = e.target.dataset.all, n = e.target.dataset.none; if (!a && !n) return; for (const d of all) hid[d.label] = !!n; saveAll(); drawChart(i); };
+}
+
+/* ---------- tooltip ---------- */
+const tip = $("#tip");
+function showTip(html, x, yy, plain){ tip.innerHTML = plain ? esc(html).replace(/&amp;/g, "&") : html; tip.style.display = "block";
+  tip.style.left = Math.min(innerWidth - tip.offsetWidth - 8, x) + "px"; tip.style.top = Math.min(innerHeight - tip.offsetHeight - 8, yy) + "px"; }
+function hideTip(){ tip.style.display = "none"; }
+function sourceSummary(id){
+  const m = METRICS[id], kh = kindOf(id, CONFIG.lastActual), kf = kindOf(id, P[P.length - 1]);
+  let t = kh === kf ? KL[kf] : `History: ${KL[kh]}; forecast: ${KL[kf]}`;
+  if (m.formula) t += ` · = ${prettyFormula(id)}`;
+  const s = m.src && (m.src.label ? m.src : Object.values(m.src)[0]); if (s?.label) t += ` · ${s.label}`;
+  return t;
+}
+function reliable(id){ const st = METRICS[id]?.street; if (!st) return [];
+  return Object.entries(st).map(([b, e]) => ({b, age: ageDays(e.asof), n: (e.history || []).length + 1})).sort((a, c) => a.age - c.age).slice(0, 3)
+    .map(x => `${esc(x.b === "VA" ? "Visible Alpha consensus" : x.b)} <span style="color:var(--mute)">(updated ${Math.round(x.age)}d ago, ${x.n} vintage${x.n > 1 ? "s" : ""})</span>`); }
+document.addEventListener("mouseover", e => {
+  const d = e.target.closest("td[data-def]");
+  if (d) { const id = d.dataset.def, m = METRICS[id], r = reliable(id);
+    const b = d.getBoundingClientRect();
+    showTip(`<b>${esc(m.label)}</b> <span style="color:var(--mute)">${esc(m.unit || "")}</span><div style="margin-top:4px">${esc(m.def || "No definition yet.")}</div>
+      <div style="margin-top:4px"><span style="color:var(--mute)">Source:</span> ${esc(sourceSummary(id))}</div>${r.length ? `<div style="margin-top:4px"><span style="color:var(--mute)">Freshest Street sources:</span><br>${r.join("<br>")}</div>` : ""}`, b.right + 8, b.top);
+    return; }
+  const s = e.target.closest("td[data-street]");
+  if (s) { const id = s.dataset.street, p = s.dataset.p, st = METRICS[id].street, si = street(id, p), used = new Set((si?.ests || []).map(x => x.b)), u = unitOf(id);
+    let rows = ""; for (const [b, en] of Object.entries(st)) { const x = estAt(en, p, NOW); if (!x) continue;
+      rows += `<tr><td>${esc(b)}${excluded(id, b) ? " (excluded)" : used.has(b) ? "" : " (VA used)"}</td><td>${fmt(x.v, u)}</td><td>${x.asof}${staleTag(x.asof)}</td></tr>`; }
+    const w = wow(id, p), f = street(id, p, NOW - 84 * DAY)?.v, tot = si && f ? si.v / f - 1 : null;
+    const wr = w.slice().reverse().map(r => `<tr><td>${r.t}</td><td>${fmt(r.v, u)}</td><td style="color:${r.ch > 5e-4 ? "var(--vpos)" : r.ch < -5e-4 ? "var(--vneg)" : "var(--mute)"}">${r.ch == null ? "–" : Math.abs(r.ch) <= 5e-4 ? "0.0%" : pct(r.ch)}</td><td style="color:var(--mute)">${esc(r.who.join(", "))}</td></tr>`).join("");
+    const b = s.getBoundingClientRect();
+    showTip(`<b>${esc(label(id))} ${p} · Street ${fmt(si?.v, u)}</b><table>${rows}</table><div style="margin-top:6px;border-top:1px solid var(--line);padding-top:4px"><b>Week over week, last 12 weeks</b>${tot != null ? ` · 12-wk ${pct(tot)}` : ""}</div><table>${wr}</table>`, b.left, b.bottom + 4);
+    return; }
+  if (!e.target.closest("svg.ch")) hideTip();
+});
+
+/* ---------- drawer: cell panel, formula trace, Street audit ---------- */
+let TRACE = null;
+function openDrawer(t, h){ $("#dt").textContent = t; $("#db").innerHTML = h; $("#drawer").hidden = false; }
+function closeDrawer(){ $("#drawer").hidden = true; TRACE = null; applyTrace(); }
+$("#dx").onclick = closeDrawer; document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+function applyTrace(){
+  document.querySelectorAll("td.hl,td.self").forEach(x => x.classList.remove("hl", "self")); if (!TRACE) return;
+  const sel = (i, q) => document.querySelectorAll(`td[data-id="${CSS.escape(i)}"][data-p="${q}"]`);
+  sel(TRACE.id, TRACE.p).forEach(x => x.classList.add("self")); TRACE.deps.forEach(([i, q]) => sel(i, q).forEach(x => x.classList.add("hl")));
+}
+function jump(id, p){ const tr = document.querySelector(`tr[data-row="${CSS.escape(id)}"]`); if (!tr) return;
+  tr.scrollIntoView({block: "center", behavior: "smooth"}); tr.classList.add("flash"); setTimeout(() => tr.classList.remove("flash"), 2000); }
+function tracePanel(id, p){
+  const u = unitOf(id), dl = deps(id, p); memo = {}; TRACE = {id, p, deps: dl};
+  let h = `<p><b style="font-size:20px" class="k-calc">${fmt(val(id, p), u)}</b> <span style="color:var(--mute)">${esc(u)} · ${p}${isActual(p) ? "A" : "E"}</span><span class="pill">Calculated</span></p>`;
+  if (METRICS[id].def) h += `<div class="note">${esc(METRICS[id].def)}</div>`;
+  h += `<h4>Calculation</h4><p>${esc(label(id))} = ${esc(prettyFormula(id))}</p>`;
+  h += `<table><tr><th>Input</th><th>Value</th><th>Type</th><th></th></tr>` + (dl.length ? dl.map(([i, q]) => { const k = kindOf(i, q);
+    return `<tr><td><a href="#" data-go="${esc(i)}">${esc(label(i))}</a>${q !== p ? ` <span style="color:var(--mute)">(${q})</span>` : ""}</td><td class="k-${k}">${fmt(val(i, q), unitOf(i))} <span style="color:var(--mute)">${esc(unitOf(i))}</span></td><td><span class="pill">${KL[k]}</span></td><td>${CALC[i] ? `<a href="#" data-trace="${esc(i)}|${q}">trace ›</a>` : ""}</td></tr>`; }).join("") : `<tr><td colspan="4">No inputs recorded.</td></tr>`) + `</table>`;
+  h += `<p style="color:var(--mute)">Inputs are highlighted on the page until you close this panel. Click one to jump to its row.</p>`;
+  if (CONFIG.insights) h += `<div class="ai" id="ai"><b>Claude sense-check</b> <button class="btn" id="aigo" style="padding:1px 7px">Run</button></div>`;
+  if (METRICS[id].street) h += `<p><a href="#" data-audit="${esc(id)}|${p}">Open Street audit ›</a></p>`;
+  openDrawer(label(id) + " · " + p, h); applyTrace();
+  const ai = $("#aigo"); if (ai) ai.onclick = () => senseCheck(id, p, dl);
+}
+async function senseCheck(id, p, dl){
+  const out = $("#ai"), u = unitOf(id);
+  let sample = null; try { sample = await window.claude?.use?.("sample"); } catch(e){}
+  if (!sample) { out.textContent = "Claude sense-check runs when the page is open on claude.ai."; return; }
+  const inputs = dl.map(([i, q]) => `- ${label(i)} ${q}: ${fmt(val(i, q), unitOf(i))} ${unitOf(i)} [${KL[kindOf(i, q)]}]${street(i, q) ? `; Street ${fmt(street(i, q).v, unitOf(i))}` : ""}`).join("\n");
+  const st = METRICS[id].street ? Object.entries(METRICS[id].street).map(([b, e]) => { const x = estAt(e, p, NOW); return x ? `${b}: ${fmt(x.v, u)} (as of ${x.asof})` : null; }).filter(Boolean).join("; ") : "none";
+  const prompt = `You are an analyst sense-checking one number in a model.
+Metric: ${label(id)} (${u}), ${p}. Definition: ${METRICS[id].def || ""}.
+Model value: ${fmt(val(id, p), u)}. Calculation: ${label(id)} = ${prettyFormula(id)}.
+Inputs:
+${inputs || "(none)"}
+Street estimates for ${p}: ${st}
+Answer in under 170 words, plain text, with these headings exactly, in this order:
+Verdict: too high / too low / about right, and the number it should be (one figure with unit).
+Why: 2-3 bullets naming the input most likely wrong.
+Datapoints: 2-3 bullets citing only the figures above.
+Street: which Street estimates look wrong and why (scope, stale, basis), or "Street looks consistent".
+Cite only what is listed above. Never invent a source.`;
+  out.textContent = "Thinking…";
+  try { const r = await sample(prompt, {modelTier: "complex", onText: ({text}) => { out.textContent = text; }}); out.textContent = r.text; }
+  catch(e){ out.textContent = "Could not run the sense-check (" + (e?.code || e?.message || "error") + ")."; }
+}
+function cellPanel(id, p){
+  const m = METRICS[id], u = unitOf(id), k = kindOf(id, p), v = val(id, p);
+  let h = `<p><b style="font-size:20px" class="k-${k}">${fmt(v, u)}</b> <span style="color:var(--mute)">${esc(u)} · ${p}${isActual(p) ? "A" : "E"}</span><span class="pill">${KL[k]}</span></p>`;
+  if (m.def) h += `<div class="note">${esc(m.def)}</div>`;
+  const s = m.src && (m.src.label ? m.src : m.src[p]); if (s) h += `<p>Source: ${link(s.url, esc(s.label))}</p>`;
+  if (m.link) h += `<p>Carried from another tab. ${m.linkTo ? (safeUrl(m.linkTo) ? link(m.linkTo, "Open source") : `<a href="${esc(m.linkTo)}">Go to source ›</a>`) : ""}</p>`;
+  if (k === "srs" || (k === "link" && m.srs)) {
+    h += `<h4>SRS assumption</h4><div class="row"><input class="num" id="ovv" type="number" step="any" value="${v ?? ""}"><input class="txt" id="ovn" placeholder="Reason"><button class="btn" id="ovs">Save</button>${S.ov[id]?.[p] != null ? '<button class="btn" id="ovr">Reset to seed</button>' : ""}</div>`;
+  }
+  const lg = (S.log[id] || []).filter(x => x.p === p);
+  if (lg.length) h += `<h4>SRS change log</h4><table><tr><th>Date</th><th>From</th><th>To</th><th>Reason</th></tr>${lg.slice().reverse().map(x => `<tr><td>${x.t}</td><td>${fmt(x.from, u)}</td><td>${fmt(x.to, u)}</td><td class="txt">${esc(x.note)}</td></tr>`).join("")}</table>`;
+  if (m.street) { const si = street(id, p); h += `<h4>Street for ${p}: ${si ? arrow(rev(id, p)) : ""}${fmt(si?.v, u)} ${si ? `(${pct(rev(id, p))} 4-wk)` : ""}</h4><p><a href="#" data-audit="${esc(id)}|${p}">Open Street audit ›</a></p>`; }
+  openDrawer(label(id) + " · " + p, h);
+  const sv = $("#ovs"); if (sv) sv.onclick = () => { const x = parseFloat($("#ovv").value); if (isNaN(x)) return; setOv(id, p, x, $("#ovn").value); cellPanel(id, p); };
+  const rs = $("#ovr"); if (rs) rs.onclick = () => { setOv(id, p, null, "reset to seed"); cellPanel(id, p); };
+}
+function setOv(id, p, x, note){
+  const from = val(id, p);
+  S.ov[id] = Object.assign({}, S.ov[id]); if (x == null) delete S.ov[id][p]; else S.ov[id][p] = x;
+  S.log[id] = (S.log[id] || []).concat([{t: new Date().toISOString().slice(0, 10), p, from, to: x, note: note || ""}]).slice(-200);
+  saveAll(); render();
+}
+function auditPanel(id, p){
+  const m = METRICS[id], st = m.street, u = unitOf(id);
+  let h = `<p style="color:var(--mute)">Street = Visible Alpha consensus when available, otherwise the average of each source's latest estimate (carried forward until it updates). Untick a source to drop it.</p>`;
+  h += `<div style="overflow:auto"><table><tr><th>Source</th><th>As of</th>${P.map(q => `<th>${q}</th>`).join("")}</tr>`;
+  for (const [b, e] of Object.entries(st)) h += `<tr><td style="text-align:left"><label><input type="checkbox" data-ex="${esc(b)}" ${excluded(id, b) ? "" : "checked"}> ${safeUrl(e.url) ? link(e.url, esc(b)) : esc(b)}</label></td><td>${esc(e.asof)}${staleTag(e.asof)}</td>${P.map(q => `<td>${fmt(e.values?.[q], u)}</td>`).join("")}</tr>`;
+  h += `<tr><td><b>Street</b></td><td></td>${P.map(q => `<td class="k-street"><b>${fmt(street(id, q)?.v, u)}</b></td>`).join("")}</tr>`;
+  h += `<tr><td>4-week revision</td><td></td>${P.map(q => `<td>${arrow(rev(id, q))}${pct(rev(id, q))}</td>`).join("")}</tr></table></div>`;
+  h += `<h4>Blended Street for ${p}, month-ends</h4><table><tr><th>Month-end</th><th>Street</th><th>m/m</th></tr>`;
+  const d = new Date(NOW), ms = [];
+  for (let k = 11; k >= 0; k--) { const e = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - k + 1, 0); ms.push({m: new Date(e).toISOString().slice(0, 10), v: street(id, p, Math.min(NOW, e + DAY - 1))?.v}); }
+  h += ms.slice().reverse().map((r, i, a) => { const pr = a[i + 1]?.v, ch = r.v != null && pr ? r.v / pr - 1 : null; return `<tr><td>${r.m}</td><td class="k-street">${fmt(r.v, u)}</td><td>${ch == null ? "–" : arrow(ch) + pct(ch)}</td></tr>`; }).join("") + `</table>`;
+  h += `<h4>Revision history by source</h4>`;
+  for (const [b, e] of Object.entries(st)) { const vs = [{asof: e.asof, values: e.values, reason: e.reason}].concat(e.history || []).sort((a, c) => a.asof < c.asof ? 1 : -1);
+    h += `<p style="margin:8px 0 2px"><b>${esc(b)}</b></p><table><tr><th>Vintage</th>${P.map(q => `<th>${q}</th>`).join("")}<th>Reason</th></tr>${vs.map(v => `<tr><td>${esc(v.asof)}</td>${P.map(q => `<td>${fmt(v.values?.[q], u)}</td>`).join("")}<td class="txt">${esc(v.reason || "")}</td></tr>`).join("")}</table>`; }
+  openDrawer("Street audit: " + label(id), h);
+  $("#db").querySelectorAll("input[data-ex]").forEach(cb => cb.onchange = () => { const l = new Set(S.excl[id] || []); cb.checked ? l.delete(cb.dataset.ex) : l.add(cb.dataset.ex); S.excl[id] = [...l]; saveAll(); render(); auditPanel(id, p); });
+}
+
+/* ---------- Excel export: underlying numbers, one sheet per section ---------- */
+async function exportSection(i){
+  const s = SECTIONS[i], aoa = [[s.title, "Unit", ...P.map(p => p + (isActual(p) ? "A" : "E"))]];
+  for (const r of s.rows) { if (r.sec) { aoa.push([r.sec]); continue; } const id = r.id, u = unitOf(id);
+    aoa.push([label(id), u, ...P.map(p => val(id, p) ?? "")]);
+    if (METRICS[id].street && r.street !== false) aoa.push(["  Street", u, ...P.map(p => street(id, p)?.v ?? "")]); }
+  const name = `${s.title} - ${CONFIG.title}`.replace(/[\\/?*\[\]:]/g, " ");
+  let data, filename;
+  if (window.XLSX) { const wb = XLSX.utils.book_new(), ws = XLSX.utils.aoa_to_sheet(aoa); ws["!cols"] = [{wch: 34}, {wch: 8}].concat(P.map(() => ({wch: 11})));
+    XLSX.utils.book_append_sheet(wb, ws, s.title.replace(/[\\/?*\[\]:]/g, " ").slice(0, 30)); data = XLSX.write(wb, {type: "array", bookType: "xlsx"}); filename = name + ".xlsx"; }
+  else { data = new TextEncoder().encode(aoa.map(r => r.map(x => /[",\n]/.test(String(x)) ? `"${String(x).replace(/"/g, '""')}"` : x).join(",")).join("\n")); filename = name + ".csv"; }
+  let dl = null; try { dl = await window.claude?.use?.("downloads"); } catch(e){}
+  if (dl) { try { await dl.save({filename, data}); } catch(e){} return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([data])); a.download = filename; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+/* ---------- clicks ---------- */
+document.addEventListener("click", e => {
+  const t = e.target;
+  const hb = t.closest("button.rhide"); if (hb) { e.stopPropagation(); S.hidden.add(hb.dataset.hide); saveAll(); render(); return; }
+  const sb = t.closest("tr.hidfoot button"); if (sb) { JSON.parse(sb.dataset.show).forEach(k => S.hidden.delete(k)); saveAll(); render(); return; }
+  const cl = t.closest("[data-coll]"); if (cl) { const k = cl.dataset.coll; S.coll.has(k) ? S.coll.delete(k) : S.coll.add(k); saveAll(); render(); return; }
+  const x = t.closest("button.xls"); if (x) { exportSection(+x.dataset.i); return; }
+  const go = t.closest("[data-go]"); if (go) { e.preventDefault(); jump(go.dataset.go); return; }
+  const tr = t.closest("[data-trace]"); if (tr) { e.preventDefault(); const [i, q] = tr.dataset.trace.split("|"); tracePanel(i, q); return; }
+  const au = t.closest("[data-audit]"); if (au) { e.preventDefault(); const [i, q] = au.dataset.audit.split("|"); auditPanel(i, q); return; }
+  const st = t.closest("td[data-street]"); if (st) { auditPanel(st.dataset.street, st.dataset.p); return; }
+  const c = t.closest("td[data-id]"); if (c) { const id = c.dataset.id, p = c.dataset.p, k = c.dataset.k;
+    if (k === "link" && METRICS[id].linkTo && !safeUrl(METRICS[id].linkTo)) { location.hash = METRICS[id].linkTo; return; }
+    if (k === "calc") tracePanel(id, p); else cellPanel(id, p); return; }
+});
+$("#density").onclick = e => { const b = e.target.closest("button[data-d]"); if (!b) return; S.density = b.dataset.d; saveAll(); render(); };
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(render, 150); });
+
+/* ---------- header, callouts, inputs ---------- */
+$("#title").textContent = CONFIG.title; document.title = CONFIG.title;
+$("#asof").textContent = "Data as of " + CONFIG.asof;
+if (CONFIG.takeaway) $("#takeaway").innerHTML = `${dots(CONFIG.takeaway.rating)} <b>Takeaway: ${esc(CONFIG.takeaway.rating)}.</b> ${CONFIG.takeaway.text}`;
+const co = CONFIG.callouts || []; if (co.length) $("#callouts").innerHTML = co.map(c => `<li>${c}</li>`).join(""); else $("#calloutsBox").style.display = "none";
+const ins = CONFIG.inputs || []; if (ins.length) $("#inputsList").innerHTML = ins.map(i => `<li>${link(i.url, esc(i.label))}${i.date ? ` · <b>${esc(i.date)}</b>` : ""}</li>`).join(""); else $("#inputs").style.display = "none";
+render();
+</script>
+</body>
+</html>
