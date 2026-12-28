@@ -6,7 +6,7 @@ description: Sell-side Daily Research extractor for Bobby Ashkenazi (SRS). Inven
 # Sell-Side Folder Digest
 
 The main session owns inventory, mapping, dedup, validation, every write and publishing. Subagents
-(`sellside-pdf-extractor`, Opus 5.6) only read PDFs and return candidate rows. No external LLM API, no API keys,
+(`sellside-pdf-extractor`, Sonnet 5.5) only read PDFs and return candidate rows. No external LLM API, no API keys,
 no local files carried between runs: state lives in Supabase.
 
 Job files: `jobs/sellside-extractor/` (README, PROMPT, `validate_rows.py`, migrations; `hermes-reference.md` is

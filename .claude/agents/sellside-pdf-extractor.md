@@ -1,7 +1,7 @@
 ---
 name: sellside-pdf-extractor
 description: Extracts candidate investment datapoints from assigned Daily Research broker PDFs (OneDrive, via the Microsoft 365 connector) and returns them as JSON. Read-only; used by the sellside-folder-digest skill. Never writes to Supabase or Notion.
-model: claude-opus-5-6
+model: claude-sonnet-5-5
 tools: mcp__Microsoft_365__read_resource, Read
 ---
 
