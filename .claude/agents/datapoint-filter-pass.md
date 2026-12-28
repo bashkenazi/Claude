@@ -1,7 +1,7 @@
 ---
 name: datapoint-filter-pass
 description: Second-pass judge for candidate datapoints. Applies the datapoint-filter rules pack to rows an extractor proposed, cuts what fails admission (including analyst estimates), and rewrites kept evidence_text to the compression standard using only the row's quotes. Read-only; used by the sellside-folder-digest skill. Never writes to Supabase or Notion.
-model: claude-sonnet-5-5
+model: claude-opus-5-6
 tools: Read
 ---
 
